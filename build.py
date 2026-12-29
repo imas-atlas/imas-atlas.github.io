@@ -3,6 +3,8 @@ import base64
 import json
 from pathlib import Path
 import sys
+from datetime import date
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 
@@ -38,11 +40,38 @@ def build(output):
         raw = (ROOT / "assets" / "art" / (k + ".webp")).read_bytes()
         check(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", "图片格式异常 " + k)
         images[k] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    shows = read("archive.js")
+    live = json.loads(shows.split("=", 1)[1].strip().rstrip(";"))
+    ids_live = ids | set(map(int,live["guests"]))
+    check(len(set(g["id"] for g in live["shows"])) == len(live["shows"]), "公演编号重复")
+    def is_url(link):
+        u = urlparse(link)
+        return u.scheme in ('https', 'http') and bool(u.netloc)
+    for e in live['shows']:
+        date.fromisoformat(e["d"])
+        check(all(e.get(k) for k in ["id","n","b","g","v","day"]), e["id"])
+        check(e.get("f","").endswith(".html") or is_url(e.get("source","")), "缺少歌单来源 "+e["id"])
+        check(all(is_url(a[0]) for a in e.get("proof",[])), "对照来源 "+e["id"])
+        check(not e.get("art") or e["art"] in live["art"], e["id"])
+        check(len(e["cast"])==len(set(e["cast"])), "场次重复署名 "+e["id"])
+        check(set(e['cast']) <= ids_live and e["tracks"], e["id"])
+        for row in e['tracks']:
+            check(3<=len(row)<=6 and row[0] and (row[2] or (len(row)>3 and row[3])), "请核对曲序与署名 "+e['id'])
+            check(row[1] and set(row[2]) <= set(e["cast"]) and len(set(row[2]))==len(row[2]), str(row[:2]))
+    posters = {}
+    for key in live['art']:
+        check(Path(key).name==key and is_url(live["art"][key]), key)
+        raw = (ROOT/"assets"/"live"/key).read_bytes()
+        check(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", "公演图片格式异常 "+key)
+        posters[key]='data:image/webp;base64,'+base64.b64encode(raw).decode('ascii')
+    print(f"""已校验 {len(live["shows"])} 个场次、{sum(len(e["tracks"]) for e in live["shows"])} 条曲目及 {len(posters)} 张公演图片。""")
     page = read("index.html")
     for placeholder, replacement in [
-        ('<link rel="stylesheet" href="style.css?v=1.1.0">', '<style>' + read("style.css") + '</style>'),
-        ('<script src="catalog.js?v=1.1.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
-        ('<script src="app.js?v=1.1.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
+        ('<link rel="stylesheet" href="style.css?v=1.4.0">', '<style>' + read("style.css") + '</style>'),
+        ('<script src="catalog.js?v=1.4.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
+        ('<script src="archive.js?v=1.4.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="live.js?v=1.4.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="app.js?v=1.4.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
     ]:
         check(page.count(placeholder) == 1, "请核对首页的资源引用")
         page = page.replace(placeholder, replacement)
@@ -53,4 +82,3 @@ def build(output):
 
 if __name__ == "__main__":
     build(sys.argv[1] if len(sys.argv)>1 else ROOT.parent / "iMAS-Navi_偶像图鉴.html")
-
