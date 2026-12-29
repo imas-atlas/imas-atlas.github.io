@@ -127,7 +127,7 @@ function createRelations(api,stories){
  }
  function story(e,omit=[]){
   const {v}=e,ids=v.ids.filter(i=>!omit.includes(i));
-  const copy=`<strong>${esc(v.title)}</strong><p>${esc(v.body)}</p><div class="rn-refs">${links(v.url,v.source)}${(v.extra||[]).map(([a,b])=>links(b,a)).join('')}</div>`;
+  const copy=`<strong>${esc(v.title)}</strong><p>${Guide.annotate(v.body)}</p><div class="rn-refs">${links(v.url,v.source)}${(v.extra||[]).map(([a,b])=>links(b,a)).join('')}</div>`;
   const who=ids.length?dots(ids):'';
   return `<article class="rn-story" ${tagColor(e.kind)}><div class="rn-line">${stamp(e.kind,e.kind==='fan'?(/同人|配对|CP | CP|恋爱联想/.test(v.title+v.body)?'同人解读':/舞蹈配队|舞台风格/.test(v.title+v.body)?'玩家解读':'社区梗与称呼'):labels[e.kind])}${who}${ids.length>0&&v.ids.length>1?btn('select','看交集 '+icon('arr',13),v.ids,'rn-link'):''}</div>${v.spoiler?`<details><summary>含剧情透露，点开阅读 ${icon('down',13)}</summary>${copy}</details>`:copy}</article>`
  }
@@ -138,7 +138,7 @@ function createRelations(api,stories){
  function sourceCard(e,ids){
   if(e.v)return story(e,ids);
   const {g,d,s,r,t,j,kind}=e;
-  if(g)return `<article class="rn-story"><div class="rn-line">${stamp(kind,g.kind)}<strong>${esc(tag(g))}</strong></div><p>${esc(g.intro)}</p>${dots(e.ids.filter(i=>!ids.includes(i)))}<div class="rn-refs">${links(g.url,bandLabel(g)+' · 出处')}<button class="rn-link" data-unit="${g.id}">看成员 ${icon('next',13)}</button></div></article>`;
+  if(g)return `<article class="rn-story"><div class="rn-line">${stamp(kind,g.kind)}<strong>${esc(tag(g))}</strong></div><p>${Guide.annotate(g.intro)}</p>${dots(e.ids.filter(i=>!ids.includes(i)))}<div class="rn-refs">${links(g.url,bandLabel(g)+' · 出处')}<button class="rn-link" data-unit="${g.id}">看成员 ${icon('next',13)}</button></div></article>`;
   const title=r?r[1]:t.title,details=r?`${esc(s.d)} · ${esc(fullName(s))} ${esc(s.day)} · ${esc(r[0])}${e.full?' · 全员':''}${r[2].some(i=>s.pre?.includes(i))?' · 含预录':''}`:esc([t.date,t.album,t.code,t.no?'#'+t.no:''].filter(Boolean).join(' · '));
   const roster=(r?r[2]:t.ids).map(name).concat(t?.guests||[]);
   return `<article class="rn-story"><div class="rn-line">${stamp(kind,kind==='game'?type(t.type):labels[kind])}<strong>${esc(title)}</strong></div><p>${details}</p>

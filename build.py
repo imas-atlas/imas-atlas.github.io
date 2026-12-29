@@ -47,6 +47,45 @@ def build(output):
     def is_url(link):
         u = urlparse(link)
         return u.scheme in ('https', 'http') and bool(u.netloc)
+    guide_src = read("guide-data.js").strip()
+    check(guide_src.startswith("window.NAVI="), "导航数据格式错误")
+    guide = json.loads(guide_src.split("=", 1)[1].rstrip(";"))
+    nodes, events, terms = (guide[k] for k in ('nodes', 'events', 'terms'))
+    guide_urls = set()
+    def check_ref(title, url):
+        check(title.strip() and is_url(url) and not any(c.isspace() for c in url), f"导航来源错误 {title}")
+        guide_urls.add(url)
+    known = {n['id']: n for n in nodes}
+    needed = {'main','as','cg','ml','sm','sc','gk','ds','va','765','876','961','346','315','283','100','school','stella','moiw','pj7','voy'}
+    check(len(known) == len(nodes) and needed <= known.keys(), "地图节点有重复或遗漏")
+    for n in nodes:
+        check(all(n[k] for k in ('name','jp','kind','lead','body','q','a','refs','links')), n['id'])
+        check(set(n['links']) <= known.keys() and n['id'] not in n['links'], n['id'])
+        for pair in n['refs']:
+            check_ref(*pair)
+    reached = set()
+    todo = ['main']
+    while todo:
+        item = todo.pop()
+        if item not in reached:
+            reached.add(item)
+            todo.extend(known[item]['links'])
+    check(reached == known.keys(), "地图存在不可到达的节点")
+    check(len({t['term'] for t in terms}) == len(terms), "有重复词条")
+    for t in terms:
+        check(t['type'] in ('官方术语','日本社区','中文社区','网络梗') and t['body'] and t['term'] and isinstance(t['aliases'], list), t['term'])
+        check_ref(t['source'], t['url'])
+    shows_by_id = {s['id']:s for s in live['shows']}
+    event_dates = [date.fromisoformat(e['date']) for e in events]
+    check(sorted(event_dates) == event_dates and set(range(2005, 2027)) <= {d.year for d in event_dates}, "请检查时间线顺序与年份")
+    check(len({(e['date'],e['title']) for e in events}) == len(events), '时间线存在重复事件')
+    for e in events:
+        check(e['type'] in ('企划','动画','音乐','Live','游戏','合作','周年') and e['title'] and e['body'], e['title'])
+        check(e['brands'] and set(e['brands']) <= {'all','as','cg','ml','sm','sc','gk','va','ds'}, e['title'])
+        if 'show' in e:
+            check(shows_by_id.get(e['show'], {}).get('d') == e['date'], '公演与时间线不符 ' + e['title'])
+        check_ref(e['source'], e['url'])
+    print(f"地图 {len(nodes)} 节点，时间线 {len(events)} 条，辞典 {len(terms)} 条，共 {len(guide_urls)} 个引用网址。")
     raw_stories = read("stories.js").strip()
     check(raw_stories.startswith("window.REL_STORIES="), "手记数据前缀有误")
     stories = json.loads(raw_stories.split("=", 1)[1].rstrip(";"))
@@ -131,16 +170,17 @@ def build(output):
     print(f"""已校验 {len(live["shows"])} 个场次、{sum(len(e["tracks"]) for e in live["shows"])} 条曲目及 {len(posters)} 张公演图片。""")
     page = read("index.html")
     for file in files:
-        placeholder = f'<script src="{file.name}?v=1.6.0"></script>'
+        placeholder = f'<script src="{file.name}?v=1.7.0"></script>'
         check(page.count(placeholder)==1, f"歌曲数据文件缺失 {file.name}")
         page = page.replace(placeholder, '<script>' + read(file.name).replace('</script>', '<\\/script>') + '</script>')
     for placeholder, replacement in [
-        ('<link rel="stylesheet" href="style.css?v=1.6.0">', '<style>' + read("style.css") + '</style>'),
-        ('<script src="catalog.js?v=1.6.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
-        ('<script src="archive.js?v=1.6.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="live.js?v=1.6.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
-        *[(f'<script src="{name}.js?v=1.6.0"></script>', '<script>' + read(name+'.js').replace('</script>', '<\\/script>') + '</script>') for name in ('stories','relations')],
-        ('<script src="app.js?v=1.6.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
+        ('<link rel="stylesheet" href="guide.css?v=1.7.0">', '<style>' + read("guide.css") + '</style>'),
+        ('<link rel="stylesheet" href="style.css?v=1.7.0">', '<style>' + read("style.css") + '</style>'),
+        ('<script src="catalog.js?v=1.7.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
+        ('<script src="archive.js?v=1.7.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="live.js?v=1.7.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
+        *[(f'<script src="{name}.js?v=1.7.0"></script>', '<script>' + read(name+'.js').replace('</script>', '<\\/script>') + '</script>') for name in ('stories','relations','guide-data','guide')],
+        ('<script src="app.js?v=1.7.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
     ]:
         check(page.count(placeholder) == 1, "请核对首页的资源引用")
         page = page.replace(placeholder, replacement)

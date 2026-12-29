@@ -227,7 +227,7 @@ function createLive(data){
   const t=d.main,a=d.live,context=data.recordings?.[d.name],info=d.known?'原唱阵容':t?.type==='cd'?'CD 演唱阵容':'演唱阵容';
   const note=d.key===songKey('Brand New Theater!')?'2017 年 LACM-14631 的 51 人版没有收录田中琴叶。2018 年 LACA-15678 的 52 人版加入了她的声音。':d.key===songKey('ラスト・アクトレス')?'这首歌来自《THE@TER BOOST 03》的剧场悬疑企划。录音版由五人合唱，下面可以查每场的实际演唱阵容。':'';
   return `${up()}<section class="lv-box lv-song-head mu-song"><div class="lv-kicker">${icon('music',17)} 歌曲图鉴　/　演唱历史</div>
-   <h1>${esc(d.name)}</h1><div class="mu-links">${d.records.length?btn('mu-jump','发行记录 '+d.records.length,d.records.length>1?'data-val="mu-discs"':'data-val="mu-primary"'):''}${d.games.length?btn('mu-jump','游戏 '+d.games.length,'data-val="mu-games"'):''}${a.length?btn('mu-jump','Live '+a.length,'data-val="mu-live"'):''}${t&&isRoster(t)&&a.length?btn('mu-jump','对比阵容','data-val="mu-compare"'):''}</div>
+   <h1>${esc(d.name)}</h1><div class="mu-links">${d.records.length?btn('mu-jump','发行记录 '+d.records.length,d.records.length>1?'data-val="mu-discs"':'data-val="mu-primary"'):''}${d.games.length?btn('mu-jump','游戏 '+d.games.length,'data-val="mu-games"'):''}${a.length?btn('mu-jump','Live '+a.length,'data-val="mu-live"'):''}${t&&isRoster(t)&&a.length?btn('mu-jump','对比阵容','data-val="mu-compare"'):''}${Guide.entry('song',d.name,'从这首歌入坑')}</div>
    ${d.key===songKey('吉兆全開ハレの日です！！')?'<p class="lv-disctext">已公布三人合唱版及 14 个 Solo 版，CD 预计 2027 年 4 月 14 日发行。<a href="https://gakuen-label.idolmaster-official.jp/news/gravure3" target="_blank" rel="noopener noreferrer">官方预告</a></p>':''}
    ${note?`<p class="lv-disctext">${note}</p>`:''}
    ${context?`<p class="lv-disctext">${esc(context.text)} ${proofLink(context.url,'企划出处')}</p>`:''}
@@ -302,7 +302,7 @@ function createLive(data){
  }
  function pickReference(){const d=music.get(selected);reference=d?d.records.indexOf(d.main):-1;stagePick=-1}
  function reset(){clearRoute();genre='';order='';year='';category='';scope='all';peoplePick=[];joint='both'}
- function leave(){Relations.leave();reset();active=false;try{if(/^#(live|songs|relations)(?:$|\/)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch{}}
+ function leave(){Relations.leave();reset();active=false;try{if(page!=='guide'&&/^#(live|songs|relations)(?:$|\/)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch{}}
  function run(to,k='',j='',replace=false){
   stop();
   if(modal.open){
@@ -455,7 +455,7 @@ function createLive(data){
   return `${up()}<section class="lv-event"><div class="lv-poster">${cover(s,true)}</div><div class="lv-head">
     <div class="lv-date">${tagName(s)} ${details(s)}</div>
     <h1>${esc(s.n)}${s.sub?'<br>'+esc(s.sub):''}</h1><p>${esc(s.v)}</p>
-    <div class="lv-acts">${btn('stage',icon('play',15)+'看 Live 认人','data-j="0"','lv-primary')}${btn('jump','查看歌单 '+icon('down',14))}</div></div></section>
+    <div class="lv-acts">${btn('stage',icon('play',15)+'看 Live 认人','data-j="0"','lv-primary')}${btn('jump','查看歌单 '+icon('down',14))}${Guide.entry('live',s.id,'从这场入坑')}</div></div></section>
     ${days.length>1?`<div class="lv-chips lv-days-select">${days.map(t=>btn('switch',esc(t.sub||t.day)+`<small>${when(t).slice(5)}</small>`,`data-show="${t.id}" aria-pressed="${t===s}"`)).join('')}</div>`:''}
     ${spot?`<p class="lv-highlight">${icon('star',16)}${esc(spot)}</p>`:''}
     <details class="lv-cast"><summary><strong>出演阵容　${s.cast.length}</strong>${faces(s.cast,7)}${icon('down',17)}</summary>
@@ -663,7 +663,7 @@ function createLive(data){
    if(t.dataset.lsel==='track')move(+v);
    if(t.dataset.lsel==='py'){const p=personal[cur]??={yr:'',m:'all',n:8};p.yr=v;p.n=8;drawPersonal()}
   });
-  if(typeof window.addEventListener==='function')window.addEventListener('hashchange',()=>{if(/^#(live|songs|relations)(?:$|\/)/.test(location.hash)){reset();kw=search.value='';restore();all();pageTop()}});
+  if(typeof window.addEventListener==='function')window.addEventListener('hashchange',()=>{if(/^#(live|songs|relations)(?:$|\/)/.test(location.hash)){if(modal.open)hide();reset();kw=search.value='';restore();all();pageTop()}});
   if(route==='show'&&focusRow!=='')scrollTrack()
  }
  function key(e){
@@ -673,5 +673,5 @@ function createLive(data){
   if(route!=='stage'||!['ArrowLeft','ArrowRight'].includes(e.key))return false;
   e.preventDefault();move(spotlight+(e.key==='ArrowRight'?1:-1));return true
  }
- return {render,handle,leave,network:{docs,filterIds,isFull,fullName,name,songButton,trigger,run,address,goUp,hasReturn:()=>!!(backProfile||stack.length)},reset,key,init,clearRoute,count,link,moreSongs,profileHTML,searchHints,isFavorites:()=>scope==='fav',get active(){return active}}
+ return {render,handle,leave,network:{docs,songKey,music,cover,filterIds,isFull,fullName,name,songButton,trigger,run,address,goUp,hasReturn:()=>!!(backProfile||stack.length)},reset,key,init,clearRoute,count,link,moreSongs,profileHTML,searchHints,isFavorites:()=>scope==='fav',get active(){return active}}
 }

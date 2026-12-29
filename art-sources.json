@@ -337,5 +337,11 @@
  "meguru2": "https://shinycolors.idolmaster-official.jp/assets/img/idol/illuminationstars/meguru/idol_main_2.png",
  "cgh-rin": "https://cinderellagirls.idolmaster-official.jp/assets/img/idol/rin/idol_detail.png",
  "cgh-uzuki": "https://cinderellagirls.idolmaster-official.jp/assets/img/idol/uzuki/idol_detail.png",
- "cgh-mio": "https://cinderellagirls.idolmaster-official.jp/assets/img/idol/mio/idol_detail.png"
+ "cgh-mio": "https://cinderellagirls.idolmaster-official.jp/assets/img/idol/mio/idol_detail.png",
+ "map-main": "https://idolmaster-official.jp/en/assets/data/webp/common/logo.webp",
+ "map-cg": "https://idollist.idolmaster-official.jp/images/contents/201.png",
+ "map-ml": "https://idollist.idolmaster-official.jp/images/contents/301.png",
+ "map-sm": "https://idollist.idolmaster-official.jp/images/contents/401.png",
+ "map-sc": "https://idollist.idolmaster-official.jp/images/contents/501.png",
+ "map-gk": "https://idollist.idolmaster-official.jp/images/contents/601.png"
 }
