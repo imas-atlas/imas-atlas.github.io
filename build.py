@@ -27,6 +27,11 @@ def build(output):
         members = set(g["members"])
         check(members and members <= ids and len(members)==len(g["members"]), f'成员重复或缺失 {g["name"]}')
         check(g["url"].startswith("https://"), "缺少组合来源")
+    for p in people:
+        check(p.get("roman") and p.get("notes"), f'缺少罗马字或人物印象 {p["i"]}')
+        check(all(len(n) == 4 and all(n[:3]) for n in p["notes"]), f'人物印象格式异常 {p["i"]}')
+    for title, label, singers, ref, *guests in db["tracks"]:
+        check(title and label and singers and set(singers) <= ids and len(set(singers)) == len(singers), f"合唱信息异常 {title}")
     images = {}
     for k, url in refs.items():
         check(Path(k).name == k and url.startswith("https://"), "请检查来源表")
@@ -35,9 +40,9 @@ def build(output):
         images[k] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
     page = read("index.html")
     for placeholder, replacement in [
-        ('<link rel="stylesheet" href="style.css">', '<style>' + read("style.css") + '</style>'),
-        ('<script src="catalog.js"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
-        ('<script src="app.js"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
+        ('<link rel="stylesheet" href="style.css?v=1.1.0">', '<style>' + read("style.css") + '</style>'),
+        ('<script src="catalog.js?v=1.1.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
+        ('<script src="app.js?v=1.1.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
     ]:
         check(page.count(placeholder) == 1, "请核对首页的资源引用")
         page = page.replace(placeholder, replacement)

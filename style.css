@@ -229,3 +229,143 @@ h4{margin:18px 0 10px;font-size:14px}
 @media(max-width:380px){.sorter select{font-size:11px;width:79px;padding-left:6px}.hero .stat{font-size:10px;gap:4px}}
 @media(max-width:350px){.projects button{font-size:11.5px;gap:4px}.projects svg{display:none}#searchbox{gap:3px;padding:0 5px}#searchbox input{font-size:10.5px}.list-head h2{font-size:15px}.controls{gap:4px}.picker select{font-size:11px;padding-right:15px;padding-left:5px}.picker>svg:last-child{right:4px}}
 .clue{display:block;color:#146dc6;font-weight:600;font-size:13px;margin-top:4px}
+
+/* Profile, music credits and unit series */
+.series{display:flex;gap:7px;margin:-2px 0 16px;overflow-x:auto;padding:3px 1px 6px;scrollbar-width:thin}
+.series button{border:1px solid var(--line);border-radius:22px;color:#47627e;background:white;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.series button span{font-size:12px;margin-left:4px;font-weight:500}
+.series button:hover,.series button[aria-pressed=true]{color:#105fb5;background:#e4f2ff;border-color:#afd5ff}
+.group-card,.chosen,.hits,.detail{overflow-wrap:anywhere}
+.group-card{min-width:0}.group-card .unit-faces{align-items:center}
+.chosen .unit-songs{margin-top:6px;color:#2064a6;font-size:13px}
+dialog.detail{--pad:26px;width:min(710px,94vw);max-height:min(91dvh,890px);background:white;overflow-y:auto;scrollbar-width:thin}
+.detail .close{position:sticky;float:right;right:12px;top:12px;margin:0 0 -35px -50px;background:#f3f7fc;color:#4d6585;box-shadow:0 0 0 2px #ffffffd6}
+.detail .close:hover{color:#1664b3;background:#e5f0fd}
+.hero-mini{display:grid;grid-template-columns:32% minmax(0,1fr);min-height:213px}
+.detail .portrait{min-height:0;height:auto}
+.detail .portrait .bran{left:12px;top:12px;background:#fffffff2;font-size:11px;padding:4px 10px;box-shadow:0 2px 8px #1529520c}
+.detail .large img{height:calc(var(--hsize)*.99);width:auto;--eye:42%}
+.detail .large.b-gk img{height:159%;--eye:44%}
+.detail .large.b-cg img{width:102%;height:auto;--eye:42%}
+.detail .story{padding:20px var(--pad);min-width:0}
+.detail .profile-name h2{font-size:25px;letter-spacing:.4px;line-height:1.3}
+.detail .read{font-weight:550;color:#435c7c;font-size:14px;margin-top:6px}
+.detail .kana,.roman{color:#677e99;font-weight:400;font-size:13px}
+.roman{display:block;letter-spacing:.4px;margin-top:1px}
+.kana{margin-left:5px}
+.nicknames{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;color:#435875;font-size:13px}
+.nicknames span{line-height:1.65}
+.nicknames b{display:inline-block;border-radius:5px;color:#1b69b7;background:#ebf4ff;margin-right:5px;padding:0 4px;font-size:11px;vertical-align:1px}
+.main-band{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;line-height:1.4;text-align:left;color:#1969be;margin-top:11px;max-width:100%}
+.main-band:hover{color:#014f9c;text-decoration:underline}
+.detail .stats{display:flex;flex-wrap:wrap;gap:6px 20px;padding:13px var(--pad);background:#f5f8fd;color:#263e5f;font-size:13px;line-height:1.65}
+.stats small{color:#697f9c;font-size:12px;margin-right:3px}
+.profile-tabs{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:3;background:#fff;padding:0 55px 0 var(--pad);border-bottom:1px solid var(--line)}
+.profile-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.3;min-height:52px;position:relative;color:#60748f;font-size:15px;font-weight:bold;padding:0 4px}
+.profile-tabs button[aria-pressed=true],.profile-tabs button:hover{color:#126ac9}
+.profile-tabs button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;background:#2488f5;height:3px;border-radius:4px}
+.profile-tabs button span{border-radius:12px;font-size:11px;padding:2px 6px;background:#f0f5fb;font-weight:600;font-variant-numeric:tabular-nums}
+.profile-tabs button[aria-pressed=true] span{background:#e8f2ff}
+.bio-line{font-size:15px;line-height:1.8;padding:17px var(--pad) 10px;color:#243e60;font-weight:550}
+.fact-list,.bands,.song-list,.unlisted,.quick-bands,.notes-refs{margin-inline:var(--pad)}
+.memory{padding:10px 0 13px}
+.memory+.memory{border-top:1px dashed #e2eaf4}
+.memory>div{display:flex;align-items:center;gap:9px;font-size:14.5px;line-height:1.55}
+.kind,.track-label{display:inline-block;flex:none;font-size:11.5px;font-weight:600;line-height:1.6;border-radius:5px;padding:2px 7px;background:#eaf4ff;color:#1764ab}
+.kind.fun{background:#fff0d9;color:#965414}
+.kind.plot{background:#e8f8f4;color:#0d7461}
+.kind.view{background:#ffedf5;color:#aa3161}
+.memory p,.description{font-size:14px;line-height:1.75;color:#415570;margin:5px 0 0}
+.quick-bands h4{margin:7px 0}
+.quick-bands{margin-bottom:15px}
+.notes-refs{color:#677d99;font-size:12px;margin-block:5px 14px}
+.notes-refs summary{display:flex;align-items:center;gap:5px;cursor:pointer;padding:7px 0}
+.notes-refs div,.notes-refs a{display:flex;align-items:center;gap:5px}
+.notes-refs div{padding:5px 0;justify-content:space-between;gap:15px}
+.notes-refs a{color:#1666ba;text-align:right}
+.notes-refs a:hover{text-decoration:underline}
+.notes-refs b{font-weight:500}
+.bands,.song-list{padding:16px 0 19px}
+.bands{display:grid;gap:11px}
+.band-line{display:block;width:100%;min-width:0;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,color-mix(in srgb,var(--gc) 10%,white),white)}
+.band-line:hover{border-color:#90caff}
+.l-head,.teammates{display:flex;align-items:center}
+.l-head{gap:8px;line-height:1.35;font-size:16px}
+.l-head small{font-size:11px;color:#647895}
+.l-head svg{margin-left:auto;color:#7290a9}
+.description{display:block;font-size:13px;margin:6px 0 9px}
+.teammates .small{height:36px;width:36px}
+.teammates .small+.small{margin-left:-5px}
+.teammates>span:last-child{color:var(--sub);font-size:12px;margin-left:7px;flex-shrink:0}
+.song-list{padding-top:8px}
+.song-list .hint{font-size:12px;color:#637892;padding:5px 0 7px;margin:0}
+.track{font-size:14px;border-bottom:1px solid #eaf0f7}
+.track:last-child{border-bottom:0}
+.track.single,.track summary{display:flex;align-items:center;gap:11px;padding:11px 4px;min-height:48px}
+.track summary{cursor:pointer}
+.track summary:hover,.track[open] summary{color:#145fab}
+.track summary>svg{margin-left:auto;color:#6f8eae}
+.track[open] summary>svg,.notes-refs[open] summary>svg{transform:rotate(180deg)}
+.track summary::-webkit-details-marker,.notes-refs summary::-webkit-details-marker{display:none}
+.track-info small,.track-info strong{display:block}
+.track-info strong{font-weight:630;line-height:1.5}
+.track-info small{font-size:12px;font-weight:400;line-height:1.4;color:#617795;margin-top:2px}
+.track-label{min-width:51px;text-align:center}
+.track.single .track-label{color:#9a387b;background:#fff0f7}
+.ensemble{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f4f8fe;padding:11px 13px;border-radius:12px;margin-bottom:10px}
+.ensemble button,.ensemble .guest{display:flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px 3px 3px;background:#fff;border-radius:26px;box-shadow:0 1px 4px #263d670c}
+.ensemble button:hover{color:#1263bd;box-shadow:0 0 0 1px #abd3ff}
+.ensemble .small{height:35px;width:35px;box-shadow:none;border:0}
+.ensemble .guest{color:#637792;padding:6px 10px;background:transparent}
+.unlisted{padding:30px 4px;color:var(--sub);font-size:14px}
+.detail .bottom{position:sticky;bottom:0;z-index:2;background:#fffffff7;padding:10px var(--pad);backdrop-filter:blur(5px)}
+.detail .bottom .previous-person{display:flex;align-items:center;gap:3px;height:auto;width:auto;border:none;color:#1762af;border-radius:8px;text-align:left;font-size:13px;padding:4px 6px 4px 0}
+.detail .bottom>div{flex-shrink:0}
+@media(max-width:600px){
+ dialog.detail{width:95vw;max-width:95vw;--pad:16px;max-height:92dvh;border-radius:18px}
+ .hero-mini{grid-template-columns:34% minmax(0,1fr);min-height:185px}
+ .detail .story{padding:18px 12px 16px}
+ .detail .profile-name{gap:5px;padding-right:27px}
+ .detail .profile-name h2{font-size:20px;letter-spacing:0}
+ .detail .profile-name .like{width:27px;height:27px}
+ .detail .profile-name .like svg{width:16px}
+ .detail .read,.detail .roman{font-size:12px;margin-top:4px}
+ .detail .kana{font-size:11px;margin-left:2px}
+ .detail .portrait .bran{top:8px;left:7px;font-size:10px;padding:3px 7px}
+ .detail .large img{height:calc(var(--hsize)*.81);--eye:41%}
+ .detail .large.b-gk img{height:128%;--eye:43%}
+ .detail .large.b-cg img{height:100%;width:auto;--eye:43%}
+ .detail .close{width:28px;height:28px;right:9px;top:12px}
+ .detail .close svg{width:17px}
+ .nicknames{display:grid;font-size:12px;gap:3px;margin-top:8px}
+ .main-band{font-size:12px;margin-top:7px}
+ .detail .stats{font-size:12px;gap:3px 13px;padding-block:10px}
+ .stats small{font-size:11px}
+ .profile-tabs{gap:15px;padding-right:38px}
+ .profile-tabs button{min-height:48px;font-size:14px;gap:4px;padding:0 2px}
+ .bio-line{font-size:14px;padding-top:14px}
+ .memory>div,.memory p{font-size:13.5px}
+ .memory>div{gap:7px}
+ .memory{padding-block:10px}
+ .l-head{font-size:14px}.l-head small{font-size:10.5px;max-width:43%}
+ .band-line{padding:11px}
+ .teammates .small{width:30px;height:30px}
+ .teammates .small+.small{margin-left:-6px}
+ .ensemble{gap:6px;padding:9px}
+ .ensemble button{font-size:11px;padding-right:7px}
+ .ensemble .small{width:30px;height:30px}
+ .detail .bottom{padding:9px var(--pad)}
+ .detail .bottom>div{gap:9px}
+ .series button{padding:7px 12px;font-size:12px}
+ .series{margin-bottom:8px}
+ .groups .unit-faces .small,.groups .more{max-width:18%;height:auto;aspect-ratio:1}
+}
+@media(max-width:365px){
+ .detail .profile-name h2{font-size:17px}
+ .profile-tabs{gap:8px}
+ .teammates .small{width:27px;height:27px}
+ .detail .bottom{font-size:11px}
+ .detail .bottom .previous-person{font-size:11px}
+}
+
+.cross-note{margin:0 0 3px;flex-basis:100%;font-size:12px;line-height:1.6;color:#486382}
