@@ -169,21 +169,26 @@ def build(output):
         posters[key]='data:image/webp;base64,'+base64.b64encode(raw).decode('ascii')
     print(f"""已校验 {len(live["shows"])} 个场次、{sum(len(e["tracks"]) for e in live["shows"])} 条曲目及 {len(posters)} 张公演图片。""")
     page = read("index.html")
-    for file in files:
-        placeholder = f'<script src="{file.name}?v=1.7.0"></script>'
-        check(page.count(placeholder)==1, f"歌曲数据文件缺失 {file.name}")
-        page = page.replace(placeholder, '<script>' + read(file.name).replace('</script>', '<\\/script>') + '</script>')
-    for placeholder, replacement in [
-        ('<link rel="stylesheet" href="guide.css?v=1.7.0">', '<style>' + read("guide.css") + '</style>'),
-        ('<link rel="stylesheet" href="style.css?v=1.7.0">', '<style>' + read("style.css") + '</style>'),
-        ('<script src="catalog.js?v=1.7.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
-        ('<script src="archive.js?v=1.7.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="live.js?v=1.7.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
-        *[(f'<script src="{name}.js?v=1.7.0"></script>', '<script>' + read(name+'.js').replace('</script>', '<\\/script>') + '</script>') for name in ('stories','relations','guide-data','guide')],
-        ('<script src="app.js?v=1.7.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
-    ]:
-        check(page.count(placeholder) == 1, "请核对首页的资源引用")
-        page = page.replace(placeholder, replacement)
+    # The online edition delays the larger indexes. Embed them in the same
+    # order for the fully disconnected copy so it never requests local scripts.
+    manifest = re.search(r'<template id="extra-bundles" data-version="[^"]+" data-files="([^"]+)"></template>', page)
+    check(manifest, '缺少资料清单')
+    deferred = manifest.group(1).split()
+    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "stories.js", "relations.js", "search.js"], "核对延迟加载顺序")
+    def inline_script(name):
+        body = read(name)
+        check(body.strip(), name + " 不能为空")
+        if name == "catalog.js":
+            body = "window.EMBED=" + json.dumps(images, separators=(",", ":")) + ";\n" + body
+        if name == "archive.js":
+            body = "window.POSTERS=" + json.dumps(posters, separators=(",", ":")) + ";\n" + body
+        return '<script>' + body.replace('</script>', '<\\/script>') + '</script>'
+    page = page.replace(manifest.group(0), '\n'.join(inline_script(name) for name in deferred))
+    page = re.sub(r'<link rel="stylesheet" href="([a-z0-9-]+\.css)\?v=[^"]+">', lambda m: '<style>'+read(m.group(1))+'</style>', page)
+    page = re.sub(r'<script src="([a-z0-9-]+\.js)\?v=[^"]+"></script>', lambda m: inline_script(m.group(1)), page)
+    check('<script src=' not in page and '<link rel="stylesheet"' not in page, "仍有外部脚本或样式")
+    for key in ('s-teru', 'ml-mirai', 'ml-haruka', 'mano2', 'cgh-rin', 'gk-saki'):
+        check(key in refs and (ROOT/'assets'/'lead'/(key+'.webp')).is_file(), '缺少首页缩略图 '+key)
     output = Path(output).resolve()
     check(output != ROOT/"index.html" and output.suffix == ".html", "输出文件需为独立的 HTML")
     output.write_text(page, encoding="utf8")

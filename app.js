@@ -42,7 +42,7 @@ const tabs=[['guide','compass','首页'],['idols','book','偶像图鉴'],['group
 const modal=$('#dialog'),search=$('#search');
 const clean=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s\-_.・·’'@!！]/g,'');
 function safe(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function src(k){return window.EMBED?.[k]||'assets/art/'+k+'.webp'}
+function src(k,kind){return window.EMBED?.[k]||('assets/'+(kind==='lead'&&['s-teru','ml-mirai','ml-haruka','mano2','cgh-rin','gk-saki'].includes(k)?'lead':'art')+'/'+k+'.webp')}
 function mark(b){return brands[b][3]}
 function getUnits(b){const x=units.filter(g=>g.brand===b);if(b==='sc')x.splice(1,0,x.splice(3,1)[0]);return x}
 function tag(g){return g.brand==='ml'&&g.cn==='TSV'?'TSV':g.name==='Houkago Climax Girls'?'放課後クライマックスガールズ':g.name}
@@ -61,6 +61,7 @@ function belongs(p){return byGroup.get(p.i)}
 function list(){
  let x;
  if(kw){
+ if(typeof searchIdolMatches==='function'&&!['live','songs','relations'].includes(page))return searchIdolMatches(kw);
  x=matches(norm(kw));
  x.sort((a,b)=>Number(b.b===brand)-Number(a.b===brand));
  }else if(page==='favs')x=[...favs].reverse().map(i=>people.get(i)).filter(Boolean);
@@ -77,7 +78,7 @@ units.forEach((g,i)=>{g.id=i;g.color=g.brand==='sc'?seed[i%seed.length]:palettes
 function picture(p,kind='',k=p.art,scale=1,alt=true){
  let a=db.anchors[k]||[50,33,1.361,107];
  let h=a[2],z=a[3]/100*scale;
- return `<span class="picture ${kind} b-${p.b}" style="--xx:${-a[0]}%;--yy:${-a[1]}%;--width:${z*100}%;--ratio:${h};--hsize:${Math.round(z*135)}%;--tone:${p.color||colors[p.i]||palettes[p.i%palettes.length]}"><img draggable="false" alt="${alt?safe(p.cn):''}" src="${src(k)}" loading="${kind==='crop'||kind==='small'?'lazy':'eager'}"></span>`
+ return `<span class="picture ${kind} b-${p.b}" style="--xx:${-a[0]}%;--yy:${-a[1]}%;--width:${z*100}%;--ratio:${h};--hsize:${Math.round(z*135)}%;--tone:${p.color||colors[p.i]||palettes[p.i%palettes.length]}"><img draggable="false" alt="${alt?safe(p.cn):''}" src="${src(k,kind)}" loading="${kind==='crop'||kind==='small'?'lazy':'eager'}"></span>`
 }
 function artSky(){
  return `<svg viewBox="0 0 1200 244" class="sky" preserveAspectRatio="none" aria-hidden="true">
@@ -137,9 +138,9 @@ function groupGrid(gs) {
 function all(){
  const fav=page==='favs'&&!kw, justGroups=page==='groups'&&!kw;
  document.body.style.setProperty('--theme',mark(brand));
- $('#nav').innerHTML=tabs.map(([k,ic,n])=>`<button data-page="${k}" class="${page===k&&(!kw||['live','songs','relations'].includes(page))?'on':''}">${icon(ic,19)}${n}</button>`).join('');
+ navigation();
  $('#searchbox kbd').hidden=!!search.value;$('#searchbox button').hidden=!search.value;
- search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'搜歌名、角色、组合或品番':page==='live'?'搜公演、人物或歌名':'搜名字、别称、梗或歌名';
+ search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'搜歌名、角色、品番':page==='live'?'搜公演、人或歌':'搜人、歌、组合…';
  Guide.sync();
  if(page==='guide'&&!kw){
   if(Live.active)Live.leave();
@@ -151,6 +152,10 @@ function all(){
  }
  $('#list').className='';
  if(Live.active)Live.leave();
+ if(kw&&typeof renderSearch==='function'){
+  $('#projects').hidden=$('#banner').hidden=true;
+  $('#list').innerHTML=renderSearch(kw);return
+ }
  $('#projects').hidden=!!kw||fav;
  $('#projects').innerHTML=Object.keys(brands).map(k=>`<button data-brand="${k}" style="--co:${mark(k)}" aria-pressed="${brand===k}">${icon(k,22)}${brands[k][0]}</button>`).join('');
  $('#banner').hidden=!!kw||fav;
@@ -240,19 +245,20 @@ function factsPanel(p,gr){
  }).join('');
  return `<div class="bio-line">${Guide.annotate(p.bio)}</div>
  ${Guide.entry('idol',p.i,'从'+p.cn+'开始探索')}
- <div class="fact-list">${p.notes.map(([k,h,t])=>`<article class="memory"><div><span class="kind ${noteClasses[k]||'fact'}">${safe(k)}</span><strong>${safe(h)}</strong></div><p>${Guide.annotate(t)}</p></article>`).join('')}</div>
+ ${advanced?'':welcomeSpec(p)}
+ ${memories(p)}
  ${gr.length?`<div class="quick-bands"><h4>认识队友</h4><div class="chips">${gr.slice(0,4).map(g=>`<button data-unit="${g.id}">${safe(tag(g))}${g.cn==='花组'?' · 花组':''} ${icon('next',13)}</button>`).join('')}${gr.length>4?`<button data-pane="groups">全部 ${gr.length} 组</button>`:''}</div></div>`:''}
- ${citations?`<details class="notes-refs"><summary>设定与梗的出处 ${icon('down',14)}</summary>${citations}${p.nickRef?`<div><b>日常称呼</b><a href="${safe(p.nickRef)}" target="_blank" rel="noopener noreferrer">${safe(p.nickRef.split('/')[2])} ${icon('out',13)}</a></div>`:''}</details>`:''}`;
+ ${citations?`<details class="notes-refs" ${advanced?'open':''}><summary>设定与梗的出处 ${icon('down',14)}</summary>${citations}${p.nickRef?`<div><b>日常称呼</b><a href="${safe(p.nickRef)}" target="_blank" rel="noopener noreferrer">${safe(p.nickRef.split('/')[2])} ${icon('out',13)}</a></div>`:''}</details>`:''}`;
 }
 function tabsFor(id,pane) {
  const p=people.get(id),groups=belongs(p),songs=songIndex.get(id);
- const options=[['facts','人物印象',0],['relations','关系',0],['groups','组合',groups.length],['songs','歌曲',songs.length],['live','Live',Live.count(id)]];
+ const options=[['facts','人物印象',0],['relations','关系',0],['groups','组合',groups.length],['songs','歌曲',0],['live','Live',Live.count(id)]];
  let html=`<div class="profile-tabs" role="group" aria-label="人物详情分类">${options.map(([key,label,n])=>`<button data-pane="${key}" aria-pressed="${pane===key}">${label}${n?`<span>${n}</span>`:''}</button>`).join('')}</div>`;
  if(pane==='relations')return html+Relations.profile(id);
  if(pane==='live')return html+Live.profileHTML(id);
  if(pane==='facts')return html+factsPanel(p,groups);
  if(pane==='groups')return html+(groups.length?`<div class="bands">${groups.map(memberLine).join('')}</div>`:`<p class="unlisted">暂未收录这位偶像的组合。${songs.length?'可以在「歌曲」里找找合唱过的伙伴。':''}</p>`);
- return html+Live.moreSongs(id)+(songs.length?`<div class="song-list">${songs.some(t=>t.ids.length>1)?'<p class="hint">展开合唱曲，点头像认识一起演唱的人。</p>':''}${songs.map(songDetails).join('')}</div>`:'<p class="unlisted">暂未收录可核实的角色演唱曲目。</p>');
+ return html+songPanel(id,songs);
 }
 let cur,trail=[],activePane='facts';
 function profile(id,update=true,pane='facts'){
@@ -270,7 +276,7 @@ function profile(id,update=true,pane='facts'){
  if(p.pcall)stats.push(['称呼制作人',p.pcall]);
  const first=firstOf(p);
  const main=first?`<button class="main-band" data-unit="${first.id}">${safe(tag(first))} ${icon('next',13)}</button>`:'';
- show(`<div class="hero-mini"><div class="portrait">${picture(p,'large',p.art,.77)}<span class="bran" style="--brand:${mark(p.b)}">${brands[p.b][0]}</span></div>
+ show(`<div class="hero-mini"><button class="portrait" data-art="${id}" aria-label="放大${safe(p.cn)}立绘">${picture(p,'large',p.art,.77)}<span class="bran" style="--brand:${mark(p.b)}">${brands[p.b][0]}</span><span class="see-art">${icon('expand',15)} ${altArt[id]?'切换立绘':'看大图'}</span></button>
  <div class="story"><div class="profile-name"><h2>${p.cn}</h2>${heart(p)}</div>${headerData(p)}${main}</div></div>
  <div class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${safe(v)}</span>`).join('')}</div>
  <div id="sections">${tabsFor(id,pane)}</div>
@@ -326,7 +332,7 @@ function answer(btn){
  modal.querySelector('.feedback button').focus()
 }
 function about(){
- show(`<div class="about-body"><h2>关于 iM@S Navi · 1.7.0</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
+ show(`<div class="about-body"><h2>关于 iM@S Navi · 1.7.1</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
  <p>姓名下的「中」「日」分别列出中文圈和日文圈的常见称呼，也包含角色间的昵称。人物印象里有少量剧情提示。「游戏传闻」来自游戏内的「ウワサ」，「社区梗」和「玩家解读」单独标注。展开人物页的出处可查看参考资料。</p>
  <p>关系探索按人物资料、剧情、声优访谈与社区讨论分别标明出处。录音、游戏名单和 Live 从各自的署名记录统计，交集和路径仅表示资料中的关联。故事卡是选编，含剧透的内容点开可读。</p><p>歌曲图鉴将录音、游戏与 Live 分开统计。唱片版参考日本哥伦比亚、Lantis、各企划官网和アイマスDB，每条发行记录附有核对来源。人物补充资料参考游戏剧情、デレ研、萌娘百科、日中玩家整理和讨论。称呼、组合与歌曲仍在补充中。</p>
  <p>Live 按场次整理。来源包括アイマスDB、官方演出与发行资料、Fami通等演后报道。每场附出处，未收录不代表没有出演。角色与声优分别展示，角色演出、录制音源和真人登台的形式请以原场次资料为准。</p><p>喜欢的偶像会保存在当前浏览器中。切换设备或清除浏览器数据后，收藏不会同步。</p>
@@ -343,6 +349,21 @@ function openUnit(n){
 const actions={return:goBack,prev:()=>step(-1),next:()=>step(1),close:hide,about,home:()=>Guide.go('map',true),clear:()=>{if(['live','songs','relations'].includes(page))Live.clearRoute();kw='';search.value='';all();search.focus()},quiz:()=>startQuiz(),retry:()=>startQuiz(true),go:()=>{quiz.cursor++;nextQuiz()}};
 document.addEventListener('click',ev=>{
  const btn=ev.target.closest('button');if(!btn)return;
+ const d=btn.dataset;
+ if('retry' in d||'loadArchive' in d)return needFull(waitingAction||(()=>{}));
+ if(d.act==='options')return quickMenu();
+ if(d.reading)return switchView(d.reading);
+ if(d.act==='close')return hide();
+ if(d.art)return viewArt(+d.art);
+ if(d.score){scoreTabs.set(cur,d.score);pickPane('songs');modal.querySelector('[data-score][aria-pressed=true]')?.focus({preventScroll:true});return}
+ if(dmode==='prefs'&&modal.open&&(d.page||d.guide||d.act==='about'))hide();
+ if(!ready){
+  if(['!reset','!plus','!minus','!info'].includes(d.guide))return Guide.action(d,btn);
+  return needFull(()=>applyAction(btn))
+ }
+ applyAction(btn)
+});
+function applyAction(btn){
  let d=btn.dataset;
  if(d.guide!==undefined)return Guide.action(d,btn);
  if(d.page==='guide')return Guide.go('map',true);
@@ -359,18 +380,206 @@ document.addEventListener('click',ev=>{
  if(d.unit!==undefined)return openUnit(+d.unit);
  if(d.page){reset();page=d.page;if(['live','songs','relations'].includes(page))Live.reset();all();pageTop();return}
  if(d.brand){reset();brand=d.brand;all();pageTop()}
-});
+}
 document.addEventListener('keydown',ev=>{
+ if(ev.target.closest?.('.art-pop'))return;
  if(modal.open){if(ev.target.closest('input,select,textarea'))return;if(dmode==='detail'&&ev.key==='ArrowRight')step(1);if(dmode==='detail'&&ev.key==='ArrowLeft')step(-1);return}
- if(!modal.open&&Live.key(ev))return;
+ if(ready&&!modal.open&&Live.key(ev))return;
  if(ev.key==='/'&&!ev.target.closest('input,select,textarea')){ev.preventDefault();search.focus()}
- if(ev.key==='Escape'&&ev.target===search){actions.clear();search.blur()}
+ if(ev.key==='Escape'&&ev.target===search){if(ready)actions.clear();else search.value='';search.blur()}
 });
 modal.addEventListener('click',e=>{if(e.target!==modal)return;let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()});
 $('#list').onchange=e=>{if(['live','songs','relations'].includes(page))return;if(e.target.id==='unit'){unit=+e.target.value}else if(e.target.id==='sort'){sort=e.target.value}else return;all()};
-search.addEventListener('input',()=>{if(['live','songs','relations'].includes(page))Live.clearRoute();kw=norm(search.value)?search.value.trim():'';all();pageTop()});
+function runQuery(){
+ if(['live','songs','relations'].includes(page))Live.clearRoute();
+ kw=norm(search.value)?search.value.trim():'';
+ all();pageTop()
+}
+search.addEventListener('input',event=>{if(!event.isComposing)needFull(runQuery)});
+search.addEventListener('compositionend',()=>needFull(runQuery));
 $('#searchbox .ico').innerHTML=icon('search',19);$('#searchbox button').innerHTML=icon('x',16);
-const Live=createLive(window.LIVE_DB);
-const Relations=createRelations(Live.network,window.REL_STORIES);
-const Guide=createGuide(window.NAVI,Live.network);
-$('#loading').remove();Live.init();Relations.init();Guide.init();all();
+// Compact phone navigation and two reading modes share the same records and routes.
+const viewKey='imasNavi.reading.v1';
+let advanced=false;
+try{advanced=localStorage.getItem(viewKey)==='producer'}catch{}
+const phoneLabels={guide:'首页',idols:'偶像',relations:'关系',songs:'歌曲',live:'Live'};
+Object.assign(glyphs,{
+ menu:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ expand:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
+ swap:'<path d="M3 7h17l-4-4M21 17H4l4 4"/>'
+});
+function modeLabel(){return advanced?'制作人模式':'新人模式'}
+function navigation(){
+ document.body.dataset.reading=advanced?'producer':'new';
+ const current=kw&&!['live','songs','relations'].includes(page)?'':page;
+ $('#nav').innerHTML=tabs.map(([k,ic,n])=>`<button data-page="${k}" class="${current===k?'on':''}" ${current===k?'aria-current="page"':''} aria-label="${n}">${icon(ic,19)}<span>${n}</span><span class="phone-label">${phoneLabels[k]||n}</span></button>`).join('');
+ const menu=$('#more-menu');
+ if(menu){
+  menu.innerHTML=icon('menu',19)+'<span>'+modeLabel()+'</span>';
+  menu.title='更多功能 · '+modeLabel();
+  menu.className=['groups','favs'].includes(current)?'on':'';
+ }
+}
+function quickMenu(){
+ const tile=(d,ic,n)=>'<button '+d+'>'+icon(ic,19)+n+'</button>';
+ show(`<div class="pref-wrap"><h2>更多功能</h2>
+ <div class="pref-links">${tile('data-page="groups"','people','组合一览')}${tile('data-page="favs"','heart','我的收藏')}${tile('data-guide="start"','route','入坑路线')}${tile('data-guide="terms"','book','黑话辞典')}${tile('data-guide="history"','clock','发展时间线')}${tile('data-guide="map"','map','企划全景图')}</div>
+ <h3>浏览模式</h3>
+ <div class="pref-choices">${[['new','新人模式','先看人物特点、代表曲和入门舞台，再按兴趣展开。'],['producer','制作人模式','展开人物手记、发行曲和资料出处，方便对照阵容。']].map(([key,n,t])=>`<button data-reading="${key}" aria-pressed="${advanced===(key==='producer')}"><span><b>${n}</b><small>${t}</small></span>${icon('check',18)}</button>`).join('')}</div>
+ <div class="pref-tail"><small>偏好只保存在当前浏览器</small><button data-act="about">关于与资料来源 ${icon('next',14)}</button></div></div>`,'prefs')
+}
+function switchView(value){
+ if(advanced!==(value==='producer'))scoreTabs.clear();
+ advanced=value==='producer';
+ let saved=true;
+ try{localStorage.setItem(viewKey,advanced?'producer':'new')}catch{saved=false}
+ const inProfile=modal.open&&dmode==='detail';
+ if(!inProfile&&modal.open)hide();
+ navigation();
+ if(inProfile){scoreTabs.delete(cur);profile(cur,false,activePane)}
+ const toast=$('#toast');
+ toast.textContent='已切换至'+modeLabel()+(saved?'':' · 仅本次有效');
+ clearTimeout(timer);toast.classList.add('on');timer=setTimeout(()=>toast.classList.remove('on'),1350)
+}
+
+const scoreTabs=new Map();
+function songPanel(id,songs){
+ const api=Live.network,disc=api.discKeys(id),stage=api.vocalKeys(id);
+ const chosen=scoreTabs.get(id)||(advanced&&disc.length?'release':songs.length?'picks':disc.length?'release':stage.length?'stage':'picks');
+ const parts=[['picks','代表曲',songs.length],['release','发行曲',disc.length],['stage','Live 演唱曲',stage.length]];
+ const switcher='<div class="score-choices" role="group" aria-label="歌曲范围">'+parts.map(([k,n,count])=>`<button data-score="${k}" aria-pressed="${k===chosen}">${n} <b>${count}</b></button>`).join('')+'</div>';
+ const tiles=keys=>keys.map(k=>{
+  const d=api.music.get(k);if(!d)return '';
+  const releases=chosen==='release';
+  const data=releases?d.records.filter(t=>!t.partial&&t.ids.includes(id)):d.live.filter(({r})=>!r[5]&&r[2].includes(id));
+  const sub=releases?data.length+' 条发行记录':data.length+' 次演唱记录';
+  const extra=releases?data.find(t=>t.date)?.date:data[0]?.s.d;
+  return api.songButton(k,`<span>${icon(releases?'music':'live',17)}<strong>${safe(d.name)}</strong></span><small>${extra?extra+' · ':''}${sub}${icon('next',14)}</small>`,'score-tile')
+ }).join('');
+ const label=chosen==='picks'?'按个人曲、组合曲和合唱阵容选录，同曲不同阵容分列。':chosen==='release'?'只计明确署名的发行曲，同曲不同版本合并。日期为站内最早署名发行日。':'按曲名合并已核实阵容的演唱，含已标明的预录和角色舞台。日期为最近收录的演出。';
+ const body=chosen==='picks'?songs.map(songDetails).join(''):tiles(chosen==='release'?disc:stage);
+ return switcher+'<p class="score-note">'+label+'</p>'+(chosen!=='stage'?Live.moreSongs(id):'')+'<div class="song-list score-list">'+(body||'<p class="unlisted">这一类暂未收录可核实的曲目。</p>')+'</div>'
+}
+function welcomeSpec(p){
+ const api=Live.network;
+ const singleton=songIndex.get(p.i).find(t=>t.ids.length===1),docs=(singleton?[singleton]:[]).concat(songIndex.get(p.i)).map(t=>api.music.get(api.songKey(t.name))).filter(Boolean);
+ const first=docs.find(d=>d.records.some(r=>!r.partial&&r.ids.includes(p.i)))||api.music.get(api.discKeys(p.i)[0])||docs[0];
+ const performance=d=>d?.live.find(({r})=>!r[5]&&r[2].includes(p.i));
+ const rec=performance(first)||docs.map(performance).find(Boolean);
+ const links=[];
+ if(first)links.push(api.songButton(first.key,icon('music',16)+'<span><small>从这首歌开始</small>'+safe(first.name)+'</span>'+icon('next',15),'first-card'));
+ if(rec)links.push(api.trigger(rec.s,icon('live',16)+'<span><small>'+safe(rec.s.d+' · '+rec.s.day+' · '+api.trackMeta(rec.r,rec.s))+'</small>'+safe(rec.r[1])+'</span>'+icon('next',15),rec.j,'first-card'));
+ if(!links.length)return '';
+ return '<div class="welcome-cards">'+links.join('')+'</div>'
+}
+function memories(p){
+ const notes=p.notes.map(([k,h,t])=>`<article class="memory"><div><span class="kind ${noteClasses[k]||'fact'}">${safe(k)}</span><strong>${safe(h)}</strong></div><p>${Guide.annotate(t)}</p></article>`);
+ const extra=notes.splice(advanced?notes.length:2);
+ return '<div class="fact-list">'+notes.join('')+'</div>'+(extra.length?'<details class="more-memo"><summary>更多人物印象 · '+extra.length+' 条 '+icon('down',15)+'</summary><div class="fact-list">'+extra.join('')+'</div></details>':'')
+}
+// Keep the original artwork and original attribution. Show a separate view for phones.
+const altArt={50011:'mano2',50007:'hiori2',50017:'meguru2',20083:'cgh-rin',20084:'cgh-uzuki',20146:'cgh-mio'};
+function viewArt(id){
+ const p=people.get(id),list=[p.art,altArt[id]].filter(Boolean),a=document.createElement('dialog');
+ a.className='art-pop';a.setAttribute('aria-label',p.cn+' · 立绘');
+ a.innerHTML=`<button class="close" aria-label="关闭立绘">${icon('x',22)}</button><img alt="${safe(p.cn)}" src="${src(p.art)}"><div><strong>${safe(p.cn)}</strong>${list.length>1?list.map((k,n)=>`<button data-art-index="${n}" aria-pressed="${n===0}">立绘 ${n+1}</button>`).join(''):''}</div>`;
+ document.body.appendChild(a);
+ a.addEventListener('click',e=>{
+  if(e.target===a||e.target.closest('.close'))a.close();
+  const b=e.target.closest('[data-art-index]');
+  if(b){a.querySelector('img').src=src(list[+b.dataset.artIndex]);a.querySelectorAll('[data-art-index]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ });
+ a.addEventListener('close',()=>a.remove());a.showModal()
+}
+
+// Keep the six-branch map usable before the concert and record indexes are needed.
+// Offline builds insert the same dependencies inline in their original order.
+let Live,Relations,Guide;
+let ready=false,loadingTask=null,observer,waitingAction=null;
+const openWithMap=()=>/^#?(guide(\/map)?)?$/.test(location.hash);
+function startFull(){
+ window.ONBOARDING_LIGHT=false;
+ Live=createLive(window.LIVE_DB);
+ Relations=createRelations(Live.network,window.REL_STORIES);
+ Guide=createGuide(window.NAVI,Live.network);
+ const input=search.value;
+ Live.init();Relations.init();Guide.init();
+ ready=true;
+ $('#loading')?.remove();
+ if(waitingAction===runQuery){search.value=input;return}
+ if(!input&&document.querySelector('.ng-hero')&&page==='guide'&&typeof location!=='undefined'&&openWithMap()){
+  Guide.dailyUpdate()
+ }else{
+  if(input){kw=input.trim();search.value=input}
+  all()
+ }
+}
+const loadedScripts=new Set();
+async function loadBundle(){
+ const manifest=$('#extra-bundles'),names=manifest.dataset.files.split(' ');
+ const run=f=>new Promise((ok,err)=>{
+  const s=document.createElement('script');
+  s.src=f+'?v='+manifest.dataset.version;s.async=false;
+  s.onload=()=>ok();s.onerror=()=>{s.remove();err(Error(f))};
+  document.head.append(s)
+ });
+ // Later disc files append to the first one. On a failed download, replay just
+ // that group from its first file so a retry cannot duplicate partial records.
+ const parts=names.filter(f=>/^discs[0-9]+[.]js$/.test(f));
+ const jobs=[];
+ if(!loadedScripts.has(parts[0]))jobs.push((async()=>{
+  await run(parts[0]);
+  const more=await Promise.allSettled(parts.slice(1).map(run));
+  if(more.some(x=>x.status!=='fulfilled'))throw Error('唱片加载未完成');
+  loadedScripts.add(parts[0])
+ })());
+ for(const name of names){
+  if(!parts.includes(name)&&!loadedScripts.has(name))jobs.push(run(name).then(()=>loadedScripts.add(name)))
+ }
+ const results=await Promise.allSettled(jobs);
+ if(results.some(x=>x.status!=='fulfilled')||!window.DISCS?.tracks?.length||!window.LIVE_DB?.shows||!window.REL_STORIES)throw Error('资料载入中断');
+ startFull()
+}
+function needFull(action){
+ if(ready){if(action)action();return}
+ const badge=$('#load-state');
+ if(action){
+  waitingAction=action;
+  badge.hidden=false;
+  badge.textContent='正在加载歌曲、演出与关系资料…'
+ }
+ if(loadingTask)return;
+ observer?.disconnect();
+ loadingTask=loadBundle().then(()=>{
+  badge.hidden=true;
+  const next=waitingAction;
+  waitingAction=null;
+  if(next)next()
+ },()=>{
+  loadingTask=null;badge.hidden=false;
+  badge.innerHTML='资料加载未完成 <button data-retry>重新加载</button>'
+ })
+}
+function boot(){
+ if(window.DISCS?.tracks&&window.LIVE_DB){startFull();return}
+ window.ONBOARDING_LIGHT=true;
+ if(openWithMap()){
+  Guide=createGuide(window.NAVI,{docs:[]});
+  $('#loading').remove();navigation();
+  $('#projects').hidden=$('#banner').hidden=true;
+  $('#list').className='ng';Guide.render();
+  const daily=$('#ng-daily');
+  if(daily){
+   daily.innerHTML='<button class="daily-load" data-load-archive>'+icon('star',18)+'看看今日发现与我的担当'+icon('next',16)+'</button>';
+   if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(items=>{if(items.some(i=>i.isIntersecting))needFull()});
+    observer.observe(daily)
+   }
+  }
+  window.addEventListener('hashchange',()=>{if(!ready)needFull(()=>{if(!openWithMap())pageTop()})})
+ }else{
+  $('#loading').textContent='正在打开 iM@S Navi…';
+  needFull()
+ }
+}
+boot();

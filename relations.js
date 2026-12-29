@@ -261,8 +261,19 @@ function createRelations(api,stories){
  function summary(events,ids){
   const cats=Object.fromEntries(topics.map(k=>[k,events.filter(e=>e.kind===k)]));
   const tracks=countTitle(cats.disc),live=cats.live.length;
+  let message='';
+  if(ids.length>1&&tracks&&!live){
+   const rec=cats.disc[0];
+   const title=tracks===1?'《'+esc(rec.d.name)+'》':'共 '+tracks+' 首歌';
+   const size=tracks===1&&cats.disc.length===1&&rec.size?'（'+rec.size+' 人版）':'';
+   message=hint(title+size+'有共同录音。'+(state.small?'当前筛选下':'已收录的演出中')+'暂未查到这几位在同一首歌里合唱。','rn-notice')
+  }
+  if(state.small){
+   const removed=shared(ids,{small:false}).filter(e=>matchesKind(e,state.filter)).length-events.filter(e=>matchesKind(e,state.filter)).length;
+   if(removed>0)message+=btn('small','人数筛选已隐藏 '+removed+' 条记录 · 显示全部阵容 '+icon('next',14),'','rn-restore')
+  }
   return `<div class="rn-totals">${[['unit','同组',cats.unit.length],['disc','录音曲目',tracks],['live','Live 合唱',live],['game','游戏曲目',countTitle(cats.game)]].map(([key,label,n])=>btn('filter',`<b>${n}</b>${label}`,key,'','aria-pressed="'+(state.filter===key)+'"')).join('')}</div>
-   ${ids.length>1&&tracks&&!live?hint('有共同录音。'+(state.small?'筛选后':'已收录的演出中')+'暂未查到这几位在同一首歌里合唱。','rn-notice'):''}`;
+   ${message}`;
  }
  const guide={disc:'按歌曲和完整阵容合并重复发行，人数包含来宾。',live:'同一场、同一曲才计入，待核阵容不计入。',game:'游戏可选表示能选择这些角色，不能据此认定一起录音。',cv:'下列经历属于配音演员本人。',fan:'来自玩家讨论与二次创作，不能作为设定依据。',other:'班级、学生会与通称单列，均不计入组合数。'};
  function showRows(events,rows,ids){
@@ -319,7 +330,7 @@ function createRelations(api,stories){
   const indirect=!single&&!events.length;
   const filters=`<div class="rn-options">${btn('small',icon(small?'check':'filter',14)+' 隐藏全员曲与超过 10 人的阵容','','rn-flag','aria-pressed="'+small+'"')}${single?toggle('cross','跨企划优先',cross,'cross'):''}${filter==='all'?'':btn('filter',labels[filter]+' '+icon('x',13),'all','rn-flag','aria-label="清除关系类型" aria-pressed="true"')}</div>`;
   $('#list').innerHTML=header()+(kw?results(kw):picker()+filters+`<div class="rn-layout">
-    <div class="rn-atlas">${graph}${summary(events,ids)}<div class="rn-mobile-jump">${btn('jump',single?'伙伴排行':'最短路径',single?'.rn-ranking':'.rn-path','rn-link')}${btn('jump','查看记录 '+icon('down',14),'#rn-notes','rn-link')}</div></div>
+    <div class="rn-atlas ${single?'':'rn-multi'}">${graph}${summary(events,ids)}<div class="rn-mobile-jump">${btn('jump',single?'伙伴排行':'最短路径',single?'.rn-ranking':'.rn-path','rn-link')}${btn('jump','查看记录 '+icon('down',14),'#rn-notes','rn-link')}</div></div>
     ${indirect?`<div class="rn-indirect">${showRows(events,rows,ids)}${pathList(ids)}</div>`:showRows(events,rows,ids)}
     <div class="rn-morebox">${single?ranking(rank):indirect?'':pathList(ids)}${recommended()}</div>
    </div>`);

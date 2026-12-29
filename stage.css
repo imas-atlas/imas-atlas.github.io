@@ -1,0 +1,24 @@
+/* Cast, performance format, and full-cast visibility are independent filters. */
+.st-filters,.st-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0}
+.st-filters{margin:5px 0 12px;justify-content:space-between}
+.st-filters .lv-chips,.lv-set .st-filters .lv-chips,.lv-personal .st-filters .lv-chips{min-width:0;flex-wrap:wrap;overflow:visible;margin:0}
+.st-tools{gap:8px}
+.st-tools select,.lv .st-tools select,.lv .st-hide,.lv-personal .st-hide{
+ font-size:13px;font-weight:600;line-height:1.35;color:#315e92;border-radius:10px;
+ border:1px solid #d6e4f5;background:white;min-height:35px;padding:7px 10px
+}
+.lv .st-hide,.lv-personal .st-hide{gap:6px;white-space:nowrap}
+.st-hide[aria-pressed=false]::before{content:"";box-sizing:border-box;width:12px;height:12px;display:inline-block;border-radius:3px;border:1.5px solid #7796b8}
+.lv .st-hide[aria-pressed=true],.lv-personal .st-hide[aria-pressed=true]{color:#1260ac;border-color:#9acaf9;background:#e5f3ff}
+.st-badges{display:inline-flex;gap:4px;align-items:center}
+.st-count{margin:6px 0;color:#3c5879;font-size:14px;font-weight:600;line-height:1.6}
+.lv-personal .st-hide{font-size:12px;min-height:32px;padding:6px 9px}
+.lv-personal .st-badges{flex-direction:column}
+@media(max-width:650px){
+ .st-filters{gap:4px;margin:4px 0 9px}
+ .st-filters .lv-chips{gap:5px}
+ .st-tools,.lv .st-tools select,.lv .st-hide,.lv-personal .st-hide{max-width:100%}
+ .lv .st-tools select,.lv .st-hide,.lv-personal .st-hide{font-size:12px;padding:7px 8px}
+ .st-badges{flex-direction:column}
+ .st-count{font-size:13px}
+}

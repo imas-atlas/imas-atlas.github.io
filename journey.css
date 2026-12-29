@@ -1,0 +1,62 @@
+/* Route choices keep the recording, stage credits and ordinary groups separate. */
+.ng .ng-stage>div:last-child{flex:1;min-width:0;width:100%}
+.ng-stage .ng-row>*{min-width:0}
+.ng .jr-box{margin-top:8px}
+.ng .jr-box>strong,.jr-intent,.jr-extras>b{display:block;color:#526986;font-size:13px;font-weight:650;line-height:1.55}
+.ng .jr-box>strong{margin:0 0 8px}
+.ng .jr-extras,.ng .jr-note{font-size:13px;line-height:1.65;color:#4c607d;background:#fff9;border:1px solid #deeaf8;border-radius:11px;padding:9px 12px}
+.ng .jr-extras{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.ng .jr-extras span{font-weight:600}
+.ng .jr-note small{display:block;color:#586c8c;font-size:12px}
+.ng .jr-note summary,.jr-large summary{cursor:pointer;color:#2563a5;font-weight:650;padding:5px 0}
+.ng .jr-note details{margin-top:4px}
+.ng .jr-intent{margin-top:9px}
+.ng .ng-route-cast{width:100%;align-items:stretch;margin-top:4px}
+.ng .ng-route-cast .jr-choice{display:flex;flex:1 1 172px;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;line-height:1.5;text-align:left}
+.ng .ng-route-cast .jr-choice small{display:block;font-size:12px;color:#546888;margin-bottom:2px}
+.ng .ng-route-cast .jr-choice b{font-size:14px}
+.ng .ng-route-cast button[aria-pressed=true]{border-color:#7bb6ff;background:#e6f3ff;color:#0b5fb7}
+.ng .ng-route-cast .jr-box{flex:0 0 100%;margin-top:7px}
+.ng .ng-route-cast svg,.ng .ng-stage .ng-person svg{flex:none}
+.ng .jr-large details{border-block-end:1px solid #dce9f6;padding-block:6px}
+.ng .jr-large details:last-child{border:0}
+.ng .jr-large summary{display:flex;align-items:center;gap:8px;font-size:14px;min-height:37px}
+.ng .jr-large summary svg{margin-left:auto}
+.ng .jr-large details[open] svg:last-child:not(button svg){transform:rotate(180deg)}
+.ng .jr-large summary small{font-size:12px;color:#506b8b}
+.ng .jr-large details[open] .ng-row{padding:5px 0}
+.ng-stage .jr-shows>.ng-row{display:grid;align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.ng .jr-live{display:flex;position:relative;background:white;border:1px solid #d9e7fb;border-radius:12px;color:#375171;width:100%;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.6;gap:2px;padding:11px 32px 11px 13px}
+.ng .jr-live:hover{background:#fcfeff;border-color:#80bafd}
+.ng .jr-live span,.ng .jr-live small{font-size:12px}
+.ng .jr-live strong{font-size:14px}
+.ng .jr-live small{color:#57708c}
+.ng .jr-live span{font-weight:650;color:#2269b3}
+.ng .jr-live svg{position:absolute;right:12px;top:calc(50% - 7px);color:#3673b3}
+.jr-eras{display:none}
+@media(max-width:1160px){
+ .ng .jr-eras{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;margin:0 0 9px;color:#546987;font-size:12px}
+ .ng .jr-eras>div{display:flex;gap:4px;flex-wrap:wrap}
+ .ng .jr-eras>div button{color:#315780;background:#f0f6fc;padding:7px 9px;border-radius:8px;font-size:12px;font-weight:650}
+ .ng .jr-eras>div button:is(:hover,[aria-pressed=true]){color:#1165bf;background:#dfedff}
+ .ng .jr-eras>.ng-text{margin-inline-start:auto;min-height:32px}
+}
+@media(max-width:720px){
+ .ng .jr-eras>div{order:3;flex-basis:100%}
+ .ng .jr-eras>div button{flex:1;padding:8px 2px}
+ .ng .jr-eras>.ng-text{font-size:12px}
+ .ng .ng-journey .ng-stage{gap:12px}
+ .ng .ng-journey .ng-stage-art{width:100%;max-width:195px}
+ .ng .jr-note,.ng .jr-extras{padding:8px 10px}
+ .ng .jr-extras>b{flex-basis:100%}
+ .ng .ng-route-cast .jr-choice{padding:8px 11px}
+ .ng .ng-stage .ng-person{font-size:12px;gap:4px}
+ .ng .jr-live{padding:9px 25px 9px 10px}
+ .ng .jr-live svg{right:7px}
+ .ng .ng-line{gap:0}
+}
+@media(max-width:385px){
+ .ng .ng-stage .ng-person{padding-right:7px}
+ .ng .ng-stage .ng-person .small{width:29px;height:29px}
+ .ng .ng-stage .ng-person svg{display:none}
+}

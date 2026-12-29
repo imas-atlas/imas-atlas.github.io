@@ -1,0 +1,71 @@
+.sf{--sf-ink:#1759a5;--sf-tint:#e9f4ff;--sf-top:#206fc6;min-width:0}
+.sf-head,.sf-types,.sf-heading,.sf-heading h3,.sf-open,.sf-next,.sf-story summary,.sf-story>div>div,.sf-story a,.sf-pair{display:flex;align-items:center}
+.sf-head{gap:12px;margin-bottom:16px}
+.sf-head h2{gap:9px;font-size:23px;font-weight:800}
+.sf-head h2 svg,.sf-story > div button,.sf-story a{color:var(--blue)}
+.sf-head>span{color:var(--sf-ink);background:var(--sf-tint);border-radius:16px;font-size:13px;font-weight:700;padding:4px 11px}
+.sf-types{flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding:0 0 17px}
+.sf-types button,.sf-next,.sf-heading select{font-size:14px;color:#4d6380;font-weight:650;border:1px solid var(--line);border-radius:11px;background:white;padding:8px 14px;min-height:39px}
+.sf-types button span{font-size:12px;font-variant-numeric:tabular-nums;opacity:.86;margin-left:2px}
+.sf-types button[aria-pressed=true]{background:#1675db;border-color:#1675db;color:#fff;box-shadow:0 3px 10px #0068d623}
+.sf-block{margin-top:24px;min-width:0}
+.sf-heading{justify-content:space-between;min-height:30px;margin-bottom:10px}
+.sf-heading h3{font-weight:750;gap:8px;font-size:17px}
+.sf-heading h3 svg,.sf-heading h3 span{color:var(--sf-top)}
+.sf-heading h3 span{font-size:13px}
+.sf-heading select{font-size:13px;min-height:34px;padding:5px 9px}
+.sf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sf-grid>*{min-width:0}
+.sf-grid>.sf-open,.sf-idol,.sf-story{border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.sf-open,.sf-story summary{padding:15px 16px;text-align:left;gap:13px;min-height:86px}
+.sf-open>svg,.sf-story summary>svg{color:#778cac}
+.sf-open>.small,.sf-icon{width:48px;height:48px;flex:none}
+.sf-icon{border-radius:15px;color:var(--sf-top);background:var(--sf-tint);display:grid;place-items:center}
+.sf-copy{display:flex;align-items:start;flex-direction:column;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
+.sf-copy strong{font-size:16px;line-height:1.45;font-weight:740}
+.sf-copy>span,.sf-copy>small{font-size:13px;line-height:1.45;color:#516888}
+.sf-copy>small{font-size:12px;color:#5f7186}
+.sf-copy>span,.sf-copy>small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sf-idol{display:flex;align-items:center}
+.sf-idol .sf-open{flex:1;min-width:0;padding-right:5px;align-self:stretch}
+.sf-idol .sf-open>svg{display:none}
+.sf-idol .small{width:54px;height:54px}
+.sf-idol .like{flex:none;margin:0 12px 0 2px;width:36px;height:36px;box-shadow:none;background:#f4f7fb}
+.sf-idol .like.on{background:#fff0f4}
+.sf-pair .small{width:39px;height:39px;flex:none}
+.sf-pair .small+.small{margin-left:-12px}
+.sf-relation{--sf-tint:#f3edff;--sf-top:#7652ba}
+.sf-story summary{list-style:none;cursor:pointer}
+.sf-story summary::-webkit-details-marker{display:none}
+.sf-story summary>svg{transform:rotate(90deg)}
+.sf-story[open] summary>svg{transform:rotate(-90deg)}
+.sf-story summary:focus-visible{outline:3px solid var(--blue);border-radius:14px}
+.sf-story>div{padding:0 16px 10px;font-size:14px;line-height:1.7}
+.sf-story>div>div{justify-content:space-between;margin-top:6px}
+.sf-story>div button,.sf-story a{min-height:38px;padding:0;gap:4px;font-size:13px}
+.sf-song{--sf-tint:#ffedf5;--sf-top:#bb3c76}
+.sf-show{--sf-tint:#ebf8f5;--sf-top:#087d6f}
+.sf-next{gap:4px;margin:10px auto 0;color:var(--sf-ink)}
+@media(hover:hover){
+ .sf-grid>.sf-open:hover,.sf-idol:hover,.sf-story:hover,.sf-next:hover,.sf-types button:hover{border-color:#9dc7f1;box-shadow:0 4px 14px #1a61be12}
+ .sf-open:hover strong,.sf-next:hover,.sf-story summary:hover strong{color:var(--sf-top)}
+}
+@media(max-width:1020px){
+ .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .sf-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .sf-head{margin-bottom:11px}
+ .sf-head h2{font-size:20px}
+ .sf-types{gap:6px;padding-bottom:13px}
+ .sf-types button{padding:7px 10px;font-size:13px;min-height:38px}
+ .sf-block{margin-top:18px}
+ .sf-heading{margin-bottom:7px}
+ .sf-heading h3{font-size:16px}
+ .sf-open,.sf-story summary{padding:12px;gap:11px;min-height:74px}
+ .sf-copy strong{font-size:15px}
+ .sf-icon{width:41px;height:41px;border-radius:13px}
+ .sf-idol .small{width:50px;height:50px}
+ .sf-idol .like{width:39px;height:39px;margin-right:9px}
+ .sf-next{min-height:41px}
+}

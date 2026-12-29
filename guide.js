@@ -1,7 +1,7 @@
 'use strict';
 // Landing page, project atlas and newcomer tools. All catalog joins use the existing IDs.
 function createGuide(data,api){
- const {events,terms}=data, nodes=new Map(data.nodes.map(n=>[n.id,n])),{shows}=window.LIVE_DB;
+ const {events,terms}=data, nodes=new Map(data.nodes.map(n=>[n.id,n])),shows=window.LIVE_DB?.shows||[], light=!!window.ONBOARDING_LIGHT||!api?.music;
  const showMap=new Map(shows.map(s=>[s.id,s])), esc=safe, labels={map:'企划全景图',history:'发展时间线',start:'入坑路线',terms:'黑话辞典'};
  const tones={as:'#e95379',cg:'#4175dc',ml:'#e39b05',sm:'#0b9e83',sc:'#208ce6',gk:'#f0783f',ds:'#8159d8',va:'#c05291',all:'#6175bc'};
  const projects=Object.keys(brands), offices={as:'765',ml:'765',cg:'346',sm:'315',sc:'283',gk:'school',va:'876',ds:'876'};
@@ -15,10 +15,10 @@ function createGuide(data,api){
  const refs=a=>`<div class="ng-refs">${a.map(source).join('')}</div>`;
  const person=(id,name=true)=>`<button class="ng-person" data-id="${id}" aria-label="查看${esc(one(id).cn)}">${picture(one(id),'small',undefined,1,false)}${name?esc(one(id).cn):''}</button>`;
  const faces=(ids,limit=6)=>`<span class="ng-faces">${ids.filter(one).slice(0,limit).map(i=>picture(one(i),'small',undefined,1,false)).join('')}</span>`;
- const songDoc=s=>api.music.get(api.songKey(s||''));
+ const songDoc=s=>light?null:api.music.get(api.songKey(s||''));
  function tune(s,name){const d=songDoc(s);return d?api.songButton(d.key,icon('music',16)+esc(name||d.name)+arrow(),'ng-chip'):''}
  function gig(id,name,song){
-  const s=showMap.get(id);if(!s)return '';
+  const s=showMap.get(id);if(light||!s)return '';
   const j=song?s.tracks.findIndex(r=>r.key===api.songKey(song)):-1;
   return api.trigger(s,icon('live',16)+esc(name|| (j>=0?'跳到第 '+s.tracks[j][0]+' 首':'查看当日歌单'))+arrow(),j>=0?j:'','ng-chip')
  }
@@ -149,7 +149,7 @@ function createGuide(data,api){
   const portrait=picks[id]||other[id];
   return `<div class="ng-tagline">${flag(n.kind)}<small>${esc(n.jp)}</small></div><h2>${esc(n.name)}</h2>
     <p class="ng-lead">${annotate(n.lead)}</p>
-    ${isMain?`<div class="ng-stats">${[[idols.length,'位偶像'],[units.length,'个分组'],[api.docs.length.toLocaleString('en-US'),'首歌'],[shows.length,'场 Live']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>`:''}
+    ${isMain?`<div class="ng-stats">${[[idols.length,'位偶像'],[units.length,'个分组'],[(light?(window.GUIDE_TOTALS?.songs||2687):api.docs.length).toLocaleString('en-US'),'首歌'],[light?(window.GUIDE_TOTALS?.shows||494):shows.length,'场 Live']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>`:''}
     <p>${annotate(n.body)}</p>
     ${isMain?`<div class="ng-ask">${[['765','为什么本家和百万都叫 765？'],['346','灰姑娘和 346 是一回事吗？'],['ds','秋月凉怎么会出现在两个企划里？']].map(([b,q])=>btn('map/'+b,q+arrow())).join('')}</div>`:''}
     <details class="ng-answer" ${!isMain&&!b?'open':''}><summary>${esc(n.q)}${icon('down',17)}</summary><p>${annotate(n.a)}</p></details>
@@ -263,6 +263,9 @@ function createGuide(data,api){
   return `<section class="ng-panel ng-timeline">
    ${section('发展时间线',years[0]+' — '+years.at(-1)+'　选择年份或彩色数字，查看当年发生的事。',btn('history','重置筛选','ng-text'))}
    <div class="ng-filters">${['any',...types].map(k=>btn(link(y,b,k),k==='any'?'全部类型':k,'',`aria-pressed="${t===k}"`)).join('')}</div>
+   <div class="jr-eras" aria-label="快速定位年份"><span>滑动年份，或跳到</span>
+    <div>${years.filter((v,i)=>!(i%5)).map(v=>btn('!era/'+v,v,'','aria-label="滚动到 '+v+' 年"')).join('')}</div>
+    ${btn('!events','看结果 '+picked.length+ ' '+icon('down',15),'ng-text')}</div>
    <div class="ng-scroller" tabindex="0" aria-label="按企划与年份浏览事件"><div class="ng-matrix" style="--years:${years.length}">
    <div class="ng-rail ng-axis">${btn(link('all','any',t),'全部企划','ng-tag',`aria-pressed="${b==='any'}"`)}${years.map(v=>btn(link(v,b,t),v,'',`aria-pressed="${y===v}"`)).join('')}</div>${scales}</div></div>
    <div class="ng-footnote">数字为本站选录的事件数，联合事件在下方只列一次。日期以日本当地资料为准，深夜动画沿用各官网标注的放送日，24 点后对应次日凌晨。</div></section>
@@ -282,7 +285,20 @@ function createGuide(data,api){
  }
  function focusTrack(){
   const pane=$('.ng-scroller'),item=$('.ng-axis button[aria-pressed=true]:not(.ng-tag)');
-  if(pane&&item)pane.scrollLeft=item.offsetLeft-pane.clientWidth/2
+  if(!pane||!pane.querySelectorAll)return;
+  const buttons=[...pane.querySelectorAll('.ng-axis button:not(.ng-tag)')],tag=pane.querySelector('.ng-tag');
+  const nav=[...document.querySelectorAll('.jr-eras [data-guide^="!era/"]')];
+  const offset=()=>tag?.offsetWidth||0;
+  const shift=el=>{if(el)pane.scrollLeft=el.offsetLeft-offset()};
+  const mark=()=>{
+   const first=buttons.find(el=>el.offsetLeft>=pane.scrollLeft+offset()-1)||buttons.at(-1);
+   const nearest=pane.scrollLeft+pane.clientWidth>=pane.scrollWidth-2?nav.at(-1):nav.filter(el=>el.textContent<=first?.textContent).at(-1);
+   nav.forEach(n=>n.setAttribute('aria-pressed',String(n===nearest)))
+  };
+  if(item)pane.scrollLeft=item.offsetLeft-(pane.clientWidth+offset()-item.offsetWidth)/2;
+  pane.addEventListener('scroll',mark,{passive:true});
+  nav.forEach(n=>n.addEventListener('click',()=>shift(buttons.find(el=>el.textContent===n.textContent))));
+  mark()
  }
  // Only annotate unambiguous words in narrative text. Keep the original phrase selectable.
  const idx=new Map();
@@ -387,15 +403,76 @@ function createGuide(data,api){
  };
  const routeNames=Object.keys(lanes);
  const curated={
-  song:['ステップ！','Give me some more...','KAWAII ウォーズ','ラスト・アクトレス','DRIVE A LIVE','世界一可愛い私','自分REST@RT'].map(songDoc).filter(Boolean),
+  song:['ステップ！','Give me some more...','KAWAII ウォーズ','カウントダウンラブ','ラスト・アクトレス','DRIVE A LIVE','世界一可愛い私','自分REST@RT'].map(songDoc).filter(Boolean),
   live:[stageIDs.moiw,stageIDs.pj7,'million_hpf2_day2~0','cinderella_cg_fes_oustars_stage4~0'].map(id=>showMap.get(id)).filter(Boolean),
   idol:[50005,30017,10006,20146,60003,40004,50006,60002]
  };
  function start(k,id='',step=0,person='',unit=''){
   return ['start',k,encodeURIComponent(id),step,person,unit].join('/').replace(/\/+$/,'')
  }
- const songPeople=d=>unique((!d.main?.partial&&d.main?.ids?.some(one)?d.main.ids:d.records.find(r=>!r.partial&&r.ids.some(one))?.ids||[]).filter(one));
- const stagePeople=s=>unique(s.tracks.filter(r=>!r[5]).flatMap(r=>r[2]).filter(one));
+ // Keep the source roster intact. Only people with a profile become selectable buttons.
+ function recording(doc){
+  const r=doc.main;
+  return r&&!r.partial&&(r.ids.length||r.guests.length||r.artist)?r:doc.records.find(t=>!t.partial&&(t.ids.length||t.guests.length))
+ }
+ const songPeople=d=>unique((recording(d)?.ids||[]).filter(one));
+ const vocalRow=(r,s)=>!r[5]&&r[2].length&&r[3]!=='管弦乐演奏'&&!['器乐演奏','管弦乐演奏'].includes(api.trackMeta?.(r,s));
+ const verifiedRows=s=>s.tracks.filter(r=>vocalRow(r,s));
+ const castName=i=>i===-11?'诗花（詩花）':api.name(i);
+ function guests(ids,extra=[]){
+  const labels=unique([...ids.filter(i=>!one(i)).map(castName),...extra].filter(Boolean));
+  return labels.length?`<div class="jr-extras"><b>另有署名 · 暂无独立图鉴</b>${labels.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''
+ }
+ const rowBox=(title,html,cls='')=>html?`<div class="jr-box ${cls}"><strong>${esc(title)}</strong><div class="ng-row">${html}</div></div>`:'';
+ const relationLink=ids=>ids.length>=2&&ids.length<=6?`<button class="ng-chip" data-rel="select" data-v="${ids.join(',')}">${icon('network',16)}查看共同关系 ${arrow()}</button>`:'';
+ function memberChoices(k,input,ids){
+  const pick=i=>btn(start(k,input,1,i),picture(one(i),'small',undefined,1,false)+esc(one(i).cn)+arrow(),'ng-person');
+  if(ids.length<=15)return ids.map(pick).join('');
+  const entries=projects.map(b=>[b,ids.filter(i=>one(i).b===b)]).filter(([,a])=>a.length);
+  return `<div class="jr-large">${entries.map(([b,a],j)=>`<details ${j?'':'open'}><summary>${kindDot(b)}${esc(label(b))} <small>${a.length} 人</small>${icon('down',16)}</summary><div class="ng-row">${a.map(pick).join('')}</div></details>`).join('')}</div>`
+ }
+ // A shared line-up alone cannot establish an official unit. Require either the
+ // credited unit name or a listed repertoire match with the exact membership.
+ function matchedUnit(groups,key,cast,credit='',extra=[]){
+  if(cast.length<2)return;
+  const byName=groups.find(g=>[g.name,tag(g)].some(n=>{
+   const a=norm(credit),b=norm(n);
+   return b&&(a===b||a.startsWith(b+'[')||a.startsWith(b+'('))&&cast.every(i=>g.members.includes(i))
+  }));
+  if(byName)return byName;
+  return !extra.length&&groups.find(g=>!g.guests?.length&&cast.length===g.members.length&&g.members.every(i=>cast.includes(i))&&g.songs.some(t=>api.songKey(t)===key))
+ }
+ const groupName=g=>tag(g)+(g.cn!==tag(g)&&g.cn.length<=5?' · '+g.cn:'');
+ function trackLink(s,r){
+  const j=s.tracks.indexOf(r),meta=api.trackMeta?.(r,s)||'';
+  return api.trigger(s,`<span>${esc(s.d)} · ${esc(s.day)} · 第 ${esc(r[0])} 首${api.isFull(r,s)?' · 全员':' · '+r[2].length+' 人'}${meta&&meta!=='演唱'?' · '+esc(meta):''}</span><strong>${esc(r[1])}</strong><small>${esc(api.fullName(s))}</small>${arrow()}`,j,'jr-live')
+ }
+ function routeStages(doc,show,id,g,vocals,p){
+  const names=unique([doc?.name,...(g?.songs||[]),...p.solo].filter(Boolean).map(songDoc).filter(Boolean));
+  const singing=doc?.live.filter(({r,s})=>vocalRow(r,s)&&r[2].includes(id))||[];
+  const changed=doc?.live.filter(({r,s})=>vocalRow(r,s)&&!r[2].includes(id))||[];
+  let html='';
+  if(show)html+=rowBox(p.cn+'在本场的演唱记录',vocals.map(r=>trackLink(show,r)).join(''),'jr-shows');
+  if(doc){
+   if(singing.length)html+=rowBox(p.cn+'演唱这首歌的记录',singing.slice(0,3).map(({s,r})=>trackLink(s,r)).join(''),'jr-shows');
+   else html+=`<div class="jr-note">本站暂未查到${esc(p.cn)}在公演中演唱《${esc(doc.name)}》的逐曲记录。</div>`;
+   html+=rowBox('同一首歌 · 换一组演唱者',changed.slice(0,singing.length?1:2).map(({s,r})=>trackLink(s,r)).join(''),'jr-shows')
+  }
+  if(!singing.length&&!vocals.length){
+   const others=[];
+   for(const d of names){
+    const hit=d.live.find(({r,s})=>vocalRow(r,s)&&r[2].includes(id)&&s!==show&&!others.some(o=>o.s===s));
+    if(hit)others.push(hit);if(others.length===2)break
+   }
+   if(!others.length)for(const s of shows){
+    if(s===show)continue;
+    const r=s.tracks.find(t=>vocalRow(t,s)&&t[2].includes(id)&&!api.isFull(t,s));
+    if(r)others.push({s,r});if(others.length===2)break
+   }
+   html+=rowBox(p.cn+'的其他舞台',others.map(({s,r})=>trackLink(s,r)).join(''),'jr-shows')
+  }
+  return html+rowBox('对照歌曲的录音与现场',unique([doc,...vocals.map(r=>songDoc(r[1])),...names].filter(Boolean)).slice(0,5).map(t=>tune(t.name)).join(''))+chip('start/idol','再认识一位偶像','heart')
+ }
  function routeOptions(k){
   const q=norm(searchQ),entries=works[k]||curated[k];
   let options=entries;
@@ -450,31 +527,58 @@ function createGuide(data,api){
   const steps=[];
   if(k==='intro')steps.push(...storySteps());
   else{
-   let ids=doc?songPeople(doc):show?stagePeople(show):[work?work[3]:+input];
-   const direct=ids.length>0;
-   if(!direct&&doc)ids=unique(doc.live.filter(v=>!v.r[5]).flatMap(v=>v.r[2]).filter(one));
-   if(!direct&&show)ids=show.cast.filter(one);
-   const id=ids.includes(+who)?+who:ids[0],p=one(id);
-   const options=ids.map(i=>btn(start(k,input,1,i),picture(one(i),'small',undefined,1,false)+esc(one(i).cn)+arrow(),'ng-person')).join('');
-   if(doc)steps.push(['歌曲',doc.name,direct?'先从一版录音的署名中选一位偶像。点歌名还能查其他版本，核对当场是谁唱的。':ids.length?'没有可用的个人录音名单，以下从本站 Live 演唱记录选人。':'暂时没有可关联的个人署名，打开歌曲资料查看原始记录。',tune(doc.name,'歌曲版本')+options]);
-   if(show)steps.push(['公演',title,show.d+' · '+show.day+' · '+(show.v||'场地待补')+'。'+(!ids.length?'本站暂未收录本场出演者的个人档案，请打开当日歌单查看完整署名。':direct?'从歌单中选一位偶像，下一步看看对应的声优。下方仅列有个人档案的角色。':'下列为已收录出演名单，具体演唱请查歌单。'),gig(show.id)+options]);
-   if(work)steps.push([k==='anime'?'动画':'游戏',title,work[2],source([k==='anime'?'动画资料':'游戏官网',work[4]])+nodeChip(work[0])+options]);
+   const rec=doc&&recording(doc),rows=show?verifiedRows(show):[];
+   const liveOnly=doc&&!rec&&doc.live.find(({r,s})=>vocalRow(r,s)&&r[2].some(one));
+   const game=doc&&!rec&&!liveOnly&&doc.games.find(t=>!t.partial&&t.ids?.length);
+   const raw=unique(doc?(rec?.ids||liveOnly?.r[2]||game?.ids||[]):show?(rows.length?rows.flatMap(r=>r[2]):show.cast):[work?work[3]:+input]);
+   const ids=raw.filter(one),id=ids.includes(+who)?+who:ids[0],p=one(id);
+   const groups=p?belongs(p).filter(g=>g.members.length>=2):[];
+   const vocals=rows.filter(r=>r[2].includes(id));
+   const pickedLive=vocals.map(r=>({r,g:matchedUnit(groups,r.key,r[2],r[3])})).find(x=>x.g);
+   const matched=rec?matchedUnit(groups,doc.key,raw,rec.artist,rec.guests):pickedLive?.g;
+   const joined=doc&&rec&&!matched&&(raw.length+rec.guests.length>1)&&ids.length;
+   const regular=groups.find(g=>g.kind==='组合'&&g.brand===p.b)||groups[0];
+   const chosen=groups.find(g=>group!==''&&g.id===+group);
+   const sameRecording=joined&&!chosen;
+   const g=sameRecording?null:(chosen||matched||regular);
+   const options=memberChoices(k,input,ids);
+   const more=guests(raw,rec?.guests||game?.guests);
+   if(doc){
+    const n=raw.length+(rec?.guests?.length||game?.guests?.length||0);
+    const label=rec?doc.known?'原版录音':'本版录音':liveOnly?'舞台署名':game?'游戏名单':'署名';
+    const first=rec?[rec.date,rec.code,rec.no?'第 '+rec.no+' 轨':''].filter(Boolean).join(' · '):'';
+    const detail=rec?(matched?'由 '+tag(matched)+' 演唱。':'')+(ids.length?(ids.length>1?'点头像认识其中一位，接着看队友和演出。':'点头像认识演唱者，接着看组合和舞台。'):'这版署名暂时没有对应的个人图鉴。'):
+     liveOnly?'本站暂未收录完整录音名单，下面列出同一场演出的演唱者。':game?'从游戏关联的角色开始认识。游戏名单不代表共同录音或同台演唱。':'暂时没有可核实的个人演唱名单，可以打开歌曲版本查看来源。';
+    const info=rec?`<div class="jr-note">${esc(rec.album)}${first?`<small>${esc(first)}</small>`:''}${rec.artist?`<details><summary>查看原始署名</summary>${esc(rec.artist)}</details>`:''}</div>`:liveOnly?trackLink(liveOnly.s,liveOnly.r):game?.url?source(['游戏资料',game.url]):'';
+    steps.push(['歌曲',doc.name,detail,rowBox(label+(n?' '+n+(raw.includes(-1)?' 项':' 人')+' · '+ids.length+' 人有图鉴':''),options+more+info)+tune(doc.name,'歌曲版本')+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')])
+   }
+   if(show)steps.push(['公演',title,show.d+' · '+show.day+' · '+(show.v||'场地待补')+'。'+(!ids.length?'本场暂未关联个人图鉴，可查阅当日歌单。':rows.length?'选一位偶像，看看声优和本场演唱的曲目。':'目前仅有出演名单，具体演唱请查歌单。'),gig(show.id)+rowBox(rows.length?'按曲目列出的成员':'出演名单',options+more)]);
+   if(work)steps.push([k==='anime'?'动画':'游戏',title,work[2],source([k==='anime'?'动画资料':'游戏官网',work[4]])+nodeChip(work[0])+options+(work[0]==='stella'?chip(start('song',songs.stella),'从《KAWAII ウォーズ》出发','music'):'')]);
    if(p){
-    const groups=belongs(p).filter(g=>g.members.length>=2),g=groups.find(x=>x.id===+group&&group!=='')||groups.find(g=>g.brand===p.b&&g.kind==='组合')||groups[0];
-    const note=(p.notes||[]).find(n=>n[0]==='官方设定');
-    const vocals=show?.tracks.filter(r=>!r[5]&&r[2].includes(id));
-    const a=steps.length;
-    const pick=`<div class="ng-route-cast">${groups.map(x=>btn(start(k,input,a+1,id,x.id),esc(tag(x))+arrow(),'ng-chip')).join('')}</div>`;
-    steps.push(['人物',p.cn,p.bio+(note?' '+note[2]:'')+(groups.length?' 选一个分组继续。':''),
-     `<div class="ng-profile">${person(id)}<span>${esc(p.jp)} · ${esc((show?.cv?.[id]||p.cv)?'CV '+(show?.cv?.[id]||p.cv):'名鉴暂无声优')}</span></div>`+
-     `<button data-rel="only" data-v="${id}" class="ng-chip">${icon('network',16)}关系探索</button>`+pick]);
-    if(g)steps.push(['队友',tag(g),g.intro,castList(g.members)+`<button class="ng-chip" data-unit="${g.id}">查看分组 ${arrow()}</button>`+g.songs.slice(0,2).map(t=>tune(t)).join('')+refs([['分组资料',g.url]])]);
-    const br=nodes.get(g?.brand||p.b);
-    steps.push(['企划',br.name,br.body,nodeChip(br.id)+chip('history/all/'+br.id,'查看历程','clock')+refs(br.refs)]);
-    const nextSongs=unique([...(vocals||[]).map(r=>r[1]),...p.solo,...(g?.songs||[])]).map(songDoc).filter(Boolean);
-    const nextStages=shows.filter(s=>s.tracks.some(r=>r[2].includes(id)&&!r[5])).slice(0,3);
-    steps.push(['舞台',p.cn+'的下一站',vocals?.length?'先看这一场唱过的歌，再比较其他版本。':'可以从个人曲、分组曲和有记录的舞台继续探索。各版本的演唱者请以对应署名为准。',
-      nextSongs.slice(0,5).map(t=>tune(t.name)).join('')+nextStages.map(s=>gig(s.id,s.d+' · '+s.day+' '+api.fullName(s))).join('')+chip('start/idol','再认识一位偶像','heart')])
+    const a=steps.length,context=matched||joined,tip=doc?'本曲组合':'本场组合';
+    const option=(name,x,subtitle)=>btn(start(k,input,a+1,id,x?.id??'cast'),`<span><small>${esc(name)}</small><b>${esc(subtitle)}</b></span>${arrow()}`,'ng-chip jr-choice',`aria-pressed="${x?x===g:!!sameRecording}"`);
+    const primary=(matched?option(tip,matched,groupName(matched)):joined?option('本曲录音',null, '一起唱这首歌的人'):'')+(regular&&regular!==matched?option(regular.kind==='组合'?(p.b==='sc'||p.b==='sm'?'常设组合':'所属组合'):regular.kind,regular,groupName(regular)):'');
+    const other=groups.filter(x=>x!==matched&&x!==regular);
+    const alternatives=other.map(x=>btn(start(k,input,a+1,id,x.id),esc(tag(x))+arrow(),'ng-chip',`aria-pressed="${x===g}"`)).join('');
+    const choices=`<div class="ng-route-cast">${primary}${alternatives?rowBox('其他分组',alternatives):''}</div>`;
+    const focus=pickedLive?.r||vocals.find(r=>!api.isFull(r,show))||vocals[0];
+    const focusInfo=focus?rowBox('本场演唱 · '+vocals.length+' 首有个人署名',trackLink(show,focus),'jr-shows'):'';
+    const split=primary&&(context||other.length)?'点选分组，看看队友分别是谁。':'';
+    const cv=show?.cv?.[id]||p.cv,recorded=show&&(show.pre?.includes(id)||show.format==='recorded');
+    steps.push(['人物',p.cn,p.bio,
+     `<div class="ng-profile">${person(id)}<span>${esc(p.jp)} · ${esc((cv?'CV '+cv:'名鉴暂无声优')+(recorded?' · 预录':''))}</span></div>`+
+     `<button data-rel="only" data-v="${id}" class="ng-chip">${icon('network',16)}关系探索</button>`+focusInfo+(split?`<div class="jr-intent">${split}</div>`:'')+choices]);
+    const toggle=context&&regular&&regular!==matched?`<div class="ng-route-cast">${primary}</div>`:'';
+    if(sameRecording)steps.push(['队友','一起录制《'+doc.name+'》',p.cn+'和下面的成员共同署名。每个人还可以有自己的组合。',castList(ids)+more+relationLink(ids)+tune(doc.name,'比较演唱版本')+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')+toggle]);
+    if(g){
+     const note=matched===g&&pickedLive?rowBox('本场《'+focus[1]+'》 · '+focus[2].length+' 人',castList(focus[2].filter(one))+guests(focus[2])+trackLink(show,focus)):'';
+     steps.push(['队友',tag(g),g.intro,note+rowBox((g===matched?tip:g.kind)+' · '+g.members.length+' 人',castList(g.members)+guests([],g.guests))+`<button class="ng-chip" data-unit="${g.id}">查看分组 ${arrow()}</button>`+relationLink(g.members)+g.songs.slice(0,2).map(t=>tune(t)).join('')+toggle+refs([['分组资料',g.url]])])
+    }
+    const linked=matched===g&&g?.series==='PJ: REFRAC7IONS'?'pj7':sameRecording&&doc.key===api.songKey(songs.stella)?'stella':'';
+    const br=nodes.get(linked||g?.brand||p.b);
+    steps.push(['企划',br.name,br.body,nodeChip(br.id)+(linked?nodeChip(p.b):'')+chip('history/all/'+(linked?p.b:br.id),'查看'+label(linked?p.b:br.id)+'历程','clock')+refs(br.refs)]);
+    steps.push(['舞台',p.cn+'的下一站',show&&!vocals.length?'这场演出暂未核实到个人曲目，下面推荐其他作品。':'点开场次可以直接跳到对应歌曲，查看当时的演唱阵容。',
+     ()=>routeStages(doc,show,id,g,vocals,p)])
    }
   }
   const index=Math.max(0,Math.min(steps.length-1,parseInt(at)||0)),[step,h,copy,links]=steps[index];
@@ -483,7 +587,7 @@ function createGuide(data,api){
    ${section(esc(title||'第一次认识偶像大师'),'第 '+(index+1)+' 步，共 '+steps.length+' 步',top)}
    <div class="ng-line">${steps.map(([t],j)=>btn(url(j),`<i>${j+1}</i>${esc(t)}`,'',`aria-pressed="${index===j}"`)).join('')}</div>
    <div class="ng-stage">${show&&!index&&show.art?`<div class="ng-stage-art">${api.cover(show,true)}</div>`:''}
-   <div>${flag(step)}<h2>${esc(h)}</h2><p>${annotate(copy)}</p><div class="ng-row">${links}</div></div></div>
+   <div>${flag(step)}<h2>${esc(h)}</h2><p>${annotate(copy)}</p><div class="ng-row">${typeof links==='function'?links():links}</div></div></div>
    <div class="ng-pager">${btn(index?url(index-1):k==='intro'?'start':'start/'+k,icon('back',15)+(index?'上一步':'重选起点'),'ng-text')}
    ${index<steps.length-1?btn(url(index+1),'下一步 · '+steps[index+1][0]+arrow(),'primary'):btn('start','选择新路线 '+arrow(),'primary')}</div>
   </section>`
@@ -500,6 +604,7 @@ function createGuide(data,api){
   return btn(resume,icon('clock',16)+'继续探索　'+esc(txt)+arrow(),'ng-continue')
  }
  function daily(){
+  if(light)return "";
   const now=new Date(),seed=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
   const dob=now.getMonth()+1+'月'+now.getDate()+'日';
   const birthday=idols.filter(p=>p.bd===dob),pool=birthday.length?birthday:idols,p=pool[seed%pool.length];
@@ -525,6 +630,7 @@ function createGuide(data,api){
   const k=d.guide.split('/')[0],v=d.guide.split('/')[1];
   if(k==='!word')return displayWord(el,true);
   closeWord();
+  if(k==='!events')return $('.ng-history')?.scrollIntoView({block:'start'});
   if(k==='!info')return $('#ng-info').scrollIntoView({block:'start'});
   if(k==='!random')return profile(idols[Math.floor(Math.random()*idols.length)].i);
   if(k==='!empty'){searchQ='';$('#ng-route-input').value='';$('#ng-route-results').innerHTML=routeOptions(route.split('/')[1]);return}
