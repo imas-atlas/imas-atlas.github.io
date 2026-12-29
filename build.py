@@ -35,11 +35,31 @@ def build(output):
     for title, label, singers, ref, *guests in db["tracks"]:
         check(title and label and singers and set(singers) <= ids and len(set(singers)) == len(singers), f"合唱信息异常 {title}")
     images = {}
+    dimensions = {}
     for k, url in refs.items():
         check(Path(k).name == k and url.startswith("https://"), "请检查来源表")
         raw = (ROOT / "assets" / "art" / (k + ".webp")).read_bytes()
         check(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", "图片格式异常 " + k)
+        if raw[12:16] == b"VP8X":
+            dimensions[k] = [int.from_bytes(raw[j:j+3], "little")+1 for j in (24, 27)]
         images[k] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    gallery = json.loads(read("gallery-data.js").strip().split("=", 1)[1].rstrip(";"))
+    check(set(map(int, gallery)) == ids, "大图索引与人物清单不一致")
+    seen_images = set()
+    for owner, versions in gallery.items():
+        check(versions, "没有可用的立绘 " + owner)
+        for art in versions:
+            key = art["key"]
+            check(key in refs and refs[key] == art["url"], "立绘来源不匹配 " + key)
+            check(not key.startswith("hd-") or key[3:].split("-")[0].split("_")[0] == owner, "立绘编号不匹配 " + key)
+            check(key not in seen_images and art["label"].strip(), "立绘重复或无标题 " + key)
+            seen_images.add(key)
+            x, y, w, h = art["box"]
+            iw, ih = art["size"]
+            check(key not in dimensions or dimensions[key] == [iw, ih], "立绘的原始尺寸已变化 " + key)
+            check(0 <= x < x+w <= iw and 0 <= y < y+h <= ih, "人物可视范围异常 " + key)
+    check(all(k in seen_images for k in refs if k.startswith("hd-")), "存在未使用的高清立绘")
+    print(f"已校验 {len(gallery)} 位偶像的 {len(seen_images)} 张大图。")
     shows = read("archive.js")
     live = json.loads(shows.split("=", 1)[1].strip().rstrip(";"))
     ids_live = ids | set(map(int,live["guests"]))
@@ -174,7 +194,7 @@ def build(output):
     manifest = re.search(r'<template id="extra-bundles" data-version="[^"]+" data-files="([^"]+)"></template>', page)
     check(manifest, '缺少资料清单')
     deferred = manifest.group(1).split()
-    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "stories.js", "relations.js", "search.js"], "核对延迟加载顺序")
+    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "stories.js", "relations.js", "search.js", "gallery-data.js", "gallery.js"], "核对延迟加载顺序")
     def inline_script(name):
         body = read(name)
         check(body.strip(), name + " 不能为空")

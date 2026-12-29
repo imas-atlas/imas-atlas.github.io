@@ -179,7 +179,11 @@ function show(html,mode){
  if(!modal.open)modal.showModal();modal.scrollTop=0;
  modal.querySelector('.close').focus({preventScroll:true});
 }
-function hide(){modal.close();modal.innerHTML=''}
+function hide(){
+ // A history change may dismiss the profile while its gallery is on top.
+ document.querySelector('dialog.art-pop[open]')?.close();
+ modal.close();modal.innerHTML=''
+}
 const noteClasses={'官方设定':'fact','剧情表现':'plot','社区梗':'fun','玩家解读':'view','游戏传闻':'plot'};
 const norm=t=>clean(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/∑/g,'σ').replace(/[♡♪＊*△‼×#！・]/g,'');
 const byPerson=new Map(idols.map(p=>[p.i,[]])), byGroup=new Map(idols.map(p=>[p.i,[]]));
@@ -276,7 +280,7 @@ function profile(id,update=true,pane='facts'){
  if(p.pcall)stats.push(['称呼制作人',p.pcall]);
  const first=firstOf(p);
  const main=first?`<button class="main-band" data-unit="${first.id}">${safe(tag(first))} ${icon('next',13)}</button>`:'';
- show(`<div class="hero-mini"><button class="portrait" data-art="${id}" aria-label="放大${safe(p.cn)}立绘">${picture(p,'large',p.art,.77)}<span class="bran" style="--brand:${mark(p.b)}">${brands[p.b][0]}</span><span class="see-art">${icon('expand',15)} ${altArt[id]?'切换立绘':'看大图'}</span></button>
+ show(`<div class="hero-mini"><button class="portrait" data-art="${id}" aria-label="放大${safe(p.cn)}立绘">${picture(p,'large',p.art,.77)}<span class="bran" style="--brand:${mark(p.b)}">${brands[p.b][0]}</span><span class="see-art">${icon('expand',15)} ${window.NAVI_ART?.[id]?.length>1?'看大图 · '+window.NAVI_ART[id].length:'看大图'}</span></button>
  <div class="story"><div class="profile-name"><h2>${p.cn}</h2>${heart(p)}</div>${headerData(p)}${main}</div></div>
  <div class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${safe(v)}</span>`).join('')}</div>
  <div id="sections">${tabsFor(id,pane)}</div>
@@ -332,10 +336,11 @@ function answer(btn){
  modal.querySelector('.feedback button').focus()
 }
 function about(){
- show(`<div class="about-body"><h2>关于 iM@S Navi · 1.7.1</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
+ show(`<div class="about-body"><h2>关于 iM@S Navi · 1.7.2</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
  <p>姓名下的「中」「日」分别列出中文圈和日文圈的常见称呼，也包含角色间的昵称。人物印象里有少量剧情提示。「游戏传闻」来自游戏内的「ウワサ」，「社区梗」和「玩家解读」单独标注。展开人物页的出处可查看参考资料。</p>
  <p>关系探索按人物资料、剧情、声优访谈与社区讨论分别标明出处。录音、游戏名单和 Live 从各自的署名记录统计，交集和路径仅表示资料中的关联。故事卡是选编，含剧透的内容点开可读。</p><p>歌曲图鉴将录音、游戏与 Live 分开统计。唱片版参考日本哥伦比亚、Lantis、各企划官网和アイマスDB，每条发行记录附有核对来源。人物补充资料参考游戏剧情、デレ研、萌娘百科、日中玩家整理和讨论。称呼、组合与歌曲仍在补充中。</p>
  <p>Live 按场次整理。来源包括アイマスDB、官方演出与发行资料、Fami通等演后报道。每场附出处，未收录不代表没有出演。角色与声优分别展示，角色演出、录制音源和真人登台的形式请以原场次资料为准。</p><p>喜欢的偶像会保存在当前浏览器中。切换设备或清除浏览器数据后，收藏不会同步。</p>
+ <h4>查看立绘</h4><p>打开人物卡，点「看大图」。双击、双指或滚轮都能缩放，放大后拖动查看，点百分比复位。多张立绘可在全图状态下左右滑动切换。点「原图」可核对该版本的官方来源。部分立绘为半身或 Q 版，画面边缘沿用原图。</p>
  <h4>官方资料与图片</h4><div class="chips">${[['偶像名鉴','https://idollist.idolmaster-official.jp/search'],['本家与百万','https://millionlive-theaterdays.idolmaster-official.jp/idol/'],['灰姑娘','https://cinderellagirls.idolmaster-official.jp/idol/'],['SideM','https://idolmaster-official.jp/sidem/idol/'],['闪耀色彩','https://shinycolors.idolmaster-official.jp/idol/'],['学园偶像大师','https://gakuen.idolmaster-official.jp/idol/']].map(([n,u])=>`<a target="_blank" rel="noopener" href="${u}">${n}${icon('out',15)}</a>`).join('')}</div>
  <p class="note">图片、角色及商标权利归各权利方所有。仅供个人查考。<br>© THE IDOLM@STER™ &amp; © Bandai Namco Entertainment Inc.</p></div>`,'about')
 }
@@ -348,6 +353,7 @@ function openUnit(n){
 }
 const actions={return:goBack,prev:()=>step(-1),next:()=>step(1),close:hide,about,home:()=>Guide.go('map',true),clear:()=>{if(['live','songs','relations'].includes(page))Live.clearRoute();kw='';search.value='';all();search.focus()},quiz:()=>startQuiz(),retry:()=>startQuiz(true),go:()=>{quiz.cursor++;nextQuiz()}};
 document.addEventListener('click',ev=>{
+ if(ev.target.closest('.art-pop'))return;
  const btn=ev.target.closest('button');if(!btn)return;
  const d=btn.dataset;
  if('retry' in d||'loadArchive' in d)return needFull(waitingAction||(()=>{}));
@@ -477,21 +483,6 @@ function memories(p){
  const extra=notes.splice(advanced?notes.length:2);
  return '<div class="fact-list">'+notes.join('')+'</div>'+(extra.length?'<details class="more-memo"><summary>更多人物印象 · '+extra.length+' 条 '+icon('down',15)+'</summary><div class="fact-list">'+extra.join('')+'</div></details>':'')
 }
-// Keep the original artwork and original attribution. Show a separate view for phones.
-const altArt={50011:'mano2',50007:'hiori2',50017:'meguru2',20083:'cgh-rin',20084:'cgh-uzuki',20146:'cgh-mio'};
-function viewArt(id){
- const p=people.get(id),list=[p.art,altArt[id]].filter(Boolean),a=document.createElement('dialog');
- a.className='art-pop';a.setAttribute('aria-label',p.cn+' · 立绘');
- a.innerHTML=`<button class="close" aria-label="关闭立绘">${icon('x',22)}</button><img alt="${safe(p.cn)}" src="${src(p.art)}"><div><strong>${safe(p.cn)}</strong>${list.length>1?list.map((k,n)=>`<button data-art-index="${n}" aria-pressed="${n===0}">立绘 ${n+1}</button>`).join(''):''}</div>`;
- document.body.appendChild(a);
- a.addEventListener('click',e=>{
-  if(e.target===a||e.target.closest('.close'))a.close();
-  const b=e.target.closest('[data-art-index]');
-  if(b){a.querySelector('img').src=src(list[+b.dataset.artIndex]);a.querySelectorAll('[data-art-index]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
- });
- a.addEventListener('close',()=>a.remove());a.showModal()
-}
-
 // Keep the six-branch map usable before the concert and record indexes are needed.
 // Offline builds insert the same dependencies inline in their original order.
 let Live,Relations,Guide;
@@ -537,7 +528,7 @@ async function loadBundle(){
   if(!parts.includes(name)&&!loadedScripts.has(name))jobs.push(run(name).then(()=>loadedScripts.add(name)))
  }
  const results=await Promise.allSettled(jobs);
- if(results.some(x=>x.status!=='fulfilled')||!window.DISCS?.tracks?.length||!window.LIVE_DB?.shows||!window.REL_STORIES)throw Error('资料载入中断');
+ if(results.some(x=>x.status!=='fulfilled')||!window.DISCS?.tracks?.length||!window.LIVE_DB?.shows||!window.REL_STORIES||!window.NAVI_ART||typeof viewArt!=='function')throw Error('资料载入中断');
  startFull()
 }
 function needFull(action){
