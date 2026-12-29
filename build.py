@@ -47,7 +47,25 @@ def build(output):
     def is_url(link):
         u = urlparse(link)
         return u.scheme in ('https', 'http') and bool(u.netloc)
-    for e in live['shows']:
+    raw_stories = read("stories.js").strip()
+    check(raw_stories.startswith("window.REL_STORIES="), "手记数据前缀有误")
+    stories = json.loads(raw_stories.split("=", 1)[1].rstrip(";"))
+    covered, seen_cards, urls = set(), set(), set()
+    for item in stories:
+        names = item["ids"]
+        check(2 <= len(names) <= 6 and len(set(names)) == len(names) and set(names) <= ids, f"关系人物异常 {names}")
+        check(item["kind"] in ("official", "story", "fan", "cv"), "关系类型未知")
+        check(all(isinstance(item.get(k), str) and item[k].strip() for k in ("title", "body", "source")), "手记内容缺失")
+        check(isinstance(item.get("spoiler", False), bool), "剧透标记异常")
+        for label, url in [(item["source"],item["url"]), *item.get("extra", [])]:
+            check(label and is_url(url) and not any(c.isspace() for c in url), f"关系来源异常 {url}")
+            urls.add(url)
+        key = (tuple(sorted(names)), item["title"])
+        check(key not in seen_cards, f"重复手记 {key}")
+        covered.update(names)
+        seen_cards.add(key)
+    print(f"已检查 {len(stories)} 条手记，覆盖 {len(covered)} 人，引用 {len(urls)} 个不同网址。")
+    for e in live["shows"]:
         date.fromisoformat(e["d"])
         check(all(e.get(k) for k in ["id","n","b","g","v","day"]), e["id"])
         check(e.get("f","").endswith(".html") or is_url(e.get("source","")), "缺少歌单来源 "+e["id"])
@@ -113,15 +131,16 @@ def build(output):
     print(f"""已校验 {len(live["shows"])} 个场次、{sum(len(e["tracks"]) for e in live["shows"])} 条曲目及 {len(posters)} 张公演图片。""")
     page = read("index.html")
     for file in files:
-        placeholder = f'<script src="{file.name}?v=1.5.0"></script>'
+        placeholder = f'<script src="{file.name}?v=1.6.0"></script>'
         check(page.count(placeholder)==1, f"歌曲数据文件缺失 {file.name}")
         page = page.replace(placeholder, '<script>' + read(file.name).replace('</script>', '<\\/script>') + '</script>')
     for placeholder, replacement in [
-        ('<link rel="stylesheet" href="style.css?v=1.5.0">', '<style>' + read("style.css") + '</style>'),
-        ('<script src="catalog.js?v=1.5.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
-        ('<script src="archive.js?v=1.5.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="live.js?v=1.5.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="app.js?v=1.5.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
+        ('<link rel="stylesheet" href="style.css?v=1.6.0">', '<style>' + read("style.css") + '</style>'),
+        ('<script src="catalog.js?v=1.6.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
+        ('<script src="archive.js?v=1.6.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="live.js?v=1.6.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
+        *[(f'<script src="{name}.js?v=1.6.0"></script>', '<script>' + read(name+'.js').replace('</script>', '<\\/script>') + '</script>') for name in ('stories','relations')],
+        ('<script src="app.js?v=1.6.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
     ]:
         check(page.count(placeholder) == 1, "请核对首页的资源引用")
         page = page.replace(placeholder, replacement)

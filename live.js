@@ -276,12 +276,13 @@ function createLive(data){
  const chips=(opts,act,on)=>`<div class="lv-chips">${opts.map(([k,n])=>btn(act,esc(n),`data-val="${k}" aria-pressed="${k===on}"`)).join('')}</div>`;
  const yearSelect=(sel,field='year',a=yr)=>`<select data-lsel="${field}" aria-label="筛选年份"><option value="">全部年份</option>${a.map(y=>`<option ${sel===y?'selected':''}>${y}</option>`).join('')}</select>`;
  const up=()=>btn('up',icon('back',16)+(stack.length?'返回上一页':backProfile?'返回人物卡':page==='songs'?'歌曲图鉴':'Live 档案馆'),'','lv-back');
- const path=()=>page==='songs'?(route==='song'?'#songs/song/'+encodeURIComponent(selected):'#songs'):route==='home'?(scope==='joint'?'#live/joint/'+peoplePick.join(',')+'/'+joint+'/'+mode:'#live'):'#live/'+route+'/'+encodeURIComponent(selected)+(route==='stage'?'/'+spotlight:route==='show'&&focusRow!==''?'/'+focusRow:'');
+ const path=()=>page==='relations'?Relations.hash():page==='songs'?(route==='song'?'#songs/song/'+encodeURIComponent(selected):'#songs'):route==='home'?(scope==='joint'?'#live/joint/'+peoplePick.join(',')+'/'+joint+'/'+mode:'#live'):'#live/'+route+'/'+encodeURIComponent(selected)+(route==='stage'?'/'+spotlight:route==='show'&&focusRow!==''?'/'+focusRow:'');
  function address(){
   try{history.replaceState(null,'',location.pathname+location.search+path())}catch{}
  }
  function restore(){
-  if(typeof location==='undefined'||!/^#(live|songs)(?:$|\/)/.test(location.hash))return;
+  if(typeof location==='undefined'||!/^#(live|songs|relations)(?:$|\/)/.test(location.hash))return;
+  if(location.hash.split('/')[0]==='#relations'){page='relations';Relations.restore(location.hash);return}
   page=location.hash.startsWith('#songs')?'songs':'live';const parts=location.hash.split('/');
   let k;try{k=decodeURIComponent(parts[2]||'')}catch{return}
   if(parts[1]==='idol'&&people.has(+k)){
@@ -301,16 +302,16 @@ function createLive(data){
  }
  function pickReference(){const d=music.get(selected);reference=d?d.records.indexOf(d.main):-1;stagePick=-1}
  function reset(){clearRoute();genre='';order='';year='';category='';scope='all';peoplePick=[];joint='both'}
- function leave(){reset();active=false;try{if(/^#(live|songs)(?:$|\/)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch{}}
+ function leave(){Relations.leave();reset();active=false;try{if(/^#(live|songs|relations)(?:$|\/)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch{}}
  function run(to,k='',j='',replace=false){
   stop();
   if(modal.open){
-   if(dmode==='detail')backProfile=[cur,activePane,modal.scrollTop,Array.from(modal.querySelectorAll('details')).map(t=>t.open),detailList,['live','songs'].includes(page)?Math.min(19,stack.length):0,page,kw,window.scrollY,[...trail]];
+   if(dmode==='detail')backProfile=[cur,activePane,modal.scrollTop,Array.from(modal.querySelectorAll('details')).map(t=>t.open),detailList,['live','songs','relations'].includes(page)?Math.min(19,stack.length):0,page,kw,window.scrollY,[...trail]];
    hide()
   }
-  if(['live','songs'].includes(page)&&!replace)stack.push({page,reference,stagePick,category,year,scope,order,genre,route,selected,focusRow,mode,historyMode,limit,kw,y:window.scrollY,opened:[...opened],expanded:[...dest.querySelectorAll('details')].map(d=>d.open)});
+  if(['live','songs','relations'].includes(page)&&!replace)stack.push({page,reference,stagePick,category,year,scope,order,genre,route,selected,focusRow,mode,historyMode,limit,kw,y:window.scrollY,opened:[...opened],expanded:[...dest.querySelectorAll('details')].map(d=>d.open)});
   if(stack.length>20)stack.shift();
-  page=to==='shelf'||to==='song'&&page!=='live'?'songs':'live';kw=search.value='';selected=k;route=to==='shelf'?'home':to;
+  page=to==='relations'?'relations':to==='shelf'||to==='song'&&page!=='live'?'songs':'live';kw=search.value='';selected=k;route=['relations','shelf'].includes(to)?'home':to;
   if(to==='song')pickReference();
   if(to==='shelf'){kw=search.value=name(+k);category='';order='';genre='record';selected=''}
   focusRow=j;mode='all';historyMode='';limit=24;opened=[];
@@ -323,9 +324,9 @@ function createLive(data){
   stop();const p=stack.pop();
   if(p){({page,reference,stagePick,category,year,scope,order,genre,route,selected,focusRow,mode,historyMode,limit,kw,opened}=p);search.value=kw;all();dest.querySelectorAll('details').forEach((d,i)=>d.open=!!p.expanded[i]);window.scrollTo(0,p.y)}
   else if(route!=='home'){route='home';mode='all';selected='';focusRow='';all();pageTop()}
-  if(backProfile&&backProfile[5]===stack.length&&(!p||['live','songs'].includes(backProfile[6]))){
+  if(backProfile&&backProfile[5]===stack.length&&(!p||['live','songs','relations'].includes(backProfile[6]))){
    const [id,tab,y,ds,list,,origin,query,scroll,older]=backProfile;backProfile=null;
-   if(!['live','songs'].includes(origin)){page=origin;kw=search.value=query;all();window.scrollTo(0,scroll)}
+   if(!['live','songs','relations'].includes(origin)){page=origin;kw=search.value=query;all();window.scrollTo(0,scroll)}
    detailList=list;trail=older;profile(id,false,tab);modal.querySelectorAll('details').forEach((d,i)=>d.open=!!ds[i]);modal.scrollTop=y}
  }
  function filterIds(q){
@@ -415,7 +416,7 @@ function createLive(data){
   ${favorite?'':`<div class="lv-searchrow"><input id="lv-find" placeholder="输入角色名、别称或声优名" aria-label="选择同台人物" autocomplete="off">${btn('duo','甜花 × 冬优子')}${btn('tsv','TSV')}${btn('sisters','琴叶 × 大崎姐妹')}</div><div id="lv-suggestions"></div>`}
   ${common.length?`<div class="chips">${common.map(g=>`<button data-unit="${g.id}">${esc(tag(g))} ${icon('next',13)}</button>`).join('')}</div>`:''}
   ${first&&!favorite&&ids.length>=2?`<p class="lv-found">已收录的最早 Live 合唱　${trigger(first.s,when(first.s)+' · '+esc(first.r[1]),first.j)}</p>`:''}
-  ${summary}</section>
+  ${summary}${!favorite&&ids.length&&ids.length<=6&&ids.every(i=>people.has(i))?`<button class="rn-crosslink" data-rel="select" data-v="${ids.join(',')}">${icon('network',16)} 打开关系图 ${icon('next',14)}</button>`:''}</section>
   ${!favorite&&ids.length<2&&!ids.includes(-1)?empty('选两位或更多角色试试','可以直接使用上方的组合示例。'):`
   ${chips([['both',(favorite?'出演场次':'同场出演')+' '+showsFound.length],['sing',(favorite?'演唱曲目':'Live 合唱')+' '+allRows.length],...(discs.length?[['disc','共同录音 '+discs.length]]:[])],'joint',selectedTab)}
   ${selectedTab==='disc'?recordingList(discs):selectedTab==='both'?`<div class="lv-stack">${showsFound.slice(0,limit).map(s=>`<div class="lv-line">${trigger(s,`<span><small>${details(s)}　${esc(meta[s.b][0])}${s.format==='xr'?' · 角色舞台':s.format==='recorded'?' · 预录':''}</small><strong>${esc(fullName(s))}</strong></span>${icon('next',17)}`)}${castList(overlap(s.cast),s)}</div>`).join('')}</div>${more(showsFound.length)}`:!allRows.length&&!favorite?'':`${chips(options,'mode',mode)}${rowList(rows)}`}`}`;
@@ -555,6 +556,8 @@ function createLive(data){
 
  function render(){
   active=true;
+  if(page!=='relations')Relations.leave();
+  if(page==='relations'){Relations.draw();address();return}
   if(kw&&page==='live')scope='all';
   if(route==='home'&&!kw)focusRow='';
   dest.innerHTML=(route==='show'?showPage():route==='song'?historyPage():route==='stage'?stage():page==='songs'?shelf():home());
@@ -660,14 +663,15 @@ function createLive(data){
    if(t.dataset.lsel==='track')move(+v);
    if(t.dataset.lsel==='py'){const p=personal[cur]??={yr:'',m:'all',n:8};p.yr=v;p.n=8;drawPersonal()}
   });
-  if(typeof window.addEventListener==='function')window.addEventListener('hashchange',()=>{if(/^#(live|songs)(?:$|\/)/.test(location.hash)){reset();kw=search.value='';restore();all();pageTop()}});
+  if(typeof window.addEventListener==='function')window.addEventListener('hashchange',()=>{if(/^#(live|songs|relations)(?:$|\/)/.test(location.hash)){reset();kw=search.value='';restore();all();pageTop()}});
   if(route==='show'&&focusRow!=='')scrollTrack()
  }
  function key(e){
   if(!active||e.target.closest('input,select,textarea'))return false;
+  if(page==='relations')return false;
   if(e.key==='Escape'&&route!=='home'){goUp();return true}
   if(route!=='stage'||!['ArrowLeft','ArrowRight'].includes(e.key))return false;
   e.preventDefault();move(spotlight+(e.key==='ArrowRight'?1:-1));return true
  }
- return {render,handle,leave,reset,key,init,clearRoute,count,link,moreSongs,profileHTML,searchHints,isFavorites:()=>scope==='fav',get active(){return active}}
+ return {render,handle,leave,network:{docs,filterIds,isFull,fullName,name,songButton,trigger,run,address,goUp,hasReturn:()=>!!(backProfile||stack.length)},reset,key,init,clearRoute,count,link,moreSongs,profileHTML,searchHints,isFavorites:()=>scope==='fav',get active(){return active}}
 }

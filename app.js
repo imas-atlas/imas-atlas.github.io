@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), db=window.IMAS, idols=db.idols, units=db.groups, people=new Map(idols.map(p=>[p.i,p]));
 const glyphs={
+network:'<path d="m6 15 5-8m2 0 5 8M8 18h8"/><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/>',
 live:'<path d="M3 10v4m4-9v14m5-17v20m5-17v14m4-9v4"/>',
 music:'<path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="15" rx="3.5" ry="3"/>',
 book:'<path d="M12 6C10 4 5 3 2 4v15c3-1 8 0 10 2 2-2 7-3 10-2V4c-3-1-8 0-10 2v15"/>',
@@ -37,7 +38,7 @@ const seed=['#4eb5ef','#8a6ad8','#f69633','#ee6996','#ed5b60','#4c9ad8','#13a68d
 const palettes=['#78c4fb','#e6b1f5','#ffc067','#fb959b','#7d96fa','#8ad1c8','#ec9eca','#94d9e8','#96a0fa','#ffa880','#8ec8ff','#ae9ceb','#87dfce'];
 const colors={50011:'#ff95bf',50007:'#6dacf8',50017:'#ffc65e',50005:'#ffa3b2',50006:'#ee85a9',50008:'#efadb9',50016:'#9884f6',50015:'#d68de7',50012:'#73ccba',50021:'#6aacf1',50023:'#9fd4d6',30017:'#54c4a8',60001:'#ff9076',60002:'#93a7f2',60003:'#ffd065'};
 const aliases={50011:'樱木 真乃 星组',50005:'あまな Amana',50006:'甜花ちゃん Tenka',50008:'Chiyuki',50017:'八宫巡 八宫惠留',50026:'斑鸠露卡',50028:'郁田晴希 郁田春树',30012:'岛原艾莲娜 岛原艾蕾娜 岛原埃琳娜',30004:'未来',60008:'篠泽广',60003:'藤田琴音',20147:'前川喵',20086:'城崎美嘉',20087:'城崎莉嘉'};
-const tabs=[['idols','book','偶像图鉴'],['groups','people','组合一览'],['songs','music','歌曲图鉴'],['live','live','Live 档案馆'],['favs','heart','我的收藏']];
+const tabs=[['idols','book','偶像图鉴'],['groups','people','组合一览'],['relations','network','关系探索'],['songs','music','歌曲图鉴'],['live','live','Live 档案馆'],['favs','heart','我的收藏']];
 const modal=$('#dialog'),search=$('#search');
 const clean=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s\-_.・·’'@!！]/g,'');
 function safe(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -136,11 +137,11 @@ function groupGrid(gs) {
 function all(){
  const fav=page==='favs'&&!kw, justGroups=page==='groups'&&!kw;
  document.body.style.setProperty('--theme',mark(brand));
- $('#nav').innerHTML=tabs.map(([k,ic,n])=>`<button data-page="${k}" class="${page===k&&(!kw||['live','songs'].includes(page))?'on':''}">${icon(ic,19)}${n}</button>`).join('');
+ $('#nav').innerHTML=tabs.map(([k,ic,n])=>`<button data-page="${k}" class="${page===k&&(!kw||['live','songs','relations'].includes(page))?'on':''}">${icon(ic,19)}${n}</button>`).join('');
  $('#searchbox kbd').hidden=!!search.value;$('#searchbox button').hidden=!search.value;
- search.placeholder=page==='songs'?'搜歌名、角色、组合或品番':page==='live'?'搜公演、人物或歌名':'搜名字、别称、梗或歌名';
- if(['live','songs'].includes(page)){
-  $('#projects').hidden=true;$('#banner').hidden=true;$('#list').className='lv';Live.render();return;
+ search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'搜歌名、角色、组合或品番':page==='live'?'搜公演、人物或歌名':'搜名字、别称、梗或歌名';
+ if(['live','songs','relations'].includes(page)){
+  $('#projects').hidden=true;$('#banner').hidden=true;$('#list').className=page==='relations'?'rel':'lv';Live.render();return;
  }
  $('#list').className='';
  if(Live.active)Live.leave();
@@ -238,8 +239,9 @@ function factsPanel(p,gr){
 }
 function tabsFor(id,pane) {
  const p=people.get(id),groups=belongs(p),songs=songIndex.get(id);
- const options=[['facts','人物印象',0],['groups','组合',groups.length],['songs','歌曲',songs.length],['live','Live',Live.count(id)]];
+ const options=[['facts','人物印象',0],['relations','关系',0],['groups','组合',groups.length],['songs','歌曲',songs.length],['live','Live',Live.count(id)]];
  let html=`<div class="profile-tabs" role="group" aria-label="人物详情分类">${options.map(([key,label,n])=>`<button data-pane="${key}" aria-pressed="${pane===key}">${label}${n?`<span>${n}</span>`:''}</button>`).join('')}</div>`;
+ if(pane==='relations')return html+Relations.profile(id);
  if(pane==='live')return html+Live.profileHTML(id);
  if(pane==='facts')return html+factsPanel(p,groups);
  if(pane==='groups')return html+(groups.length?`<div class="bands">${groups.map(memberLine).join('')}</div>`:`<p class="unlisted">暂未收录这位偶像的组合。${songs.length?'可以在「歌曲」里找找合唱过的伙伴。':''}</p>`);
@@ -281,7 +283,7 @@ function like(id){
  const had=favs.has(id);had?favs.delete(id):favs.add(id);
  try{localStorage.setItem('imasNavi.likes.v1',JSON.stringify([...favs]))}catch(e){canSave=false}
  document.querySelectorAll(`[data-like="${id}"]`).forEach(el=>el.outerHTML=heart(people.get(id)));
- if(page==='favs'&&!kw||['live','songs'].includes(page)&&Live.isFavorites())all();
+ if(page==='favs'&&!kw||['live','songs','relations'].includes(page)&&Live.isFavorites())all();
  const toast=$('#toast');toast.textContent=(had?'已取消收藏':'已收藏 '+people.get(id).cn)+(canSave?'':'（仅本次打开有效）');toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),1300)
 }
 function startQuiz(again=false){
@@ -317,9 +319,9 @@ function answer(btn){
  modal.querySelector('.feedback button').focus()
 }
 function about(){
- show(`<div class="about-body"><h2>关于 iM@S Navi · 1.5.0</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
+ show(`<div class="about-body"><h2>关于 iM@S Navi · 1.6.0</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
  <p>姓名下的「中」「日」分别列出中文圈和日文圈的常见称呼，也包含角色间的昵称。人物印象里有少量剧情提示。「游戏传闻」来自游戏内的「ウワサ」，「社区梗」和「玩家解读」单独标注。展开人物页的出处可查看参考资料。</p>
- <p>歌曲图鉴将录音、游戏与 Live 分开统计。唱片版参考日本哥伦比亚、Lantis、各企划官网和アイマスDB，每条发行记录附有核对来源。人物补充资料参考游戏剧情、デレ研、萌娘百科、日中玩家整理和讨论。称呼、组合与歌曲仍在补充中。</p>
+ <p>关系探索按人物资料、剧情、声优访谈与社区讨论分别标明出处。录音、游戏名单和 Live 从各自的署名记录统计，交集和路径仅表示资料中的关联。故事卡是选编，含剧透的内容点开可读。</p><p>歌曲图鉴将录音、游戏与 Live 分开统计。唱片版参考日本哥伦比亚、Lantis、各企划官网和アイマスDB，每条发行记录附有核对来源。人物补充资料参考游戏剧情、デレ研、萌娘百科、日中玩家整理和讨论。称呼、组合与歌曲仍在补充中。</p>
  <p>Live 按场次整理。来源包括アイマスDB、官方演出与发行资料、Fami通等演后报道。每场附出处，未收录不代表没有出演。角色与声优分别展示，角色演出、录制音源和真人登台的形式请以原场次资料为准。</p><p>喜欢的偶像会保存在当前浏览器中。切换设备或清除浏览器数据后，收藏不会同步。</p>
  <h4>官方资料与图片</h4><div class="chips">${[['偶像名鉴','https://idollist.idolmaster-official.jp/search'],['本家与百万','https://millionlive-theaterdays.idolmaster-official.jp/idol/'],['灰姑娘','https://cinderellagirls.idolmaster-official.jp/idol/'],['SideM','https://idolmaster-official.jp/sidem/idol/'],['闪耀色彩','https://shinycolors.idolmaster-official.jp/idol/'],['学园偶像大师','https://gakuen.idolmaster-official.jp/idol/']].map(([n,u])=>`<a target="_blank" rel="noopener" href="${u}">${n}${icon('out',15)}</a>`).join('')}</div>
  <p class="note">图片、角色及商标权利归各权利方所有。仅供个人查考。<br>© THE IDOLM@STER™ &amp; © Bandai Namco Entertainment Inc.</p></div>`,'about')
@@ -331,10 +333,11 @@ function openUnit(n){
  if(modal.open)hide();reset();page='idols';unit=n;if(n>=0)brand=units[n].brand;all();
  let y=$('#list').getBoundingClientRect().top;if(y<0||y>window.innerHeight*.45)$('#list').scrollIntoView({block:'start'})
 }
-const actions={return:goBack,prev:()=>step(-1),next:()=>step(1),close:hide,about,home:()=>{reset();page='idols';all();pageTop()},clear:()=>{if(['live','songs'].includes(page))Live.clearRoute();kw='';search.value='';all();search.focus()},quiz:()=>startQuiz(),retry:()=>startQuiz(true),go:()=>{quiz.cursor++;nextQuiz()}};
+const actions={return:goBack,prev:()=>step(-1),next:()=>step(1),close:hide,about,home:()=>{reset();page='idols';all();pageTop()},clear:()=>{if(['live','songs','relations'].includes(page))Live.clearRoute();kw='';search.value='';all();search.focus()},quiz:()=>startQuiz(),retry:()=>startQuiz(true),go:()=>{quiz.cursor++;nextQuiz()}};
 document.addEventListener('click',ev=>{
  const btn=ev.target.closest('button');if(!btn)return;
  let d=btn.dataset;
+ if(d.rel!==undefined)return Relations.act(d,btn);
  if(d.l!==undefined)return Live.handle(d,btn);
  if(d.like)return like(+d.like);
  if(d.pane)return pickPane(d.pane);
@@ -343,7 +346,7 @@ document.addEventListener('click',ev=>{
  if(d.pick)return answer(btn);
  if(d.act)return actions[d.act]?.();
  if(d.unit!==undefined)return openUnit(+d.unit);
- if(d.page){reset();page=d.page;if(['live','songs'].includes(page))Live.reset();all();pageTop();return}
+ if(d.page){reset();page=d.page;if(['live','songs','relations'].includes(page))Live.reset();all();pageTop();return}
  if(d.brand){reset();brand=d.brand;all();pageTop()}
 });
 document.addEventListener('keydown',ev=>{
@@ -353,8 +356,9 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Escape'&&ev.target===search){actions.clear();search.blur()}
 });
 modal.addEventListener('click',e=>{if(e.target!==modal)return;let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()});
-$('#list').onchange=e=>{if(['live','songs'].includes(page))return;if(e.target.id==='unit'){unit=+e.target.value}else if(e.target.id==='sort'){sort=e.target.value}all()};
-search.addEventListener('input',()=>{if(['live','songs'].includes(page))Live.clearRoute();kw=norm(search.value)?search.value.trim():'';all();pageTop()});
+$('#list').onchange=e=>{if(['live','songs','relations'].includes(page))return;if(e.target.id==='unit'){unit=+e.target.value}else if(e.target.id==='sort'){sort=e.target.value}all()};
+search.addEventListener('input',()=>{if(['live','songs','relations'].includes(page))Live.clearRoute();kw=norm(search.value)?search.value.trim():'';all();pageTop()});
 $('#searchbox .ico').innerHTML=icon('search',19);$('#searchbox button').innerHTML=icon('x',16);
 const Live=createLive(window.LIVE_DB);
-$('#loading').remove();Live.init();all();
+const Relations=createRelations(Live.network,window.REL_STORIES);
+$('#loading').remove();Live.init();Relations.init();all();
