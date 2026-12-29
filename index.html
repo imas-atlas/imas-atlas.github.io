@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>iM@S Navi · 偶像大师人物图鉴</title>
+<style id="base">body{margin:0;background:#f6f9fe}button{cursor:pointer}#loading{margin-top:18vh;text-align:center;color:#3063af;font:600 18px system-ui}</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap mast">
+<button id="logo" data-act="home" aria-label="iM@S Navi 首页">
+<svg width="49" height="44" viewBox="0 0 52 46" fill="none" aria-hidden="true">
+<path d="M29 3q1-2 2 0l3 11 11 2q3 0 0 3l-10 7-1 12q0 3-3 1l-8-7-12 5q-2 1-1-2l5-12-5-9q-1-2 2-2l11 1Z" fill="#29adf3"/>
+<path d="M12 14l11-1 6-10q1-2 2 0l3 11-8 7-11 2Z" fill="#75ddfc"/>
+<path d="M10 37l16-16 8 5-1 13-10-7Z" fill="#2972f2"/>
+<path d="M14 20Q-6 31 4 35c9 4 38-8 45-19 3-5-1-6-6-6" stroke="white" stroke-width="5.4" stroke-linecap="round"/>
+<path d="M14 20Q-5 31 5 34c10 3 38-9 44-19 2-4-1-5-6-5" stroke="#fe6398" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M11 0q.7 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7ZM44 30q1 5 6 6-5 .5-6 6-.8-5-6-6 5-1 6-6Z" fill="#ffc237"/>
+</svg><span>iM<span class="at">@</span>S <em>Navi</em></span></button>
+<nav id="nav" aria-label="主要功能"></nav>
+<label id="searchbox"><span class="ico"></span><input id="search" type="search" autocomplete="off" aria-label="跨企划搜索" placeholder="搜索偶像、组合、声优"><kbd>/</kbd><button type="button" data-act="clear" hidden aria-label="清空搜索"></button></label>
+</div></header>
+<main class="wrap" id="main">
+<div id="loading">iM@S Navi</div>
+<div id="projects" class="projects" role="group" aria-label="切换企划"></div>
+<div id="banner"></div>
+<section id="list" aria-live="polite"></section>
+</main>
+<footer class="wrap"><div>iM@S Navi　·　非官方中文图鉴</div><button data-act="about">关于与资料来源</button></footer>
+<dialog id="dialog" aria-label="详情"></dialog><div id="toast" role="status"></div>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
