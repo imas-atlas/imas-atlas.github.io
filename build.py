@@ -63,6 +63,47 @@ def build(output):
     for title, credit in live.get('recordings',{}).items():
         check(any(title == t[0] for t in db['tracks']) and is_url(credit['url']), "录音来源 "+title)
         check(any(e["id"]==credit["show"] and any(r[1]==title for r in e["tracks"]) for e in live["shows"]), "演出对照 "+title)
+    import re
+    files = sorted(ROOT.glob("discs*.js"))
+    check(files, "找不到歌曲图鉴")
+    tracks = []
+    albums = []
+    for j, file in enumerate(files, 1):
+        check(file.name == f"discs{j}.js", "数据文件编号不连续")
+        text = read(file.name)
+        if j == 1:
+            prefix = "window.DISCS={albums:"
+            check(text.startswith(prefix), "未找到唱片来源表")
+            raw, text = text[len(prefix):].split(",tracks:[]};\n", 1)
+            albums = json.loads(raw)
+        prefix = "window.DISCS.tracks.push(...[\n"
+        check(text.startswith(prefix) and text.endswith("]);\n"), "歌曲数据格式异常")
+        for line in text[len(prefix):-4].splitlines():
+            tracks.append(json.loads(line.rstrip(",")))
+    for title, issued, serial, source, *more in albums:
+        check(title and is_url(source) and all(is_url(u) for u in more), f"发行来源缺失 {title}")
+        if issued:
+            date.fromisoformat(issued)
+    used, seen = set(), set()
+    records = games = 0
+    for song, variant, album, number, brand, kind, lineup, extra, artist, *flags in tracks:
+        check(song and artist and 0 <= album < len(albums), f"发行或署名缺失 {song}")
+        check(set(lineup) <= ids_live and len(set(lineup)) == len(lineup), f"歌手编号异常 {song}")
+        check(len(set(extra)) == len(extra) and all(extra), f"附加署名异常 {song}")
+        check(brand in ("as","ml","sm","sc","cg","gk","mix","ot"), f"企划异常 {song}")
+        check(kind in ("cd","solo","cover","arrange","short","digital","game","gamecast"), f"版本异常 {song}")
+        used.add(album)
+        if kind in ("game","gamecast"):
+            games += 1
+        else:
+            records += 1
+            if number and albums[album][2]:
+                unique = (albums[album][2], re.sub(r'(^|-)0+(\d)', r'\1\2', number.lstrip('D')))
+                check(unique not in seen, f"盘号及曲序重复 {unique} {song}")
+                seen.add(unique)
+    check(len(used) == len(albums), "存在未引用的唱片")
+    print(f"已校验 {records} 条正式发行、{games} 条游戏资料及 {len(albums)} 组来源。")
+
     posters = {}
     for key in live['art']:
         check(Path(key).name==key and is_url(live["art"][key]), key)
@@ -71,12 +112,16 @@ def build(output):
         posters[key]='data:image/webp;base64,'+base64.b64encode(raw).decode('ascii')
     print(f"""已校验 {len(live["shows"])} 个场次、{sum(len(e["tracks"]) for e in live["shows"])} 条曲目及 {len(posters)} 张公演图片。""")
     page = read("index.html")
+    for file in files:
+        placeholder = f'<script src="{file.name}?v=1.5.0"></script>'
+        check(page.count(placeholder)==1, f"歌曲数据文件缺失 {file.name}")
+        page = page.replace(placeholder, '<script>' + read(file.name).replace('</script>', '<\\/script>') + '</script>')
     for placeholder, replacement in [
-        ('<link rel="stylesheet" href="style.css?v=1.4.1">', '<style>' + read("style.css") + '</style>'),
-        ('<script src="catalog.js?v=1.4.1"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
-        ('<script src="archive.js?v=1.4.1"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="live.js?v=1.4.1"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="app.js?v=1.4.1"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
+        ('<link rel="stylesheet" href="style.css?v=1.5.0">', '<style>' + read("style.css") + '</style>'),
+        ('<script src="catalog.js?v=1.5.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
+        ('<script src="archive.js?v=1.5.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="live.js?v=1.5.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="app.js?v=1.5.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
     ]:
         check(page.count(placeholder) == 1, "请核对首页的资源引用")
         page = page.replace(placeholder, replacement)

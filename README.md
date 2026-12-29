@@ -1,4 +1,4 @@
-# iM@S Navi · 偶像大师人物图鉴与 Live 档案馆
+# iM@S Navi · 偶像大师人物、歌曲图鉴与 Live 档案馆
 
 [在线打开图鉴](https://seija2023.github.io/imas-navi/)
 
@@ -32,6 +32,32 @@
 - 「人物印象」区分官方设定、剧情表现、游戏传闻、玩家解读和社区梗。展开底部出处可查阅参考资料。称呼含中文和日文社区别称、角色间的常用昵称。
 - 「组合」列出同一偶像参与的多个分组，点入可浏览成员。「歌曲」收录 242 位偶像的个人曲、组合曲及合唱，曲名共 1,014 种。展开曲目可查看演唱者，点头像可跳转，再通过左下角返回。暂无可靠资料的昵称和演唱记录留空。
 
+## 1.5 歌曲图鉴
+
+[打开歌曲图鉴](https://seija2023.github.io/imas-navi/#songs) · [KAWAII ウォーズ](https://seija2023.github.io/imas-navi/#songs/song/kawaiiウォーズ) · [ラスト・アクトレス](https://seija2023.github.io/imas-navi/#songs/song/ラストアクトレス) · [Brand New Theater!](https://seija2023.github.io/imas-navi/#songs/song/brandnewtheater)
+
+按曲名、角色、声优、组合、品番或专辑检索。人物卡的「歌曲」仍展示精选曲目，点上方按钮可查看该角色的全部已收录发行曲。在 Live 档案馆搜索曲名也能进入歌曲详情。可选一条录音和一场演出对照，也能在历次演唱里选两场对照。
+
+本版有 2,714 个曲目条目，包括暂时只查到现场或其他资料的歌曲。其中 2,339 首有唱片或数字版记录。共 10,139 条发行记录、947 条游戏记录，关联既有 494 个场次的 11,187 条舞台曲目。现场曲序和旧链接保留。
+
+| 发行企划 | 曲目记录 |
+| --- | ---: |
+| 765 本家 | 2,260 |
+| 灰姑娘 | 2,112 |
+| 百万现场 | 2,203 |
+| SideM | 1,412 |
+| 闪耀色彩 | 1,382 |
+| 学园 | 455 |
+| 跨企划及其他 | 315 |
+
+表中按每条发行记录的所属企划统计。网页的企划筛选也会找出有该企划角色参与的歌曲。242 位角色有可关联的发行版署名。同一录音可收录于多张唱片，发行条数不能直接当作独立音源数。「一起唱过什么」要求所选角色在同一版中共同署名，并按曲名及阵容合并重复项。游戏中的可选角色不计入共同录音。
+
+- 《KAWAII ウォーズ》在 [STARLIT SEASON 04](https://columbia.jp/idolmaster/COCX-41738.html) 的第 4 轨为 12 人版，另收录 14 个 Solo 版本。详情默认对照 2025 年 3 月 30 日的四人演唱。
+- 《Brand New Theater!》的 LACM-14631 和 LACA-15678 分别保留 51 人与 52 人名单。只列团体且无法确认成员的版本保留原署名。双海姐妹合并署名时记为一项，不拆成两人。
+- 主要参考[日本哥伦比亚](https://columbia.jp/idolmaster/)、[Lantis](https://www.lantis.jp/imas/)、[SideM](https://www.lantis.jp/sidem/)、[闪耀色彩](https://shinycolors.lantis.jp/)、[学园音乐厂牌](https://gakuen-label.idolmaster-official.jp/)、[星耀季节](https://starlit-season.idolmaster.jp/music/)、[アイマスDB](https://imas-db.jp/song/cd/)和[ふじわらはじめ](https://fujiwarahaji.me/sitemap/disc)。每条资料保留出处。曲序、日期或品番不明时留空。再版使用对应再版的日期，少量官方数字作品采用公开日。限定盘、游戏曲、联动曲和特典仍有缺漏。
+- 仅整理歌曲名称、演唱者及发行与演出信息。网站不提供音频。
+
+
 ## 1.4 版 Live 档案馆
 
 [全部公演](https://seija2023.github.io/imas-navi/#live) · [多人合唱](https://seija2023.github.io/imas-navi/#live/joint/50006,50020/sing/less) · [历次演唱](https://seija2023.github.io/imas-navi/#live/song/ラストアクトレス) · [PJ7 第二天第 26 首](https://seija2023.github.io/imas-navi/#live/show/shinycolors_refrac7ions_sb~1/25)
@@ -50,6 +76,9 @@
 - 《ラスト・アクトレス》补录了感谢祭、两场 TB03 发售活动和一次角色直播翻唱。每条记录按当场阵容统计。
 
 ## 资料维护
+
+- discs1.js 到 discs3.js 依次加载发行目录与曲目。albums 每行按顺序保存专辑或游戏、日期、品番、出处和可选的补充出处。tracks 每行保存基础曲名、完整标题（同名时为空）、专辑索引、曲序、企划、版本类型、歌手编号、其他姓名、日文署名和可选的待核标志。负数编号沿用 archive.js 中的嘉宾。game 和 gamecast 是游戏名单，short 指收录在唱片的游戏剪辑版。
+- live.js 共用曲名索引，保留原始演出标题。补充版本时先核对原盘、曲序及实际歌唱者，明确区分角色、嘉宾和团体署名。新增数据分片时同步更新 index.html 的脚本顺序与缓存版本。build.py 会检查来源、歌手编号、重复曲序和分片引用。
 
 - index.html 放在项目根目录，style.css 控制版式，app.js 处理页面交互、企划入口、别名和练习。
 - catalog.js 是唯一的人物与组合数据文件。保留首行的 window.IMAS= 和随后的 JSON 格式。idols 中的 i 是官方名鉴编号，b 是企划代号，art 是图片键。groups 中的 members 填入完整成员编号，url 记录该组合的参考链接。anchors 记录人物眼睛的相对位置、图像比例与缩放。
