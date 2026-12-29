@@ -55,9 +55,14 @@ def build(output):
         check(not e.get("art") or e["art"] in live["art"], e["id"])
         check(len(e["cast"])==len(set(e["cast"])), "场次重复署名 "+e["id"])
         check(set(e['cast']) <= ids_live and e["tracks"], e["id"])
+        for i, number in e.get('visual',{}).items():
+            check(int(i) in ids_live and int(i) not in e["cast"] and any(r[0]==number and len(r)>4 for r in e["tracks"]), "特别影像记录 "+e["id"])
         for row in e['tracks']:
             check(3<=len(row)<=6 and row[0] and (row[2] or (len(row)>3 and row[3])), "请核对曲序与署名 "+e['id'])
             check(row[1] and set(row[2]) <= set(e["cast"]) and len(set(row[2]))==len(row[2]), str(row[:2]))
+    for title, credit in live.get('recordings',{}).items():
+        check(any(title == t[0] for t in db['tracks']) and is_url(credit['url']), "录音来源 "+title)
+        check(any(e["id"]==credit["show"] and any(r[1]==title for r in e["tracks"]) for e in live["shows"]), "演出对照 "+title)
     posters = {}
     for key in live['art']:
         check(Path(key).name==key and is_url(live["art"][key]), key)
@@ -67,11 +72,11 @@ def build(output):
     print(f"""已校验 {len(live["shows"])} 个场次、{sum(len(e["tracks"]) for e in live["shows"])} 条曲目及 {len(posters)} 张公演图片。""")
     page = read("index.html")
     for placeholder, replacement in [
-        ('<link rel="stylesheet" href="style.css?v=1.4.0">', '<style>' + read("style.css") + '</style>'),
-        ('<script src="catalog.js?v=1.4.0"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
-        ('<script src="archive.js?v=1.4.0"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="live.js?v=1.4.0"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
-        ('<script src="app.js?v=1.4.0"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
+        ('<link rel="stylesheet" href="style.css?v=1.4.1">', '<style>' + read("style.css") + '</style>'),
+        ('<script src="catalog.js?v=1.4.1"></script>', '<script>window.EMBED=' + json.dumps(images, separators=(",", ":")) + ';\n' + data.replace('</script>', '<\\/script>') + '</script>'),
+        ('<script src="archive.js?v=1.4.1"></script>', '<script>window.POSTERS=' + json.dumps(posters,separators=(",", ":")) + ';'+shows.replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="live.js?v=1.4.1"></script>', '<script>'+read('live.js').replace('</script>', '<\\/script>')+'</script>'),
+        ('<script src="app.js?v=1.4.1"></script>', '<script>' + read("app.js").replace('</script>', '<\\/script>') + '</script>')
     ]:
         check(page.count(placeholder) == 1, "请核对首页的资源引用")
         page = page.replace(placeholder, replacement)

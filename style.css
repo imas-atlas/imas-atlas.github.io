@@ -555,3 +555,26 @@ nav{gap:clamp(14px,2.1vw,32px)}
 }
 @media(max-width:430px){nav button{font-size:12px}nav button svg{display:none}.lv-hero p{font-size:11px}.lv-card-info .lv-pair>svg{display:none}}
 @media(max-width:365px){.lv-bar .lv-chips button{padding-inline:5px!important;font-size:11px!important}.profile-tabs button span{display:none}.lv-people{grid-template-columns:1fr}.lv-big{grid-template-columns:1fr 1fr}}
+
+.lv-notice,.lv-appearance{padding:11px 14px;background:#f1f7ff;border-radius:12px;font-size:13px;color:#435a76;line-height:1.7;margin:12px 0 2px}
+.lv-notice b{display:inline-block;margin-left:5px;color:#1766c4}
+.lv-appearance button,.lv-disc-singers summary{font-size:13px;font-weight:650;color:#1360b5;cursor:pointer}
+.lv-appearance small{display:block;line-height:1.6;margin-top:4px}
+.lv-personal .lv-form .lv-chips{margin-bottom:1px}
+.lv-personal .lv-form button:not([aria-pressed=true]){background:#ecf5ff;border-color:transparent}
+.lv-discs article{padding:14px 0 8px;border-top:1px solid var(--line)}
+.lv-discs article h3{font-weight:750;font-size:17px;line-height:1.5}
+.lv-disc-meta{font-size:13px;color:#546893;line-height:1.7;margin:4px 0 8px}
+.lv-disctext{font-size:14px;color:#344761;line-height:1.8;margin:8px 0 12px}
+.lv-disc-singers{margin:7px 0 11px}
+.lv-disc-singers summary{display:flex;align-items:center;gap:6px}
+.lv-disc-singers[open] summary{margin-bottom:9px}
+.lv-discs .lv-acts{justify-content:flex-start;margin:10px 0 8px}
+.lv-discs .lv-jump{margin:0}
+@media(max-width:460px){
+ .lv .lv-searchrow input{flex:1 0 100%;width:100%}
+ .lv .lv-searchrow{gap:5px}
+ .lv .lv-searchrow button{padding:7px 8px;font-size:12px}
+ .lv-chips button[data-l=joint]{font-size:12px;padding-inline:8px}
+ .lv-disctext{font-size:13px}
+}
