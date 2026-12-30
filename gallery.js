@@ -2,9 +2,9 @@
 // Bounds are measured on the actual file. Keep the whole source intact, and map
 // the nontransparent rectangle to the space between the tools and title.
 function viewArt(id){
- const p=people.get(id);
+ const p=people.get(id)||Directory.lookup(id);
  if(!p||document.querySelector('.art-pop[open]'))return;
- const list=window.NAVI_ART?.[id]||[{key:p.art,label:'立绘'}],multi=list.length>1;
+ const list=window.NAVI_ART?.[id]||Directory.images[id]||[{key:p.art,label:'立绘'}],multi=list.length>1;
  const panel=document.createElement('dialog');
  const button=(op,label,inside,cls='')=>'<button type="button" data-view="'+op+'" aria-label="'+label+'" title="'+label+'" class="'+cls+'">'+inside+'</button>';
  const zoomSymbol=plus=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14'+(plus?'M12 5v14':'')+'"/></svg>';
@@ -12,7 +12,7 @@ function viewArt(id){
  panel.setAttribute('aria-label',p.cn+' · 立绘');
  panel.style.setProperty('--tint',p.color||colors[id]||mark(p.b));
  panel.innerHTML='<div class="av-bar"><div class="av-title"><b>'+safe(p.cn)+'</b><span></span></div>'+
-  '<a class="av-src" target="_blank" rel="noopener noreferrer" title="在新窗口打开官方原图">原图 '+icon('out',15)+'</a>'+
+  '<a class="av-src" target="_blank" rel="noopener noreferrer" title="在新窗口打开图片出处">原图 '+icon('out',15)+'</a>'+
   button('close','关闭立绘',icon('x',21),'close')+'</div>'+
   '<div class="av-stage" role="group" aria-label="立绘，双击或双指缩放，放大后拖动查看'+(multi?'，查看全图时可左右滑动切换':'')+'">'+
    '<div class="av-status" role="status"></div></div>'+

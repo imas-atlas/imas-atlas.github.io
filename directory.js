@@ -1,0 +1,226 @@
+'use strict';
+// The same person can appear in more than one work. Keep fictional roles,
+// credited performers and real production staff in separate namespaces.
+function createDirectory(db){
+ const {org,staff,other,real}=db, primary=['as','cg','ml','sm','sc','gk'], more=['ds','va','rival','st'];
+ const labels={idols:'偶像图鉴',staff:'事务所工作人员',other:'其他重要角色',org:'事务所与学校',real:'幕后制作团队'};
+ const icons={idols:'star',staff:'people',other:'book',org:'map',real:'cards'};
+ const short={idols:'偶像',staff:'工作人员',other:'其他角色',org:'机构',real:'幕后'};
+ const titles={staff:'事务所工作人员',other:'其他重要角色',real:'幕后制作团队',org:'事务所与学校'};
+ const lead={staff:'从事务员、社长到老师和动画制作人，按作品认识他们。',other:'走进主线之外，认识家人、朋友和对手。',real:'认识参与企划、音乐、美术与舞台的现实创作者。',org:'同一位偶像，在不同作品里可能有不同的归属。'};
+ const peopleById=new Map(),guestMap=new Map(),relations=new Map(),offices=new Map(),node=k=>window.NAVI.nodes.find(n=>n.id===k);
+ const escape=safe;
+ const unique=a=>[...new Set(a)];
+ const guideID=b=>({st:'stella',rival:'961'})[b]||b;
+ const orgName=k=>peopleById.get(k)?.cn||'';
+ const orgLabel=k=>peopleById.get(k)?.code||k;
+ const bname=k=>brands[k]?.[0]||'全系列';
+ const name=k=>people.get(k)?.cn||peopleById.get(k)?.cn||'';
+ const linked=(key,to,description,source)=>{
+  if(!relations.has(key))relations.set(key,new Map());
+  if(key===source||!relations.get(key).has(to))relations.get(key).set(to,{description,source});
+ };
+ for(const cat of ['org','staff','other','real'])for(const p of db[cat]){
+  if(cat==='org'){
+   const n=node(p.node);
+   Object.assign(p,{cn:n.name,jp:n.jp,bio:n.lead,b:p.brands[0],links:n.refs,job:n.kind});
+   for(const [work,ids] of p.roster)for(const i of ids){
+    if(!offices.has(i))offices.set(i,[]);
+    offices.get(i).push([p.id,work])
+   }
+  }
+  peopleById.set(p.id,p);p.cat=cat;
+  for(const g of p.guests||[])guestMap.set(g,p);
+ }
+ for(const p of [...staff,...other,...real,...idols])for(const [id,text] of p.related||[]){
+  const self=p.i||p.id;
+  linked(self,id,text,self);linked(id,self,text,self)
+ }
+ const target=k=>typeof k==='number'?'data-id="'+k+'"':'data-person="'+escape(k)+'"';
+ const lookup=k=>peopleById.get(k);
+ const tint=p=>p.color||mark(p.b||'as');
+ const personImage=(p,big=false)=>{
+  if(!p.art)return '<span class="pd-stamp">'+(p.cat==='org'?escape(p.code):p.cat==='real'?'<b>'+escape((p.aliases||[]).find(n=>/^[^ ]{1,5}P$/i.test(n))||p.roman?.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()||p.cn[0])+'</b>':p.cat==='other'?'<b>'+escape(p.cn[0])+'</b>':icon(icons[p.cat],big?46:23))+'</span>';
+  return '<img alt="" '+(big?'':'loading="lazy" ')+'decoding="async" src="'+src(p.art)+'">'
+ };
+ const tag=(label,attrs,ico='')=>'<button class="pd-link" '+attrs+'>'+(ico?icon(ico,15):'')+escape(label)+icon('next',13)+'</button>';
+ const jumpOrg=k=>tag(orgName(k),target(k),'map');
+ const linkOut=([text,url])=>/^https?:\/\//.test(url)?'<a href="'+escape(url)+'" target="_blank" rel="noopener noreferrer">'+escape(text)+icon('out',13)+'</a>':'';
+ const controls=(n,content)=>'<div class="pd-row" role="group" aria-label="'+n+'">'+content+'</div>';
+ const brandTag=b=>tag(bname(b),'data-atlas-brand="'+b+'"',b);
+ const mini=(id,desc='')=>{
+  const p=people.get(id)||lookup(id);
+  if(!p)return '';
+  const pic=people.has(id)?picture(p,'small',p.art,1,false):'<span class="pd-face" style="--pc:'+tint(p)+'">'+personImage(p)+'</span>';
+  return '<button class="pd-chip" '+target(id)+'>'+pic+'<span><b>'+escape(p.cn)+'</b>'+(desc?'<small>'+escape(desc)+'</small>':'')+'</span></button>'
+ };
+ const relatedList=k=>[...(relations.get(k)||[])].filter(([i])=>name(i));
+ function related(k){
+  const rows=relatedList(k);
+  if(!rows.length)return '';
+  return '<section class="pd-kin"><h4>人物关系</h4>'+rows.map(([i,{description,source}])=>{
+   const info=people.get(source)||lookup(source);
+   const cite=info.links?.[0]||info.url&&['资料',info.url];
+   const direct=k===source;
+   const kin=/^(姐姐|妹妹|哥哥|弟弟|儿子|女儿|孙女|祖父|母亲|父亲|舅舅|主人)/.exec(description);
+   const detail=kin?name(direct?i:k)+'是'+name(source)+'的'+description:description;
+   const context=direct||kin?'':'<small class="pd-arrow">'+escape(name(source))+' → '+escape(name(k))+'</small>';
+   const copy=context+escape(detail);
+   return '<div>'+mini(i)+'<span>'+(/涉及剧情|剧透|核心剧情/.test(description)?'<details><summary>含剧透的关系</summary>'+copy+'</details>':copy)+(cite?' <a href="'+escape(cite[1])+'" target="_blank" rel="noopener noreferrer" aria-label="查看关系资料">'+icon('out',12)+'</a>':'')+'</span></div>'
+  }).join('')+'</section>'
+ }
+ const known=['as','ml','cg','sm','sc','gk','ds','st'];
+ const status=p=>p.i>=60015&&p.i<70000?'wait':p.state||(known.includes(p.b)?'play':p.b==='va'?'stream':'guest');
+ const stateNames={play:'已实装',wait:'尚未实装',announced:'已官宣待实装',stream:'直播偶像',guest:'作品对手'};
+ const stateTitle=p=>p.b==='va'?'直播与舞台活动':p.b==='rival'?'星耀季节 · 对手阵容':p.b==='ds'?'DS · 主角视角':p.i===60014?'学偶 · 2026.11.16 开放培育':p.b==='gk'?'学偶 · '+(status(p)==='wait'?'尚未开放培育':'可培育'):p.b==='st'?'星耀季节 · 可培育':p.b==='sm'?'SideM · 历代游戏收录':p.b==='cg'?'灰姑娘 · 历代游戏收录':bname(p.b)+' · 已实装';
+ let section='idols',statusFilter='',scope='',job='',key='',requested='';
+ function clear(){section='idols';scope=job=statusFilter=key=requested=''}
+ function fromPath(parts){
+  section=titles[parts[1]]?parts[1]:'staff';
+  const p=lookup(parts[2]);if(p){section=p.cat;requested=p.id}
+  else if(parts[2]&&Object.hasOwn(brands,parts[2]))scope=parts[2]
+ }
+ function path(){return '#people/'+section+(scope?'/'+scope:'')}
+ function sync(){
+  const area=$('#people-nav'), visible=!kw&&['idols','people'].includes(page);
+  area.hidden=!visible;
+  if(visible){
+   const cur=page==='idols'?'idols':section;
+   area.innerHTML=Object.keys(labels).map(k=>'<button data-dir="'+k+'" aria-pressed="'+(k===cur)+'" aria-label="'+labels[k]+'">'+icon(icons[k],17)+'<span>'+labels[k]+'</span><small>'+short[k]+'</small></button>').join('')
+  }
+ }
+ function visit(cat,b=''){
+  if(modal.open)hide();
+  Guide.exit();reset();section=cat;
+  if(cat==='idols'){page='idols';if(b)brand=b}
+  else{page='people';scope=b}
+  all();pageTop()
+ }
+ function shelf(){
+  
+  const items=more.map(k=>'<button data-brand="'+k+'" style="--pc:'+mark(k)+'" aria-pressed="'+(brand===k)+'">'+icon(k,14)+escape(bname(k))+'</button>').join('');
+  return '<div class="pd-extra"><span>其他企划与作品</span>'+items+'</div>'
+ }
+ function filters(){
+  const labels=[['','全部偶像'],['play','已实装'],['wait','尚未实装'],['announced','已官宣待实装']];
+  const local=unit>=0?units[unit].members.map(i=>people.get(i)):roster(brand);
+  const options=labels.map(([k,v])=>'<button data-state="'+k+'" aria-pressed="'+(k===statusFilter)+'">'+v+(k?'<small>'+local.filter(p=>status(p)===k).length+'</small>':'')+'</button>').join('');
+  return '<div class="pd-states" role="group" aria-label="按所选企划的游戏状态筛选">'+options+'</div>'
+ }
+ function empty(){
+  const other=idols.filter(p=>status(p)===statusFilter&&p.b!==brand);
+  const text=statusFilter==='announced'?'当前没有已公布培育日期、尚未开放的记录。':brand==='va'?'vα-liv 以直播和舞台为主，游戏状态单独处理。':brand==='rival'?'这里按作品对手收录，不推定在各作都能培育。':'当前范围没有符合条件的偶像。';
+  return '<div class="empty"><h3>'+text+'</h3><div class="pd-pills">'+tag('显示全部','data-state=""')+unique(other.map(p=>p.b)).slice(0,3).map(b=>tag(bname(b)+' · '+stateNames[statusFilter],'data-state="'+statusFilter+'" data-switch="'+b+'"')).join('')+'</div></div>'
+ }
+ function banner(){
+  const b=brands[brand],pic=b[4].map(i=>'<button data-id="'+i+'" aria-label="查看'+name(i)+'">'+picture(people.get(i),'crop')+'</button>').join('');
+  return '<section class="pd-banner" style="--pc:'+b[3]+'"><div><small>'+escape(b[2])+'</small><h1>'+escape(b[0])+'</h1><button data-guide="map/'+guideID(brand)+'">查看作品介绍 '+icon('next',14)+'</button></div><div>'+pic+'</div></section>'
+ }
+ const fields=p=>[p.cn,p.jp,p.yomi,p.roman,p.roman?.split(' ').reverse().join(' '),p.cv,p.cvAlt,p.job,p.work,p.code,...(p.aliases||[]),...(p.org||[]).flatMap(k=>[orgLabel(k),orgName(k)]),...(p.cat==='org'?[p.id+'pro',p.id+'事务所',p.id+'プロ']:[])].filter(Boolean);
+ const terms=p=>[...fields(p),...p.brands.map(bname),p.bio];
+ const textMatch=(p,q)=>q.trim().split(/\s+/).every(word=>terms(p).some(t=>norm(t).includes(norm(word))));
+ function tile(p,cls=''){
+  const item=org.find(t=>p.org?.includes(t.id));
+  const line=p.cat==='org'?p.roman:p.cat==='real'?p.job:[item?.code,p.job].filter(Boolean).join(' · ');
+  const summary=p.cat==='org'?p.bio:p.work||p.jp;
+  return '<button class="pd-card '+cls+'" data-person="'+p.id+'" style="--pc:'+tint(p)+'"><span class="pd-image">'+personImage(p)+'</span><span class="pd-caption"><small>'+escape(line)+'</small><strong>'+escape(p.cn)+'</strong><span>'+escape(summary)+'</span></span>'+icon('next',16)+'</button>'
+ }
+ function results(){
+  const list=db[section].filter(p=>(!scope||p.brands.includes(scope))&&(!job||p.job===job)&&(!key||textMatch(p,key)));
+  const count=$('#pd-count');if(count)count.textContent=list.length;
+  return list.length?'<div class="pd-grid pd-'+section+'">'+list.map(p=>tile(p)).join('')+'</div>':'<div class="empty"><h3>没有符合这些条件的人物</h3>'+tag('清空筛选','data-dir="'+section+'"')+'</div>'
+ }
+ function sideCast(){
+  const rows=other.filter(p=>p.idol&&p.brands.includes(brand));
+  if(!rows.length||unit>=0||statusFilter)return '';
+  return '<section class="pd-subcast">'+heading('其他作品与剧情中的偶像',rows.length)+controls('剧情角色',rows.map(p=>mini(p.id,p.job)).join(''))+'</section>'
+ }
+ function render(){
+  const choices=unique(db[section].map(p=>p.job).filter(Boolean)),valid=[...primary,...more].filter(k=>db[section].some(p=>p.brands.includes(k)));
+  const select=(id,label,opts,val)=>'<label class="pd-select"><select id="pd-'+id+'" aria-label="'+label+'"><option value="">'+label+'</option>'+opts.map(([k,v])=>'<option value="'+escape(k)+'" '+(val===k?'selected':'')+'>'+escape(v)+'</option>').join('')+'</select></label>';
+  $('#list').innerHTML='<section class="pd-collection"><div class="pd-intro"><div><h2>'+icon(icons[section],23)+titles[section]+' <span class="number" id="pd-count"></span></h2><p>'+lead[section]+'</p></div><div class="pd-fields"><label>'+icon('search',17)+'<input type="search" id="pd-filter" placeholder="在此分类内搜索" aria-label="在此分类内搜索" value="'+escape(key)+'"></label>'+select('scope','全部企划',valid.map(b=>[b,bname(b)]),scope)+(section==='org'||!choices.length?'':select('job','全部身份',choices.map(j=>[j,j]),job))+'</div></div><div id="pd-results"></div></section>';
+  $('#pd-results').innerHTML=results();
+  if(requested){const id=requested;requested='';open(id)}
+ }
+ const heading=(s,n)=>'<h4>'+escape(s)+(n!=null?'<small> '+n+'</small>':'')+'</h4>';
+ function officeContent(p){
+  const n=node(p.node),a=staff.filter(s=>s.org.includes(p.id)),sides=other.filter(s=>s.org.includes(p.id));
+  const bands=p.groups.map(n=>units.find(g=>g.name===n)).filter(Boolean);
+  const show=window.LIVE_DB.shows.find(s=>s.id===p.stage);
+  return '<p>'+escape(n.body)+'</p><p class="pd-hint">'+escape(p.more)+'</p>'+
+   (a.length?heading('工作人员',a.length)+controls('工作人员',a.map(t=>mini(t.id,t.job)).join('')):'')+
+   p.roster.map(([label,ids])=>heading(label,ids.length)+controls(label,ids.map(i=>mini(i)).join(''))).join('')+
+   (sides.length?heading('其他相关人物')+controls('其他相关人物',sides.map(t=>mini(t.id,t.job)).join('')):'')+
+   (bands.length?heading('关联组合与阵容')+controls('组合',bands.map(g=>tag(g.cn==='Project Fairy'?g.cn:tagName(g),'data-unit="'+g.id+'"','people')).join('')):'')+
+   heading('进一步了解')+controls('相关资料',tag('全景图与问答','data-guide="map/'+p.node+'"','map')+(p.track?Live.link(p.track):'')+(show?Live.network.trigger(show,icon('live',16)+escape(show.d+' · '+Live.network.fullName(show)),'','pd-link'):'')+org.filter(t=>n.links.includes(t.node)).map(t=>jumpOrg(t.id)).join(''))+
+   '<details class="pd-note"><summary>'+escape(n.q)+'</summary><p>'+escape(n.a)+'</p></details>'
+ }
+ function tagName(g){return g.name}
+ const guest=i=>guestMap.get(i);
+ const compactGroups=(a,f)=>a.slice(0,4).map(f).join('')+(a.length>4?'<details><summary>另有 '+(a.length-4)+' 条</summary>'+a.slice(4).map(f).join('')+'</details>':'');
+ function archive(p){
+  if(p.cat==='real'){
+   const match=p.credit&&window.IMAS_CREATORS[0].find(a=>a[0]===p.credit&&!a[6]);
+   return match&&p.credit?heading('音乐创作')+Credits.button(match[0],icon('music',16)+' 查看歌曲署名 '+icon('next',14),'mu-all'):''
+  }
+  if(!p.guests?.length)return '';
+  const songs=unique(p.guests.flatMap(i=>Live.network.discKeys(i)));
+  const shows=window.LIVE_DB.shows.filter(s=>s.cast.some(i=>p.guests.includes(i)));
+  return (songs.length?heading('发行曲',songs.length)+'<div class="pd-evidence">'+compactGroups(songs,k=>Live.network.songButton(k,icon('music',15)+escape(Live.network.music.get(k).name),'pd-link'))+'</div>':'')+(shows.length?heading('Live 署名',shows.length)+'<div class="pd-evidence">'+compactGroups(shows,s=>Live.network.trigger(s,icon('live',16)+escape(s.d+' · '+Live.network.fullName(s)+' · '+s.day),'','pd-link'))+'</div>':'')
+ }
+ function links(p){
+  if(!p.links?.length)return '';
+  return '<div class="pd-sources">'+p.links.map(linkOut).join('')+'</div>'
+ }
+ function extra(p){
+  const member=offices.get(p.i)||[];
+  const roles=member.map(([k,label])=>tag(orgLabel(k)+' · '+label,target(k))).join('');
+  return '<div class="pd-idol-ext">'+controls('作品与身份','<span class="pd-status '+status(p)+'">'+escape(stateTitle(p))+'</span>'+roles)+(p.links?.length?links(p):'')+'</div>'
+ }
+ function open(id,update=true){
+  const p=lookup(id);if(!p)return;
+  if(update)savePrevious();
+  cur=id;activePane='about';
+  const tags=[...p.brands.map(brandTag),...(p.org||[]).map(jumpOrg)];
+  const detail=p.cat==='org'?officeContent(p):
+   '<p class="pd-hint">'+escape(p.bio)+'</p>'+
+   (p.notes||[]).map(([h,text])=>/剧透|核心剧情/.test(h)?'<details class="pd-note"><summary>'+escape(h)+'</summary><p>'+escape(text)+'</p></details>':'<article>'+heading(h)+'<p>'+escape(text)+'</p></article>').join('')+related(id)+archive(p);
+  const image=p.art?'<button class="pd-portrait" data-illustration="'+id+'" aria-label="查看'+escape(p.cn)+'大图">'+personImage(p,true)+'<span>'+icon('expand',15)+' 看大图</span></button>':'<div class="pd-portrait pd-noart">'+personImage(p,true)+'</div>';
+  const sub=[p.jp===p.cn?'':p.jp,p.yomi,p.roman].filter(Boolean).map(escape).join(' · ');
+  const names=(p.aliases||[]).filter(x=>x!==p.cn&&x!==p.jp&&x!=='高山佑介'&&x!=='高山佑介P').slice(0,4).map(escape);
+  const top='<div class="pd-top">'+image+'<div><small>'+escape(p.cat==='real'?'现实制作团队':p.cat==='org'?p.job:p.job+' · 作品角色')+'</small><h2>'+escape(p.cn)+'</h2><p>'+sub+'</p>'+(p.work?'<p>'+escape(p.work)+'</p>':'')+(p.cv?'<p>CV　'+escape(p.cv)+'</p>':'')+'</div></div>';
+  show('<div class="pd-sheet" style="--pc:'+tint(p)+'">'+top+'<div class="pd-body">'+controls('关联入口',tags.join(''))+
+   (p.cat!=='org'&&names.length?'<p class="pd-alias">别称与检索名　'+names.join('、')+'</p>':'')+detail+heading('资料出处')+links(p)+'</div><div class="bottom">'+(trail.length?'<button data-act="return" class="previous-person">'+icon('back',16)+'返回'+escape(name(trail.at(-1)[0]))+'</button>':'')+'<button data-dir="'+p.cat+'">'+titles[p.cat]+icon('next',15)+'</button></div></div>','person')
+ }
+ function fromMap(id){
+  const orgId=org.find(o=>o.node===id)?.id||({as:'765',ml:'765',cg:'346',sm:'315',sc:'283',gk:'hatsu',va:'876',ds:'876',stella:'961'})[id];
+  return '<div class="pd-map-links">'+(orgId?jumpOrg(orgId):'')+(primary.includes(id)?tag('工作人员','data-dir="staff" data-scope="'+id+'"','people'):'')+(id==='main'?tag('事务所与学校','data-dir="org"','map')+tag('人物关系','data-page="relations"','network'):'')+'</div>'
+ }
+ function resultsFor(q){
+  const items=[...staff,...other].filter(p=>textMatch(p,q)).slice(0,8);
+  return items.length?'<div class="pd-kin">'+heading('相关角色')+controls('相关角色',items.map(p=>mini(p.id,p.job)).join(''))+'</div>':''
+ }
+ function handle(d){
+  if(d.person){open(d.person);return true}
+  if(d.illustration){viewArt(d.illustration);return true}
+  if(d.dir){visit(d.dir,d.scope||'');return true}
+  if(d.atlasBrand){visit('idols',d.atlasBrand);return true}
+  if(d.state!==undefined){
+   if(d.switch){reset();brand=d.switch}
+   statusFilter=d.state;all();if(d.switch)pageTop();else $('.pd-states [aria-pressed=true]')?.focus({preventScroll:true});
+   return true
+  }
+  return false
+ }
+ function change(e){
+  const v=e.target.value;
+  if(e.target.id==='pd-filter')key=v;
+  else if(e.target.id==='pd-scope'){scope=v;Guide.sync()}
+  else if(e.target.id==='pd-job')job=v;
+  else return;
+  $('#pd-results').innerHTML=results()
+ }
+ document.addEventListener('input',e=>{if(e.target.id==='pd-filter')change(e)});
+ document.addEventListener('change',e=>{if(e.target.id==='pd-scope'||e.target.id==='pd-job')change(e)});
+ return {primary,more,resetState:()=>{statusFilter=''},sideCast,sync,render,handle,fromPath,path,clear,open,extra,related,relatedList,name,lookup,guest,fields,terms,fromMap,tile,shelf,banner,guideID,filters,empty,resultsFor,all:[...peopleById.values()],isMatch:p=>!statusFilter||status(p)===statusFilter,images:db.images,offices,staff,org,other,real}
+}

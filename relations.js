@@ -41,8 +41,8 @@ function createRelations(api,stories){
  }
  const fresh=()=>({ids:[],filter:'all',small:false,cross:false,metric:'mix',offset:0,limit:6});
  let state=fresh(),past=[],qz=null,observer;
- const seedPerson={sc:50005,gk:60002,as:10006,ml:30017,cg:20146,sm:40034};
- const starts=[['大崎姐妹',[50005,50006]],['琴叶 × 大崎姐妹',[30017,50005,50006]],['手毬与美铃',[60002,60012]],['甜花 × 冬优子',[50006,50020]],['TSV',[30017,30020,30012]],['秋月家',[10001,40004]]];
+ const seedPerson={ds:70001,va:70003,st:70009,rival:70007,sc:50005,gk:60002,as:10006,ml:30017,cg:20146,sm:40034};
+ const starts=[['SyngUp!',[60002,60012,60015]],['大崎姐妹',[50005,50006]],['琴叶 × 大崎姐妹',[30017,50005,50006]],['手毬与美铃',[60002,60012]],['甜花 × 冬优子',[50006,50020]],['TSV',[30017,30020,30012]],['秋月家',[10001,40004]]];
  const topics=Object.keys(labels);
  const matchesKind=(e,k)=>k==='all'||(k==='notes'?!!e.v:k===e.kind);
  const tagColor=k=>`style="--rtype:${hues[k]}"`;
@@ -174,7 +174,7 @@ function createRelations(api,stories){
  }
  function results(q){
   const [a,v]=lookup(q);
-  return `<div class="rn-box rn-found"><h2>找到 ${a.length} 位偶像 · ${v.length} 条手记</h2>${hint('点头像切换中心，点加号加入当前查询。')}<div class="rn-results">${a.slice(0,48).map(i=>`<div>${btn('only',face(i)+esc(name(i)),i,'rn-person')}${state.ids.includes(i)||state.ids.length>=6?'':btn('add','＋',i,'rn-light','aria-label="加入'+esc(name(i))+'"')}</div>`).join('')}</div>${a.length>48?hint('先显示前 48 位，请缩小搜索范围。'):''}${v.map(z=>story({kind:z.kind,v:z})).join('')||(!a.length?hint('可以试试日文名、罗马字、声优或关键词。'):'')}</div>`;
+  return Directory.resultsFor(q)+`<div class="rn-box rn-found"><h2>找到 ${a.length} 位偶像 · ${v.length} 条手记</h2>${hint('点头像切换中心，点加号加入当前查询。')}<div class="rn-results">${a.slice(0,48).map(i=>`<div>${btn('only',face(i)+esc(name(i)),i,'rn-person')}${state.ids.includes(i)||state.ids.length>=6?'':btn('add','＋',i,'rn-light','aria-label="加入'+esc(name(i))+'"')}</div>`).join('')}</div>${a.length>48?hint('先显示前 48 位，请缩小搜索范围。'):''}${v.map(z=>story({kind:z.kind,v:z})).join('')||(!a.length?hint('可以试试日文名、罗马字、声优或关键词。'):'')}</div>`;
  }
  function suggestions(input){
   const box=$('#rn-options');
@@ -330,7 +330,7 @@ function createRelations(api,stories){
   const indirect=!single&&!events.length;
   const filters=`<div class="rn-options">${btn('small',icon(small?'check':'filter',14)+' 隐藏全员曲与超过 10 人的阵容','','rn-flag','aria-pressed="'+small+'"')}${single?toggle('cross','跨企划优先',cross,'cross'):''}${filter==='all'?'':btn('filter',labels[filter]+' '+icon('x',13),'all','rn-flag','aria-label="清除关系类型" aria-pressed="true"')}</div>`;
   $('#list').innerHTML=header()+(kw?results(kw):picker()+filters+`<div class="rn-layout">
-    <div class="rn-atlas ${single?'':'rn-multi'}">${graph}${summary(events,ids)}<div class="rn-mobile-jump">${btn('jump',single?'伙伴排行':'最短路径',single?'.rn-ranking':'.rn-path','rn-link')}${btn('jump','查看记录 '+icon('down',14),'#rn-notes','rn-link')}</div></div>
+    <div class="rn-atlas ${single?'':'rn-multi'}">${graph}${summary(events,ids)}${single?Directory.related(ids[0]):''}<div class="rn-mobile-jump">${btn('jump',single?'伙伴排行':'最短路径',single?'.rn-ranking':'.rn-path','rn-link')}${btn('jump','查看记录 '+icon('down',14),'#rn-notes','rn-link')}</div></div>
     ${indirect?`<div class="rn-indirect">${showRows(events,rows,ids)}${pathList(ids)}</div>`:showRows(events,rows,ids)}
     <div class="rn-morebox">${single?ranking(rank):indirect?'':pathList(ids)}${recommended()}</div>
    </div>`);

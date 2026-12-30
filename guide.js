@@ -4,7 +4,7 @@ function createGuide(data,api){
  const {events,terms}=data, nodes=new Map(data.nodes.map(n=>[n.id,n])),shows=window.LIVE_DB?.shows||[], light=!!window.ONBOARDING_LIGHT||!api?.music;
  const showMap=new Map(shows.map(s=>[s.id,s])), esc=safe, labels={map:'企划全景图',history:'发展时间线',start:'入坑路线',terms:'黑话辞典'};
  const tones={as:'#e95379',cg:'#4175dc',ml:'#e39b05',sm:'#0b9e83',sc:'#208ce6',gk:'#f0783f',ds:'#8159d8',va:'#c05291',all:'#6175bc'};
- const projects=Object.keys(brands), offices={as:'765',ml:'765',cg:'346',sm:'315',sc:'283',gk:'school',va:'876',ds:'876'};
+ const projects=Directory.primary, offices={as:'765',ml:'765',cg:'346',sm:'315',sc:'283',gk:'school',va:'876',ds:'876'};
  const picks={as:[10002,10005,10011],cg:[20084,20083,20146],ml:[30004,30034,30001],sm:[40034,40026,40015],sc:[50011,50007,50017],gk:[60001,60002,60003]};
  const songs={as:'自分REST@RT',cg:'お願い！シンデレラ',ml:'Brand New Theater!',sm:'DRIVE A LIVE',sc:'Spread the Wings!!',gk:'初',stella:'KAWAII ウォーズ',voy:'VOY@GER'};
  const stageIDs={moiw:'idolmaster_idolworld2023_day1~0',pj7:'shinycolors_refrac7ions_sb~0',va:'idolmaster_876pro_fes_day3~0',ds:'idolmaster_876pro_fes_day3~1'};
@@ -46,10 +46,10 @@ function createGuide(data,api){
  }
  function readHash(){
   const h=canonical().slice(1);
-  if(h&&h!=='guide'&&!h.startsWith('guide/')&&!/^(idols|groups|favs)(\/|$)/.test(h))return;
+  if(h&&h!=='guide'&&!h.startsWith('guide/')&&!/^(idols|groups|favs|people)(\/|$)/.test(h))return;
   if(modal.open)hide();reset();via='';glossQ='';searchQ='';eventQ='';
   if(h&&!h.startsWith('guide')){
-   const [tab,b,n]=h.split('/');page=tab;if(projects.includes(b))brand=b;
+   const [tab,b,n]=h.split('/');page=tab;if(tab==='people')Directory.fromPath(h.split('/'));else if(Object.hasOwn(brands,b))brand=b;
    if(page==='idols'&&units[+n]?.brand===brand)unit=+n;
   }else{page='guide';const r=h.slice(6),parts=r.split('/');
    if(parts[0]==='history'&&parts[3])parts[3]=decode(parts[3]);
@@ -61,7 +61,7 @@ function createGuide(data,api){
   if(typeof window.addEventListener!=='function')return;
   window.addEventListener('hashchange',()=>{
    if(/^#(songs|live|relations)(\/|$)/.test(canonical()))return;
-   readHash();all();locate(route==='map'||page!=='guide')
+   const dest=location.hash.split('/view/')[1];readHash();all();locate(route==='map'||page!=='guide');if(dest&&!modal.open){if(people.has(+dest))profile(+dest);else if(Directory.lookup(dest))Directory.open(dest)}
   });
   wordEvents();
   document.addEventListener('input',e=>{
@@ -105,7 +105,8 @@ function createGuide(data,api){
   const n=$('#ng-return');
   n.hidden=!via||page==='guide'||!!kw;
   n.innerHTML=n.hidden?'':btn(via,icon('back',16)+'返回'+labels[via.split('/')[0]],'ng-text');
-  if(['idols','groups','favs'].includes(page)&&!kw){
+  if(page==='people'&&!kw&&!modal.open){try{history.replaceState(null,'',location.pathname+location.search+Directory.path())}catch{}}
+  if(['idols','groups','favs'].includes(page)&&!kw&&!modal.open){
    const h='#'+page+(page==='favs'?'':'/'+brand+(page==='idols'&&unit>=0?'/'+unit:''));
    try{history.replaceState(null,'',location.pathname+location.search+h)}catch{}
   }
@@ -145,12 +146,14 @@ function createGuide(data,api){
    ${g.songs.slice(0,3).map(t=>tune(t)).join('')}</div>${refs([['组合出处',g.url]])}`
   }
   const id=n.id,isMain=id==='main',b=projects.includes(id);
-  const other={stella:[30017,50005,50006],jupiter:[40008,40009,40043],ds:[40004],961:[40008],pj7:[50020,50006,50014,50024,50027],100:[60011],school:[60001,60010],283:[50006,50020],315:[40004],765:[10002,30004],voy:[10006],u149:[20104,20075,20005]};
+  const other={stella:[70009,30017,50005,50006],jupiter:[40008,40009,40043],ds:[70001,70002,40004],va:[70003,70004,70005],876:[70001,70002,40004,70003,70004,70005],961:[70006,70007,70008],goku:roster('gk').filter(p=>p.i>=60015).map(p=>p.i),pj7:[50020,50006,50014,50024,50027],100:[60011],school:[60001,60010],283:[50006,50020],315:[40004],765:[10002,30004],voy:[10006],u149:[20104,20075,20005]};
   const portrait=picks[id]||other[id];
   return `<div class="ng-tagline">${flag(n.kind)}<small>${esc(n.jp)}</small></div><h2>${esc(n.name)}</h2>
     <p class="ng-lead">${annotate(n.lead)}</p>
     ${isMain?`<div class="ng-stats">${[[idols.length,'位偶像'],[units.length,'个分组'],[(light?(window.GUIDE_TOTALS?.songs||2569):api.docs.length).toLocaleString('en-US'),'首歌'],[light?(window.GUIDE_TOTALS?.shows||494):shows.length,'场 Live']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>`:''}
     <p>${annotate(n.body)}</p>
+    ${Directory.fromMap(id)}
+    ${['ds','va','961','stella'].includes(id)?'<button class="ng-chip" data-atlas-brand="'+({961:'rival',stella:'st'}[id]||id)+'">查看偶像图鉴 '+arrow()+'</button>':''}
     ${isMain?`<div class="ng-ask">${[['765','为什么本家和百万都叫 765？'],['346','灰姑娘和 346 是一回事吗？'],['ds','秋月凉怎么会出现在两个企划里？']].map(([b,q])=>btn('map/'+b,q+arrow())).join('')}</div>`:''}
     <details class="ng-answer" ${!isMain&&!b?'open':''}><summary>${esc(n.q)}${icon('down',17)}</summary><p>${annotate(n.a)}</p></details>
     ${portrait?`<div class="ng-row">${portrait.filter(one).map(i=>person(i)).join('')}</div>`:''}
@@ -164,14 +167,18 @@ function createGuide(data,api){
     ${refs(n.refs)}`
  }
  function atlas(id='main',target='',p='0'){
-  const n=nodes.get(id)||nodes.get('main');id=n.id;
+  const agencies=id==='offices';const n=nodes.get(id)||nodes.get('main');id=agencies?'offices':n.id;
   const root=id==='main',b=projects.includes(id),groups=b?getUnits(id):[];
   const g=target.startsWith('u')?groups.find(g=>'u'+g.id===target):null;
   const chars=b&&target==='people',path=chars?'map/'+id+'/people':branchPath(id,g),max=6;
-  const items=root?projects:g?g.members:chars?roster(id).map(p=>p.i):b?groups:n.links.filter(k=>nodes.has(k));
+  const items=agencies?Directory.org.map(o=>o.node):root?projects:g?g.members:chars?roster(id).map(p=>p.i):b?groups:n.links.filter(k=>nodes.has(k));
   const pages=Math.max(1,Math.ceil(items.length/max)),index=Math.min(pages-1,Math.max(0,parseInt(g||chars?p:target)||0));
   const seg=items.slice(index*max,index*max+max);
   const node=it=>{
+   if(agencies){
+    const o=Directory.org.find(o=>o.node===it);
+    return '<button class="ng-node ng-related pd-map-org" data-person="'+o.id+'" style="--pc:'+mark(o.b)+'"><b>'+esc(o.code)+'</b><small>'+esc(o.job)+'</small></button>'
+   }
    if(g||chars)return `<button data-id="${it}" class="ng-node ng-face">${picture(one(it),'small',undefined,1,false)}<b>${esc(one(it).cn)}</b></button>`;
    if(b)return btn(branchPath(id,it),faces(it.members,3)+`<b>${esc(it.cn!==it.name&&it.cn.length<13?it.cn:tag(it))}</b>`,'ng-node ng-group',`title="${esc(tag(it))}"`);
    if(projects.includes(it))return btn('map/'+it,`<span class="ng-insignia">${logo(it)}</span><b>${esc(label(it))}</b><small>${it==='cg'?'CG':esc(shortName(offices[it]))} · ${roster(it).length} 人</small>`,'ng-node ng-brand');
@@ -186,23 +193,23 @@ function createGuide(data,api){
   const links=[...nodes.keys()].filter(k=>k!=='main'&&!projects.includes(k));
   const jump=chars?`<select data-ng-select aria-label="直达偶像"><option value="${path}">选择偶像 · ${items.length}</option>${items.map((i,j)=>`<option value="${path}/${Math.floor(j/max)}/${i}">${esc(one(i).cn)}</option>`).join('')}</select>`:groups.length>max?`<select data-ng-select aria-label="直达分组"><option value="map/${id}">选择分组 · ${groups.length}</option>${groups.map(t=>`<option ${t===g?'selected':''} value="${branchPath(id,t)}">${esc(tag(t))}${tag(t)!==t.cn?' · '+esc(t.cn):''}</option>`).join('')}</select>`:'';
   const core=root?logo('main'):b&&!g?logo(id):icon(g?'people':'network',21);
-  const central=chars?'偶像一览':g?g.cn||g.name:root?'全系列':shortName(id);
+  const central=agencies?'事务所与学校':chars?'偶像一览':g?g.cn||g.name:root?'全系列':shortName(id);
   const home=btn('map',icon('map',17)+'全景图','ng-text');
   const sub=b?btn('map/'+id,esc(label(id)),'ng-text'):esc(label(id));
   return `<div class="ng-atlas">
-   <section class="ng-panel ng-field"><div class="ng-crumb">${root?'<h2>企划全景图</h2>':`${home}${arrow()}${sub}${g?arrow()+`<span>${esc(g.cn)}</span>`:''}`}
+   <section class="ng-panel ng-field">${root||agencies?`<div class="pd-map-switch">${btn('map',icon('map',15)+'按企划','','aria-pressed="'+root+'"')}${btn('map/offices',icon('people',15)+'按机构','','aria-pressed="'+agencies+'"')}<button data-page="relations">${icon('network',15)}按关系</button></div>`:''}<div class="ng-crumb">${agencies?'<h2>事务所与学校</h2>':root?'<h2>企划全景图</h2>':`${home}${arrow()}${sub}${g?arrow()+`<span>${esc(g.cn)}</span>`:''}`}
     <div class="ng-zoom">${btn('!minus','−','','aria-label="缩小地图"')}${btn('!reset','复位')}${btn('!plus','＋','','aria-label="放大地图"')}</div></div>
     <div class="ng-plane" aria-label="交互企划图"><div class="ng-world">
      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke-width="2" opacity=".65">${wires.join('')}</g></svg>
      ${parts.join('')}
      ${btn(root?'start':g||chars?'map/'+id:'map',`<span class="ng-insignia">${core}</span><strong>${esc(central)}</strong><small>${root?'入坑指南 ›':g||chars?'返回企划':'返回总览'}</small>`,'ng-center'+(g?' ng-unit':'') )}
     </div></div>
-    <div class="ng-scale"><span>${g?'点头像看人物':chars?btn('map/'+id,'切换分组','ng-text'):b?btn('map/'+id+'/people','切换偶像','ng-text'):root?'点击企划展开 · 拖动或缩放地图':'点击节点继续探索'}</span>${jump}${pages>1?`<div>${btn(path+'/'+(index+pages-1)%pages,icon('back',15),'','aria-label="上一组节点"')}${index+1} / ${pages}${btn(path+'/'+(index+1)%pages,arrow(),'','aria-label="下一组节点"')}</div>`:''}</div>
-    ${btn('!info',esc(g?tag(g):label(id))+' · 查看介绍与问答 '+icon('down',15),'ng-to-info')}
+    <div class="ng-scale"><span>${agencies?'点机构看人物与所属作品':g?'点头像看人物':chars?btn('map/'+id,'切换分组','ng-text'):b?btn('map/'+id+'/people','切换偶像','ng-text'):root?'点击企划展开 · 拖动或缩放地图':'点击节点继续探索'}</span>${jump}${pages>1?`<div>${btn(path+'/'+(index+pages-1)%pages,icon('back',15),'','aria-label="上一组节点"')}${index+1} / ${pages}${btn(path+'/'+(index+1)%pages,arrow(),'','aria-label="下一组节点"')}</div>`:''}</div>
+    ${btn('!info',esc(agencies?'事务所与学校':g?tag(g):label(id))+' · 查看介绍与问答 '+icon('down',15),'ng-to-info')}
     <div class="ng-branches"><div>${['事务所','学校'].some(t=>t===n.kind)?'其他事务所与学校':'事务所与学校'}</div>
     ${links.filter(k=>['事务所','学校'].includes(nodes.get(k).kind)).map(k=>btn('map/'+k,esc(shortName(k)),'',`aria-pressed="${id===k}"`)).join('')}
     <div>其他企划与作品</div>${links.filter(k=>!['事务所','学校'].includes(nodes.get(k).kind)).map(k=>btn('map/'+k,esc(shortName(k)),'',`aria-pressed="${id===k}"`)).join('')}</div></section>
-    <aside id="ng-info" class="ng-panel ng-info" style="--ac:${tones[id]||'#377fe4'}">${sideInfo(n,g)}</aside></div>`
+    <aside id="ng-info" class="ng-panel ng-info" style="--ac:${tones[id]||'#377fe4'}">${agencies?'<h2>按机构找人</h2><p>765 同时出现在本家与百万，876 把 DS 和直播偶像连在一起。点开一家机构，就能对照不同作品的人物和工作人员。</p><div class="pd-row">'+Directory.org.map(o=>'<button class="pd-link" data-person="'+o.id+'">'+esc(o.cn)+arrow()+'</button>').join('')+'</div>':sideInfo(n,g)}</aside></div>`
  }
  function wireMap(){
   const plane=$('.ng-plane'),world=$('.ng-world');if(!plane||!world||!plane.addEventListener)return;
@@ -428,7 +435,7 @@ function createGuide(data,api){
  function memberChoices(k,input,ids){
   const pick=i=>btn(start(k,input,1,i),picture(one(i),'small',undefined,1,false)+esc(one(i).cn)+arrow(),'ng-person');
   if(ids.length<=15)return ids.map(pick).join('');
-  const entries=projects.map(b=>[b,ids.filter(i=>one(i).b===b)]).filter(([,a])=>a.length);
+  const entries=Object.keys(brands).map(b=>[b,ids.filter(i=>one(i).b===b)]).filter(([,a])=>a.length);
   return `<div class="jr-large">${entries.map(([b,a],j)=>`<details ${j?'':'open'}><summary>${kindDot(b)}${esc(label(b))} <small>${a.length} 人</small>${icon('down',16)}</summary><div class="ng-row">${a.map(pick).join('')}</div></details>`).join('')}</div>`
  }
  // A shared line-up alone cannot establish an official unit. Require either the
@@ -566,7 +573,7 @@ function createGuide(data,api){
     const split=primary&&(context||other.length)?'点选分组，看看队友分别是谁。':'';
     const cv=show?.cv?.[id]||p.cv,recorded=show&&(show.pre?.includes(id)||show.format==='recorded');
     steps.push(['人物',p.cn,p.bio,
-     `<div class="ng-profile">${person(id)}<span>${esc(p.jp)} · ${esc((cv?'CV '+cv:'名鉴暂无声优')+(recorded?' · 预录':''))}</span></div>`+
+     `<div class="ng-profile">${person(id)}<span>${esc(p.jp)} · ${esc((p.b==='va'?'直播偶像':cv?'CV '+cv:'暂无声优资料')+(recorded?' · 预录':''))}</span></div>`+
      `<button data-rel="only" data-v="${id}" class="ng-chip">${icon('network',16)}关系探索</button>`+focusInfo+(split?`<div class="jr-intent">${split}</div>`:'')+choices]);
     const toggle=context&&regular&&regular!==matched?`<div class="ng-route-cast">${primary}</div>`:'';
     if(sameRecording)steps.push(['队友','一起录制《'+doc.name+'》',p.cn+'和下面的成员共同署名。每个人还可以有自己的组合。',castList(ids)+more+relationLink(ids)+tune(doc.name,'比较演唱版本')+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')+toggle]);
@@ -575,8 +582,8 @@ function createGuide(data,api){
      steps.push(['队友',tag(g),g.intro,note+rowBox((g===matched?tip:g.kind)+' · '+g.members.length+' 人',castList(g.members)+guests([],g.guests))+`<button class="ng-chip" data-unit="${g.id}">查看分组 ${arrow()}</button>`+relationLink(g.members)+g.songs.slice(0,2).map(t=>tune(t)).join('')+toggle+refs([['分组资料',g.url]])])
     }
     const linked=matched===g&&g?.series==='PJ: REFRAC7IONS'?'pj7':sameRecording&&doc.key===api.songKey(songs.stella)?'stella':'';
-    const br=nodes.get(linked||g?.brand||p.b);
-    steps.push(['企划',br.name,br.body,nodeChip(br.id)+(linked?nodeChip(p.b):'')+chip('history/all/'+(linked?p.b:br.id),'查看'+label(linked?p.b:br.id)+'历程','clock')+refs(br.refs)]);
+    const br=nodes.get(linked||Directory.guideID(g?.brand||p.b));
+    steps.push(['企划',br.name,br.body,nodeChip(br.id)+(linked?nodeChip(Directory.guideID(p.b)):'')+(tracks.includes(p.b)?chip('history/all/'+p.b,'查看'+label(p.b)+'历程','clock'):Directory.fromMap(br.id))+refs(br.refs)]);
     steps.push(['舞台',p.cn+'的下一站',show&&!vocals.length?'这场演出暂未核实到个人曲目，下面推荐其他作品。':'点开场次可以直接跳到对应歌曲，查看当时的演唱阵容。',
      ()=>routeStages(doc,show,id,g,vocals,p)])
    }

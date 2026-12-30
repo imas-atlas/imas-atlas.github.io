@@ -123,6 +123,7 @@ def build(output):
         check(key not in seen_cards, f"重复手记 {key}")
         covered.update(names)
         seen_cards.add(key)
+    check(covered == ids, f"缺少人物手记 {ids - covered}")
     print(f"已检查 {len(stories)} 条手记，覆盖 {len(covered)} 人，引用 {len(urls)} 个不同网址。")
     for e in live["shows"]:
         date.fromisoformat(e["d"])
@@ -215,6 +216,52 @@ def build(output):
     check(all(len(keys) == stats[role] for role, keys in works.items()), "分工统计与版本记录不符")
     check(count == stats["versions"] and len(active_authors) == stats["people"] and len(credits) == stats["mapped"], "创作统计与曲库不符")
     print(f"已核对 {len(active_authors)} 位创作者及团队、{count} 组版本署名和 {len(sources)} 个创作资料链接。")
+
+    # Organizations and supporting profiles can refer back to idols, but must
+    # never silently expand their game, concert or disc rosters.
+    directory = json.loads(read('people-data.js').split('=', 1)[1].strip().rstrip(';'))
+    staff, other, real, organizations = [directory[k] for k in ('staff', 'other', 'real', 'org')]
+    group_keys = {g['name'] for g in db['groups']}
+    profiles = staff + other + real
+    extra_ids = {p['id'] for p in profiles}
+    org_ids = {p['id'] for p in organizations}
+    check(len(profiles) == len(extra_ids) and len(organizations) == len(org_ids)
+          and not org_ids & extra_ids, '机构或人物代号重复')
+    brands = {'as', 'cg', 'ml', 'sm', 'sc', 'gk', 'ds', 'va', 'rival', 'st'}
+    guest_index = {}
+    creators = {a[0] for a in authors}
+    names = ids | extra_ids
+    for p in profiles + people:
+        pid = p.get('id',p.get('i'))
+        check(p.get('cn') and p['jp'] and p['bio'] and p['b'] in brands, f'姓名、简介或企划异常 {pid}')
+        check(all(a and is_url(u) for a,u in p.get('links', [])), f'人物出处不正确 {pid}')
+        if pid in extra_ids:
+            check(p['job'] and p['work'] and p['links'] and set(p['org']) <= org_ids
+                  and set(p['brands']) <= brands, f'人物身份或资料不完整 {pid}')
+            check(not p.get('credit') or p['credit'] in creators, f'创作者没有对应署名 {pid}')
+            if p['id'] in {v['id'] for v in real}:
+                check(not p.get('guests') and not p['org'], '请区分现实人员与作品身份')
+            for key in p.get('guests', []):
+                check(str(key) in live['guests'] and key not in guest_index, f'特别嘉宾对应不明 {pid}')
+                guest_index[key] = pid
+        for target, label in p.get('related', []):
+            check(target != pid and target in names and label, f'无法解析人物关系 {pid} {target}')
+    for o in organizations:
+        check(o['node'] in known and set(o['groups']) <= group_keys and set(o['brands']) <= brands, f'机构关联错误 {o["id"]}')
+        check(not o['stage'] or o['stage'] in shows_by_id, '公演关联错误')
+        for label, members in o['roster']:
+            check(label and members and len(members) == len(set(members)) and set(members) <= ids, f'机构阵容错误 {o["id"]}')
+    portraits = directory['images']
+    check(set(portraits) == {p['id'] for p in profiles if p.get('art')}, '角色大图索引缺失')
+    for p in profiles:
+        for item in portraits.get(p['id'], []):
+            k = item['key']
+            check(k == p['art'] and refs.get(k) == item['url'] == p['artUrl'], '角色大图来源异常 '+k)
+            x,y,w,h = item['box']
+            iw,ih = item['size']
+            check(0 <= x < x+w <= iw and 0 <= y < y+h <= ih, '角色大图范围异常 '+k)
+            check(k not in dimensions or dimensions[k] == item['size'], '角色大图尺寸变化 '+k)
+    print(f'已核对 {len(staff)} 位工作人员、{len(other)} 个相关角色、{len(real)} 位幕后人员、{len(organizations)} 家机构和 {len(guest_index)} 个特别嘉宾署名。')
 
     posters = {}
     for key in live['art']:

@@ -191,7 +191,7 @@ function createLive(data){
  }
  for(const s of shows){
   index.set(s.id,s);add(events,s.g,s);
-  s.search=txt([s.n,s.day,s.v,s.d,s.sub,s.alias,alias(s),meta[s.b][0],s.g].join(' '));
+  s.search=txt([s.cast.flatMap(i=>Directory.guest(i)?Directory.fields(Directory.guest(i)):[]).join(' '),s.n,s.day,s.v,s.d,s.sub,s.alias,alias(s),meta[s.b][0],s.g].join(' '));
   for(const i of s.cast)add(entries,i,s);
   if(s.visual) s.search+=txt(Object.keys(s.visual).map(i=>name(+i)).join(' '));
   s.tracks.forEach((r,j)=>{
@@ -210,7 +210,7 @@ function createLive(data){
  const musicMeta={...meta,mix:['跨企划','#725de4']};
  const music=new Map(),bySinger=new Map(),discData=window.DISCS;
  const gameOnly=t=>t.type==='game'||t.type==='gamecast';
- const extraName=i=>i===-11?'诗花':name(i);
+ const extraName=i=>name(i);
  const groupName=b=>musicMeta[b]?.[0]||'其他';
  const pretty=n=>n.toLocaleString('en-US');
  const isRoster=t=>t.ids.length+t.guests.length>0&&!t.partial;
@@ -282,6 +282,7 @@ function createLive(data){
  function filterMusic(){
   const cr=Credits.lookup(kw),creditHits=new Map(cr.rows.map(x=>[x.d,x]));
   const q=txt(kw),k=songKey(kw),ids=q?filterIds(norm(kw)):[];
+  if(q)ids.push(...Directory.all.filter(p=>p.guests?.length&&Directory.fields(p).some(x=>txt(x)===q)).flatMap(p=>p.guests));
   const exact=q?idols.filter(p=>direct.get(p.i).includes(norm(kw))||norm(p.cv)===norm(kw)).map(p=>p.i):[];
   const member=t=>!exact.length||exact.some(i=>t.ids.includes(i));
   const match=t=>member(t)&&(!genre||genre==='record'||genre==='compare'||genre===t.type||(genre==='game'&&gameOnly(t)));
@@ -347,7 +348,7 @@ function createLive(data){
  function recPeople(t){
   if(!t.ids.length&&!t.guests.length)return `<p class="mu-label">${esc(t.artist)}</p><p class="lv-muted">保留原署名，暂未拆分到个人。</p>`;
   const sorted=[...t.ids].sort((a,b)=>(a>0?Math.floor(a/10000):9)-(b>0?Math.floor(b/10000):9));
-  const members=sorted.map(i=>i>0?person(i,{},false):`<span class="lv-person">${mug(i)}${esc(extraName(i))}</span>`).join('');
+  const members=sorted.map(i=>(i>0||Directory.guest(i))?person(i,{},false):`<span class="lv-person">${mug(i)}${esc(extraName(i))}</span>`).join('');
   return `<div class="lv-people mu-members">${members}${t.guests.map(x=>`<span class="lv-person"><span class="lv-guest">${esc(x[0])}</span>${esc(x)}</span>`).join('')}</div>${t.partial?'<p class="lv-muted">部分署名待核，暂不计入共同录音。</p>':''}`
  }
  function edition(t,i,primary=false){
@@ -411,6 +412,7 @@ function createLive(data){
  }
  function person(i,s,detail=true){
   let label=`${mug(i)}<span>${esc(name(i))}${s.pre?.includes(i)?'<em>预录</em>':''}${detail&&actor(i,s)?`<small>${esc(actor(i,s))}</small>`:''}</span>`;
+  if(Directory.guest(i))return `<button data-person="${Directory.guest(i).id}" class="lv-person">${label}</button>`;
   if(i===-1)return `<button class="lv-person" data-l="twins">${label}</button>`;
   return named(i)?`<button data-id="${i}" class="lv-person" aria-label="查看${esc(name(i))}">${label}</button>`:`<span class="lv-person">${label}</span>`;
  }
@@ -501,7 +503,7 @@ function createLive(data){
  function run(to,k='',j='',replace=false){
   stop();
   if(modal.open){
-   if(dmode==='detail')backProfile=[cur,activePane,modal.scrollTop,Array.from(modal.querySelectorAll('details')).map(t=>t.open),detailList,['live','songs','relations'].includes(page)?Math.min(19,stack.length):0,page,kw,window.scrollY,[...trail]];
+   if(['detail','person'].includes(dmode))backProfile=[cur,activePane,modal.scrollTop,Array.from(modal.querySelectorAll('details')).map(t=>t.open),detailList,['live','songs','relations'].includes(page)?Math.min(19,stack.length):0,page,kw,window.scrollY,[...trail]];
    hide()
   }
   if(['live','songs','relations'].includes(page)&&!replace)stack.push({page,reference,stagePick,category,year,scope,order,genre,route,selected,focusRow,mode,historyMode,hideFull,stageForm,limit,kw,y:window.scrollY,opened:[...opened],expanded:[...dest.querySelectorAll('details')].map(d=>d.open)});
@@ -522,7 +524,7 @@ function createLive(data){
   if(backProfile&&backProfile[5]===stack.length&&(!p||['live','songs','relations'].includes(backProfile[6]))){
    const [id,tab,y,ds,list,,origin,query,scroll,older]=backProfile;backProfile=null;
    if(!['live','songs','relations'].includes(origin)){page=origin;kw=search.value=query;all();window.scrollTo(0,scroll)}
-   detailList=list;trail=older;profile(id,false,tab);modal.querySelectorAll('details').forEach((d,i)=>d.open=!!ds[i]);modal.scrollTop=y}
+   detailList=list;trail=older;if(typeof id==='string')Directory.open(id,false);else profile(id,false,tab);modal.querySelectorAll('details').forEach((d,i)=>d.open=!!ds[i]);modal.scrollTop=y}
  }
  function filterIds(q){
   if(!q)return [];
@@ -546,7 +548,7 @@ function createLive(data){
  const uniqIds=a=>[...new Set(a)];
  function shortlist(){
   const q=txt(kw),exactSong=q?songKey(kw):'',ids=filterIds(norm(kw));
-  const filtered=shows.filter(s=>(!category||s.b===category)&&(!year||listYear(s)===year));
+  const filtered=shows.filter(s=>(!category||s.b===category||Directory.more.includes(category)&&(s.cast.some(i=>people.get(i)?.b===category)||category==='rival'&&s.id.startsWith('961production')) )&&(!year||listYear(s)===year));
   const hits=filtered.filter(s=>!q||s.search.includes(q)||s.cast.some(i=>ids.includes(i)||txt(actor(i,s)).includes(q))||ids.some(i=>s.visual?.[i])||s.tracks.some(r=>r.key.includes(q)||r.key===exactSong));
   const groups=new Map();for(const s of hits)add(groups,s.g,s);
   const lists=[...groups.values()].map(a=>a.sort(byDay));

@@ -1,7 +1,7 @@
 'use strict';
 // Build indexes on the first search. Filter the same data that backs the destination pages.
 window.imasSiteFinder??=(()=>{
- const labels={person:['偶像','user'],team:['组合与分组','people'],project:['企划与作品','map'],word:['词条与梗','book'],relation:['人物关系','network'],creator:['音乐创作者','music'],song:['歌曲','music'],show:['Live 场次','live']};
+ const labels={directory:['人物与机构','cards'],person:['偶像','user'],team:['组合与分组','people'],project:['企划与作品','map'],word:['词条与梗','book'],relation:['人物关系','network'],creator:['音乐创作者','music'],song:['歌曲','music'],show:['Live 场次','live']};
  const kind={story:'剧情',official:'官方设定',fan:'社区与梗',cv:'声优互动'};
  const families={'大崎姐妹':[50005,50006],'花海姐妹':[60001,60010],'双海姐妹':[10009,10010],'久川姐妹':[20131,20132],'城崎姐妹':[20086,20087]};
  const phrases={60003:['suki薯条','薯条梗','薯ki薯条','suki薯条梗'],60002:['手毬炸猪排','手球炸猪排','炸猪排事件'],50005:['甘奈pl','甘奈对p','甘奈对pl','甘奈plove'],30017:['剧场禁止打棒球','琴叶棒球']};
@@ -34,7 +34,8 @@ window.imasSiteFinder??=(()=>{
   const relation=window.REL_STORIES.map(t=>record(t,t.spoiler?[]:[t.title,t.label],t.spoiler?[]:[t.body]));
   const song=api.docs.map(d=>record(d,[d.name,d.key],[...d.records.map(t=>t.code),...d.records.map(t=>t.title).filter(t=>t!==d.name),...d.live.map(v=>v.r[1]).filter(t=>t!==d.name)]));
   const show=window.LIVE_DB.shows.map(s=>record(s,[api.fullName(s),s.n,s.g,s.alias,s.d,s.id.startsWith('shinycolors_refrac')?'PJ7':'',s.id.includes('idolworld')?'MOIW'+s.d.slice(0,4):''],[s.v,s.search]));
-  return {api,person,team,project,word,relation,creator:[],song,show}
+  const directory=Directory.all.map(p=>record(p,Directory.fields(p),p.brands.map(b=>brands[b]?.[0])));
+  return {api,directory,person,team,project,word,relation,creator:[],song,show}
  }
  // A nickname or unique given name can identify a singer. A meme alone cannot.
  function identify(q){
@@ -65,9 +66,28 @@ window.imasSiteFinder??=(()=>{
     }
    }
    const related=new Set(),tracks=new Set();
+   const pieces=raw.trim().split(/\s+/).map(fold).filter(Boolean);
+   for(const {x,primary} of index.directory){
+    if(pieces.length>1&&pieces.every(t=>Directory.terms(x).some(v=>fold(v).includes(t))))add('directory',x,2);
+    if(!primary.includes(q))continue;
+    if(x.cat==='org'){
+     for(const [,ids] of x.roster)for(const i of ids)add('person',people.get(i),4);
+     for(const item of [...Directory.staff,...Directory.other])if(item.org.includes(x.id))add('directory',item,4)
+    }
+    for(const [k] of Directory.relatedList(x.id))if(people.has(k))add('person',people.get(k),4);
+    if(x.guests?.length){
+     for(const i of x.guests)for(const k of Live.network.discKeys(i))add('song',Live.network.music.get(k),4);
+     for(const {x:s} of index.show)if(x.guests.some(i=>s.cast.includes(i)))add('show',s,4)
+    }
+   }
+   for(const {x,primary} of index.person){
+    const terms=(Directory.offices.get(x.i)||[]).flatMap(([k,n])=>[k,Directory.name(k),n]).map(fold);
+    if(pieces.length>1&&pieces.some(t=>primary.some(v=>v.includes(t)))&&pieces.every(t=>[...primary,...terms].some(v=>v.includes(t))))add('person',x,1)
+   }
    const named=identify(q);
    if(named.length===1){
     for(const [p,v] of r.person)if(v===5)r.person.delete(p);
+    for(const [k] of Directory.relatedList(named[0]))if(Directory.lookup(k))add('directory',Directory.lookup(k),4);
     actors.add(named[0]);add('person',people.get(named[0]),0)
    }
    if([...r.word.values()].includes(0)&&!named.length){
@@ -92,7 +112,7 @@ window.imasSiteFinder??=(()=>{
     for(const title of g.songs)tracks.add(Live.network.songKey(title))
    }
    for(const g of units)if(together(g.members))add('team',g,4);
-   const codes={'765':['as','ml'],'283':['sc'],'315':['sm'],'346':['cg'],school:['gk']};
+   const codes={'765':['as','ml'],'283':['sc'],'315':['sm'],'346':[],school:[],goku:[],stella:['st']};
    // Exact named groups should connect to all confirmed releases with this line-up.
    const lineup=[...r.team].filter(([g,rank])=>rank===0&&g.members.length>1&&g.kind.includes('组合')).map(([g])=>g.members);
    const selected=new Set([...related].flatMap(k=>codes[k]||[k]));
@@ -132,6 +152,7 @@ window.imasSiteFinder??=(()=>{
    const lines=[brands[x.b][0],x.cn!==x.jp?x.jp:'',x.roman].filter(Boolean).join(' · ');
    return '<div class="sf-idol">'+button('data-id="'+x.i+'"',shell(x.cn,lines,face(x),x.cv?'CV '+x.cv:''))+heart(x)+'</div>'
   }
+  if(k==='directory')return Directory.tile(x,'pd-search');
   if(k==='creator')return Credits.tile(x);
   if(k==='project')return button('data-guide="map/'+x.id+'"',shell(x.name,x.jp,'',x.kind));
   if(k==='word')return button('data-guide="terms/all/'+safe(encodeURIComponent(x.term))+'"',shell(x.term,x.aliases.slice(0,3).join(' · ')||'查看释义',null,x.type));

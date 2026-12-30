@@ -46,7 +46,7 @@ function createCredits(api){
  }
  const visible=creators.filter(p=>p.works.size).sort((x,y)=>y.works.size-x.works.size||x.name.localeCompare(y.name,'ja'));
  const lookupKeys=[...needles].filter(([s,ps])=>s.length>=2&&ps.some(p=>p.works.size)).sort((a,b)=>b[0].length-a[0].length);
- const tags={as:'765AS 本家 765本家 allstars',cg:'灰姑娘 灰姑娘女孩 シンデレラガールズ シンデレラ CG 346 deresute',ml:'百万 百万现场 百萬現場 ミリオンライブ ミリオン mltd ML',sm:'SideM 男团 315',sc:'闪彩 閃彩 闪耀色彩 閃耀色彩 シャニマス シャイニーカラーズ SC 283',gk:'学偶 學偶 学マス 学园 学园偶像大师 学園アイドルマスター 初星学园 初星学園 gakumas',mix:'跨企划 跨企劃',ot:'其他企划'};
+ const tags={ds:'DearlyStars DS',va:'vα-liv va-liv ヴイアラ',rival:'961 961pro',st:'星耀季节 スタマス StarlitSeason',as:'765AS 本家 765本家 allstars',cg:'灰姑娘 灰姑娘女孩 シンデレラガールズ シンデレラ CG 346 deresute',ml:'百万 百万现场 百萬現場 ミリオンライブ ミリオン mltd ML',sm:'SideM 男团 315',sc:'闪彩 閃彩 闪耀色彩 閃耀色彩 シャニマス シャイニーカラーズ SC 283',gk:'学偶 學偶 学マス 学园 学园偶像大师 学園アイドルマスター 初星学园 初星学園 gakumas',mix:'跨企划 跨企劃',ot:'其他企划'};
  const tagIndex=new Map(Object.entries(tags).flatMap(([b,s])=>s.split(' ').map(t=>[fold(t),b])));
  const actorIndex=new Map(),groupIndex=new Map();
  for(const p of idols)for(const k of [p.cn,p.jp,p.yomi,p.roman,...(p.nickC||[]),...(p.nickJ||[])].map(fold).filter(x=>x.length>1))if(!actorIndex.has(k))actorIndex.set(k,p.i);
@@ -127,7 +127,7 @@ function createCredits(api){
   if(a.actors.length&&(!t||t.partial||!a.actors.every(id=>t.ids.includes(id))))return false;
   if(a.groups.length&&(!t||t.partial||!a.groups.every(g=>g.length===t.ids.length&&g.every(id=>t.ids.includes(id)))))return false;
   const brand=t?.b;
-  if((o.brand||a.brands.length)&&![o.brand,...a.brands].filter(Boolean).every(b=>t?b===brand:e.d.brands.has(b)))return false;
+  if((o.brand||a.brands.length)&&![o.brand,...a.brands].filter(Boolean).every(b=>t?b===brand||Directory.more.includes(b)&&t.ids.some(i=>people.get(i)?.b===b):e.d.brands.has(b)))return false;
   if(o.format==='live'&&!e.d.live.length)return false;
   if(o.format==='solo'&&!(t&&t.ids.length===1&&!t.partial&&!t.guests.length))return false;
   if(o.format==='group'&&!(t&&t.ids.length>1&&!t.partial))return false;
@@ -204,9 +204,10 @@ function createCredits(api){
   return '<section class="cr-teaser"><div><strong>'+icon('music',18)+(q?'按创作署名检索':'音乐创作者图鉴')+'</strong><p>'+(q?esc(q)+' · '+a.authors.length+' 位创作者 · '+a.rows.length+' 首作品':'从作词、作曲、编曲找到更多喜欢的歌')+'</p></div>'+button(q,(q?'查看结果':'浏览图鉴')+icon('next',15),'cr-go')+'</section>'
  }
  function profile(p){
+  const bio=Directory.real.find(m=>m.credit===p.name);
   const labels=uniq(p.aliases.filter((n,i,ar)=>ar.findIndex(x=>fold(x)===fold(n))===i&&fold(p.name)!==fold(n)));
   return '<section class="cr-bio"><div class="cr-flex"><div><div class="cr-eyebrow">'+(p.org?'团队署名':'创作者')+'　/　'+p.works.size+' 首作品</div><h2>'+esc(p.name)+'</h2><p>'+esc(uniq([p.kana,p.roman].filter(Boolean)).join('　·　'))+'</p></div><div class="cr-metrics">'+p.by.map((s,j)=>!s.size?'':'<span>'+roles[j]+'<b>'+s.size+'</b></span>').join('')+'</div></div>'+
-   (labels.length?'<p class="cr-alias">其他署名与写法　'+labels.map(esc).join('　/　')+'</p>':'')+(p.sources.length?'<div class="cr-proof">姓名资料　'+uniq(p.sources).map(link).join(' ')+'</div>':'')+'</section>'
+   (bio?'<button class="pd-link" data-person="'+bio.id+'">幕后制作团队 · '+esc(bio.cn)+icon('next',15)+'</button>':'')+(labels.length?'<p class="cr-alias">其他署名与写法　'+labels.map(esc).join('　/　')+'</p>':'')+(p.sources.length?'<div class="cr-proof">姓名资料　'+uniq(p.sources).map(link).join(' ')+'</div>':'')+'</section>'
  }
  const counts=(entries,fn)=>{
   const m=new Map();for(const e of entries)for(const k of fn(e)){if(!m.has(k))m.set(k,new Set());m.get(k).add(e.d)}
