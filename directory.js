@@ -203,7 +203,9 @@ function createDirectory(db){
   const image=p.art?'<button class="pd-portrait" data-illustration="'+id+'" aria-label="查看'+escape(p.cn)+'大图">'+personImage(p,true)+'<span>'+icon('expand',15)+' 看大图</span></button>':'<div class="pd-portrait pd-noart">'+personImage(p,true)+'</div>';
   const sub=[p.jp===p.cn?'':p.jp,p.yomi,p.roman].filter(Boolean).map(escape).join(' · ');
   const names=(p.aliases||[]).filter(x=>x!==p.cn&&x!==p.jp&&x!=='高山佑介'&&x!=='高山佑介P').slice(0,4).map(escape);
-  const top='<div class="pd-top">'+image+'<div><small>'+escape(p.cat==='real'?'现实制作团队':p.cat==='org'?p.job:p.job+' · 作品角色')+'</small><h2>'+escape(p.cn)+'</h2><p>'+sub+'</p>'+(p.work?'<p>'+escape(p.work)+'</p>':'')+(p.cv?'<p>CV　'+escape(p.cv)+'</p>':'')+'</div></div>';
+  const birth=window.NAVI_CALENDAR.birthdays.find(x=>x.id===p.id);
+  const bd=birth?'<p>生日　'+Number(birth.md.slice(0,2))+' 月 '+Number(birth.md.slice(3))+' 日　'+linkOut(['生日出处',birth.source])+'</p>':'';
+  const top='<div class="pd-top">'+image+'<div><small>'+escape(p.cat==='real'?'现实制作团队':p.cat==='org'?p.job:p.job+' · 作品角色')+'</small><h2>'+escape(p.cn)+'</h2><p>'+sub+'</p>'+bd+(p.work?'<p>'+escape(p.work)+'</p>':'')+(p.cv?'<p>CV　'+escape(p.cv)+'</p>':'')+'</div></div>';
   show('<div class="pd-sheet" style="--pc:'+tint(p)+'">'+top+'<div class="pd-body">'+controls('关联入口',tags.join(''))+
    (p.cat!=='org'&&names.length?'<p class="pd-alias">别称与检索名　'+names.join('、')+'</p>':'')+detail+heading('资料出处')+links(p)+'</div><div class="bottom">'+(trail.length?'<button data-act="return" class="previous-person">'+icon('back',16)+'返回'+escape(name(trail.at(-1)[0]))+'</button>':'')+'<button data-dir="'+p.cat+'">'+titles[p.cat]+icon('next',15)+'</button></div></div>','person')
  }
@@ -237,5 +239,5 @@ function createDirectory(db){
  }
  document.addEventListener('input',e=>{if(e.target.id==='pd-filter')change(e)});
  document.addEventListener('change',e=>{if(e.target.id==='pd-scope'||e.target.id==='pd-job')change(e)});
- return {snapshot,restoreSnapshot,readParams,primary,more,resetState:()=>{statusFilter=''},sideCast,sync,render,handle,fromPath,path,clear,open,extra,related,relatedList,name,lookup,guest,fields,terms,fromMap,tile,shelf,banner,guideID,filters,empty,resultsFor,all:[...peopleById.values()],isMatch:p=>!statusFilter||status(p)===statusFilter,images:db.images,offices,staff,org,other,real}
+ return {personImage,snapshot,restoreSnapshot,readParams,primary,more,resetState:()=>{statusFilter=''},sideCast,sync,render,handle,fromPath,path,clear,open,extra,related,relatedList,name,lookup,guest,fields,terms,fromMap,tile,shelf,banner,guideID,filters,empty,resultsFor,all:[...peopleById.values()],isMatch:p=>!statusFilter||status(p)===statusFilter,images:db.images,offices,staff,org,other,real}
 }

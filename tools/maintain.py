@@ -67,6 +67,46 @@ def discs():
         tracks.extend(json.loads(raw.split('push(...',1)[1].strip()[:-2]))
     return albums,tracks
 
+def calendar_profiles(profiles,extra):
+    """Check every character against a separate reviewed month-day or pending ID."""
+    index=json.loads(read('tools/calendar/baseline.json'))
+    lookup={}
+    for r in load('calendar-data.js')['birthdays']:
+        require(r['id'] not in lookup and r['note'] and r['source'].startswith('https://'),'生日补充来源或重复 '+str(r['id']))
+        lookup[r['id']]=r['md']
+    expected={}
+    for md,ids in index['days'].items():
+        date.fromisoformat('2000-'+md)
+        for key in ids:
+            require(key not in expected,'重复生日 '+str(key))
+            expected[key]=md
+    pending=set()
+    actual={}
+    counts={}
+    for cat,rows in [('idol',profiles),('staff',extra['staff']),('other',extra['other'])]:
+        waiting=index['unconfirmed'][cat]
+        require(set(waiting)<={p.get('i',p.get('id')) for p in rows} and len(set(waiting))==len(waiting),'待查清单 '+cat)
+        pending.update(waiting)
+        n=0
+        for p in rows:
+            key=p.get('i',p.get('id'))
+            match=re.fullmatch(r'(\d{1,2})月(\d{1,2})日',p.get('bd',''))
+            md=lookup.get(key)
+            if match:
+                require(md is None,'已有明确生日，勿覆盖 '+str(key))
+                md='%02d-%02d'%tuple(map(int,match.groups()))
+            if md is None:
+                require(key in waiting,'未复核人物 '+str(key))
+            else:
+                require(key not in pending and expected.get(key)==md,'生日变动或未审核 '+str(key))
+                actual[key]=md
+                n+=1
+        counts['birthday'+cat.title()]=n
+    require(actual==expected and lookup.keys()<=actual.keys(),'生日基准与在册人物不一致')
+    counts.update(birthdayPending=len(pending),birthdayDates=len(index['days']))
+    return {str(k):v for k,v in actual.items()},counts
+
+
 def collect():
     db=load('catalog.js')
     profiles=db['idols']
@@ -105,7 +145,9 @@ def collect():
     authors,signatures,urls,stats=load('creators-data.js')
     # Numeric positions in the compact music archive are durable identifiers.
     # Keep labels here only as a check against reordering and ID reuse.
+    birthdays,calendar_counts=calendar_profiles(profiles,extra)
     identities={
+        'birthday':birthdays,
         'person':{str(p['i']):p['jp'] for p in profiles},
         'directory':{p['id']:p.get('jp',p.get('node')) for k in ('staff','other','real','org') for p in extra[k]},
         'event':{e['id']:e['date'] for e in events},
@@ -118,6 +160,7 @@ def collect():
         'creditSource':[fingerprint(s) for s in urls]
     }
     counts={k:len(v) for k,v in identities.items()}
+    counts.update(calendar_counts)
     counts.update({k:len(extra[k]) for k in ('staff','other','real','org')})
     counts.update({k:len(v) for k,v in images.items() if k!='groups'})
     counts.update(groupLogos=len(images['groups']),stories=len(load('stories.js')),nodes=len(guide['nodes']),
@@ -126,10 +169,10 @@ def collect():
         releases=sum(t[5] not in ('game','gamecast') for t in tracks),
         credits=stats['mapped'],creditedPeople=stats['people'],versions=stats['versions'])
     sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for glob in
-        ('catalog.js','people-data.js','guide-data.js','gallery-data.js','bounds.js','archive.js','discs*.js',
+        ('catalog.js','people-data.js','guide-data.js','calendar-data.js','dayindex.js','calendar.js','gallery-data.js','bounds.js','archive.js','discs*.js',
          'origins.js','ui-index.js','library.js','shows.js','stories.js','titles[0-9][0-9].js','title-search.js','creators-data.js','credits.js','marks.js','signs*.js','art-sources.json')
         for f in sorted(ROOT.glob(glob))}
-    for pattern in ['tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
+    for pattern in ['assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
         for f in sorted(ROOT.glob(pattern)):
             sources[f.relative_to(ROOT).as_posix()]=hashlib.sha256(f.read_bytes()).hexdigest()
     summaries=json.loads(read('tools/titles/summary.json'))

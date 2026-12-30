@@ -77,11 +77,11 @@ function list(){
  else x=roster(brand);
  if(page==='idols')x=x.filter(Directory.isMatch);
  if(sort==='name')x.sort((a,b)=>a.yomi.localeCompare(b.yomi,'ja'));
- if(sort==='born')x.sort((a,b)=>time(a.bd)-time(b.bd));
+ if(sort==='born')x.sort((a,b)=>time(a)-time(b));
  if(sort==='age')x.sort((a,b)=>(Number(a.age.match(/\d+/)?.[0])||999)-(Number(b.age.match(/\d+/)?.[0])||999));
  return x;
 }
-function time(bd){let [m,d]=bd.match(/\d+/g)||[];return Number(m)*32+Number(d)||999}
+function time(p){return +(naviBirthMD(p)?.replace('-','')||9999)}
 try{favs=new Set(JSON.parse(localStorage.getItem('imasNavi.likes.v1')||'[]').filter(i=>people.has(i)))}catch(e){canSave=false}
 units.forEach((g,i)=>{g.id=g.uid;g.color=g.brand==='sc'?seed[i%seed.length]:palettes[(i+1)%palettes.length]});
 function picture(p,kind='',k=p.art,scale=1,alt=true){
@@ -343,7 +343,7 @@ function savePrevious(){
 function contextIds(id,btn){
  if(!btn)return page==='idols'&&list().some(p=>p.i===id)?list().map(p=>p.i):[id];
  if(btn.closest('.grid,.sf-person')&&['idols','favs','search'].includes(page))return list().map(p=>p.i);
- const scope=btn.closest('.lv-people,.ensemble,.sn-friends,.pd-row,.rn-ranking,.ng-row,.ng-plane,.cast,.ng-cast,.ng-route-cast,.lv-picks,.pd-pills,.ng-people,.rn-people')||btn.parentElement;
+ const scope=btn.closest('.nc-idols,.nc-liked,.lv-people,.ensemble,.sn-friends,.pd-row,.rn-ranking,.ng-row,.ng-plane,.cast,.ng-cast,.ng-route-cast,.lv-picks,.pd-pills,.ng-people,.rn-people')||btn.parentElement;
  const ids=[...new Set([...scope.querySelectorAll('button[data-id]')].map(b=>+b.dataset.id).filter(i=>people.has(i)))];
  return ids.includes(id)?ids:[id]
 }
@@ -448,6 +448,7 @@ document.addEventListener('click',ev=>{
  if('unitBack' in d){
   if(!NaviHistory.back('unit')){NaviHistory.push('page');reset();page='groups';all();pageTop()}return
  }
+ if('calendarJump' in d)return needFull(()=>NaviCalendar.jump());
  if('retry' in d||'loadArchive' in d)return needFull(waitingAction||(()=>{}));
  if(d.sky)return skyAction(d.sky,btn);
  if(d.query)return skySearch(d.query);
@@ -581,7 +582,7 @@ function memories(p){
 }
 // Keep the six-branch map usable before the concert and record indexes are needed.
 // Offline builds insert the same dependencies inline in their original order.
-let Live,Relations,Guide,Credits;
+let Live,Relations,Guide,Credits,NaviCalendar;
 let ready=false,loadingTask=null,observer,waitingAction=null;
 const openWithMap=()=>/^#?(guide(\/map)?)?$/.test(location.hash);
 const NaviHistory=window.NaviHistory=createNaviHistory();
@@ -595,12 +596,13 @@ function cancelSearch(){
 function startFull(){
  setTimeout(()=>NaviHistory.save(),0);
  window.ONBOARDING_LIGHT=false;
+ NaviCalendar=createCalendar();
  Live=createLive(window.LIVE_DB);
  Credits=createCredits(Live.network);
  Relations=createRelations(Live.network,window.REL_STORIES);
  Guide=createGuide(window.NAVI,Live.network);
  const input=search.value,address=location.hash;
- Live.init();Relations.init();Guide.init();
+ Live.init();Relations.init();Guide.init();NaviCalendar.wire();
  ready=true;
  $('#loading')?.remove();
  if(NaviHistory.loading&&NaviHistory.loading.page){NaviHistory.restore(NaviHistory.loading);return}
@@ -671,9 +673,9 @@ function boot(){
   $('#list').className='ng';Guide.render();skyLanding();
   const daily=$('#ng-daily');
   if(daily){
-   daily.innerHTML='<button class="daily-load" data-load-archive>'+icon('star',18)+'看看今日发现与我的担当'+icon('next',16)+'</button>';
+   daily.innerHTML='<button class="daily-load" data-load-archive>'+icon('star',18)+'打开 iM@S 日历与我的担当'+icon('next',16)+'</button>';
    if('IntersectionObserver' in window){
-    observer=new IntersectionObserver(items=>{if(items.some(i=>i.isIntersecting))needFull()});
+    observer=new IntersectionObserver(items=>{if(items.some(i=>i.isIntersecting))needFull()},{rootMargin:'280px 0px'});
     observer.observe(daily)
    }
   }

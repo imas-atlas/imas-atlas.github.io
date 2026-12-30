@@ -17,9 +17,11 @@ python3 tools/maintain.py check
 python3 tools/audit_versions.py
 node tools/site_media.cjs
 node tools/shows/check.cjs
+node tools/calendar/check.cjs
 python3 tools/maintain_titles.py "$review/titles"
 python3 tools/check_gallery.py
 python3 build.py "$review/offline.html"
+SHOTS="$review/calendar" node tools/calendar/flows.cjs 320 390 844 1440
 node tools/version_links.cjs
 node tools/navigation.cjs 390 1440
 node tools/songs.cjs 390 1440
@@ -30,4 +32,5 @@ done
 node tools/check_gallery_touch.cjs
 REPORT="$review/art" WIDTHS=390,1440 node tools/profiles.cjs
 SITE="file://$review/offline.html" node tools/title_flows.cjs 390
+SITE="file://$review/offline.html" node tools/calendar/flows.cjs 390
 echo "本地验收通过。上线前核对变更和分支，上线后复验实际地址。"

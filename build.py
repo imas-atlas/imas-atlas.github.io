@@ -290,6 +290,11 @@ def build(output):
         if name == "archive.js":
             body = "window.POSTERS=" + json.dumps(posters, separators=(",", ":")) + ";\n" + body
         return '<script>' + body.replace('</script>', '<\\/script>') + '</script>'
+    def inline_icon(m):
+        blob=(ROOT / m.group(1)).read_bytes()
+        check(blob.startswith(b'\x89PNG\r\n\x1a\n'), '图标格式错误')
+        return 'href="data:image/png;base64,'+base64.b64encode(blob).decode('ascii')+'"'
+    page = re.sub(r'href="(assets/icons/[a-z0-9-]+\.png)\?v=[^"]+"',inline_icon,page)
     page = page.replace(manifest.group(0), '\n'.join(inline_script(name) for name in deferred))
     page = re.sub(r'<link rel="stylesheet" href="([a-z0-9-]+\.css)\?v=[^"]+">', lambda m: '<style>'+read(m.group(1))+'</style>', page)
     page = re.sub(r'<script src="([a-z0-9-]+\.js)\?v=[^"]+"></script>', lambda m: inline_script(m.group(1)), page)

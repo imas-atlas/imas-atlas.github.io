@@ -165,7 +165,7 @@ window.imasSiteFinder??=(()=>{
  }
  function sorted(rows){
   if(order==='rank')return rows;
-  const compare={name:(a,b)=>a.yomi.localeCompare(b.yomi,'ja'),born:(a,b)=>time(a.bd)-time(b.bd),age:(a,b)=>(parseInt(a.age)||999)-(parseInt(b.age)||999)};
+  const compare={name:(a,b)=>a.yomi.localeCompare(b.yomi,'ja'),born:(a,b)=>time(a)-time(b),age:(a,b)=>(parseInt(a.age)||999)-(parseInt(b.age)||999)};
   return [...rows].sort(compare[order])
  }
  function tile(k,x){

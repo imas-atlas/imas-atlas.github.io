@@ -31,7 +31,7 @@ function createNaviHistory(){
   return personal()?{id:cur,art,pane:activePane,look:art?.frame??look(),members:detailList,trail,top:modal.scrollTop,expanded:details(modal)}:null
  }
  function read(){
-  return {kind,page,brand,unit,series,sort,kw,library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
+  return {kind,page,brand,unit,series,sort,kw,calendar:NaviCalendar?.snapshot(),library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
    directory:Directory.snapshot(),finder:page==='search'&&kw?window.imasSiteFinder?.snapshot():null,
    guide:Guide.snapshot?.(),live:isWork()||personal()?Live.snapshot?.():null,
    relations:page==='relations'?Relations.snapshot?.():null,scores:[...scoreTabs],expanded:details($('#list')),sheet:sheet()}
@@ -119,6 +119,7 @@ function createNaviHistory(){
    document.body.classList.toggle('search-open',!!s.open);
    NaviLibrary.restore(s.library,s.libraryLimit);
    Directory.restoreSnapshot(s.directory);
+   if(s.calendar)NaviCalendar.restore(s.calendar);
    if(s.guide)Guide.restoreSnapshot?.(s.guide);
    if(s.live)Live.restoreSnapshot?.(s.live);
    if(s.relations)Relations.restoreSnapshot?.(s.relations);
@@ -150,6 +151,7 @@ function createNaviHistory(){
   Directory.readParams(q)
  }
  function initialProfile(h){
+  if(h==='#guide/calendar'&&page==='guide'){NaviCalendar.jump();return}
   const k=h.split('?')[0].split('/view/')[1];
   if(!k||!isAtlas())return;
   const q=new URLSearchParams(h.split('?')[1]||'');

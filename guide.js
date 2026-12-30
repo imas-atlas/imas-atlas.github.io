@@ -143,10 +143,12 @@ function createGuide(data,api){
     if(bounds.top<0||bounds.top>window.innerHeight*.5)grid.scrollIntoView({block:'start'})
    }else if(yearTop!=null)window.scrollBy(0,$('.ch-years').getBoundingClientRect().top-yearTop)
   }else if(r.startsWith('terms/')&&r.split('/')[2])$('#ng-term-focus')?.scrollIntoView({block:'start'});
-  else locate(top)
+  else if(NaviCalendar?.recent&&r.startsWith('history/')&&r.split('/')[4]&&$('#ch-results')){
+   $('#ch-results').scrollIntoView({block:'start',behavior:'instant'})
+  }else locate(top)
  }
  function depart(target){
-  previousView={...nestedView(),y:window.scrollY};via=route;
+  previousView={...nestedView(),y:window.scrollY,calendar:route==='map'&&NaviCalendar?.recent};via=route;
   if(!modal.open||target)replace(target?'#'+target+'/'+brand:'#explore');
  }
  function exit(){
@@ -158,7 +160,7 @@ function createGuide(data,api){
   }
   const n=$('#ng-return');
   n.hidden=!via||page==='guide'||!!kw;
-  n.innerHTML=n.hidden?'':btn(via,icon('back',16)+'返回'+labels[via.split('/')[0]],'ng-text');
+  n.innerHTML=n.hidden?'':btn(via,icon('back',16)+'返回'+(previousView?.calendar?'日历':labels[via.split('/')[0]]),'ng-text');
   if(page==='people'&&!kw&&!modal.open)replace(Directory.path());
   if(['idols','groups','favs'].includes(page)&&!kw&&!modal.open){
    const h='#'+page+(page==='favs'?'':'/'+brand+(page==='idols'&&unit>=0?'/'+unit:''));
@@ -383,6 +385,10 @@ function createGuide(data,api){
   const tags=(title,list,detail='')=>list?.length?`<div class="ch-tags"><span>${title}</span><div>${list.map(historyTag).join('')}${detail?'<small>'+esc(detail)+'</small>':''}</div></div>`:'';
   const img=!light&&s?.art?api.trigger(s,api.cover(s,true)+'<span>查看歌单</span>','',e.id==='h20231209'?'ch-art ch-ijigen':'ch-art'):'';
   const buttons=!light?stages.map((r,i)=>{
+   const same=stages.filter(t=>t.d===r.d);
+   if(r.sub&&same.length>1&&stages.some(t=>t!==r&&t.day===r.day)){
+    return api.trigger(r,esc(r.d.slice(5).replace('-','/')+' · '+r.sub)+hi('arrow',17),'','ch-gig ch-multi')
+   }
    const day=r.day==='DAY1'&&stages.length===2?'DAY 1　首日':r.day==='DAY2'&&stages.length===2?'DAY 2　次日':r.day||'查看';
    return api.trigger(r,esc(day)+'歌单'+hi('arrow',17),'','ch-gig')
   }).join(''):'';
@@ -405,7 +411,7 @@ function createGuide(data,api){
  function historySearch(e){
   return norm([e.date,e.title,e.subtitle,e.body,e.song,e.songNote,e.place,e.type,...(e.aliases||[]),
    ...[...e.brands,...(e.songBrands||[])].map(k=>historyNames[k]),
-   ...stageRows(e).map(s=>s.n+' '+s.v),...(e.people||[]).map(one).filter(Boolean).map(p=>p.cn+' '+p.jp),
+   ...stageRows(e).map(s=>[s.n,s.v,s.sub].join(' ')),...(e.people||[]).map(one).filter(Boolean).map(p=>p.cn+' '+p.jp),
    ...(e.staff||[]).map(k=>Directory.lookup(k)).filter(Boolean).map(p=>p.cn+' '+p.jp)].join(' '))
  }
  let refreshTimeline;
@@ -435,19 +441,20 @@ function createGuide(data,api){
     }).join('')}</div>
     ${historyDetail(active)}</div>`
   };
-  return yearStrip+filters+`<div id="ch-results" aria-live="polite">${refreshTimeline()}</div>
+  return yearStrip+filters+`<div id="ch-results" aria-live="polite">${calendarReturn()}${refreshTimeline()}</div>
   <p class="ch-note">以日本当地日期为准。深夜动画沿用官网的放送日，24 点后对应次日凌晨。跨企划事件只记一次，参演阵容与歌曲关联分别标注。</p>`
  }
+ const calendarReturn=()=>`${NaviCalendar?.recent?'<button class="ng-text nc-return" data-calendar-jump>'+icon('back',16)+'返回日历</button>':''}`;
  function timeline(y='overview',b='any',t='any',id=''){
   const pane=y==='overview'?0:y==='branches'?1:2;
   refreshTimeline=null;
   const tabs=[['history','历史总览'],['history/branches','企划发展图'],[historyLink(years.at(-1)),'详细年表']];
-  return `<section class="chronicle">${historyHero()}<div class="ch-tabs" role="group" aria-label="发展时间线视图">${tabs.map(([r,name],i)=>btn(r,name,'',`aria-pressed="${i===pane}"`)).join('')}</div>
+  return `${pane===2?'':calendarReturn()}<section class="chronicle">${historyHero()}<div class="ch-tabs" role="group" aria-label="发展时间线视图">${tabs.map(([r,name],i)=>btn(r,name,'',`aria-pressed="${i===pane}"`)).join('')}</div>
    ${pane===0?historyOverview():pane===1?historyBranches():historyDetailView(y,b,t,id)}</section>`
  }
  function matchEvent(){
   const results=$('#ch-results');
-  if(results&&refreshTimeline){results.innerHTML=refreshTimeline('');focusTrack()}
+  if(results&&refreshTimeline){results.innerHTML=calendarReturn()+refreshTimeline('');focusTrack()}
  }
  function focusTrack(){
   for(const id of ['ch-years','ch-list']){
@@ -784,28 +791,7 @@ function createGuide(data,api){
   if(tab==='history')txt+=' · '+(k==='branches'?'企划发展图':k==='all'?'历年':years.includes(k)?k+' 年':'历史总览')+(v&&v!=='any'&&tracks.includes(v)?' / '+historyNames[v]:'');
   return btn(resume,icon('clock',16)+'继续探索　'+esc(txt)+arrow(),'ng-continue')
  }
- function daily(){
-  if(light)return "";
-  const now=new Date(),seed=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
-  const dob=now.getMonth()+1+'月'+now.getDate()+'日';
-  const birthday=idols.filter(p=>p.bd===dob),pool=birthday.length?birthday:idols,p=pool[seed%pool.length];
-  const music=api.docs.filter(d=>d.main&&!d.main.partial&&d.main.ids.some(one)&&d.live.length);
-  const d=music[seed%music.length],date=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-  const exact=events.filter(e=>e.date.slice(5)===date);
-  const candidates=exact.length?exact:events,e=candidates[seed%candidates.length];
-  const group=[...favs].reverse().filter(one);
-  const feed=shows.filter(s=>s.d.slice(0,10)<=now.getFullYear()+'-'+date&&s.cast.some(id=>favs.has(id))).slice(0,3);
-  const tile=(k,title,txt,art,cmd,ic)=>`<article><div class="ng-kicker">${icon(ic,16)}${k}</div>${art}<h3>${esc(title)}</h3><p>${esc(txt)}</p>${cmd}</article>`;
-  return section('今日发现',dob+' · 每天换一个起点')+`<div class="ng-daily">
-   ${tile(birthday.length?'今天过生日 · 共 '+birthday.length+' 位':'今日偶像',p.cn+' · '+label(p.b),p.bio,birthday.length?castList(birthday.map(p=>p.i)):picture(p,'small',undefined,1,false),chip(start('idol',p.i),'从这里认识','user'),'star')}
-   ${tile('今日歌曲',d.name,d.main.ids.map(api.name).join('、').slice(0,43)+(d.main.ids.map(api.name).join('、').length>43?'…':''),faces(d.main.ids,4),chip(start('song',songParam(d,d.main)),'探索这首歌','music'),'music')}
-   ${tile(exact.length?'历史上的今天':'历史拾光',e.title,e.body,`<strong class="ng-date">${e.date.replaceAll('-','.')}</strong>`,chip(eventRoute(e),'看这一年','clock'),'clock')}
-  </div>
-  <section class="ng-panel ng-favs">${section('我的担当',group.length?'从收藏中挑一位，或回看近期已收录的出演。':'给偶像点心，就能在这里看到相关公演和入坑路线。',chip('!favs','我的收藏','heart'))}
-   ${group.length?`<div class="ng-row">${group.slice(0,10).map(id=>btn(start('idol',id),picture(one(id),'small',undefined,1,false)+esc(one(id).cn),'ng-person')).join('')}</div>`:chip('!idols/sc','去偶像图鉴','user')}
-   ${feed.map(s=>gig(s.id,s.d+' · '+api.fullName(s)+' · '+s.day)).join('')}
-  </section>`
- }
+ function daily(){return light?'':NaviCalendar.render(api)}
  function dailyUpdate(){const box=$('#ng-daily');if(box)box.innerHTML=daily()}
  function action(d,el){
   const k=d.guide.split('/')[0],v=d.guide.split('/')[1];

@@ -30,6 +30,10 @@ python3 tools/compare_idols.py "$review/people"
 
 立绘增删或更换后，在站点根目录执行 `python3 tools/check_gallery.py --write` 生成 bounds.js。只读取图像透明度，写入坐标表。对照官方原文件检查人物和配件是否全部可见。海报、合影、介绍卡等需要保留原排版。
 
+### 月历与日期
+
+按[日历维护流程](tools/calendar/README.md)对照名鉴、生日表、公演档案和年表。确认生日与待查 ID 各自存入基准，检查遗漏及重复。同日不同企划、连续两日、同日多场、谈话嘉宾与实际演唱者分别核对。同步更新依据与待查项。例行更新复用现有图标。
+
 ### 曲名与多语言别名
 
 歌曲、公演、游戏或署名有变化时，运行 [曲名维护流程](tools/titles/README.md)。用 `python3 tools/maintain_titles.py "$review/titles"` 导出本次实际曲库，按新旧键检查别名变化，离线复建三套来源并执行全量反查。待核候选放在工作目录。只在证据核实后更新源表，`--write` 生成网页检索表。审阅碰撞增量后才可带 `--reviewed`。别名不参与歌曲归并。
@@ -49,8 +53,9 @@ python3 tools/maintain.py diff --since "$start" --through "$end"
 python3 tools/check_gallery.py
 python3 tools/audit_versions.py
 node tools/shows/check.cjs
+node tools/calendar/check.cjs
 node tools/site_media.cjs
-python3 tools/maintain.py bump --version 2.3.1
+python3 tools/maintain.py bump --version 2.4.1
 python3 tools/maintain.py record --through "$end"
 python3 tools/maintain.py check
 python3 build.py "$review/offline.html"
@@ -63,6 +68,7 @@ python3 build.py "$review/offline.html"
 在站点根目录运行 `bash tools/acceptance.sh "$review"` 可依次执行静态校验、曲名重建检查、离线打包、各页回归和完整双端图像检查。报告目录需在站点外。脚本不会执行上线或写入基线。单独排查时使用以下命令。
 
 ```sh
+node tools/calendar/flows.cjs 320 390 844 1440
 node tools/smoke.cjs 320 390 844 1440
 node tools/navigation.cjs 390 1440
 node tools/songs.cjs 390 1440
