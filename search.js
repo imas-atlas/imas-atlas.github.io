@@ -1,7 +1,7 @@
 'use strict';
 // Build indexes on the first search. Filter the same data that backs the destination pages.
 window.imasSiteFinder??=(()=>{
- const labels={person:['偶像','user'],team:['组合与分组','people'],project:['企划与作品','map'],word:['词条与梗','book'],relation:['人物关系','network'],song:['歌曲','music'],show:['Live 场次','live']};
+ const labels={person:['偶像','user'],team:['组合与分组','people'],project:['企划与作品','map'],word:['词条与梗','book'],relation:['人物关系','network'],creator:['音乐创作者','music'],song:['歌曲','music'],show:['Live 场次','live']};
  const kind={story:'剧情',official:'官方设定',fan:'社区与梗',cv:'声优互动'};
  const families={'大崎姐妹':[50005,50006],'花海姐妹':[60001,60010],'双海姐妹':[10009,10010],'久川姐妹':[20131,20132],'城崎姐妹':[20086,20087]};
  const phrases={60003:['suki薯条','薯条梗','薯ki薯条','suki薯条梗'],60002:['手毬炸猪排','手球炸猪排','炸猪排事件'],50005:['甘奈pl','甘奈对p','甘奈对pl','甘奈plove'],30017:['剧场禁止打棒球','琴叶棒球']};
@@ -34,7 +34,7 @@ window.imasSiteFinder??=(()=>{
   const relation=window.REL_STORIES.map(t=>record(t,t.spoiler?[]:[t.title,t.label],t.spoiler?[]:[t.body]));
   const song=api.docs.map(d=>record(d,[d.name,d.key],[...d.records.map(t=>t.code),...d.records.map(t=>t.title).filter(t=>t!==d.name),...d.live.map(v=>v.r[1]).filter(t=>t!==d.name)]));
   const show=window.LIVE_DB.shows.map(s=>record(s,[api.fullName(s),s.n,s.g,s.alias,s.d,s.id.startsWith('shinycolors_refrac')?'PJ7':'',s.id.includes('idolworld')?'MOIW'+s.d.slice(0,4):''],[s.v,s.search]));
-  return {api,person,team,project,word,relation,song,show}
+  return {api,person,team,project,word,relation,creator:[],song,show}
  }
  // A nickname or unique given name can identify a singer. A meme alone cannot.
  function identify(q){
@@ -52,6 +52,9 @@ window.imasSiteFinder??=(()=>{
   const actors=new Set();
   if(q){
    const query=Live.network.songKey(raw);
+   const matched=Credits.lookup(raw);
+   for(const p of matched.authors)add('creator',p,1);
+   for(const {d} of matched.rows)add('song',d,2);
    for(const k of Object.keys(labels)){
     const rows=index[k];
     for(const {x,primary,secondary} of rows){
@@ -129,6 +132,7 @@ window.imasSiteFinder??=(()=>{
    const lines=[brands[x.b][0],x.cn!==x.jp?x.jp:'',x.roman].filter(Boolean).join(' · ');
    return '<div class="sf-idol">'+button('data-id="'+x.i+'"',shell(x.cn,lines,face(x),x.cv?'CV '+x.cv:''))+heart(x)+'</div>'
   }
+  if(k==='creator')return Credits.tile(x);
   if(k==='project')return button('data-guide="map/'+x.id+'"',shell(x.name,x.jp,'',x.kind));
   if(k==='word')return button('data-guide="terms/all/'+safe(encodeURIComponent(x.term))+'"',shell(x.term,x.aliases.slice(0,3).join(' · ')||'查看释义',null,x.type));
   if(k==='team')return button('data-unit="'+x.id+'"',shell([tag(x),x.cn!==tag(x)?x.cn:''].filter(Boolean).join(' · '),brands[x.brand][0]+' · '+x.kind+' · '+groupSize(x)+' 人',face(people.get(x.members[0])),names(x.members,3)));
@@ -154,6 +158,7 @@ window.imasSiteFinder??=(()=>{
  function render(raw){
   const {groups,total}=lookup(raw);
   const filter=(k,title,n)=>'<button data-finder="filter" data-cat="'+k+'" aria-pressed="'+(focus===k)+'">'+title+' <span>'+n+'</span></button>';
+  const promo=groups.some(g=>g.k==='creator')?Credits.teaser(raw):'';
   const heading='<div class="sf-head"><h2>'+icon('search',23)+'搜索结果</h2><span>共 '+total+' 条</span></div>';
   if(!total)return '<section class="sf">'+heading+'<div class="empty">'+icon('search',34)+'<h3>暂未找到匹配的内容</h3><p>试试「大崎姐妹」「花组」「星耀季节」或歌名。</p><button data-act="clear" class="primary">重新搜索</button></div></section>';
   const tabs='<div class="sf-types" role="group" aria-label="搜索结果分类">'+filter('','全部',total)+groups.map(g=>filter(g.k,labels[g.k][0],g.rows.length)).join('')+'</div>';
@@ -164,7 +169,7 @@ window.imasSiteFinder??=(()=>{
    const more=n<=show?'':focus?'<button data-finder="more" class="sf-next">继续显示 · 还剩 '+(n-show)+' 条 '+icon('down',15)+'</button>':'<button data-finder="filter" data-cat="'+k+'" class="sf-next">查看全部 '+n+' 条 '+icon('next',15)+'</button>';
    return '<section class="sf-block sf-'+k+'"><div class="sf-heading"><h3>'+icon(glyph,18)+title+' <span>'+n+'</span></h3>'+options+'</div><div class="sf-grid">'+set.slice(0,show).map(x=>tile(k,x)).join('')+'</div>'+more+'</section>'
   });
-  return '<section class="sf">'+heading+tabs+blocks.join('')+'</section>'
+  return '<section class="sf">'+heading+promo+tabs+blocks.join('')+'</section>'
  }
  document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-finder]');if(!el||!last||!kw)return;

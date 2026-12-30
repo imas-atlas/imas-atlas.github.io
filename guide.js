@@ -149,7 +149,7 @@ function createGuide(data,api){
   const portrait=picks[id]||other[id];
   return `<div class="ng-tagline">${flag(n.kind)}<small>${esc(n.jp)}</small></div><h2>${esc(n.name)}</h2>
     <p class="ng-lead">${annotate(n.lead)}</p>
-    ${isMain?`<div class="ng-stats">${[[idols.length,'位偶像'],[units.length,'个分组'],[(light?(window.GUIDE_TOTALS?.songs||2687):api.docs.length).toLocaleString('en-US'),'首歌'],[light?(window.GUIDE_TOTALS?.shows||494):shows.length,'场 Live']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>`:''}
+    ${isMain?`<div class="ng-stats">${[[idols.length,'位偶像'],[units.length,'个分组'],[(light?(window.GUIDE_TOTALS?.songs||2569):api.docs.length).toLocaleString('en-US'),'首歌'],[light?(window.GUIDE_TOTALS?.shows||494):shows.length,'场 Live']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>`:''}
     <p>${annotate(n.body)}</p>
     ${isMain?`<div class="ng-ask">${[['765','为什么本家和百万都叫 765？'],['346','灰姑娘和 346 是一回事吗？'],['ds','秋月凉怎么会出现在两个企划里？']].map(([b,q])=>btn('map/'+b,q+arrow())).join('')}</div>`:''}
     <details class="ng-answer" ${!isMain&&!b?'open':''}><summary>${esc(n.q)}${icon('down',17)}</summary><p>${annotate(n.a)}</p></details>

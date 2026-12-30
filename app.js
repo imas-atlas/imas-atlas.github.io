@@ -140,7 +140,7 @@ function all(){
  document.body.style.setProperty('--theme',mark(brand));
  navigation();
  $('#searchbox kbd').hidden=!!search.value;$('#searchbox button').hidden=!search.value;
- search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'搜歌名、角色、品番':page==='live'?'搜公演、人或歌':'搜人、歌、组合…';
+ search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'搜歌名、创作者、角色或品番':page==='live'?'搜公演、人或歌':'搜偶像、歌曲、创作者…';
  Guide.sync();
  if(page==='guide'&&!kw){
   if(Live.active)Live.leave();
@@ -336,10 +336,11 @@ function answer(btn){
  modal.querySelector('.feedback button').focus()
 }
 function about(){
- show(`<div class="about-body"><h2>关于 iM@S Navi · 1.7.2</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
+ show(`<div class="about-body"><h2>关于 iM@S Navi · 1.8.0</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录六个企划的 333 位偶像和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
  <p>姓名下的「中」「日」分别列出中文圈和日文圈的常见称呼，也包含角色间的昵称。人物印象里有少量剧情提示。「游戏传闻」来自游戏内的「ウワサ」，「社区梗」和「玩家解读」单独标注。展开人物页的出处可查看参考资料。</p>
  <p>关系探索按人物资料、剧情、声优访谈与社区讨论分别标明出处。录音、游戏名单和 Live 从各自的署名记录统计，交集和路径仅表示资料中的关联。故事卡是选编，含剧透的内容点开可读。</p><p>歌曲图鉴将录音、游戏与 Live 分开统计。唱片版参考日本哥伦比亚、Lantis、各企划官网和アイマスDB，每条发行记录附有核对来源。人物补充资料参考游戏剧情、デレ研、萌娘百科、日中玩家整理和讨论。称呼、组合与歌曲仍在补充中。</p>
  <p>Live 按场次整理。来源包括アイマスDB、官方演出与发行资料、Fami通等演后报道。每场附出处，未收录不代表没有出演。角色与声优分别展示，角色演出、录制音源和真人登台的形式请以原场次资料为准。</p><p>喜欢的偶像会保存在当前浏览器中。切换设备或清除浏览器数据后，收藏不会同步。</p>
+ <h4>音乐创作者</h4><p>在歌曲图鉴里点「浏览图鉴」，或在全站搜索框输入创作者与分工。支持日文、简体、已核对别名和常用罗马字。点歌曲可查看原署名、不同版本与资料出处。</p>
  <h4>查看立绘</h4><p>打开人物卡，点「看大图」。双击、双指或滚轮都能缩放，放大后拖动查看，点百分比复位。多张立绘可在全图状态下左右滑动切换。点「原图」可核对该版本的官方来源。部分立绘为半身或 Q 版，画面边缘沿用原图。</p>
  <h4>官方资料与图片</h4><div class="chips">${[['偶像名鉴','https://idollist.idolmaster-official.jp/search'],['本家与百万','https://millionlive-theaterdays.idolmaster-official.jp/idol/'],['灰姑娘','https://cinderellagirls.idolmaster-official.jp/idol/'],['SideM','https://idolmaster-official.jp/sidem/idol/'],['闪耀色彩','https://shinycolors.idolmaster-official.jp/idol/'],['学园偶像大师','https://gakuen.idolmaster-official.jp/idol/']].map(([n,u])=>`<a target="_blank" rel="noopener" href="${u}">${n}${icon('out',15)}</a>`).join('')}</div>
  <p class="note">图片、角色及商标权利归各权利方所有。仅供个人查考。<br>© THE IDOLM@STER™ &amp; © Bandai Namco Entertainment Inc.</p></div>`,'about')
@@ -362,7 +363,7 @@ document.addEventListener('click',ev=>{
  if(d.act==='close')return hide();
  if(d.art)return viewArt(+d.art);
  if(d.score){scoreTabs.set(cur,d.score);pickPane('songs');modal.querySelector('[data-score][aria-pressed=true]')?.focus({preventScroll:true});return}
- if(dmode==='prefs'&&modal.open&&(d.page||d.guide||d.act==='about'))hide();
+ if(dmode==='prefs'&&modal.open&&(d.page||d.guide||d.l==='creator'||d.act==='about'))hide();
  if(!ready){
   if(['!reset','!plus','!minus','!info'].includes(d.guide))return Guide.action(d,btn);
   return needFull(()=>applyAction(btn))
@@ -429,7 +430,7 @@ function navigation(){
 function quickMenu(){
  const tile=(d,ic,n)=>'<button '+d+'>'+icon(ic,19)+n+'</button>';
  show(`<div class="pref-wrap"><h2>更多功能</h2>
- <div class="pref-links">${tile('data-page="groups"','people','组合一览')}${tile('data-page="favs"','heart','我的收藏')}${tile('data-guide="start"','route','入坑路线')}${tile('data-guide="terms"','book','黑话辞典')}${tile('data-guide="history"','clock','发展时间线')}${tile('data-guide="map"','map','企划全景图')}</div>
+ <div class="pref-links">${tile('data-l="creator"','music','音乐创作者')}${tile('data-page="groups"','people','组合一览')}${tile('data-page="favs"','heart','我的收藏')}${tile('data-guide="start"','route','入坑路线')}${tile('data-guide="terms"','book','黑话辞典')}${tile('data-guide="history"','clock','发展时间线')}${tile('data-guide="map"','map','企划全景图')}</div>
  <h3>浏览模式</h3>
  <div class="pref-choices">${[['new','新人模式','先看人物特点、代表曲和入门舞台，再按兴趣展开。'],['producer','制作人模式','展开人物手记、发行曲和资料出处，方便对照阵容。']].map(([key,n,t])=>`<button data-reading="${key}" aria-pressed="${advanced===(key==='producer')}"><span><b>${n}</b><small>${t}</small></span>${icon('check',18)}</button>`).join('')}</div>
  <div class="pref-tail"><small>偏好只保存在当前浏览器</small><button data-act="about">关于与资料来源 ${icon('next',14)}</button></div></div>`,'prefs')
@@ -464,7 +465,7 @@ function songPanel(id,songs){
  }).join('');
  const label=chosen==='picks'?'按个人曲、组合曲和合唱阵容选录，同曲不同阵容分列。':chosen==='release'?'只计明确署名的发行曲，同曲不同版本合并。日期为站内最早署名发行日。':'按曲名合并已核实阵容的演唱，含已标明的预录和角色舞台。日期为最近收录的演出。';
  const body=chosen==='picks'?songs.map(songDetails).join(''):tiles(chosen==='release'?disc:stage);
- return switcher+'<p class="score-note">'+label+'</p>'+(chosen!=='stage'?Live.moreSongs(id):'')+'<div class="song-list score-list">'+(body||'<p class="unlisted">这一类暂未收录可核实的曲目。</p>')+'</div>'
+ return switcher+Credits.button(people.get(id).cn,icon('music',16)+' 查看演唱曲的创作者 '+icon('next',14),'mu-all')+'<p class="score-note">'+label+'</p>'+(chosen!=='stage'?Live.moreSongs(id):'')+'<div class="song-list score-list">'+(body||'<p class="unlisted">这一类暂未收录可核实的曲目。</p>')+'</div>'
 }
 function welcomeSpec(p){
  const api=Live.network;
@@ -485,12 +486,13 @@ function memories(p){
 }
 // Keep the six-branch map usable before the concert and record indexes are needed.
 // Offline builds insert the same dependencies inline in their original order.
-let Live,Relations,Guide;
+let Live,Relations,Guide,Credits;
 let ready=false,loadingTask=null,observer,waitingAction=null;
 const openWithMap=()=>/^#?(guide(\/map)?)?$/.test(location.hash);
 function startFull(){
  window.ONBOARDING_LIGHT=false;
  Live=createLive(window.LIVE_DB);
+ Credits=createCredits(Live.network);
  Relations=createRelations(Live.network,window.REL_STORIES);
  Guide=createGuide(window.NAVI,Live.network);
  const input=search.value;
@@ -528,7 +530,7 @@ async function loadBundle(){
   if(!parts.includes(name)&&!loadedScripts.has(name))jobs.push(run(name).then(()=>loadedScripts.add(name)))
  }
  const results=await Promise.allSettled(jobs);
- if(results.some(x=>x.status!=='fulfilled')||!window.DISCS?.tracks?.length||!window.LIVE_DB?.shows||!window.REL_STORIES||!window.NAVI_ART||typeof viewArt!=='function')throw Error('资料载入中断');
+ if(results.some(x=>x.status!=='fulfilled')||!window.DISCS?.tracks?.length||!window.LIVE_DB?.shows||!window.REL_STORIES||!window.NAVI_ART||!window.IMAS_CREDITS||!window.IMAS_CREATORS||typeof createCredits!=='function'||typeof viewArt!=='function')throw Error('资料载入中断');
  startFull()
 }
 function needFull(action){

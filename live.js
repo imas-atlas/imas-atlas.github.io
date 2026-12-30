@@ -7,6 +7,136 @@ function createLive(data){
  const txt=s=>norm(s).replace(/[▽▼★☆♥♡♬♪✩～〜~「」“”{}.,，?？:：()/／\\\[\]]/g,'');
  const oldSongKeys=new Map();
  const spellings=new Map([
+  ["勇敢なるキミヘ", "勇敢なるキミへ"],
+  ["共鳴世界の存在論(オントロジー)", "共鳴世界の存在論"],
+  ["目が逢う瞬間(とき)", "目が逢う瞬間"],
+  ["紅白応援V (ビクトリー)", "紅白応援V"],
+  ["Do–Dai", "Do-Dai"],
+  ["侠気乱舞", "俠気乱舞"],
+  ["千夜一夜(Alf Layla wa Layla)", "千夜一夜"],
+  ["dans l'obscurité(ドンロプスキュリテ)", "dans l'obscurité"],
+  ["紙・心・ペン・心 - SHISHINPENSHIN –", "紙・心・ペン・心 - SHISHINPENSHIN -"],
+  ["絆の 夢をのぞいたら", "夢をのぞいたら"],
+  ["ロック・ザ・ビートによる Wonder goes on!!", "Wonder goes on!!"],
+  ["燃える乙女たちの 命燃やして恋せよ乙女", "命燃やして恋せよ乙女"],
+  ["「堕ちる」と「果実」の 堕ちる果実", "堕ちる果実"],
+  ["エルドリッチ・ロアテラーによる クレイジークレイジー", "クレイジークレイジー"],
+  ["ドリームアウェイによる あいくるしい", "あいくるしい"],
+  ["142'sによる オレンジタイム", "オレンジタイム"],
+  ["りあむが歌う あんずのうた", "あんずのうた"],
+  ["杏が歌う OTAHEN アンセム", "OTAHEN アンセム"],
+  ["いっしょに踊ろう ダンス・ダンス・ダンス", "ダンス・ダンス・ダンス"],
+  ["高みを目指す Trust me", "Trust me"],
+  ["超えつづける2人の バベル", "バベル"],
+  ["ヒーローヴァーサスによる ハートボイルドウォーズ", "ハートボイルドウォーズ"],
+  ["サイキックヒーツによる 凸凹スピードスター", "凸凹スピードスター"],
+  ["炎陣による 純情Midnight伝説", "純情Midnight伝説"],
+  ["おめでたい2人の Happy New Yeah!", "Happy New Yeah!"],
+  ["PARODY ISLANDによる Happy×2 Days", "Happy×2 Days"],
+  ["ビートシューターによる Jet to the Future", "Jet to the Future"],
+  ["ゆるふわがーるずの パジャマジャマ", "パジャマジャマ"],
+  ["ラブリー眼鏡ーズによる アタシポンコツアンドロイド", "アタシポンコツアンドロイド"],
+  ["お料理上手な2人の 恋のHamburg♪", "恋のHamburg♪"],
+  ["なぜだか胸が高鳴る オタク is LOVE!", "オタク is LOVE!"],
+  ["優等生な3人の Can't Stop!!", "Can't Stop!!"],
+  ["メリー・ベルによる Snow Wings", "Snow Wings"],
+  ["レイジー・レイジーによる Night Time Wander", "Night Time Wander"],
+  ["オトナたちの Next Chapter", "Next Chapter"],
+  ["山紫水明による 流星浪漫", "流星浪漫"],
+  ["リトルモンスターによる アンデッド・ダンスロック", "アンデッド・ダンスロック"],
+  ["VelvetRoseによる D-ark L-ily's Grin", "D-ark L-ily's Grin"],
+  ["歌声を重ねて こいかぜ", "こいかぜ"],
+  ["みんなで騒ごう！ Starry-Go-Round", "Starry-Go-Round"],
+  ["とときら学園 出張版☆ Yes! Party Time!!", "Yes! Party Time!!"],
+  ["Welcome!! ミリオン", "Welcome!!"],
+  ["FIND YOUR WIND! ミリオン", "FIND YOUR WIND!"],
+  ["瑠璃色金魚と花菖蒲 ミリオン", "瑠璃色金魚と花菖蒲"],
+  ["鳥籠スクリプチュア ミリオン", "鳥籠スクリプチュア"],
+  ["Only One Second ミリオン", "Only One Second"],
+  ["Precious Grain ミリオン", "Precious Grain"],
+  ["brave HARMONY ミリオン", "brave HARMONY"],
+  ["ミラーボール・ラブ シンデレラ", "ミラーボール・ラブ"],
+  ["Twin☆くるっ★テール シンデレラ", "Twin☆くるっ★テール"],
+  ["あんきら!?狂騒曲 シンデレラ", "あんきら!?狂騒曲"],
+  ["AnemoneStar シンデレラ", "AnemoneStar"],
+  ["GOIN'!!! シンデレラ", "GOIN'!!!"],
+  ["カンパリーナ♡ ミリオン", "カンパリーナ♡"],
+  ["Yes! Party Time!! シンデレラ", "Yes! Party Time!!"],
+  ["MOON NIGHTのせいにして SideM", "MOON NIGHTのせいにして"],
+  ["Howling over the World 学園", "Howling over the World"],
+  ["スペードのQ ミリオン", "スペードのQ"],
+  ["Next Life 765AS", "Next Life"],
+  ["ハッピース DS", "ハッピース"],
+  ["きまぐれユモレスク ミリオン", "きまぐれユモレスク"],
+  ["無重力シャトル シンデレラ", "無重力シャトル"],
+  ["流星群 ミリオン", "流星群"],
+  ["Change to Chance SideM", "Change to Chance"],
+  ["Beginning Tomorrow SideM", "Beginning Tomorrow"],
+  ["スカイスケープノート SideM", "スカイスケープノート"],
+  ["My Starry Song SideM", "My Starry Song"],
+  ["“HELLO!!” DS", "“HELLO!!”"],
+  ["Hotel Moonside シンデレラ", "Hotel Moonside"],
+  ["Emergence Vibe ミリオン", "Emergence Vibe"],
+  ["We're the one SideM", "We're the one"],
+  ["純情Midnight伝説 シンデレラ", "純情Midnight伝説"],
+  ["電波感傷 ミリオン", "電波感傷"],
+  ["餞の鳥 ミリオン", "餞の鳥"],
+  ["SING MY SONG ミリオン", "SING MY SONG"],
+  ["眠り姫 765AS", "眠り姫"],
+  ["always シンデレラ", "always"],
+  ["リローディング ヴイアラ", "リローディング"],
+  ["GR@TITUDE IMAS", "GR@TITUDE"],
+  ["Age14が歌う リトルリドル", "リトルリドル"],
+  ["凸と凹？が駆け抜ける 凸凹スピードスター", "凸凹スピードスター"],
+  ["友情で繋ぐ Go Just Go!", "Go Just Go!"],
+  ["夜20時すぎの Joker", "Joker"],
+  ["志希とちとせの饗宴 双翼の独奏歌", "双翼の独奏歌"],
+  ["加蓮が体力の限り歌う 毒茸伝説", "毒茸伝説"],
+  ["なんぼでも笑える なんどでも笑おう", "なんどでも笑おう"],
+  ["絆の Secret Daybreak", "Secret Daybreak"],
+  ["周子・夕美による 不埒なCANVAS", "不埒なCANVAS"],
+  ["3 LAND MEDLEY 星環世界", "星環世界"],
+  ["3 LAND MEDLEY かぼちゃ姫", "かぼちゃ姫"],
+  ["3 LAND MEDLEY トロピカルガール", "トロピカルガール"],
+  ["Serendipityなメンバーによる Shine!!", "Shine!!"],
+  ["ギャル友による Radio Happy", "Radio Happy"],
+  ["ヤンキーが歌う Can't Stop!!", "Can't Stop!!"],
+  ["オトメたちが歌う ススメ☆オトメ 〜jewel parade〜", "ススメ☆オトメ 〜jewel parade〜"],
+  ["お嫁さんにしたいアイドルNo.1が歌う エヴリデイドリーム", "エヴリデイドリーム"],
+  ["フレッシュな GOIN'!!!", "GOIN'!!!"],
+  ["ROCK THE BEATによる Lunatic Show", "Lunatic Show"],
+  ["ダークイルミネイト飛鳥 華蕾夢ミル狂詩曲〜魂ノ導〜", "華蕾夢ミル狂詩曲〜魂ノ導〜"],
+  ["女神が歌う ヴィーナスシンドローム", "ヴィーナスシンドローム"],
+  ["ブルーナポレオンによる Nation Blue", "Nation Blue"],
+  ["アブナイ炎陣による Absolute NIne", "Absolute NIne"],
+  ["new generationsが歌う Trancing Pulse", "Trancing Pulse"],
+  ["パッションが歌う 咲いてJewel", "咲いてJewel"],
+  ["クールが歌う 明日また会えるよね", "明日また会えるよね"],
+  ["キュートが歌う きみにいっぱい☆", "きみにいっぱい☆"],
+  ["メロウ・イエローによる Happy×2 Days", "Happy×2 Days"],
+  ["ドーナツによる ショコラ・ティアラ", "ショコラ・ティアラ"],
+  ["愛情たーっぷりな Naked Romance", "Naked Romance"],
+  ["森久保が歌う あんずのうた", "あんずのうた"],
+  ["子供達による みんなのきもち", "みんなのきもち"],
+  ["3人娘による 花簪 HANAKANZASHI", "花簪 HANAKANZASHI"],
+  ["セクシーが歌う DOKIDOKIリズム", "DOKIDOKIリズム"],
+  ["あんきらによる shabon song", "shabon song"],
+  ["LOVE LAIKAが歌う -LEGNE- 仇なす剣 光の旋律", "-LEGNE- 仇なす剣 光の旋律"],
+  ["絆の Never say never", "Never say never"],
+  ["パッションが歌う Nation Blue", "Nation Blue"],
+  ["クールが歌う アタシポンコツアンドロイド", "アタシポンコツアンドロイド"],
+  ["キュートが歌う Orange Sapphire", "Orange Sapphire"],
+  ["隣に・・・ (After the Mis”sing” Night Recording)", "隣に・・・"],
+  ["いっぱいいっぱい (After the Mis”sing” Night Recording)", "いっぱいいっぱい"],
+  ["スタ→トスタ→ (T”wink”le Stars Recording)", "スタ→トスタ→"],
+  ["dans l'obscurit?", "dans l'obscurité"],
+  ["?気乱舞", "俠気乱舞"],
+  ["重力シャトル", "無重力シャトル"],
+  ["2 おめざめめーめー", "おめざめめーめー"],
+  ["φωφver!!", "ØωØver!!"],
+  ["Side 藍、紅、二藍", "四心争乱 -天地一指-"],
+  ["Side 若草", "四心争乱 -天地一指-"],
+  ["Side 花葉", "四心争乱 -天地一指-"],
   ['ギュッとMilky Way','ギュっとMilky Way'],
   ['神様のBirthday','神さまのBirthday'],['永遠(とわ)なる四銃士','永遠なる四銃士'],
   ['そして僕らは旅に出る','そしてぼくらは旅にでる'],['そして僕らは旅にでる','そしてぼくらは旅にでる'],
@@ -14,11 +144,22 @@ function createLive(data){
   ['We with your smile','We wish your smile'],['THE IDOLM@STER 2nd mix','THE IDOLM@STER'],
   ['THE IDOLM@STER 初星-mix','THE IDOLM@STER'],['アイル - Harmonized ver.','アイル']
  ].map(([a,b])=>[txt(a),txt(b)]));
- function songKey(s){
+ // Identical titles belonging to different works must not share credits.
+ const homonyms=new Map([
+  ['EVERLASTING','cg'],['HELL-O','sc'],['Be proud','gk'],['Karma','sc'],['LOVE&JOY','cg'],
+  ['花','cg'],['SWEET MEMORIES','cg'],['ONE LIFE','sm'],['メッセージ','sc'],['恋','as'],['Resolution','as']
+ ].map(([s,b])=>[txt(s),b]));
+ function songKey(s,b=''){
   // Keep the stage title and the printed track name on display, even when their links are shared.
   const base=s.replace(/\s*(?:[~〜～]For SS3A rearrange Mix[~〜～]|-\d+ colors-)$/i,'').replace(/\s*[(（](?:M@STER VERSION|GAME VERSION|short ver\.?|short version|フルver\.?|LIVE VERSION)[）)]/ig,'');
   const k=txt(base.replace(/\s*[(（](?:TV SIZE|GAME SIZE|アコースティックver\.?|[^()（）]{0,65}(?:ver\.?|version|バージョン|REMIX|ChoruSp@rkle!! MIX)|REM@STER-[AB]|アンケート\d位)[）)]\s*$/i,'')
    .replace(/\s*(?:GAME Ver\.?|REM@STER-[AB]|[−\-－]?(?:Jazz |For SS3A |[^\s-]+ )?Rearrange MIX[−\-－]?|[-－]MR (?:re)?mix[-－]?|〜TV ARRANGE〜)$/i,'')).replace(/["”\uFE0E\uFE0F]/g,'');
+  if((k==='star'&&/^STAR(?:\s*[(（][^)）]*[)）])?$/u.test(s.trim()))||k==='star〔cover〕')return 'star〔cover〕';
+  if(homonyms.has(k)){
+   const branch=homonyms.get(k);
+   if(b===branch||(!b||b==='mix'||b==='ot')&&['EVERLASTING','HELL-O','Karma','SWEET MEMORIES','ONE LIFE','LOVE&JOY'].includes(s.trim()))return k+'〔'+branch+'〕';
+   return k
+  }
   return spellings.get(k)||oldSongKeys.get(k)||k||txt(base)||norm(s)
  }
 
@@ -41,7 +182,7 @@ function createLive(data){
  function add(m,k,v){if(!m.has(k))m.set(k,[]);m.get(k).push(v)}
  for(const p of idols){
   for(const r of songIndex.get(p.i)){
-   const k=songKey(r.name);
+   const k=songKey(r.name,p.b);
    if(!k)continue;
    if(!original.has(k))original.set(k,[]);
    let ar=original.get(k);
@@ -54,7 +195,7 @@ function createLive(data){
   for(const i of s.cast)add(entries,i,s);
   if(s.visual) s.search+=txt(Object.keys(s.visual).map(i=>name(+i)).join(' '));
   s.tracks.forEach((r,j)=>{
-   const k=songKey(r[1]);oldSongKeys.set(txt(r[1]),k);r.key=k;
+   const k=songKey(r[1],s.b==='mix'?people.get(r[2][0])?.b:s.b);if(!k.includes('〔'))oldSongKeys.set(txt(r[1]),k);r.key=k;
    const rec={r,j,s};add(songs,k,rec);rowById.set(s.id+':'+j,rec);
    for(const i of r[2])add(refs,i,rec)
   })
@@ -79,10 +220,11 @@ function createLive(data){
   if(!music.has(k))music.set(k,{key:k,name:n,records:[],games:[],live:songs.get(k)||[],brands:new Set(),refs:original.get(k)||[]});
   return music.get(k)
  }
+ let trackId=0;
  for(const [song,variant,al,no,b,type,ids,guests,artist,partial] of discData.tracks){
-  const k=songKey(song),doc=songDoc(k,song);
+  const k=songKey(song,b),doc=songDoc(k,song);
   const [album,date,code,url,second]=discData.albums[al];
-  const t={name:song,title:variant||song,album,date,code,url,second,no,b,type,ids,guests,artist,partial,unitName:album,key:k};
+  const t={row:trackId++,name:song,title:variant||song,album,date,code,url,second,no,b,type,ids,guests,artist,partial,unitName:album,key:k};
   doc.brands.add(b);(gameOnly(t)?doc.games:doc.records).push(t);
  }
  for(const [k,a] of songs)songDoc(k,a[0].r[1]);
@@ -138,6 +280,7 @@ function createLive(data){
  let genre='',order='',reference=0,stagePick=-1;
  const formats=[['','全部版本'],['record','正式发行'],['solo','Solo 版'],['cover','翻唱'],['arrange','改编 / Remix'],['game','游戏收录'],['live','有 Live'],['compare','发行 + Live'],['missing','仅 Live']];
  function filterMusic(){
+  const cr=Credits.lookup(kw),creditHits=new Map(cr.rows.map(x=>[x.d,x]));
   const q=txt(kw),k=songKey(kw),ids=q?filterIds(norm(kw)):[];
   const exact=q?idols.filter(p=>direct.get(p.i).includes(norm(kw))||norm(p.cv)===norm(kw)).map(p=>p.i):[];
   const member=t=>!exact.length||exact.some(i=>t.ids.includes(i));
@@ -159,7 +302,10 @@ function createLive(data){
    }else if(q&&k!==d.key){
     d.match=d.records.find(t=>txt(t.code)===q||txt(t.album)===q||txt(t.title)===q);
    }
-   const rank=score(d);if(rank<9)hits.push({d,rank})
+   const credit=creditHits.get(d);
+   if(credit&&genre&&!['live','compare','missing'].includes(genre)&&!credit.entries.some(e=>e.tracks.some(t=>genre==='record'?!gameOnly(t):match(t))))continue;
+   if(credit?.t)d.match=credit.t;
+   const rank=credit?1:score(d);if(rank<9)hits.push({d,rank})
   }
   hits.sort(({d:a,rank:x},{d:b,rank:y})=>x-y||(order==='latest'?b.date.localeCompare(a.date):order==='name'?a.name.localeCompare(b.name,'ja'):order==='live'?b.live.length-a.live.length:order==='disc'?b.records.length-a.records.length:priority(a.key)-priority(b.key)||Number(!!b.records.length)-Number(!!a.records.length)||b.date.localeCompare(a.date))||a.key.localeCompare(b.key));
   return hits.map(x=>x.d)
@@ -174,6 +320,7 @@ function createLive(data){
    <p>${pretty(docs.length)} 首歌　·　${pretty(editions)} 条发行记录　·　${pretty(gameTotal)} 条游戏记录</p>
    <div class="lv-trends">${picks.slice(0,3).filter(k=>music.has(k)).map(k=>songButton(k,esc(music.get(k).name)+icon('next',13))).join('')}</div></div>
    <div class="mu-art" aria-hidden="true">${[50006,30017,50005].map(i=>`<span class="mu-disc">${mug(i)}</span>`).join('')}</div></section>`}
+  ${!kw||Credits.lookup(kw).authors.length?Credits.teaser(kw):''}
   <section class="mu-filter">${styles}<div class="lv-filters">${chips(formats,'genre',genre)}
     <select data-lsel="order" aria-label="歌曲排序">${sorting.map(([k,v])=>`<option value="${k}" ${order===k?'selected':''}>${v}</option>`).join('')}</select></div></section>
   <div class="lv-pair lv-count"><strong>${kw?'搜索结果':'歌曲一览'} · ${pretty(found.length)}</strong>${btn('musicinfo','收录说明','','lv-note-btn')}</div>
@@ -243,6 +390,7 @@ function createLive(data){
    ${note?`<p class="lv-disctext">${note}</p>`:''}
    ${context?`<p class="lv-disctext">${esc(context.text)} ${proofLink(context.url,'企划出处')}</p>`:''}
    ${t?`<div class="mu-primary" id="mu-primary"><h2>${info} <small>${discTypes[t.type]}</small></h2>${edition(t,d.records.indexOf(t),true)}</div>`:`<p class="lv-muted">暂未收录可核实的正式发行版本。</p>${!d.games.length&&d.refs.length?`<details><summary>人物图鉴中的关联曲目 ${icon('down',16)}</summary>${d.refs.map(o=>`<div class="lv-ref"><strong>${esc(o.unitName)}</strong>${rosterText(o)}</div>`).join('')}</details>`:''}`}</section>
+   ${Credits.detail(d)}
    ${comparison(d,a)}
    <div id="mu-discs">${otherVersions(d,d.records.filter(v=>v!==t))}</div>
    <div id="mu-games">${otherVersions(d,d.games,true)}</div>
@@ -321,7 +469,7 @@ function createLive(data){
  const chips=(opts,act,on)=>`<div class="lv-chips">${opts.map(([k,n])=>btn(act,esc(n),`data-val="${k}" aria-pressed="${k===on}"`)).join('')}</div>`;
  const yearSelect=(sel,field='year',a=yr)=>`<select data-lsel="${field}" aria-label="筛选年份"><option value="">全部年份</option>${a.map(y=>`<option ${sel===y?'selected':''}>${y}</option>`).join('')}</select>`;
  const up=()=>btn('up',icon('back',16)+(stack.length?'返回上一页':backProfile?'返回人物卡':page==='songs'?'歌曲图鉴':'Live 档案馆'),'','lv-back');
- const path=()=>page==='relations'?Relations.hash():page==='songs'?(route==='song'?'#songs/song/'+encodeURIComponent(selected):'#songs'):route==='home'?(scope==='joint'?'#live/joint/'+peoplePick.join(',')+'/'+joint+'/'+mode+(hideFull?'/less':'')+(stageForm?'/'+stageForm:''):'#live'):'#live/'+route+'/'+encodeURIComponent(selected)+(route==='stage'?'/'+spotlight:route==='show'&&focusRow!==''?'/'+focusRow:'');
+ const path=()=>page==='relations'?Relations.hash():page==='songs'?(route==='creators'?'#songs/creators'+(selected?'/'+selected:''):route==='song'?'#songs/song/'+encodeURIComponent(selected):'#songs'):route==='home'?(scope==='joint'?'#live/joint/'+peoplePick.join(',')+'/'+joint+'/'+mode+(hideFull?'/less':'')+(stageForm?'/'+stageForm:''):'#live'):'#live/'+route+'/'+encodeURIComponent(selected)+(route==='stage'?'/'+spotlight:route==='show'&&focusRow!==''?'/'+focusRow:'');
  function address(){
   try{history.replaceState(null,'',location.pathname+location.search+path())}catch{}
  }
@@ -330,6 +478,7 @@ function createLive(data){
   if(location.hash.split('/')[0]==='#relations'){page='relations';Relations.restore(location.hash);return}
   page=location.hash.startsWith('#songs')?'songs':'live';const parts=location.hash.split('/');
   let k;try{k=decodeURIComponent(parts[2]||'')}catch{return}
+  if(page==='songs'&&parts[1]==='creators'){route='creators';selected=Credits.pack(Credits.unpack(parts.slice(2).join('/')));return}
   if(parts[1]==='idol'&&people.has(+k)){
    requestAnimationFrame(()=>{if(page==='live')profile(+k,true,'live')})
   }
@@ -340,7 +489,7 @@ function createLive(data){
   }
   if(parts[1]==='stage'&&index.has(k)){route='stage';selected=k;spotlight=index.get(k).tracks[+parts[3]]?+parts[3]:0;clockError='';now=0;last=-1}
   if(parts[1]==='show'&&index.has(k)){route='show';selected=k;if(index.get(k).tracks[+parts[3]])focusRow=+parts[3]}
-  if(parts[1]==='song'&&music.has(songKey(k))){route='song';selected=songKey(k);pickReference()}
+  if(parts[1]==='song'&&(music.has(k)||music.has(songKey(k)))){route='song';selected=music.has(k)?k:songKey(k);pickReference()}
  }
  function stop(){clearInterval(timer);running=false;timer=null}
  function clearRoute(){
@@ -357,7 +506,7 @@ function createLive(data){
   }
   if(['live','songs','relations'].includes(page)&&!replace)stack.push({page,reference,stagePick,category,year,scope,order,genre,route,selected,focusRow,mode,historyMode,hideFull,stageForm,limit,kw,y:window.scrollY,opened:[...opened],expanded:[...dest.querySelectorAll('details')].map(d=>d.open)});
   if(stack.length>20)stack.shift();
-  page=to==='relations'?'relations':to==='shelf'||to==='song'&&page!=='live'?'songs':'live';kw=search.value='';selected=k;route=['relations','shelf'].includes(to)?'home':to;
+  page=to==='relations'?'relations':to==='creators'||to==='shelf'||to==='song'&&page!=='live'?'songs':'live';kw=search.value='';selected=k;route=['relations','shelf'].includes(to)?'home':to;
   if(to==='song')pickReference();
   if(to==='shelf'){kw=search.value=name(+k);category='';order='';genre='record';selected=''}
   focusRow=j;mode='all';hideFull=false;stageForm='';historyMode='';limit=24;opened=[];
@@ -606,7 +755,7 @@ function createLive(data){
   if(page==='relations'){Relations.draw();address();return}
   if(kw&&page==='live')scope='all';
   if(route==='home'&&!kw)focusRow='';
-  dest.innerHTML=(route==='show'?showPage():route==='song'?historyPage():route==='stage'?stage():page==='songs'?shelf():home());
+  dest.innerHTML=(route==='creators'?Credits.page(selected,up()):route==='show'?showPage():route==='song'?historyPage():route==='stage'?stage():page==='songs'?shelf():home());
   address();
  }
  function suggestions(){
@@ -619,8 +768,21 @@ function createLive(data){
   if(root)root.outerHTML=profileHTML(cur);
   modal.scrollTop=Math.min(modal.scrollTop,$('#sections').offsetTop)
  }
+ function updateCreators(k,value){
+  if(route!=='creators'||!$('#cr-results'))return;
+  const state=Credits.unpack(selected);
+  if(k!=='take')delete state.take;
+  state[k]=value;selected=Credits.pack(state);
+  $('#cr-results').innerHTML=Credits.results(state);address();
+  if(k==='role')dest.querySelector('[data-l=cr-role][aria-pressed=true]')?.focus({preventScroll:true});
+  else if(k==='take')dest.querySelectorAll('.cr-grid>button')[Number(value)-24]?.focus({preventScroll:true});
+  else if(k!=='q')dest.querySelector('[data-cr="'+k+'"]')?.focus({preventScroll:true})
+ }
  function handle(d,el){
   const cmd=d.l;
+  if(cmd==='creator')return run('creators',Credits.pack({q:d.q||''}));
+  if(cmd==='cr-role')return updateCreators('role',d.val);
+  if(cmd==='cr-more')return updateCreators('take',(+Credits.unpack(selected).take||24)+24);
   if(cmd==='up')return goUp();
   if(cmd==='musicinfo')return musicInfo();
   if(cmd==='music-person')return run('shelf',d.i);
@@ -695,9 +857,11 @@ function createLive(data){
    else if(focusRow===+row.dataset.track)focusRow='';
    address()
   },true);
+  for(const event of ['input','compositionend'])document.addEventListener(event,ev=>{if(ev.target.id==='cr-query'&&!ev.isComposing)updateCreators('q',ev.target.value)});
   document.addEventListener('input',ev=>{if(ev.target.id==='lv-find')suggestions()});
   document.addEventListener('change',ev=>{
    const t=ev.target,v=t.value;
+   if(t.dataset.cr)return updateCreators(t.dataset.cr,v);
    if(t.dataset.lsel==='order'){order=v;limit=18;render()}
    if(['stagepick','reference'].includes(t.dataset.lsel)){
     if(t.dataset.lsel==='stagepick')stagePick=+v;else reference=+v;

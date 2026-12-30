@@ -181,6 +181,41 @@ def build(output):
     check(len(used) == len(albums), "存在未引用的唱片")
     print(f"已校验 {records} 条正式发行、{games} 条游戏资料及 {len(albums)} 组来源。")
 
+    # Source signatures and chosen roles are kept apart. Disputed fields may
+    # remain visible in the source list but must not enter the search index.
+    authors, signs, sources, stats = json.loads(read("creators-data.js").split("=", 1)[1].strip().rstrip(";"))
+    credits = json.loads(read("credits.js").split("=", 1)[1].strip().rstrip(";"))
+    check(all(is_url(x) for x in sources) and len(set(sources)) == len(sources), "创作资料来源重复或缺失")
+    for name, aliases, keys, kana, roman, proofs, group in authors:
+        check(name and all(is_url(x) for x in proofs) and group in (0, 1), f"创作者资料异常 {name}")
+    for raw, members in signs:
+        check(raw and members and len(members) == len(set(members)) and
+              all(0 <= i < len(authors) for i in members), f"创作署名异常 {raw}")
+    role_keys = "lcars"
+    works = {role: set() for role in role_keys}
+    active_authors, linked_tracks, count = set(), set(), 0
+    for key, entries in credits.items():
+        check(key and entries and len({e[0] for e in entries}) == len(entries), f"创作版本重复 {key}")
+        for title, track_ids, fields, evidence, disputes in entries:
+            check(len(fields) == len(role_keys) and evidence, f"创作分工缺失 {key}")
+            check(bool(title) == bool(track_ids) and all(0 <= i < len(tracks) for i in track_ids), f"发行版本关联异常 {key}")
+            check(not linked_tracks.intersection(track_ids), f"发行版本重复关联 {key}")
+            linked_tracks.update(track_ids)
+            for source, *raw in evidence:
+                check(0 <= source < len(sources) and len(raw) == len(role_keys) and
+                      all(-1 <= i < len(signs) for i in raw), f"创作出处缺失 {key}")
+            for j, sign in enumerate(fields):
+                if sign == -1:
+                    continue
+                check(j not in disputes and 0 <= sign < len(signs) and any(e[j + 1] == sign for e in evidence),
+                      f"创作分工与来源不符 {key} {role_keys[j]}")
+                active_authors.update(signs[sign][1])
+                works[role_keys[j]].add(key)
+            count += 1
+    check(all(len(keys) == stats[role] for role, keys in works.items()), "分工统计与版本记录不符")
+    check(count == stats["versions"] and len(active_authors) == stats["people"] and len(credits) == stats["mapped"], "创作统计与曲库不符")
+    print(f"已核对 {len(active_authors)} 位创作者及团队、{count} 组版本署名和 {len(sources)} 个创作资料链接。")
+
     posters = {}
     for key in live['art']:
         check(Path(key).name==key and is_url(live["art"][key]), key)
@@ -194,7 +229,7 @@ def build(output):
     manifest = re.search(r'<template id="extra-bundles" data-version="[^"]+" data-files="([^"]+)"></template>', page)
     check(manifest, '缺少资料清单')
     deferred = manifest.group(1).split()
-    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "stories.js", "relations.js", "search.js", "gallery-data.js", "gallery.js"], "核对延迟加载顺序")
+    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "creators-data.js", "credits.js", "creators.js", "stories.js", "relations.js", "search.js", "gallery-data.js", "gallery.js"], "核对延迟加载顺序")
     def inline_script(name):
         body = read(name)
         check(body.strip(), name + " 不能为空")
