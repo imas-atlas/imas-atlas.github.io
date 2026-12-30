@@ -1,0 +1,79 @@
+/* Continuation, collection and detailed filters */
+#list .sunrise+.ng-tabs{display:none}
+.s-homebody>.ng-continue{display:flex;align-items:center;gap:8px;max-width:100%;padding:10px 16px;border:1px solid #c8e3ff;background:#f1f8ff;color:#125abc;border-radius:14px;margin:10px auto 0;font-size:14px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.s-homebody>.ng-continue svg{flex:none}
+.s-homebody>.ng-continue+.s-section{margin-top:16px}
+.nx-intro,.nx-item,.nx-library{background:#fff;border:1px solid #d6e7fc;border-radius:18px;box-shadow:0 4px 18px #31559307}
+.nx-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;padding:18px 22px;background:linear-gradient(110deg,#f0f8ff,#fff 80%)}
+.nx-intro h2,.nx-heading h2{font-size:20px;color:#173960;line-height:1.4}
+.nx-intro p,.nx-caption,.nx-history{font-size:14px;color:#4c6485;line-height:1.75;margin:5px 0}
+.nx-intro>div:first-child{max-width:660px}
+.nx-intro>.ng-row{margin:0;max-width:460px;justify-content:flex-start}
+.nx-caption{margin:6px 0 15px}
+.nx-pair,.nx-history,.nx-heading,.nx-meta,.nx-heading h2,.nx-tabs,.nx-open{display:flex;align-items:center;gap:10px}
+.nx-pair,.nx-history,.nx-heading{flex-wrap:wrap}
+.nx-pair{margin:18px 0 10px}
+.nx-pair select,.nx-pair button,.nx-tabs button,.nx-backup .chips button,.nx-history button,.nx-heading button,button.nx-save,.lv button.nx-save{font:inherit;display:inline-flex;align-items:center;gap:6px;line-height:1.4;border-radius:12px;font-size:13px;font-weight:600;background:#f2f7ff;border:1px solid #d0e4fc;color:#1c5eb8;padding:8px 12px;min-height:37px;max-width:100%;cursor:pointer}
+.nx-pair select{background:#fff;min-width:110px}
+.nx-heading button,.nx-history button{background:#fff}
+.nx-tabs button small{font-size:12px;font-weight:500}
+.nx-tabs button[aria-pressed=true],.nx-pair button[aria-pressed=true]{background:#146ce5;color:#fff;border-color:#146ce5}
+.nx-tabs{flex-wrap:wrap;margin-top:15px;gap:8px}
+.nx-library{margin:12px 0 18px;padding:20px}
+.nx-heading,.nx-meta{justify-content:space-between}
+.nx-meta{font-size:12px;font-weight:700;color:#47648d}
+.nx-item{min-width:0;padding:15px 18px 12px}
+.nx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:15px 0}
+.nx-history span{margin-right:auto}
+.nx-open{width:100%;justify-content:space-between;min-height:60px;padding:10px 0;text-align:left;overflow-wrap:anywhere;color:#193761;line-height:1.55}
+.nx-open svg{flex:none;color:#4084dc}
+.nx-open small{display:block;color:#536c8b;font-size:13px;margin-top:6px}
+.nx-open b{font-size:16px}
+.nx-open:hover b{color:#0864da}
+.nx-backup #nx-report{color:#185f9d;min-height:30px}
+.nx-library~.list-head h2{font-size:18px}
+#list button.nx-save{padding:6px 10px;border-radius:11px;min-height:33px;white-space:nowrap}
+#list button.nx-save[aria-pressed=true]{color:#ad2653;background:#fff1f6;border-color:#ffd2e4}
+#list button.nx-save[aria-pressed=true] svg{fill:currentColor}
+#list .chosen button.nx-save{margin:6px}
+.mu-edition .nx-save{margin-top:10px}
+#list .nx-item .nx-save{background:transparent;border-color:transparent}
+#list .nx-item .nx-save:hover{border-color:currentColor}
+.nx-heading h2 svg{color:#2479ec}
+#list .mu-copy{padding:20px 24px}
+#list .mu-copy h1{font-size:30px;margin:3px 0}
+#list .mu-copy .lv-trends{margin-top:9px}
+#list .mu-hero+.cr-teaser{padding:10px 17px;margin:10px 0}
+#list .mu-hero+.cr-teaser p{margin-top:0}
+#list .mu-hero .mt-tip{margin:4px 0}
+@media(max-width:1020px){
+ .nx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nx-intro{display:block}
+ .nx-intro>.ng-row{max-width:100%;margin-top:10px}
+}
+@media(max-width:760px){
+ .nx-cards{grid-template-columns:1fr;gap:10px}
+ .nx-library,.nx-item,.nx-intro{padding:13px 14px}
+ .nx-heading h2{font-size:18px}
+ .nx-heading button{padding:7px;font-size:12px}
+ .nx-pair,.nx-tabs{gap:6px}
+ .nx-tabs button{font-size:12px;padding:8px;gap:5px}
+ .nx-intro p,.nx-caption,.nx-history{font-size:13px}
+ #list .mu-copy{padding:14px 16px}
+ #list .mu-hero .lv-kicker,#list .mu-hero .lv-trends,#list .mu-hero+.cr-teaser p{display:none}
+ #list .mu-copy h1{font-size:23px;margin:0}
+ #list .mu-hero .mu-art{inset:-3px 0 auto auto;height:57px;width:110px;transform:scale(.58);transform-origin:center}
+ #list .mu-copy p{font-size:12px;line-height:1.65;margin-top:5px}
+ #list .mu-hero .mt-tip{font-size:12px;margin-bottom:0}
+ #list .mu-hero+.cr-teaser{padding:8px 14px}
+ #list .mu-filter{margin-top:10px}
+ #list .mu-filter .lv-filters{margin-top:6px;gap:7px}
+ #list .lv-pair.lv-count{margin-top:12px}
+ .s-homebody>.ng-continue{font-size:12px;width:100%;justify-content:space-between;padding:9px 10px}
+ #toast{bottom:80px;white-space:normal}
+}
+@media(max-width:365px){
+ #list .mu-copy p{font-size:11px}
+ .nx-tabs button{padding:6px 7px}
+}
+.mu-evidence{font-size:13px;line-height:1.7;color:#425f7a;margin:8px 0 10px;overflow-wrap:anywhere}.mu-evidence a{display:inline-flex;align-items:center;gap:3px;color:#1267a2;white-space:nowrap;text-underline-offset:3px}#list .sunrise~.ng-content{scroll-margin-top:78px}

@@ -28,7 +28,7 @@ const logo=`<div class=s-logo><svg width="47" height="44" viewBox="0 0 52 48"><p
 const colors=['#f05268','#2779ed','#ff9c13','#15ac89','#9d7dec','#fa7246'];
 const brandnames=['765 本家','灰姑娘女孩','百万现场','SideM','闪耀色彩','学园偶像大师']
 const tiny=['765PRO','CINDERELLA','MILLION','SideM','SHINY COLORS','GAKUMAS']
-const art=k=>src(k);
+const art=k=>window.EMBED?.[k]||'assets/ui/home-'+k+'.webp?v='+NAVI_RELEASE.version;
 const reps=[['hd-10002-td',.509,.16,.108],['hd-20084',.518,.282,.195],['hd-30004-td',.49,.181,.113],['hd-40034',.49,.17,.112],['hd-50011-2',.514,.291,.17],['gk-saki',.301,.324,.197]]
 const thumb=(i,w,y,x=50)=>{let [k,a,b,c]=typeof i==='number'?reps[i]:i;return `<img alt="" draggable="false" src="${art(k)}" style="height:${w/c}px;left:${x}%;top:${y}px;transform:translate(-${a*100}%,-${b*100}%)">`}
 const spark=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32"><path fill="${c}" d="M16 0Q18 14 32 16 18 18 16 32 14 18 0 16 14 14 16 0Z"/></svg>`
@@ -50,7 +50,7 @@ function home(){return `<section class="s-hero s-breezy">${sky}<div class="wrap 
  </div>
 </div><svg class=s-wave viewBox="0 0 1440 95" preserveAspectRatio="none"><path fill="#caeaff" d="M0 21Q530 136 1070 49T1500 0V95H0Z"/><path fill="#ffce61" d="M910 86Q1320 7 1440 19V95Z"/><path fill="#fff" d="M0 44Q510 141 1050 67T1450 29V95H0Z"/><path fill="none" stroke="#fff" stroke-width="2" d="M-5 10Q445 132 1023 48T1510 2"/></svg></section>
 <div class="wrap s-homebody">${section('六大企划','BRANDS','更多企划与作品')}
-<div class=s-brands>${banners.map((p,i)=>`<button class="s-tile" data-guide="!idols/${Directory.primary[i]}" style="--c:${colors[i]}"><div class=s-brandart>${thumb(p,70,65,57)}<i>0${i+1}</i>${spark('#fff',26)}</div><div class=s-brandtext><b>${brandnames[i]}</b>${ic('next',16)}</div></button>`).join('')}</div>
+<div class=s-brands>${banners.map((p,i)=>`<button class="s-tile" data-guide="map/${Directory.primary[i]}" style="--c:${colors[i]}"><div class=s-brandart>${thumb(p,70,65,57)}<i>0${i+1}</i>${spark('#fff',26)}</div><div class=s-brandtext><b>${brandnames[i]}</b>${ic('next',16)}</div></button>`).join('')}</div>
 ${section('从这里出发','EXPLORE')}
 <div class=s-explore>${[['compass','入坑路线','从喜欢的作品开始',1],['timeline','发展时间线','沿着年份回看经典',4],['mic','Live 档案馆','找公演、歌单和阵容',0],['book','制作人辞典','读懂 P 之间的暗号',3]].map(([k,n,t,j],i)=>`<button class="s-tile" ${['data-guide="start"','data-guide="history"','data-page="live"','data-guide="terms"'][i]} style="--c:${colors[j]}"><i>${ic(k,28)}</i><div><b>${n}</b><p>${t}</p></div>${ic('next',17)}</button>`).join('')}</div></div>`}
 return {home,logo,ic,sky,spark};
@@ -58,7 +58,10 @@ return {home,logo,ic,sky,spark};
 function skyLanding(){
  const hero=document.querySelector('#list>.ng-hero');
  if(!hero)return;
- hero.outerHTML='<div class="sunrise">'+Sky.home()+'</div>';
+ const home=document.createElement('div');home.className='sunrise';home.innerHTML=Sky.home();
+ const cont=hero.querySelector('.ng-continue');
+ if(cont)home.querySelector('.s-homebody').prepend(cont);
+ hero.replaceWith(home);
 }
 function skyTabs(active,compact=false){
  const items=[['guide','首页','home','首页'],['idols','人物图鉴','idols','人物'],['relations','人物关系','relation'],['songs','歌曲','song','歌曲'],['live','Live','mic'],['history','发展时间线','timeline','时间线'],['more','更多','more','更多']];
@@ -98,7 +101,7 @@ function skyAction(k,target){
    target.restore=setTimeout(()=>target.innerHTML=target.dataset.normal,1700)
   },fallback);else fallback()
  }
- if(k==='news')needFull(()=>show(`<div class="about-body"><h2>版本与更新</h2><h3>V${NAVI_RELEASE.version} · 多语言歌曲检索</h3><p>本批核对至 ${NAVI_RELEASE.checkedThrough}。最近收录的公演在 ${NAVI_RELEASE.lastIncluded.show}，发行记录到 ${NAVI_RELEASE.lastIncluded.release}。</p><p>歌曲支持原名、中文名、外文名、假名和罗马音。用空格组合检索，如「未央 step」「闪彩 Message」。在歌曲详情可展开其他检索名。</p><p>发展时间线提供历史总览、企划发展图和详细年表。联合活动分别标注实际出演与歌曲关联。年表和公演均为选录，未收录不代表没有发生。</p><p>目前收录 ${people.size} 位偶像、${NAVI_RELEASE.counts.gallery} 张原图、${NAVI_RELEASE.counts.signs} 份独立签名、${units.length} 个组合与分组、${window.NAVI.events.length} 条历史事件、${LIVE_DB.shows.length} 场公演。人物资料按作品核对，部分署名、关系和图像仍在补充。</p><div class="chips"><button data-act="about">关于与资料来源</button><a href="https://github.com/Seija2023/imas-navi/blob/main/CHANGELOG.md" target="_blank" rel="noopener">完整更新记录 ↗</a></div></div>`,'about'))
+ if(k==='news')needFull(()=>show(`<div class="about-body"><h2>版本与更新</h2><h3>V${NAVI_RELEASE.version} · 歌曲版本与共同舞台</h3><p>本批核对至 ${NAVI_RELEASE.checkedThrough}。最近收录的公演在 ${NAVI_RELEASE.lastIncluded.show}，发行记录到 ${NAVI_RELEASE.lastIncluded.release}。</p><p>全站和入坑路线支持多语种曲名。试试「未央 step」「闪彩 Message」「百万10th」或两位偶像的名字。Live 可从命中曲序直达阵容。收藏支持指定版本和演出曲目，可在当前浏览器导入和导出。在歌曲详情可展开其他检索名。</p><p>发展时间线提供历史总览、企划发展图和详细年表。联合活动分别标注实际出演与歌曲关联。年表和公演均为选录，未收录不代表没有发生。</p><p>目前收录 ${people.size} 位偶像、${NAVI_RELEASE.counts.gallery} 张原图、${NAVI_RELEASE.counts.signs} 份独立签名、${units.length} 个组合与分组、${window.NAVI.events.length} 条历史事件、${LIVE_DB.shows.length} 场公演。人物资料按作品核对，部分署名、关系和图像仍在补充。</p><div class="chips"><button data-act="about">关于与资料来源</button><a href="https://github.com/Seija2023/imas-navi/blob/main/CHANGELOG.md" target="_blank" rel="noopener">完整更新记录 ↗</a></div></div>`,'about'))
 }
 document.addEventListener('submit',e=>{
  if(e.target.id!=='sky-search')return;

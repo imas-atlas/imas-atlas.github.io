@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Local, read-only release verification. Reports are written outside of the public site.
+set -eu
+cd "$(dirname "$0")/.."
+review=$(python3 - "${1:?请指定站点以外的验收目录}" <<'PY'
+from pathlib import Path
+import sys
+out=Path(sys.argv[1]).resolve()
+if Path.cwd() == out or Path.cwd() in out.parents:
+    sys.exit("验收目录必须在站点之外")
+out.mkdir(parents=True,exist_ok=True)
+print(out)
+PY
+)
+unset QUICK GALLERY_ONLY FAST SITE TEST_PROXY
+python3 tools/maintain.py check
+python3 tools/audit_versions.py
+node tools/site_media.cjs
+node tools/shows/check.cjs
+python3 tools/maintain_titles.py "$review/titles"
+python3 tools/check_gallery.py
+python3 build.py "$review/offline.html"
+node tools/version_links.cjs
+node tools/navigation.cjs 390 1440
+node tools/songs.cjs 390 1440
+WIDTHS=320,390,844,1440 node tools/guide.cjs
+for suite in smoke title_flows profile23 search23 shows collection; do
+  SHOTS="$review/$suite" node "tools/$suite.cjs" 320 390 844 1440
+done
+node tools/check_gallery_touch.cjs
+REPORT="$review/art" WIDTHS=390,1440 node tools/profiles.cjs
+SITE="file://$review/offline.html" node tools/title_flows.cjs 390
+echo "本地验收通过。上线前核对变更和分支，上线后复验实际地址。"

@@ -4,6 +4,15 @@
 
 独立的非官方中文入门网站。解压后直接打开 index.html 就能使用。运行网页无需安装软件，也无需联网加载图片。打开官方名鉴或组合出处时需要网络。
 
+## 2.3 在不同版本里找到你想听的人
+
+[未央与 GO MY WAY!!](https://seija2023.github.io/imas-navi/#find/本田未央%20GO%20MY%20WAY!!) · [从 step！入坑](https://seija2023.github.io/imas-navi/#guide/start/song?find=step%EF%BC%81) · [东京巨蛋](https://seija2023.github.io/imas-navi/#live/filter?q=东京巨蛋) · [我的收藏](https://seija2023.github.io/imas-navi/#favs)
+
+- 从人物或组合进入歌曲时，优先展示与当时署名相符的版本。点开「原唱依据」可以查阅对应唱片或数字发行资料。看一场演出时，可以从歌单回到当场的实际曲序。
+- 全站搜两位偶像，可分开查同曲合唱、共同录音和同场出演。按年份、企划筛选，点「仅所选成员」查看小组合唱。个人 Live 的筛选条件可随链接一起分享。
+- Live 支持场馆、常见简称、日期和场次。试试 `SSA`、`百万10th`、`MOIW 2023 DAY2`。进入歌单后，可用歌曲别名、人物、声优或 `#24` 搜索。
+- 收藏偶像、组合、歌曲、指定版本、公演或单首舞台。收藏只在浏览器本地保存，换设备前可导出 JSON，在新设备上合并。最近浏览可暂停或清空，不写入备份。
+
 ## 2.2 多语言歌曲检索
 
 [未央 step](https://seija2023.github.io/imas-navi/#find/未央%20step) · [三颗星](https://seija2023.github.io/imas-navi/#find/三颗星) · [花组 Message](https://seija2023.github.io/imas-navi/#find/花组%20Message) · [歌曲图鉴](https://seija2023.github.io/imas-navi/#songs)

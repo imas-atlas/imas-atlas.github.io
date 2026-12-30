@@ -34,12 +34,23 @@ python3 tools/compare_idols.py "$review/people"
 
 歌曲、公演、游戏或署名有变化时，运行 [曲名维护流程](tools/titles/README.md)。用 `python3 tools/maintain_titles.py "$review/titles"` 导出本次实际曲库，按新旧键检查别名变化，离线复建三套来源并执行全量反查。待核候选放在工作目录。只在证据核实后更新源表，`--write` 生成网页检索表。审阅碰撞增量后才可带 `--reviewed`。别名不参与歌曲归并。
 
+### 录音与演唱会
+
+按 [人物入口](tools/PROFILE.md)、[公演与别名](tools/shows/README.md) 和 [数据字段](DATA-SCHEMA.md) 分别核对。发行、游戏及舞台不能互补缺少的歌手。首发与首演分开判断，只有演唱署名、曲序和原始来源都与该录音相符时才写入 `origins.js`。新厂牌需先确认官网归属，再扩充 `tools/audit_versions.py` 的来源名单。检查同名作品、同日多场、冠名变化、合并署名和仅列团体名的例外。
+
+执行 `python3 tools/audit_versions.py` 查看逐盘和逐场变化，含演唱人员、顺序和原唱证据。根据实际差异逐条比对厂牌、企划公告或公演资料，再运行 `python3 tools/audit_versions.py --approve album/编号 live/场次`，替换为本轮已复核的实际键。没有变更时无需确认。不能删除已发布基线重建。`node tools/shows/check.cjs` 会单独拦截遗漏和未经核查的别名变化。
+
+首页及签名素材有变更时，安装 ImageMagick 7 并运行 `node tools/site_media.cjs --write`。检查预览图大小与六企划实际排布，随后运行不带 `--write` 的检查。只对首页预览作常规缩放，原大图保持不变。标识和签名按原字节分发。
+
 ## 3. 检查差异与版本
 
 ```sh
 python3 tools/maintain.py diff --since "$start" --through "$end"
 python3 tools/check_gallery.py
-python3 tools/maintain.py bump --version 2.2.1
+python3 tools/audit_versions.py
+node tools/shows/check.cjs
+node tools/site_media.cjs
+python3 tools/maintain.py bump --version 2.3.1
 python3 tools/maintain.py record --through "$end"
 python3 tools/maintain.py check
 python3 build.py "$review/offline.html"
@@ -49,13 +60,20 @@ python3 build.py "$review/offline.html"
 
 ## 4. 回归与上线
 
+在站点根目录运行 `bash tools/acceptance.sh "$review"` 可依次执行静态校验、曲名重建检查、离线打包、各页回归和完整双端图像检查。报告目录需在站点外。脚本不会执行上线或写入基线。单独排查时使用以下命令。
+
 ```sh
 node tools/smoke.cjs 320 390 844 1440
 node tools/navigation.cjs 390 1440
 node tools/songs.cjs 390 1440
 node tools/check_titles.cjs
 node tools/title_flows.cjs 320 390 844 1440
-node tools/guide.cjs 320 390 844 1440
+WIDTHS=320,390,844,1440 node tools/guide.cjs
+node tools/version_links.cjs
+node tools/profile23.cjs 320 390 844 1440
+node tools/search23.cjs 320 390 844 1440
+node tools/shows.cjs 320 390 844 1440
+node tools/collection.cjs 320 390 844 1440
 node tools/check_gallery_touch.cjs
 SHOTS="$review/screens" node tools/profiles.cjs
 ```

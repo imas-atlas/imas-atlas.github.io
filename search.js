@@ -52,12 +52,19 @@ window.imasSiteFinder??=(()=>{
   const q=fold(raw),r=Object.fromEntries(Object.keys(labels).map(k=>[k,new Map()]));
   const add=(k,v,s)=>{if(v&&(r[k].get(v)??100)>s)r[k].set(v,s)};
   const actors=new Set(),titles=NaviTitles.search(raw),matched=NaviTitles.byCredits(raw,titles);
-  for(const h of titles.best)add('song',h.d,h.score<40?-.7+h.score/100:1.4+h.score/65);
+  const concerts=window.NaviShows?.lookup(raw),positions=window.NaviShows?.tracks(raw,titles)||new Map();
+  const scoped=titles.filters.length>0||titles.best[0]?.type==='stage';
+  const peopleQuery=NaviTitles.pair(raw);
+  const sameAsTitle=concerts?.strong&&!titles.full;
+  for(const [s,hit] of concerts?.hits||[])if(concerts.strong||!titles.full&&!scoped)add('show',s,hit.score);
+  for(const [s,indices] of positions)if(indices.length)add('show',s,titles.full?1:4);
+  for(const h of titles.best)if(!sameAsTitle&&!peopleQuery.length)add('song',h.d,h.score<40?-.7+h.score/100:1.4+h.score/65);
   if(q){
    for(const p of matched.authors)add('creator',p,1);
    for(const {d} of matched.rows)add('song',d,titles.out.size?4.5:2);
    for(const k of Object.keys(labels)){
     const rows=index[k];
+    if(k==='show'&&(concerts||scoped))continue;
     if(k==='song'){
      if(!titles.out.size&&!titles.filters.length&&!titles.minimal){
       for(const {x,secondary} of rows)if(secondary.includes(q))add('song',x,5)
@@ -90,7 +97,7 @@ window.imasSiteFinder??=(()=>{
     const terms=(Directory.offices.get(x.i)||[]).flatMap(([k,n])=>[k,Directory.name(k),n]).map(fold);
     if(pieces.length>1&&pieces.some(t=>primary.some(v=>v.includes(t)))&&pieces.every(t=>[...primary,...terms].some(v=>v.includes(t))))add('person',x,1)
    }
-   const named=identify(q);
+   const named=peopleQuery.length||scoped?[]:identify(q);
    if(named.length===1){
     for(const [p,v] of r.person)if(v===5)r.person.delete(p);
     for(const [k] of Directory.relatedList(named[0]))if(Directory.lookup(k))add('directory',Directory.lookup(k),4);
@@ -101,6 +108,7 @@ window.imasSiteFinder??=(()=>{
    }
    const family=families[q]||shortcuts[q]||(['双海亜美真美','双海亜美双海真美','亜美真美','亚美真美','ふたみしまい'].includes(q)?[10009,10010]:null);
    if(Array.isArray(family))family.forEach(i=>actors.add(i));
+   peopleQuery.forEach(i=>actors.add(i));
    const pair=raw.split(/\s*(?:×|\+|\s&\s|、|与|與|和|,|，)\s*/u).filter(Boolean);
    if(pair.length>=2&&pair.length<=6){
     const matches=pair.map(t=>families[fold(t)]||identify(fold(t)));
@@ -115,7 +123,7 @@ window.imasSiteFinder??=(()=>{
    for(const [p,v] of r.project)if(v===0)related.add(p.id);
    for(const [g,v] of r.team)if(v===0){
     g.members.forEach(i=>add('person',people.get(i),4));
-    for(const title of g.songs)tracks.add(Live.network.songKey(title))
+    for(const title of g.songs)tracks.add(Live.network.songKey(title,g.brand))
    }
    for(const g of units)if(together(g.members))add('team',g,4);
    const codes={'765':['as','ml'],'283':['sc'],'315':['sm'],'346':[],school:[],goku:[],stella:['st']};
@@ -125,16 +133,26 @@ window.imasSiteFinder??=(()=>{
    for(const p of idols)if(selected.has(p.b))add('person',p,4);
    for(const {x:t} of index.relation)if(together(t.ids))add('relation',t,4);
    for(const {x:d} of index.song){
-    if(titles.out.get(d)?.score<40){
-     if(d.main&&!d.main.partial)d.main.ids.flatMap(i=>i===-1?[10009,10010]:[i]).forEach(i=>add('person',people.get(i),4));
-     const orig=d.main&&!d.main.partial?d.main.ids:[];
-     if(orig.length>1)for(const g of units)if(g.members.length===orig.length&&g.members.every(i=>orig.includes(i))&&g.songs.some(t=>Live.network.songKey(t)===d.key))add('team',g,4);
-     d.live.forEach(({s})=>add('show',s,4))
+    const h=titles.out.get(d);
+    if(h?.score<40&&!peopleQuery.length){
+     const context=NaviTitles.context(h),record=h.t||d.main;
+     const orig=context?.ids||(record&&!record.partial?record.ids:[]);
+     orig.flatMap(i=>i===-1?[10009,10010]:[i]).forEach(i=>add('person',people.get(i),4));
+     if(orig.length>1&&record?.type!=='game'&&!context?.stageOnly)for(const g of units)if(g.members.length===orig.length&&g.members.every(i=>orig.includes(i))&&g.songs.some(t=>Live.network.songKey(t,g.brand)===d.key))add('team',g,4);
+     if(!concerts)for(const {s,j} of context?.stages||d.live){
+      if(!positions.has(s))positions.set(s,[]);
+      positions.get(s).push(j);add('show',s,4)
+     }
     }
     if(tracks.has(d.key)||(actors.size||lineup.length)&&d.records.some(t=>!t.partial&&(together(t.ids)||lineup.some(ids=>ids.length===t.ids.length&&!t.guests.length&&ids.every(i=>t.ids.includes(i))))))add('song',d,4)
    }
    for(const {x:s} of index.show){
-    if(together(s.cast))add('show',s,4);
+    if(together(s.cast)){
+     const joint=[];
+     if(roster.length>1)for(const [j,r] of s.tracks.entries())if(!r[5]&&!r.external&&together(r[2])&&!['器乐演奏','管弦乐演奏'].includes(Live.network.trackMeta(r,s)))joint.push(j);
+     if(joint.length)positions.set(s,joint);
+     add('show',s,joint.length?3:4)
+    }
     else if(actors.size&&r.show.get(s)===5)r.show.delete(s)
    }
   }
@@ -143,7 +161,7 @@ window.imasSiteFinder??=(()=>{
    return {k,rows,rank:r[k].get(rows[0])}
   }).sort((a,b)=>a.rank-b.rank);
   focus='';limit=24;order='rank';
-  return last={raw,titles,matched,api:Live.network,actors:[...actors],groups,total:groups.reduce((s,g)=>s+g.rows.length,0)}
+  return last={raw,titles,matched,concerts,positions,api:Live.network,actors:[...actors],groups,total:groups.reduce((s,g)=>s+g.rows.length,0)}
  }
  function sorted(rows){
   if(order==='rank')return rows;
@@ -171,28 +189,35 @@ window.imasSiteFinder??=(()=>{
    return '<details class="sf-story"><summary>'+shell(title,kind[x.kind]+' · '+names(x.ids))+'</summary><div>'+(x.spoiler?'<b>'+safe(x.title)+'</b>':'')+'<p>'+safe(x.body)+'</p><div>'+button(attrs,'查看共同关系 '+icon('next',14))+'<a href="'+safe(x.url)+'" target="_blank" rel="noopener noreferrer">出处 '+icon('out',13)+'</a></div></div></details>'
   }
   if(k==='song'){
-   const totals=[x.records.length?'发行 '+x.records.length:'',x.games.length?'游戏 '+x.games.length:'',x.live.length?'舞台 '+x.live.length:''].filter(Boolean);
-   const h=last.titles.out.get(x),reason=NaviTitles.reason(h);
+   const h=last.titles.out.get(x),reason=NaviTitles.reason(h),context=NaviTitles.context(h);
    const hit=h?.t||last.matched.rows.find(row=>row.d===x)?.t||
     (last.actors.length&&x.records.find(t=>!t.partial&&last.actors.every(i=>t.ids.includes(i))))||x.main;
-   const credits=hit&&!hit.partial?hit.ids:[],known=credits.filter(i=>people.has(i));
-   const voices=credits.includes(-1)?'含双海亚美・真美合并署名':known.length!==credits.length?credits.length+' 人署名 · '+known.length+' 位有图鉴':names(credits,4);
-   const brand=hit?.b||x.games[0]?.b||x.live[0]?.s.b;
+   const credits=context?.ids||(hit&&!hit.partial?hit.ids:[]),known=credits.filter(i=>people.has(i));
+   const ordered=[...new Set([...(last.titles.filters||[]).map(f=>f.id).filter(id=>known.includes(id)),...credits])];
+   const voices=credits.includes(-1)?'含双海亚美・真美合并署名':known.length!==credits.length?credits.length+' 人署名 · '+known.length+' 位有图鉴':names(ordered,4);
+   const stage=context?.first;
+   const brand=context?.stageOnly?stage.s.b:hit?.b||x.games[0]?.b||x.live[0]?.s.b;
    const label=brands[brand]?.[0]||(brand==='mix'?'跨企划':'');
-   return api.songButton(x.key,shell(x.name,[label,...totals].filter(Boolean).join(' · ')||'歌曲详情','',[reason,voices].filter(Boolean).join(' · ')),'sf-open',hit)
+   const total=[x.records.length?'发行 '+x.records.length:'',x.games.length?'游戏 '+x.games.length:'',x.live.length?'舞台 '+x.live.length:''].filter(Boolean);
+   const found=context?.stageOnly?'现场 '+stage.s.d+' #'+stage.r[0]:hit?.type==='game'||hit?.type==='gamecast'?'游戏名单':hit?.code||'发行版';
+   const sub=context?[label,found,x.live.length?'匹配舞台 '+context.stages.length+' / '+x.live.length:'']:[label,...total];
+   return api.songButton(x.key,shell(x.name,sub.filter(Boolean).join(' · ')||'歌曲详情','',[reason,voices].filter(Boolean).join(' · ')),'sf-open',context?.stageOnly?stage:hit,stage)
   }
   if(k==='show'){
    const jointly=last.actors.length>1&&last.actors.every(i=>x.cast.includes(i));
-   const sameSong=jointly&&x.tracks.some(r=>!r[5]&&last.actors.every(i=>r[2].includes(i)));
-   const label=jointly?(sameSong?'同曲合唱':'同场出演'):'';
-   return api.trigger(x,shell(api.fullName(x),[x.d,x.day,label].filter(Boolean).join(' · '),'',x.v),'','sf-open')
+   const positions=last.positions.get(x)||[],j=positions[0],row=x.tracks[j];
+   const label=jointly?(row?'同曲合唱':'同场出演'):last.concerts?.hits.get(x)?.reason;
+   const cue=row?'第 '+row[0]+' 首 · '+row[1]+(positions.length>1?' 等 '+positions.length+' 首':''):x.v;
+   return api.trigger(x,shell(api.fullName(x),[x.d,x.day,label].filter(Boolean).join(' · '),'',cue),j??'','sf-open')
   }
  }
  function render(raw){
   const {groups,total}=lookup(raw);
   const filter=(k,title,n)=>'<button data-finder="filter" data-cat="'+k+'" aria-pressed="'+(focus===k)+'">'+title+' <span>'+n+'</span></button>';
   const twins=last.actors.length===2&&[10009,10010].every(i=>last.actors.includes(i));
-  const promo=(!last.titles.full&&groups.some(g=>g.k==='creator')?Credits.teaser(raw):'')+(twins&&Live.twinLink?'<div class="v21-duo">'+Live.twinLink(10009)+'</div>':'');
+  const pair=last.actors.length>1&&last.actors.length<=6;
+  const shortcuts=pair?'<div class="sf-joint">'+['sing','disc','both'].map((v,i)=>'<button data-l="joint-open" data-val="'+v+'" data-v="'+last.actors.join(',')+'">'+['同曲合唱','共同录音','同场出演'][i]+icon('next',14)+'</button>').join('')+'</div>':'';
+  const promo=shortcuts+(!last.titles.full&&groups.some(g=>g.k==='creator')?Credits.teaser(raw):'')+(twins&&Live.twinLink?'<div class="v21-duo">'+Live.twinLink(10009)+'</div>':'');
   const heading='<div class="sf-head"><h2>'+icon('search',23)+'搜索结果</h2><span>共 '+total+' 条</span></div>';
   if(!total)return '<section class="sf">'+heading+'<div class="empty">'+icon('search',34)+'<h3>暂未找到匹配的内容</h3><p>试试角色名、日文歌名、罗马音，或用空格组合搜索，如「未央 step」。</p><button data-act="clear" class="primary">重新搜索</button></div></section>';
   const tabs='<div class="sf-types" role="group" aria-label="搜索结果分类">'+filter('','全部',total)+groups.map(g=>filter(g.k,labels[g.k][0],g.rows.length)).join('')+'</div>';

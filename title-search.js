@@ -60,7 +60,7 @@ window.NaviTitles=(()=>{
    }
   }
   for(const [k,ids] of suffixes)if(!peopleNames.has(k)&&uniq(ids).length===1)add(peopleNames,k,ids[0]);
-  for(const g of units)for(const n of [g.name,g.cn,tag(g),...(g.cn==='花组'?['アルストロメリア','アルスト']:[])]){
+  for(const g of units)for(const n of [g.name,g.cn,tag(g),...groupAliases(g),...(g.cn==='花组'?['アルストロメリア','アルスト']:[])]){
    const k=fold(n);if(k.length>=2)add(teams,k,g)
   }
   const ids={as:'本家|765AS|765|765PRO ALLSTARS',cg:'灰姑娘|灰姑娘女孩|灰灰|シンデレラガールズ|デレマス|デレステ|Cinderella Girls|346',ml:'百万|百万现场|ミリシタ|ミリオンライブ|MLTD|Million Live',sc:'闪彩|闪耀色彩|シャニマス|Shiny Colors|283|シャイニーカラーズ',sm:'SideM|315|男团',gk:'学偶|学园|学园偶像大师|学マス|学園アイドルマスター|Gakumas|初星学园',ds:'876|Dearly Stars',va:'vα-liv|valiv|ヴイアラ',rival:'961',st:'星耀季节|Starlit Season|スタマス',mix:'跨企划'};
@@ -69,17 +69,48 @@ window.NaviTitles=(()=>{
    const k=fold(n);if(k.length>=2)add(writers,k,p)
   }
  }
+ const alternateTeams=new Map(Object.entries({
+  'L’Antica':['暗组','安提卡'],'illumination STARS':['灯组','星组'],'Houkago Climax Girls':['放课后高潮女孩'],
+  Straylight:['迷光组'],SHHis:['嘘组'],'#UNICUS':['ユニクス','组合名募集中'],'灼熱少女':['burning girl']
+ }));
+ function groupAliases(g){
+  return alternateTeams.get(g.name)||(g.cn==='TSV'?['tri star vision']:g.cn==='百万信号灯'?['strawberry pop moon']:[])
+ }
+ const roles={作词:0,填词:0,作诗:0,作曲:1,编曲:2,remix:3};
+ const known=s=>exact.has(lower(s))||forms.has(fold(s));
  function qualifier(text){
   let k=fold(text);
   if(k.length<2)return;
   if(series.has(k))return {brand:series.get(k)};
+  if(teams.has(k))return {groups:teams.get(k)};
   const ids=peopleNames.get(k);
   if(ids&&uniq(ids).length===1)return {id:ids[0]};
-  if(teams.has(k))return {groups:teams.get(k)};
-  const m=k.match(/^(作词|作曲|编曲|填词|作詩|remix)|(?:作词|作曲|编曲|填词|作詩|remix)$/u);
+  const m=k.match(/^(作词|作曲|编曲|填词|作诗|remix)|(?:作词|作曲|编曲|填词|作诗|remix)$/u);
   if(m)k=k.replace(m[0],'');
   const authors=writers.get(k);
-  if(authors)return {authors,role:m?({作曲:1,编曲:2,remix:3}[m[0]]||0):-1};
+  if(authors)return {authors,role:m?roles[m[0]]:-1};
+ }
+ // Only infer a missing space if one side is a known CJK name and
+ // the remainder is a complete title. Ambiguous parses stay unresolved.
+ function compact(s){
+  const a=fold(s);if(a.length<4||a.length>64||!/\p{Script=Han}/u.test(a))return;
+  const candidates=[];
+  for(let n=2;n<=Math.min(16,a.length-2);n++){
+   for(const end of [false,true]){
+    const side=end?a.slice(-n):a.slice(0,n),title=end?a.slice(0,-n):a.slice(n);
+    if(!/\p{Script=Han}/u.test(side)||!forms.has(title))continue;
+    const f=qualifier(side);
+    if(f&&(f.id||f.groups||f.brand))candidates.push({filter:f,term:title})
+   }
+  }
+  return candidates.length===1?candidates[0]:null
+ }
+ function pair(raw){
+  build();
+  const s=literal(raw);if(!s.includes(' ')||known(s)||qualifier(s))return [];
+  const parts=s.split(' ');if(parts.length>6)return [];
+  const ids=parts.map(t=>qualifier(t)?.id);
+  return ids.every(Boolean)&&uniq(ids).length===ids.length?ids:[]
  }
  // Keep multi-word titles together. Read complete, unambiguous filters from
  // either edge only; never split an exact song title such as "First Step".
@@ -87,7 +118,7 @@ window.NaviTitles=(()=>{
   let tokens=literal(raw).split(' '),filters=[];
   while(tokens.length>=2&&tokens.length<=24&&filters.length<5){
    const joined=tokens.join(' ');
-   if(exact.has(lower(joined))||forms.has(fold(joined)))break;
+   if(known(joined))break;
    let found;
    for(let n=Math.min(5,tokens.length-1);n>0&&!found;n--){
     for(const end of [false,true]){
@@ -100,7 +131,20 @@ window.NaviTitles=(()=>{
    }
    if(!found)break;tokens=found
   }
-  return {filters,term:tokens.join(' ')}
+  const author=filters.filter(f=>f.authors&&f.role===-1);
+  if(author.length===1&&tokens.length>1&&!known(tokens.join(' '))){
+   const positions=[0,tokens.length-1].filter(i=>Object.hasOwn(roles,fold(tokens[i])));
+   if(positions.length===1){
+    const i=positions[0],rest=tokens.filter((_,j)=>i!==j);
+    if(known(rest.join(' '))){author[0].role=roles[fold(tokens[i])];tokens=rest}
+   }
+  }
+  const term=tokens.join(' ');
+  if(!known(term)&&!filters.length){
+   const combined=compact(term);
+   if(combined)return {filters:[combined.filter],term:combined.term,inferred:true}
+  }
+  return {filters,term}
  }
  function conditions(d,filters){
   const authors=filters.filter(f=>f.authors);
@@ -116,7 +160,7 @@ window.NaviTitles=(()=>{
    return true
   });
   const accept=t=>test(t.ids,t.b,t.partial)&&(!credits||credits.some(e=>e.tracks.includes(t)));
-  const stage=({s,r})=>test(r[2],s.b,r[5])&&!r.external;
+  const stage=({s,r})=>test(r[2],s.b,r[5])&&!r.external&&(!filters.some(f=>f.id||f.groups)||!['管弦乐演奏','器乐演奏'].includes(api.trackMeta(r,s)));
   const t=[...d.records,...d.games].find(accept);
   if(!t&&(authors.length||!d.live.some(stage)))return;
   return {accept,stage,t}
@@ -124,7 +168,7 @@ window.NaviTitles=(()=>{
  function search(raw){
   build();
   if(last?.raw===raw)return last;
-  let {term,filters}=parts(raw);
+  let {term,filters,inferred}=parts(raw);
   // Allow copied platform titles with a version suffix. Prefer the actual
   // matching game row; a missing game recording must never be fabricated.
   const gameSuffix=/\s*[(（]\s*game\s*(?:size|ver\.?|version)\s*[)）]$/i;
@@ -137,16 +181,23 @@ window.NaviTitles=(()=>{
    if(old&&old.score<=score)return;
    if(filters.length&&!accepted.has(d))accepted.set(d,conditions(d,filters));
    const c=accepted.get(d);
-   if(filters.length&&(!c||f.t&&!c.accept(f.t)))return;
+   if(filters.length&&!c)return;
+   let edition=f.t;
+   if(edition&&c&&!c.accept(edition)){
+    edition=[...d.records,...d.games].find(t=>lower(t.title)===f.plain&&c.accept(t));
+    if(!edition)return
+   }
    const gameRow=game?d.games.find(t=>!c||c.accept(t)):null;
    if(game&&!gameRow)return;
-   out.set(d,{...f,score,t:gameRow||f.t||c?.t,accept:game?(t=>t===gameRow):c?.accept,stage:c?.stage})
+   const stage=f.type==='stage'?v=>lower(v.r[1])===f.plain&&(!c||c.stage(v)):c?.stage;
+   if(f.type==='stage'&&!d.live.some(stage))return;
+   out.set(d,{...f,score,t:gameRow||edition||(f.type==='stage'?null:c?.t),accept:game?(t=>t===gameRow):c?.accept,stage})
   }
   for(const f of exact.get(simple)||[])offer(f,weights[f.type]+(f.text===text?0:1));
   for(const f of forms.get(key)||[])offer(f,weights[f.type]+3);
   const full=out.size>0;
   const minimal=key.length<2||/^[a-z0-9]{1,2}$/.test(key);
-  if(!minimal){
+  if(!minimal&&!inferred){
    for(const f of terms){
     if(f.key===key||!f.key.includes(key))continue;
     if(f.type!=='original'&&key.length<3&&/^[\x00-\x7f]+$/.test(key))continue;
@@ -156,6 +207,14 @@ window.NaviTitles=(()=>{
   }
   const best=[...out.values()].sort((x,y)=>x.score-y.score);
   return last={raw,term,filters,out,best,full,minimal}
+ }
+ // A title is a work; its evidence can be a specific recording or
+ // only one performance. Keep those two kinds of evidence separate.
+ function context(hit){
+  if(!hit?.stage)return null;
+  const stages=hit.d.live.filter(hit.stage),first=stages[0],track=hit.t;
+  const ids=track&&!track.partial?track.ids:first?.r[2]||[];
+  return {stages,first,track,ids,stageOnly:!!first&&!track}
  }
  function byCredits(q,hits=search(q)){
   const c=Credits.lookup(q);
@@ -179,6 +238,6 @@ window.NaviTitles=(()=>{
    return '<div><dt>'+labels[f.type]+'</dt><dd>'+safe(f.text)+link+'</dd></div>'
   }).join('')+'</dl><p>中文通称、罗马音和外来语写法仅用于查找。实际版本以发行页和演出资料为准。</p></details>'
  }
- return {search,byCredits,reason,details,fold,build,labels,
+ return {search,byCredits,reason,details,fold,build,labels,context,pair,
   entries:()=>{build();return fields},qualifier}
 })();

@@ -87,3 +87,14 @@
 .mu-copy .mt-tip{margin-top:8px;font-size:13px;line-height:1.6;color:#375a87}
 @media(max-width:760px){.mu-hero .mu-art{top:-5px;height:88px;width:38%;right:0}.mu-copy .mt-tip{font-size:12px;line-height:1.65}.mu-copy h1{margin-bottom:18px}}
 @media(max-width:390px){.mu-hero .mu-art{width:34%}.mu-copy h1{font-size:24px;margin-bottom:22px}}
+
+.sf-joint{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 15px}
+.sf-joint button{display:inline-flex;gap:4px;align-items:center;justify-content:center;min-height:42px;border-radius:11px;padding:7px 12px;background:var(--sf-tint);color:var(--sf-ink);font-size:14px;font-weight:700}
+.sf-joint button:hover,.sf-joint button:focus-visible{background:#d9ebff}
+@media(max-width:460px){.sf-joint{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.sf-joint button{padding:6px 2px;gap:2px;font-size:13px}}
+
+.mu-source{display:grid;gap:5px;margin:12px 0 14px;padding:12px 14px;overflow-wrap:anywhere;font-size:13px;border-radius:13px;background:#edf7ff;color:#31577d;line-height:1.65}
+.mu-source strong{font-size:14px;color:#175b9d}
+.mu-source button{justify-self:start}
+.mu-route-picks{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.mu-route-picks button{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:11px;min-height:38px;background:#edf5ff;color:#185d9e;font:inherit;font-size:13px;font-weight:650}

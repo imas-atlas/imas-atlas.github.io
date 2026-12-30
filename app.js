@@ -146,21 +146,21 @@ function groupGrid(gs) {
  return facets+`<div class="groups">${gs.filter(g=>!series||bandLabel(g)===series).map(groupCard).join('')}</div>`;
 }
 function groupInfo(g){
+ NaviLibrary.visit(['group',g.uid]);
  const api=Live.network,names=new Set(g.songs.map(t=>api.songKey(t,g.brand)));
- const links=g.songs.map(t=>{
-  const key=api.songKey(t,g.brand),doc=api.music.get(key);
-  const record=doc?.records.find(t=>!t.partial&&t.ids.length===g.members.length&&g.members.every(i=>t.ids.includes(i)));
-  return doc?api.songButton(key,safe(t)+icon('next',14),'v21-track',record):'<button class=v21-track data-query="'+safe(t)+'">'+safe(t)+' · 搜索</button>'
+ const links=g.songs.map(name=>{
+  const s={name,ids:g.members,guests:g.guests||[],brand:g.brand};
+  return ProfileLinks.song(s,null,safe(name)+icon('next',14),'v21-track')||'<button class=v21-track data-query="'+safe(name)+'">'+safe(name)+' · 搜索</button>'
  });
  const live=[];
  for(const key of names){
   const d=api.music.get(key);
-  for(const e of d?.live||[])if(!e.r[5]&&e.r[2].length===g.members.length&&g.members.every(i=>e.r[2].includes(i))&&!e.r.external)live.push(e)
+  for(const e of d?.live||[])if(!g.guests?.length&&!e.r[5]&&!/演奏$/.test(api.trackMeta(e.r,e.s))&&e.r[2].length===g.members.length&&g.members.every(i=>e.r[2].includes(i))&&!e.r.external)live.push(e)
  }
  live.sort((a,b)=>b.s.d.localeCompare(a.s.d));
  const others=getUnits(g.brand).filter(x=>x!==g&&x.series!==g.series&&x.members.some(i=>g.members.includes(i))&&x.members.length>1&&x.series);
  const back='<button class=v21-unit-back data-unit-back>'+icon('back',16)+(NaviHistory.has('unit')?' 返回上一页':' 组合一览')+'</button>';
- return back+(links.length?'<div class=v21-chips><strong>代表曲</strong>'+links.join('')+'</div>':'')+
+ return back+NaviLibrary.pin(['group',g.uid])+(links.length?'<div class=v21-chips><strong>代表曲</strong>'+links.join('')+'</div>':'')+
   (live.length?'<details class=v21-sub><summary>代表曲的同阵容舞台 · '+live.length+' 条</summary>'+live.map(({s,r,j})=>api.trigger(s,safe(s.d+' · '+r[1]+' · '+api.fullName(s)+' '+(s.day||'')),j,'v21-track v21-stage')).join('')+'</details>':'')+
   (others.length?'<details class=v21-sub><summary>成员参与的其他系列阵容</summary>'+others.map(t=>'<button class=v21-track data-unit="'+t.id+'">'+safe(tag(t))+' · '+safe(t.series)+'</button>').join('')+'</details>':'')
 }
@@ -172,7 +172,7 @@ function all(){
  $('#searchmode').textContent=({songs:'搜歌曲',live:'搜公演',relations:'搜关系'})[page]||'全站';
  $('#search').setAttribute('aria-label',({songs:'在歌曲中搜索',live:'在公演中搜索',relations:'在人物关系中搜索'})[page]||'全站搜索');
  $('#local-find').hidden=true;
- search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'歌名、别名、角色或创作者':page==='live'?'搜公演、人或歌':'搜人物、歌曲、创作者…';
+ search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'歌名、别名、角色或创作者':page==='live'?'搜公演、场馆、人或歌':'搜人物、歌曲、创作者…';
  Directory.sync();Guide.sync();
  $('#pd-more').hidden=!!kw||!['idols','groups'].includes(page);
  if(!$('#pd-more').hidden)$('#pd-more').innerHTML=Directory.shelf();
@@ -215,6 +215,7 @@ function all(){
  ${kw?Guide.hints(kw)+Live.searchHints(kw):''}
  ${gs.length&&kw?`<div class="hits">${gs.map(u=>`<button data-unit="${u.id}">${safe(u.name)} · ${safe(u.cn)} ${icon('next',14)}</button>`).join('')}</div>`:''}
  ${justGroups?groupGrid(gs):arr.length?`<div class="grid">${arr.map(p=>card(p,g)).join('')}</div>`:page==='idols'&&!kw?Directory.empty():`<div class="empty">${icon(fav?'heart':'search',35)}<h3>${fav?'还没有收藏的偶像':'没有找到匹配的偶像'}</h3><p>${fav?'点一下人物卡片右上角的爱心，就能在这里找到收藏。':'试试名字、昵称、组合、声优、梗或歌名。'}</p><button data-page="idols" class="primary">返回偶像图鉴</button></div>`}`;
+ if(fav)NaviLibrary.render();
  if(page==='idols'&&!kw)$('#list').insertAdjacentHTML('beforeend',Directory.sideCast());
  if(!kw&&!fav){const x=$('#projects [aria-pressed=true]');if(x)$('#projects').scrollLeft=x.offsetLeft-($('#projects').clientWidth-x.clientWidth)/2}
 }
@@ -255,13 +256,13 @@ const songIndex=new Map(),creditIndex=new Map();
 
 function makeSongList(p) {
  const titles=new Set(),songs=[];
- const add=(name,category,unitName,ids,guests=[])=>{
-  const key=norm(name)+'_'+[...ids].sort().join();
+ const add=(name,category,unitName,ids,guests=[],brand=p.b)=>{
+  const key=JSON.stringify([norm(name),[...ids].sort(),[...guests].sort()]);
   if(!name||titles.has(key))return;
-  titles.add(key);songs.push({name,category,unitName,ids,guests});
+  titles.add(key);songs.push({name,category,unitName,ids,guests,brand});
  };
  for(const song of p.solo||[])add(song,'个人曲',p.cn,[p.i]);
- for(const g of byGroup.get(p.i))for(const song of g.songs||[]) add(song,g.members.length===1?'个人曲':g.extra?'企划曲':'组合曲',tag(g),g.members);
+ for(const g of byGroup.get(p.i))for(const song of g.songs||[]) add(song,g.members.length===1?'个人曲':g.extra?'企划曲':'组合曲',tag(g),g.members,g.guests||[],g.brand);
  for(const [name,label,ids,,guests] of byPerson.get(p.i))add(name,'合唱',label,ids,guests);
  return songs;
 }
@@ -293,11 +294,14 @@ function bandLabel(g){
  if(g.kind!=='组合')return g.kind;
  return g.brand==='sc'||g.brand==='sm'?'常设组合':'组合';
 }
-function songDetails(s) {
+function songDetails(s,id) {
  const center=s.category==='个人曲';
- const label=`<span class="track-label">${s.category}</span><span class="track-info"><strong>${safe(s.name)}</strong>${center?'':`<small>${safe(s.unitName)}　·　${s.ids.length+s.guests.length} 人</small>`}</span>`;
- if(center)return `<div class="track single">${label}${Live.link(s.name)}</div>`;
- return `<details class="track"><summary>${label}${icon('down',16)}</summary><div class="ensemble">${Live.link(s.name)}${s.unitName.includes('星耀季节')?'<p class="cross-note">这是游戏《偶像大师 星耀季节》的跨企划阵容。来自不同企划的偶像在游戏里同台演唱。</p>':''}${s.ids.map(i=>{const p=people.get(i);return `<button data-id="${i}" aria-label="查看${p.cn}">${picture(p,'small',p.art,1,false)}${p.cn}</button>`}).join('')}${s.guests.map(label=>`<span class="guest">${safe(label)}</span>`).join('')}</div></details>`;
+ const hit=ProfileLinks.pick(s,id);
+ const caption=hit.row?hit.row.type==='gamecast'||hit.row.type==='game'?'查看版本':'查看本版':hit.choices.length||hit.live.length?'相关记录':'歌曲资料';
+ const link=ProfileLinks.render(hit,icon('music',15)+caption+icon('next',14));
+ const label=`<span class="track-label">${hit.exact?s.category:"关联曲"}</span><span class="track-info"><strong>${safe(s.name)}</strong>${center?'':`<small>${safe(s.unitName)}　·　${s.ids.length+s.guests.length} 人</small>`}</span>`;
+ if(center)return `<div class="track single">${label}${link}</div>`;
+ return `<details class="track"><summary>${label}${icon('down',16)}</summary><div class="ensemble">${link}${hit.exact?'':'<p class="cross-note">下列人物来自图鉴分组，实际演唱者请看各版本署名。</p>'}${s.unitName.includes('星耀季节')?'<p class="cross-note">这是游戏《偶像大师 星耀季节》的跨企划阵容。来自不同企划的偶像在游戏里同台演唱。</p>':''}${s.ids.map(i=>{const p=people.get(i);return `<button data-id="${i}" aria-label="查看${p.cn}">${picture(p,'small',p.art,1,false)}${p.cn}</button>`}).join('')}${s.guests.map(label=>`<span class="guest">${safe(label)}</span>`).join('')}</div></details>`;
 }
 function memberLine(g){
  return `<button class="band-line" data-unit="${g.id}" style="--gc:${g.color}"><span class="l-head"><b>${safe(tag(g))}${g.cn==='花组'?' · 花组':''}</b><small>${safe(bandLabel(g))}</small>${icon('next',17)}</span>
@@ -319,7 +323,7 @@ function factsPanel(p,gr){
 }
 function tabsFor(id,pane) {
  const p=people.get(id),groups=belongs(p),songs=songIndex.get(id);
- const options=[['facts','个人档案'],['relations','人物关系'],['groups','组合'],['songs','歌曲'],['live','Live'],['history','历程']];
+ const options=[['facts','个人档案'],['relations','人物关系'],['groups','组合'],['songs','歌曲'],['live','Live'],['history','历程']].filter(([key])=>ProfileLinks.pane(id,key)===key);
  if(!options.some(a=>a[0]===pane))pane='facts';
  let html=`<div class="profile-tabs" role="group" aria-label="人物详情分类"><button data-act="close" class="v21-floatback" aria-label="返回上一页">${icon('back',18)}</button>${options.map(([key,label,n])=>`<button data-pane="${key}" aria-pressed="${pane===key}">${label}${n?`<span>${n}</span>`:''}</button>`).join('')}</div>`;
  if(pane==='relations')return html+Directory.related(id)+Relations.profile(id);
@@ -352,8 +356,9 @@ function profile(id,update=true,pane='facts',btn=null){
   detailList=contextIds(id,btn);
   if(!detailList.includes(id))detailList=[id];
  }
- cur=id;activePane=pane;
+ cur=id;activePane=pane=ProfileLinks.pane(id,pane);
  let idx=detailList.indexOf(id);
+ NaviLibrary.visit(['idol',id]);
  show(skyProfile(p,pane,idx),'detail');
  placeLook();
 
@@ -363,7 +368,7 @@ function goBack(){
  const prev=trail.pop();if(!prev)return;detailList=prev[2];if(typeof prev[0]==='string')Directory.open(prev[0],false);else profile(prev[0],false,prev[1]);modal.querySelectorAll('details').forEach((e,i)=>{if(prev[4][i])e.open=true});modal.scrollTop=prev[3]
 }
 function pickPane(name){
- activePane=name;
+ activePane=name=ProfileLinks.pane(cur,name);
  const h=$('#sections');const off=Math.max(0, Math.min(modal.scrollTop,h.getBoundingClientRect().top+modal.scrollTop-16));
  h.innerHTML=tabsFor(cur,name);modal.scrollTop=off;
  h.querySelector('[aria-pressed=true]').focus({preventScroll:true});
@@ -417,7 +422,7 @@ function about(){
  show(`<div class="about-body"><h2>关于 iM@S Navi · ${NAVI_RELEASE.version}</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录 ${idols.length} 位偶像、${Directory.staff.length} 位工作人员、${Directory.other.length} 位重要角色、${Directory.org.length} 家机构、${Directory.real.length} 位现实制作人员和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
  <p>姓名下的「中」「日」分别列出中文圈和日文圈的常见称呼，也包含角色间的昵称。人物印象里有少量剧情提示。「游戏传闻」来自游戏内的「ウワサ」，「社区梗」和「玩家解读」单独标注。展开人物页的出处可查看参考资料。</p>
  <p>关系探索按人物资料、剧情、声优访谈与社区讨论分别标明出处。录音、游戏名单和 Live 从各自的署名记录统计，交集和路径仅表示资料中的关联。故事卡是选编，含剧透的内容点开可读。</p><p>歌曲图鉴将录音、游戏与 Live 分开统计。唱片版参考日本哥伦比亚、Lantis、各企划官网和アイマスDB，每条发行记录附有核对来源。人物补充资料参考游戏剧情、デレ研、萌娘百科、日中玩家整理和讨论。称呼、组合与歌曲仍在补充中。</p>
- <p>Live 按场次整理。来源包括アイマスDB、官方演出与发行资料、Fami通等演后报道。每场附出处，未收录不代表没有出演。角色与声优分别展示，角色演出、录制音源和真人登台的形式请以原场次资料为准。</p><p>喜欢的偶像会保存在当前浏览器中。切换设备或清除浏览器数据后，收藏不会同步。</p>
+ <p>Live 按场次整理。来源包括アイマスDB、官方演出与发行资料、Fami通等演后报道。每场附出处，未收录不代表没有出演。角色与声优分别展示，角色演出、录制音源和真人登台的形式请以原场次资料为准。</p><p>收藏与最近浏览仅保存在当前浏览器。收藏中心可以导出与合并备份，也可以暂停或清空浏览记录。</p>
  <h4>人物与事务所</h4><p>所属与人际关系按作品标注，主线、不同改编与限时合作各有各的阵容。已实装按所属系列历代作品开放的角色统计，包含已结束运营的游戏。直播偶像和对手阵容另列。游戏与 Live 分开核对，本批核对至 ${NAVI_RELEASE.checkedThrough}。幕后制作团队为选录，声优和现实制作人员均与作品角色分开。</p><h4>音乐创作者</h4><p>在歌曲图鉴里点「浏览图鉴」，或在全站搜索框输入创作者与分工。支持日文、简体、已核对别名和常用罗马字。点歌曲可查看原署名、不同版本与资料出处。</p>
  <h4>查看立绘</h4><p>点人物卡上的立绘或放大图标，查看完整立绘。默认按可见内容居中，也可切换至完整画布。双击、双指或滚轮都能缩放，放大后拖动查看，点百分比复位。多张立绘可在全图状态下左右滑动切换。点「出处」核对官方素材或媒体发布的官方资料。部分为半身图、Q 版、介绍卡或游戏画面。只有找到可核验的签名时，才提供独立的「签名」页。</p>
  <h4>官方资料与图片</h4><div class="chips">${[['偶像名鉴','https://idollist.idolmaster-official.jp/search'],['本家与百万','https://millionlive-theaterdays.idolmaster-official.jp/idol/'],['灰姑娘','https://cinderellagirls.idolmaster-official.jp/idol/'],['SideM','https://idolmaster-official.jp/sidem/idol/'],['闪耀色彩','https://shinycolors.idolmaster-official.jp/idol/'],['学园偶像大师','https://gakuen.idolmaster-official.jp/idol/']].map(([n,u])=>`<a target="_blank" rel="noopener" href="${u}">${n}${icon('out',15)}</a>`).join('')}</div>
@@ -435,6 +440,7 @@ document.addEventListener('click',ev=>{
  if(ev.target.closest('.art-pop'))return;
  const btn=ev.target.closest('button');if(!btn)return;
  const d=btn.dataset;
+ if(d.nx)return NaviLibrary.act(d,btn);
  if(d.sky==='copy')return skyAction('copy',btn);
  const popup=btn.closest('.v21-extra');
  if(popup){popup.close();if('extraClose' in d)return}
@@ -516,7 +522,7 @@ function navigation(){return skyNav()}
 function quickMenu(){
  const tile=(d,ic,n)=>'<button '+d+'>'+icon(ic,19)+n+'</button>';
  show(`<div class="pref-wrap"><h2>更多功能</h2>
- <div class="pref-links">${tile('data-page="relations"','network','人物关系')}${tile('data-page="live"','live','Live 档案馆')}${tile('data-dir="real"','cards','幕后制作团队')}${tile('data-dir="staff"','people','工作人员')}${tile('data-dir="org"','map','事务所与学校')}${tile('data-l="creator"','music','音乐创作者')}${tile('data-page="groups"','people','组合一览')}${tile('data-page="favs"','heart','我的收藏')}${tile('data-guide="start"','route','入坑路线')}${tile('data-guide="terms"','book','黑话辞典')}${tile('data-guide="history"','clock','发展时间线')}${tile('data-guide="map/main"','map','企划全景图')}</div>
+ <div class="pref-links">${tile('data-page="relations"','network','人物关系')}${tile('data-page="live"','live','Live 档案馆')}${tile('data-dir="real"','cards','幕后制作团队')}${tile('data-dir="staff"','people','工作人员')}${tile('data-dir="org"','map','事务所与学校')}${tile('data-l="creator"','music','音乐创作者')}${tile('data-page="groups"','people','组合一览')}${tile('data-page="favs"','heart','我的收藏')}${tile('data-guide="start"','route','入坑路线')}${tile('data-guide="terms"','book','制作人辞典')}${tile('data-guide="history"','clock','发展时间线')}${tile('data-guide="map/main"','map','企划全景图')}</div>
  <h3>浏览模式</h3>
  <div class="pref-choices">${[['new','新人模式','先看人物特点、代表曲和入门舞台，再按兴趣展开。'],['producer','制作人模式','展开人物手记、发行曲和资料出处，方便对照阵容。']].map(([key,n,t])=>`<button data-reading="${key}" aria-pressed="${advanced===(key==='producer')}"><span><b>${n}</b><small>${t}</small></span>${icon('check',18)}</button>`).join('')}</div>
  <div class="pref-tail"><button data-sky="copy">${Sky.ic('share',16)} 复制当前链接</button><button data-act="about">关于与资料来源 ${icon('next',14)}</button></div><small class="v21-hint">浏览偏好和收藏仅保存在当前浏览器</small></div>`,'prefs')
@@ -537,9 +543,10 @@ function switchView(value){
 
 const scoreTabs=new Map();
 function songPanel(id,songs){
- const api=Live.network,disc=api.discKeys(id),stage=api.vocalKeys(id);
- const chosen=scoreTabs.get(id)||(advanced&&disc.length?'release':songs.length?'picks':disc.length?'release':stage.length?'stage':'picks');
- const parts=[['picks','代表曲',songs.length],['release','发行曲',disc.length],['stage','Live 演唱曲',stage.length]];
+ const api=Live.network,{disc,stage}=ProfileLinks.scope(id);
+ const parts=[['picks','代表曲',songs.length],['release','发行曲',disc.length],['stage','Live 演唱曲',stage.length]].filter(a=>a[2]);
+ const chosen=parts.find(a=>a[0]===scoreTabs.get(id))?.[0]||(advanced&&disc.length?'release':parts[0]?.[0]);
+ if(!chosen)return '';
  const switcher='<div class="score-choices" role="group" aria-label="歌曲范围">'+parts.map(([k,n,count])=>`<button data-score="${k}" aria-pressed="${k===chosen}">${n} <b>${count}</b></button>`).join('')+'</div>';
  const tiles=keys=>keys.map(k=>{
   const d=api.music.get(k);if(!d)return '';
@@ -549,18 +556,20 @@ function songPanel(id,songs){
   const extra=releases?data.find(t=>t.date)?.date:data[0]?.s.d;
   return api.songButton(k,`<span>${icon(releases?'music':'live',17)}<strong>${safe(d.name)}</strong></span><small>${extra?extra+' · ':''}${sub}${icon('next',14)}</small>`,'score-tile',data[0])
  }).join('');
- const label=chosen==='picks'?'按个人曲、组合曲和合唱阵容选录，同曲不同阵容分列。':chosen==='release'?'只计明确署名的发行曲，同曲不同版本合并。日期为站内最早署名发行日。':'按曲名合并已核实阵容的演唱，含已标明的预录和角色舞台。日期为最近收录的演出。';
- const body=chosen==='picks'?songs.map(songDetails).join(''):tiles(chosen==='release'?disc:stage);
- return switcher+Credits.button(people.get(id).cn,icon('music',16)+' 查看演唱曲的创作者 '+icon('next',14),'mu-all')+'<p class="score-note">'+label+'</p>'+(chosen!=='stage'?Live.moreSongs(id):'')+'<div class="song-list score-list">'+(body||'<p class="unlisted">这一类暂未收录可核实的曲目。</p>')+'</div>'
+ const label=chosen==='picks'?'同曲不同阵容分列。关联曲按图鉴分组展示，另列对应版本。':chosen==='release'?'只计明确署名的发行曲，同曲不同版本合并。日期为站内最早署名发行日。':'按曲名合并已核实阵容的演唱，含已标明的预录和角色舞台。日期为最近收录的演出。';
+ const body=chosen==='picks'?songs.map(s=>songDetails(s,id)).join(''):tiles(chosen==='release'?disc:stage);
+ return switcher+(disc.length?Credits.button(people.get(id).cn,icon('music',16)+' 查看演唱曲的创作者 '+icon('next',14),'mu-all'):'')+'<p class="score-note">'+label+'</p>'+(chosen!=='stage'?Live.moreSongs(id):'')+'<div class="song-list score-list">'+(body||'<p class="unlisted">这一类暂未收录可核实的曲目。</p>')+'</div>'
 }
 function welcomeSpec(p){
  const api=Live.network;
- const singleton=songIndex.get(p.i).find(t=>t.ids.length===1),docs=(singleton?[singleton]:[]).concat(songIndex.get(p.i)).map(t=>api.music.get(api.songKey(t.name))).filter(Boolean);
- const first=docs.find(d=>d.records.some(r=>!r.partial&&r.ids.includes(p.i)))||api.music.get(api.discKeys(p.i)[0])||docs[0];
+ const picks=songIndex.get(p.i).map(s=>ProfileLinks.pick(s,p.i));
+ const docs=picks.map(h=>h.d).filter(Boolean);
+ const best=picks.find(h=>h.row&&h.row.type!=='game'&&h.row.type!=='gamecast');
+ const first=best?.d||api.music.get(api.discKeys(p.i)[0]);
  const performance=d=>d?.live.find(({r})=>!r[5]&&r[2].includes(p.i));
  const rec=performance(first)||docs.map(performance).find(Boolean);
  const links=[];
- if(first)links.push(api.songButton(first.key,icon('music',16)+'<span><small>从这首歌开始</small>'+safe(first.name)+'</span>'+icon('next',15),'first-card',first.records.find(r=>!r.partial&&r.ids.includes(p.i))));
+ if(first)links.push(api.songButton(first.key,icon('music',16)+'<span><small>从这首歌开始</small>'+safe(first.name)+'</span>'+icon('next',15),'first-card',best?.row||first.records.find(r=>!r.partial&&r.ids.includes(p.i))));
  if(rec)links.push(api.trigger(rec.s,icon('live',16)+'<span><small>'+safe(rec.s.d+' · '+rec.s.day+' · '+api.trackMeta(rec.r,rec.s))+'</small>'+safe(rec.r[1])+'</span>'+icon('next',15),rec.j,'first-card'));
  if(!links.length)return '';
  return '<div class="welcome-cards">'+links.join('')+'</div>'

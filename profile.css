@@ -144,3 +144,43 @@
  .sn-card.sn-print+.sn-main .sn-name,.sn-card.sn-sheet+.sn-main .sn-name{width:43%;right:1.5%}
  .sn-card.sn-print .sn-cuts{left:54%;width:45%}
 }
+
+/* Evidence on the profile card and explicit version choices */
+.pr-why{margin-top:8px;color:#425f83;font-size:14px;line-height:1.65}
+.pr-why summary{color:#2561a3;font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}
+.pr-why summary:after{content:"";width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg)}
+.pr-why[open] summary:after{transform:rotate(225deg)}
+.pr-why p{margin:5px 0}.pr-why p b{font-weight:600;margin-right:9px}
+.pr-availability{margin:14px 0;color:#526e91;line-height:1.8;font-size:14px}
+.pr-why button,.pr-availability button{display:inline-flex;align-items:center;gap:4px;font-weight:650;min-height:36px;color:#155eaf}
+.sn-friends button small{white-space:normal;line-height:1.45}
+.sn-life .sn-track strong{font-weight:600;display:block;line-height:1.5}
+.sn-life .sn-track span,.sn-tracks .sn-track span{overflow-wrap:anywhere;min-width:0}
+.sn-life .sn-track b{font-size:.9em}
+.pr-choice{min-width:0;max-width:100%}
+.pr-choice summary,.track .pr-choice summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;line-height:1.5;flex-wrap:wrap}
+.pr-choice summary::-webkit-details-marker,.pr-why summary::-webkit-details-marker{display:none}
+.pr-choice[open] summary{color:#125caf}
+.pr-choice summary.sn-track{flex-wrap:nowrap}
+.pr-choice summary.sn-track span{flex:1}
+.pr-choice .pr-source,.sn-track .pr-source,.v21-track .pr-source,.ensemble .pr-source{display:inline-block;border-radius:6px;background:#eaf3ff;padding:2px 6px;white-space:nowrap;font-size:12px;color:#255e9c}
+.pr-choice summary:hover{color:var(--blue)}
+.ensemble .pr-choice{flex-basis:100%}
+.track .pr-choice summary.lv-jump{min-height:38px;padding:4px 6px}
+.track .pr-choice summary.lv-jump svg{flex:none}
+.pr-list{background:#f4f8ff;border-radius:12px;margin:.35rem 0;padding:10px 12px;font-size:13px;line-height:1.6;white-space:normal;overflow-wrap:anywhere;color:#3b6088}
+.pr-list p{margin:0 0 5px}
+.pr-list button.pr-version{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:start;gap:3px;border-radius:9px;margin:6px 0 0;box-shadow:none;background:white;text-align:left;font-size:13px;line-height:1.6;min-height:44px;padding:8px 10px;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.pr-version b{color:#165ea9;font-weight:650;white-space:normal}
+.pr-version span{color:#395d83}.pr-version small{font-size:12px;color:#5c7493}
+.pr-list .pr-version:hover{box-shadow:inset 0 0 0 1px #a5c9ee}
+.v21-chips .pr-choice[open]{flex-basis:100%}
+.v21-chips .pr-choice summary.v21-track{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .pr-why,.pr-availability{font-size:13px}
+ .pr-why summary{min-height:38px}
+ .pr-list{padding:8px}
+ .sn-friends button small{white-space:normal}
+ .pr-choice summary.sn-track{gap:6px}
+ .sn-life .sn-track{gap:8px}
+}

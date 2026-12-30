@@ -31,7 +31,7 @@ function createNaviHistory(){
   return personal()?{id:cur,art,pane:activePane,look:art?.frame??look(),members:detailList,trail,top:modal.scrollTop,expanded:details(modal)}:null
  }
  function read(){
-  return {kind,page,brand,unit,series,sort,kw,open:document.body.classList.contains('search-open'),y:window.scrollY,
+  return {kind,page,brand,unit,series,sort,kw,library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
    directory:Directory.snapshot(),finder:page==='search'&&kw?window.imasSiteFinder?.snapshot():null,
    guide:Guide.snapshot?.(),live:isWork()||personal()?Live.snapshot?.():null,
    relations:page==='relations'?Relations.snapshot?.():null,scores:[...scoreTabs],expanded:details($('#list')),sheet:sheet()}
@@ -40,6 +40,7 @@ function createNaviHistory(){
   let h=page==='people'?Directory.path():'#'+page+(page==='favs'?'':'/'+brand+(page==='idols'&&unit>=0?'/'+unit:''));
   const values=new URLSearchParams();
   const d=Directory.snapshot();
+  if(page==='favs'&&NaviLibrary.tab!=='idol')values.set('shelf',NaviLibrary.tab);
   if(page==='idols'&&d.statusFilter)values.set('status',d.statusFilter);
   if(page==='people'){if(d.job)values.set('job',d.job);if(d.key)values.set('q',d.key)}
   if(page==='groups'&&series)values.set('series',series);
@@ -53,7 +54,11 @@ function createNaviHistory(){
  function profileParams(v){
   if(activePane!=='facts')v.set('tab',activePane);
   if(look())v.set('look',look());
-  if(activePane==='songs'&&scoreTabs.get(cur))v.set('songs',scoreTabs.get(cur))
+  if(activePane==='songs'){
+   const choice=modal.querySelector('.score-choices [aria-pressed=true]')?.dataset.score;
+   if(choice)v.set('songs',choice)
+  }
+  if(activePane==='live')Live.profileHTML.params(cur,v)
  }
  function personURL(){
   const v=new URLSearchParams();profileParams(v);
@@ -112,6 +117,7 @@ function createNaviHistory(){
    kind=s.kind||'';trail=[];detailList=[];
    ({page,brand,sort,unit,series,kw}=s);search.value=kw;
    document.body.classList.toggle('search-open',!!s.open);
+   NaviLibrary.restore(s.library,s.libraryLimit);
    Directory.restoreSnapshot(s.directory);
    if(s.guide)Guide.restoreSnapshot?.(s.guide);
    if(s.live)Live.restoreSnapshot?.(s.live);
@@ -138,6 +144,7 @@ function createNaviHistory(){
    if(kw&&q.size)window.imasSiteFinder.restoreSnapshot({focus:q.get('cat')||'',order:q.get('order')||'rank',limit:24},kw)
   }
   if(!isAtlas())return;
+  if(page==='favs')NaviLibrary.restore(q.get('shelf'));
   if(['born','name','age'].includes(q.get('sort')))sort=q.get('sort');
   if(page==='groups'&&getUnits(brand).some(g=>bandLabel(g)===q.get('series')))series=q.get('series');
   Directory.readParams(q)
@@ -148,7 +155,8 @@ function createNaviHistory(){
   const q=new URLSearchParams(h.split('?')[1]||'');
   if(people.has(+k)){
    const tab=panes.includes(q.get('tab'))?q.get('tab'):'facts';
-   if(['picks','release','stage'].includes(q.get('songs')))scoreTabs.set(+k,q.get('songs'));
+   if(tab==='songs'&&['picks','release','stage'].includes(q.get('songs')))scoreTabs.set(+k,q.get('songs'));
+   if(tab==='live')Live.profileHTML.fromParams(+k,q);
    detailList=page==='idols'||page==='favs'?list().map(p=>p.i):[+k];
    if(!detailList.includes(+k))detailList=[+k];
    profile(+k,false,tab);
