@@ -103,7 +103,18 @@ function createDirectory(db){
   const items=more.map(k=>'<button data-brand="'+k+'" style="--pc:'+mark(k)+'" aria-pressed="'+(brand===k)+'">'+icon(k,14)+escape(bname(k))+'</button>').join('');
   return '<div class="pd-extra"><span>其他企划与作品</span>'+items+'</div>'
  }
+ function snapshot(){return {section,statusFilter,scope,job,key}}
+ function restoreSnapshot(s){if(s){({section,statusFilter,scope,job,key}=s);requested=''}}
+ function readParams(v){
+  const statusKey=v.get('status');
+  if(page==='idols'&&['wait','play','announced'].includes(statusKey)&&!['rival','va'].includes(brand))statusFilter=statusKey;
+  if(page==='people'){
+   if(v.get('job')&&db[section]?.some(p=>p.job===v.get('job')))job=v.get('job');
+   if(v.has('q'))key=v.get('q')
+  }
+ }
  function filters(){
+  if(brand==='va'||brand==='rival')return '';
   const labels=[['','全部偶像'],['play','已实装'],['wait','尚未实装'],['announced','已官宣待实装']];
   const local=unit>=0?units[unit].members.map(i=>people.get(i)):roster(brand);
   const options=labels.map(([k,v])=>'<button data-state="'+k+'" aria-pressed="'+(k===statusFilter)+'">'+v+(k?'<small>'+local.filter(p=>status(p)===k).length+'</small>':'')+'</button>').join('');
@@ -181,7 +192,7 @@ function createDirectory(db){
  }
  function open(id,update=true){
   const p=lookup(id);if(!p)return;
-  if(update)savePrevious();
+  if(update){NaviHistory.push('person');savePrevious()}
   cur=id;activePane='about';
   const tags=[...p.brands.map(brandTag),...(p.org||[]).map(jumpOrg)];
   const detail=p.cat==='org'?officeContent(p):
@@ -206,7 +217,7 @@ function createDirectory(db){
  }
  function handle(d){
   if(d.person){open(d.person);return true}
-  if(d.illustration){viewArt(d.illustration);return true}
+  if(d.illustration){NaviHistory.openArt(d.illustration);return true}
   if(d.dir){visit(d.dir,d.scope||'');return true}
   if(d.atlasBrand){visit('idols',d.atlasBrand);return true}
   if(d.state!==undefined){
@@ -226,5 +237,5 @@ function createDirectory(db){
  }
  document.addEventListener('input',e=>{if(e.target.id==='pd-filter')change(e)});
  document.addEventListener('change',e=>{if(e.target.id==='pd-scope'||e.target.id==='pd-job')change(e)});
- return {primary,more,resetState:()=>{statusFilter=''},sideCast,sync,render,handle,fromPath,path,clear,open,extra,related,relatedList,name,lookup,guest,fields,terms,fromMap,tile,shelf,banner,guideID,filters,empty,resultsFor,all:[...peopleById.values()],isMatch:p=>!statusFilter||status(p)===statusFilter,images:db.images,offices,staff,org,other,real}
+ return {snapshot,restoreSnapshot,readParams,primary,more,resetState:()=>{statusFilter=''},sideCast,sync,render,handle,fromPath,path,clear,open,extra,related,relatedList,name,lookup,guest,fields,terms,fromMap,tile,shelf,banner,guideID,filters,empty,resultsFor,all:[...peopleById.values()],isMatch:p=>!statusFilter||status(p)===statusFilter,images:db.images,offices,staff,org,other,real}
 }

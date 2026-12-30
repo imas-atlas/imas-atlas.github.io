@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "checkedThrough": "2026-12-30",
   "scope": "各板块按收录范围校核。checkedThrough 是本批审校截止日，不代表此前已穷尽官方发布。lastIncluded 按数据中的最近日期统计。",
   "reviewQueue": "PENDING.md",
@@ -56,6 +56,7 @@
       "people-data.js": "62b17612133e10863016debf996f2cd59c2c94dc1b7650af2563cd3cb15c7a57",
       "guide-data.js": "5edf7d13895f223738e1e9cd26dc34fb3efc583fc22e724c962fa1d573e1c5f7",
       "gallery-data.js": "507e6f48ed3bf219c1ef73747bdbe2c978e3124b5a0c2c2de928c768de16bc10",
+      "bounds.js": "86019fcc7be1d9a294a787504cfbbd9472680bd3f11e4ceb22042393cb415c6d",
       "archive.js": "6882d1cd1743ccb0dd4adf0f0bd64673a22c2933e55717028c9c6075d1dc267e",
       "discs1.js": "a8f12f644b12d35fdfc92fccc6f9f6e78340b8230f078f7474331fa3dcaa6f74",
       "discs2.js": "c437a7d2aa25850436d5a395a2935995998956c06d9e8cf2f5a1b4add602af28",

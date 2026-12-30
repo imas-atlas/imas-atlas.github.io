@@ -75,23 +75,22 @@ function skyNav(){
  document.body.dataset.view=kw?'search':page;
 }
 function skySearch(q){
- if(modal.open)hide();
- if(['live','songs','relations'].includes(page)){Guide.go('map',true)}
- document.body.classList.add('search-open');
- search.value=q;needFull(runQuery);search.focus()
+ needFull(()=>{
+  if(page!=='search'||modal.open)NaviHistory.push('search');
+  if(modal.open)hide();reset();page='search';search.value=q;kw=q.trim();
+  document.body.classList.add('search-open');all();pageTop();search.focus()
+ })
 }
 function skyAction(k,target){
- if(k==='search'){
-  if(modal.open)hide();
-  if(!document.body.classList.contains('search-open')&&!kw){
-   document.body.classList.add('search-open');pageTop();search.focus()
-  }else if(!kw)document.body.classList.remove('search-open');
-  else search.focus();
+ if(k==='search')return skySearch('');
+ if(k==='local'){
+  NaviHistory.push('search');document.body.classList.add('search-open');
+  pageTop();search.focus();return
  }
- if(k==='share'){
-  const p=people.get(cur),url=new URL(location.href);
-  url.hash='idols/'+p.b+'/view/'+p.i;
-  const fallback=()=>{const e=document.createElement('input');e.value=url.href;e.setAttribute('readonly','');e.setAttribute('aria-label','人物页面地址');e.className='sn-copylink';target.parentElement.querySelector('input')?.remove();target.after(e);e.select();e.onblur=()=>e.remove()};
+ if(k==='share'||k==='copy'){
+  const url=new URL(location.href);
+  if(k==='share'||(modal.open&&dmode==='detail'))url.hash=NaviHistory.personURL();
+  const fallback=()=>{const e=document.createElement('input');e.value=url.href;e.setAttribute('readonly','');e.setAttribute('aria-label',k==='share'?'人物页面地址':'当前页面地址');e.className='sn-copylink';target.parentElement.querySelector('input')?.remove();target.after(e);e.select();e.onblur=()=>e.remove()};
   if(location.protocol==='file:')return fallback();
   if(navigator.clipboard)navigator.clipboard.writeText(url.href).then(()=>{
    if(!target.dataset.normal)target.dataset.normal=target.innerHTML;
@@ -107,5 +106,5 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('focusin',e=>{if(e.target.id==='search')document.body.classList.add('search-open')});
 document.addEventListener('click',e=>{
- if(!kw&&!e.target.closest('.sn-header,#load-state,.sn-top')&&!search.value)document.body.classList.remove('search-open')
+ if(page!=='search'&&!kw&&!e.target.closest('.sn-header,#load-state,.sn-top,#local-find')&&!search.value)document.body.classList.remove('search-open')
 });

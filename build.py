@@ -279,7 +279,7 @@ def build(output):
     manifest = re.search(r'<template id="extra-bundles" data-version="[^"]+" data-files="([^"]+)"></template>', page)
     check(manifest, '缺少资料清单')
     deferred = manifest.group(1).split()
-    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "creators-data.js", "credits.js", "creators.js", "stories.js", "relations.js", "search.js", "gallery-data.js", *sorted(f.name for f in ROOT.glob("signs*.js")), "gallery.js"], "核对延迟加载顺序")
+    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "creators-data.js", "credits.js", "creators.js", "stories.js", "relations.js", "search.js", "gallery-data.js", "bounds.js", *sorted(f.name for f in ROOT.glob("signs*.js")), "gallery.js"], "核对延迟加载顺序")
     def inline_script(name):
         body = read(name)
         check(body.strip(), name + " 不能为空")

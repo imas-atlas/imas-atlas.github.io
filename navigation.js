@@ -1,0 +1,196 @@
+'use strict';
+// Each history entry owns a list, its filters and its open sheet. Keep personal
+// data in the tab. Only public content / filters go into a shareable URL.
+function createNaviHistory(){
+ const saved=history.state?.imas21;
+ const loading=saved?.hash===location.hash?saved:null;
+ let kind=loading?.kind||'', restoring=false, going=false, dirty=0, action=null, skipHash='';
+ const panes=['facts','relations','groups','songs','live','history'];
+ const isAtlas=()=>['idols','groups','favs','people'].includes(page);
+ const isWork=()=>['live','songs','relations'].includes(page);
+ const details=root=>[...root.querySelectorAll('details')].flatMap((el,i)=>el.open?[i]:[]);
+ const expand=(root,indices)=>{if(indices)root.querySelectorAll('details').forEach((el,i)=>{el.open=indices.includes(i)})};
+ const personal=()=>modal.open&&['person','detail'].includes(dmode);
+ const look=()=>Number(modal.querySelector('.sn-stage')?.dataset.frame||0);
+ let gallery=null;
+ function openArt(id,type='art',frame=0){
+  const panel=viewArt(id,type,frame);
+  if(!panel||!personal())return;
+  if(!restoring)push('art');
+  if(kind!=='art')return;
+  gallery=panel;
+  panel.addEventListener('close',()=>{
+   if(gallery!==panel)return;
+   gallery=null;
+   if(personal()&&cur===id)back('art')
+  },{once:true});
+  save()
+ }
+ function sheet(){
+  const art=gallery?.open?{type:gallery.dataset.kind,frame:Number(gallery.dataset.frame||0)}:null;
+  return personal()?{id:cur,art,pane:activePane,look:art?.frame??look(),members:detailList,trail,top:modal.scrollTop,expanded:details(modal)}:null
+ }
+ function read(){
+  return {kind,page,brand,unit,series,sort,kw,open:document.body.classList.contains('search-open'),y:window.scrollY,
+   directory:Directory.snapshot(),finder:page==='search'&&kw?window.imasSiteFinder?.snapshot():null,
+   guide:Guide.snapshot?.(),live:isWork()||personal()?Live.snapshot?.():null,
+   relations:page==='relations'?Relations.snapshot?.():null,scores:[...scoreTabs],expanded:details($('#list')),sheet:sheet()}
+ }
+ function atlasURL(){
+  let h=page==='people'?Directory.path():'#'+page+(page==='favs'?'':'/'+brand+(page==='idols'&&unit>=0?'/'+unit:''));
+  const values=new URLSearchParams();
+  const d=Directory.snapshot();
+  if(page==='idols'&&d.statusFilter)values.set('status',d.statusFilter);
+  if(page==='people'){if(d.job)values.set('job',d.job);if(d.key)values.set('q',d.key)}
+  if(page==='groups'&&series)values.set('series',series);
+  if(sort!=='unit')values.set('sort',sort);
+  if(personal()){
+   h+='/view/'+cur;
+   if(dmode==='detail')profileParams(values);
+  }
+  return h+(values.size?'?'+values:'')
+ }
+ function profileParams(v){
+  if(activePane!=='facts')v.set('tab',activePane);
+  if(look())v.set('look',look());
+  if(activePane==='songs'&&scoreTabs.get(cur))v.set('songs',scoreTabs.get(cur))
+ }
+ function personURL(){
+  const v=new URLSearchParams();profileParams(v);
+  return '#idols/'+people.get(cur).b+'/view/'+cur+(v.size?'?'+v:'')
+ }
+ function url(){
+  if(isAtlas())return atlasURL();
+  if(personal())return dmode==='detail'?personURL():'#people/'+Directory.lookup(cur).cat+'/view/'+cur;
+  if(page==='search'){
+   const s=kw&&window.imasSiteFinder?.snapshot(),p=new URLSearchParams();
+   if(s?.focus)p.set('cat',s.focus);
+   if(s?.order&&s.order!=='rank')p.set('order',s.order);
+   return '#find/'+encodeURIComponent(kw)+(p.size?'?'+p:'')
+  }
+  return location.hash
+ }
+ function save(){
+  clearTimeout(dirty);
+  if(!ready||restoring||going||modal.open&&!personal()||kind==='art'&&!gallery?.open)return;
+  try{
+   const value=read(),hash=url();
+   const path=location.pathname+location.search+hash;
+   value.hash=new URL(path,location.href).hash;
+   if(history.state?.imas21&&JSON.stringify(value)===JSON.stringify(history.state.imas21)&&location.hash===value.hash)return;
+   history.replaceState({imas21:value},'',path)
+  }catch(e){console.warn('无法保存本页浏览位置',e)}
+ }
+ function queue(){clearTimeout(dirty);if(!restoring&&!going)dirty=setTimeout(save,110)}
+ function capture(e){
+  if(!ready||going||restoring||e.target.closest?.('.art-pop'))return;
+  const token=action={pushed:false};
+  save();
+  setTimeout(()=>{if(action===token){action=null;save()}},0)
+ }
+ function push(type){
+  if(!ready||restoring||going||action?.pushed)return;
+  if(!action){save();const token=action={pushed:false};setTimeout(()=>{if(action===token){action=null;save()}},0)}
+  try{
+   history.pushState({},'',location.href);
+   if(type!=='search')document.body.classList.remove('search-open');
+   kind=type;action.pushed=true
+  }catch(e){console.warn('无法新增浏览记录',e)}
+ }
+ function has(type){return kind===type}
+ function back(type){
+  if(!has(type)||restoring)return false;
+  if(!going){going=true;clearTimeout(dirty);history.back();setTimeout(()=>going=false,450)}
+  return true
+ }
+ function restore(s){
+  clearTimeout(dirty);action=null;restoring=true;going=false;
+  try{
+   gallery=null;
+   document.querySelector('dialog.v21-extra[open]')?.close();if(modal.open)hide();
+   if(Live.active)Live.reset();
+   kind=s.kind||'';trail=[];detailList=[];
+   ({page,brand,sort,unit,series,kw}=s);search.value=kw;
+   document.body.classList.toggle('search-open',!!s.open);
+   Directory.restoreSnapshot(s.directory);
+   if(s.guide)Guide.restoreSnapshot?.(s.guide);
+   if(s.live)Live.restoreSnapshot?.(s.live);
+   if(s.relations)Relations.restoreSnapshot?.(s.relations);
+   if(s.finder)window.imasSiteFinder?.restoreSnapshot(s.finder,kw);
+   scoreTabs.clear();for(const [id,tab] of s.scores||[])scoreTabs.set(id,tab);
+   all();expand($('#list'),s.expanded);
+   const t=s.sheet;
+   if(t){
+    trail=t.trail||[];detailList=t.members||[];
+    if(people.has(t.id)){profile(t.id,false,t.pane);if(t.look)swapLook(t.look)}
+    else if(Directory.lookup(t.id))Directory.open(t.id,false);
+    expand(modal,t.expanded);modal.scrollTop=t.top
+    if(t.art)openArt(t.id,t.art.type,t.art.frame)
+   }
+   window.scrollTo({top:s.y||0,behavior:'instant'})
+  }finally{restoring=false;save()}
+ }
+ function prepare(h){
+  const q=new URLSearchParams(h.split('?')[1]||'');
+  if(h.startsWith('#find/')){
+   page='search';try{kw=search.value=decodeURIComponent(h.slice(6).split('?')[0])}catch{kw=search.value=''}
+   document.body.classList.add('search-open');
+   if(kw&&q.size)window.imasSiteFinder.restoreSnapshot({focus:q.get('cat')||'',order:q.get('order')||'rank',limit:24},kw)
+  }
+  if(!isAtlas())return;
+  if(['born','name','age'].includes(q.get('sort')))sort=q.get('sort');
+  if(page==='groups'&&getUnits(brand).some(g=>bandLabel(g)===q.get('series')))series=q.get('series');
+  Directory.readParams(q)
+ }
+ function initialProfile(h){
+  const k=h.split('?')[0].split('/view/')[1];
+  if(!k||!isAtlas())return;
+  const q=new URLSearchParams(h.split('?')[1]||'');
+  if(people.has(+k)){
+   const tab=panes.includes(q.get('tab'))?q.get('tab'):'facts';
+   if(['picks','release','stage'].includes(q.get('songs')))scoreTabs.set(+k,q.get('songs'));
+   detailList=page==='idols'||page==='favs'?list().map(p=>p.i):[+k];
+   if(!detailList.includes(+k))detailList=[+k];
+   profile(+k,false,tab);
+   if(q.has('look')&&Number.isInteger(+q.get('look')))swapLook(+q.get('look'))
+  }else if(Directory.lookup(k))Directory.open(k,false)
+ }
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ addEventListener('popstate',e=>{
+  const s=e.state?.imas21;
+  if(!s){kind='';going=false;return}
+  skipHash=location.href;setTimeout(()=>skipHash='',250);
+  e.stopImmediatePropagation();
+  // Back from the viewer leaves the existing profile, its scroll position
+  // and the last viewed frame intact. Forward can reopen the same image.
+  if(ready&&kind==='art'&&s.sheet?.id===cur&&personal()&&!s.sheet.art){
+   clearTimeout(dirty);action=null;going=false;kind=s.kind||'';
+   const viewer=gallery;gallery=null;
+   if(viewer?.open)viewer.close();
+   save();return
+  }
+  if(ready)restore(s);else needFull(()=>restore(s))
+ },true);
+ addEventListener('hashchange',e=>{
+  if(skipHash&&e.newURL===skipHash){skipHash='';e.stopImmediatePropagation();return}
+  if(!ready)return;
+  kind='';
+  if(/^#find\//.test(location.hash)){
+   e.stopImmediatePropagation();if(modal.open)hide();reset();prepare(location.hash);all();pageTop()
+  }
+  queue()
+ },true);
+ document.addEventListener('click',capture,true);
+ document.addEventListener('submit',capture,true);
+ document.addEventListener('toggle',queue,true);
+ // Inputs and selectors commit synchronously, after all feature handlers.
+ // Scroll is coalesced, while reload or a new navigation always forces a save.
+ addEventListener('change',save);
+ addEventListener('input',e=>{if(!e.isComposing)save()});
+ addEventListener('compositionend',save);
+ addEventListener('click',e=>{if(!e.target.closest?.('.art-pop')&&action)save()});
+ document.addEventListener('keydown',queue,true);
+ window.addEventListener('scroll',queue,{passive:true});modal.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('pagehide',()=>save());
+ return {save,queue,push,back,has,openArt,prepare,initialProfile,personURL,look,loading,restore,get restoring(){return restoring}}
+}

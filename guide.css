@@ -302,3 +302,10 @@ dialog .ng-direct{font-size:13px;color:#1666ba;font-weight:650;margin:0 0 10px;p
 .ng-history .ng-search{margin-bottom:13px}.ng-history #ng-history-count{margin-bottom:20px}
 .ng-cast .a0,.ng-cast .a4{transform:none;--y:40%}
 @media(max-width:650px){.ng-cast .a0,.ng-cast .a4{--y:43%}}
+
+#ng-term-focus{scroll-margin-block-start:16px}
+.rn-notes .rn-title{flex-wrap:wrap}
+.rn-notes .rn-story details p>.rn-link{display:inline;font-size:inherit;text-align:left}
+.rn-ranking>.rn-tags+.rn-hint{margin:0 0 8px}
+.rn-ranking .rn-rank>span{min-width:0;overflow-wrap:anywhere}
+.rn-ranking .rn-rank small{line-height:1.6}

@@ -3,7 +3,7 @@
 window.imasSiteFinder??=(()=>{
  const labels={event:['发展时间线','clock'],directory:['人物与机构','cards'],person:['偶像','user'],team:['组合与分组','people'],project:['企划与作品','map'],word:['词条与梗','book'],relation:['人物关系','network'],creator:['音乐创作者','music'],song:['歌曲','music'],show:['Live 场次','live']};
  const kind={story:'剧情',official:'官方设定',fan:'社区与梗',cv:'声优互动'};
- const families={'大崎姐妹':[50005,50006],'花海姐妹':[60001,60010],'双海姐妹':[10009,10010],'久川姐妹':[20131,20132],'城崎姐妹':[20086,20087]};
+ const families={'双海姉妹':[10009,10010],'双海亚美真美':[10009,10010],'双海亚美双海真美':[10009,10010],'双海双子':[10009,10010],'双海姊妹':[10009,10010],'双海':[10009,10010],'大崎姐妹':[50005,50006],'花海姐妹':[60001,60010],'双海姐妹':[10009,10010],'久川姐妹':[20131,20132],'城崎姐妹':[20086,20087]};
  const phrases={60003:['suki薯条','薯条梗','薯ki薯条','suki薯条梗'],60002:['手毬炸猪排','手球炸猪排','炸猪排事件'],50005:['甘奈pl','甘奈对p','甘奈对pl','甘奈plove'],30017:['剧场禁止打棒球','琴叶棒球']};
  const shortcuts={'琴叶和大崎姐妹':[30017,50005,50006],'琴叶与大崎姐妹':[30017,50005,50006],'琴叶大崎姐妹':[30017,50005,50006],'甜花和冬优子':[50006,50020],'甜花与冬优子':[50006,50020],'手毬与美铃':[60002,60012],'秋月家':[10001,40004]};
  const nodes={main:['IMAS','iM@S','爱马仕'],as:['765AS','本家'],ml:['百万','MLTD','Million Live','ミリシタ'],cg:['灰姑娘','Cinderella Girls','デレマス','デレステ'],sc:['闪彩','シャニマス','Shiny Colors'],gk:['学偶','gakumas','学マス'],sm:['男团'],va:['valiv'],stella:['星耀季節','スタマス','Starlit Season'],moiw:['合同Live','联合Live','M@STERS OF IDOL WORLD'],pj7:['REFRACTIONS','REFRAC7IONS']};
@@ -94,7 +94,7 @@ window.imasSiteFinder??=(()=>{
    if([...r.word.values()].includes(0)&&!named.length){
     for(const [p,v] of r.person)if(v===0)r.person.set(p,1)
    }
-   const family=families[q]||shortcuts[q];
+   const family=families[q]||shortcuts[q]||(['双海亜美真美','双海亜美双海真美','亜美真美','亚美真美','ふたみしまい'].includes(q)?[10009,10010]:null);
    if(Array.isArray(family))family.forEach(i=>actors.add(i));
    const pair=raw.split(/\s*(?:×|\+|\s&\s|、|与|與|和|,|，)\s*/u).filter(Boolean);
    if(pair.length>=2&&pair.length<=6){
@@ -121,7 +121,7 @@ window.imasSiteFinder??=(()=>{
    for(const {x:t} of index.relation)if(together(t.ids))add('relation',t,4);
    for(const {x:d} of index.song){
     if(r.song.get(d)===0){
-     if(d.main&&!d.main.partial)d.main.ids.forEach(i=>add('person',people.get(i),4));
+     if(d.main&&!d.main.partial)d.main.ids.flatMap(i=>i===-1?[10009,10010]:[i]).forEach(i=>add('person',people.get(i),4));
      const orig=d.main&&!d.main.partial?d.main.ids:[];
      if(orig.length>1)for(const g of units)if(g.members.length===orig.length&&g.members.every(i=>orig.includes(i))&&g.songs.some(t=>Live.network.songKey(t)===d.key))add('team',g,4);
      d.live.forEach(({s})=>add('show',s,4))
@@ -154,7 +154,7 @@ window.imasSiteFinder??=(()=>{
    return '<div class="sf-idol">'+button('data-id="'+x.i+'"',shell(x.cn,lines,face(x),x.cv?'CV '+x.cv:''))+heart(x)+'</div>'
   }
   if(k==='directory')return Directory.tile(x,'pd-search');
-  if(k==='creator')return Credits.tile(x);
+  if(k==='creator')return Credits.tile(x,undefined,{q:last.raw});
   if(k==='event')return button('data-guide="history/'+x.date.slice(0,4)+'/any/any/'+safe(x.id)+'"',shell(x.title,[x.date,x.subtitle||x.type].join(' · '),'','发展时间线'));
   if(k==='project')return button('data-guide="map/'+x.id+'"',shell(x.name,x.jp,'',x.kind));
   if(k==='word')return button('data-guide="terms/all/'+safe(encodeURIComponent(x.term))+'"',shell(x.term,x.aliases.slice(0,3).join(' · ')||'查看释义',null,x.type));
@@ -167,9 +167,11 @@ window.imasSiteFinder??=(()=>{
   }
   if(k==='song'){
    const totals=[x.records.length?'发行 '+x.records.length:'',x.games.length?'游戏 '+x.games.length:'',x.live.length?'舞台 '+x.live.length:''].filter(Boolean);
-   const credits=x.main&&!x.main.partial?x.main.ids:[],known=credits.filter(i=>people.has(i));
-   const voices=known.length!==credits.length?credits.length+' 人署名 · '+known.length+' 位有图鉴':names(credits,4);
-   return api.songButton(x.key,shell(x.name,totals.join(' · ')||'歌曲详情','',voices),'sf-open')
+   const hit=Credits.lookup(last.raw).rows.find(row=>row.d===x)?.t||
+    (last.actors.length&&x.records.find(t=>!t.partial&&last.actors.every(i=>t.ids.includes(i))))||x.main;
+   const credits=hit&&!hit.partial?hit.ids:[],known=credits.filter(i=>people.has(i));
+   const voices=credits.includes(-1)?'含双海亚美・真美合并署名':known.length!==credits.length?credits.length+' 人署名 · '+known.length+' 位有图鉴':names(credits,4);
+   return api.songButton(x.key,shell(x.name,totals.join(' · ')||'歌曲详情','',voices),'sf-open',hit)
   }
   if(k==='show'){
    const jointly=last.actors.length>1&&last.actors.every(i=>x.cast.includes(i));
@@ -181,7 +183,8 @@ window.imasSiteFinder??=(()=>{
  function render(raw){
   const {groups,total}=lookup(raw);
   const filter=(k,title,n)=>'<button data-finder="filter" data-cat="'+k+'" aria-pressed="'+(focus===k)+'">'+title+' <span>'+n+'</span></button>';
-  const promo=groups.some(g=>g.k==='creator')?Credits.teaser(raw):'';
+  const twins=last.actors.length===2&&[10009,10010].every(i=>last.actors.includes(i));
+  const promo=(groups.some(g=>g.k==='creator')?Credits.teaser(raw):'')+(twins&&Live.twinLink?'<div class="v21-duo">'+Live.twinLink(10009)+'</div>':'');
   const heading='<div class="sf-head"><h2>'+icon('search',23)+'搜索结果</h2><span>共 '+total+' 条</span></div>';
   if(!total)return '<section class="sf">'+heading+'<div class="empty">'+icon('search',34)+'<h3>暂未找到匹配的内容</h3><p>试试「大崎姐妹」「花组」「星耀季节」或歌名。</p><button data-act="clear" class="primary">重新搜索</button></div></section>';
   const tabs='<div class="sf-types" role="group" aria-label="搜索结果分类">'+filter('','全部',total)+groups.map(g=>filter(g.k,labels[g.k][0],g.rows.length)).join('')+'</div>';
@@ -213,7 +216,7 @@ window.imasSiteFinder??=(()=>{
  if(window.requestIdleCallback)window.requestIdleCallback(()=>{
   if(!index&&typeof Live!=='undefined'&&Live?.network&&window.REL_STORIES)index=build()
  });
- return {render,peopleFor:raw=>sorted(lookup(raw).groups.find(g=>g.k==='person')?.rows||[])}
+ return {render,snapshot:()=>({focus,limit,order}),restoreSnapshot:(s,q)=>{const r=lookup(q);focus=r.groups.some(g=>g.k===s.focus)?s.focus:'';limit=s.limit;order=['born','name','age'].includes(s.order)?s.order:'rank'},peopleFor:raw=>sorted(lookup(raw).groups.find(g=>g.k==='person')?.rows||[])}
 })();
 function renderSearch(text){return window.imasSiteFinder.render(text)}
 function searchIdolMatches(text){return window.imasSiteFinder.peopleFor(text)}

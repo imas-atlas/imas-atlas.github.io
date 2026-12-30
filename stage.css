@@ -22,3 +22,30 @@
  .st-badges{flex-direction:column}
  .st-count{font-size:13px}
 }
+
+/* The current song and controls stay together for both short and long casts. */
+.lv-stage .lv-transport{position:sticky;top:0;z-index:4;background:#f6faff;padding:8px 4px 11px;border-bottom:1px solid #dfebf9;box-shadow:0 8px 16px #366fa407;margin-bottom:13px;scroll-margin-top:2px}
+.lv-transport h1{margin:4px 0 8px;font-size:clamp(17px,2vw,24px)}
+.lv-transport .lv-step{margin-top:0;flex-wrap:nowrap;gap:8px}
+.lv-transport .lv-step button{flex:none}
+.lv-transport .lv-step select{min-width:0;flex:1 1 40px;width:40px;text-overflow:ellipsis}
+.lv-transport .lv-step button:focus-visible,.lv-duo button:focus-visible{outline:2px solid #1f83de}
+.lv-duo{container-type:inline-size;grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border:1px solid #dce9fa;background:#f7fbff;padding:9px 10px;border-radius:13px;min-width:0}
+.lv-duo>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1 1 262px;max-width:420px}
+.lv-duo>small,.lv-twin-info{font-weight:550;color:#49678c;line-height:1.6}
+.lv-duo>.lv-jump,.lv-twin-info .lv-jump{font-size:12px;color:#1368c2;padding:3px}
+.lv-duo .lv-person{min-width:0}
+.lv-twin-info{font-size:13px;border-radius:12px;background:#f2f8ff;padding:10px 13px;margin-block:12px}
+.lv-twin-info p{margin:0}
+.mu-variant{scroll-margin-top:12px}
+@media(max-width:620px){
+ .lv-stage .lv-transport{padding:6px 0 10px}
+ .lv-stage .lv-transport h1{font-size:17px;line-height:1.35}
+ .lv-transport .lv-step{gap:4px}
+ .lv-transport .lv-step button{padding:10px 6px;gap:2px}
+ .lv-transport .lv-step select{padding:9px 2px}
+ .lv-duo{padding:7px;gap:5px}
+ .lv-duo>div{gap:4px}
+}
+@media(max-height:445px){.lv-transport h1{max-height:2.7em;overflow:auto}}
+@container (max-width:235px){.lv-duo>div{grid-template-columns:1fr}}

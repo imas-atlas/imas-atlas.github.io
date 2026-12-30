@@ -1,5 +1,6 @@
 'use strict';
-// Use the full original canvas, including its margins, for every fit and reset.
+// Fit only the occupied rectangle of transparent art. Both modes render the
+// same complete source file. Signatures and printed layouts stay on canvas.
 function viewArt(id,kind='art',initial=0){
  const p=people.get(id)||Directory.lookup(id);
  if(!p||document.querySelector('.art-pop[open]'))return;
@@ -9,16 +10,19 @@ function viewArt(id,kind='art',initial=0){
  let list=kind==='sign'?signs:artList,multi=list.length>1,tone='paper';
  if(!list.length)return;
  let lastArt=Math.max(0,artList.indexOf(frames[initial]));
+ const owner=modal.open&&dmode==='detail'&&cur===id?modal.querySelector('.sn-stage'):null;
+ let viewed=initial;
  const panel=document.createElement('dialog');
  const button=(op,label,inside,cls='')=>'<button type="button" data-view="'+op+'" aria-label="'+label+'" title="'+label+'" class="'+cls+'">'+inside+'</button>';
  const zoomSymbol=plus=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14'+(plus?'M12 5v14':'')+'"/></svg>';
  panel.className='art-pop';
  panel.setAttribute('aria-label',p.cn+' · 原图查看器');
  panel.style.setProperty('--tint',p.color||colors[id]||mark(p.b));
- panel.innerHTML='<div class="av-bar"><div class="av-title"><b>'+safe(p.cn)+'</b><span></span></div>'+
+ panel.innerHTML='<div class="av-bar"><div class="av-title"><b>'+safe(p.cn)+'<small></small></b><span></span></div>'+
   '<a class="av-src" target="_blank" rel="noopener noreferrer" title="在新窗口打开图片出处">出处 '+icon('out',15)+'</a>'+
   button('close','关闭查看器',icon('x',21),'close')+
-  '<div class="av-options">'+(signs.length?button('art','官方原图','原图')+button('sign','官方角色签名','签名'):'')+'<small></small>'+
+  '<div class="av-options">'+(signs.length?button('art','官方原图','原图')+button('sign','官方角色签名','签名'):'')+
+  '<div class="av-fit" role="group" aria-label="显示范围">'+button('person','适应人物','适应人物')+button('canvas','完整画布','完整画布')+'</div>'+
   button('paper','白色背景','')+button('mist','灰色背景','')+button('ink','深色背景','')+'</div></div>'+
   '<div class="av-stage" role="group" aria-label="立绘，双击或双指缩放，放大后拖动查看'+(multi?'，查看全图时可左右滑动切换':'')+'">'+
    '<div class="av-status" role="status"></div></div>'+
@@ -29,6 +33,13 @@ function viewArt(id,kind='art',initial=0){
  const ctrl=k=>el('[data-view="'+k+'"]');
  const MAX=6,points=new Map();
  let index=0,image,box,w=0,h=0,base=1,zoom=1,x=0,y=0,gesture,tap;
+ let mode='person',bounds=null,canvas=null;
+ function setMode(next){
+  mode=next;
+  for(const k of ['person','canvas'])ctrl(k).setAttribute('aria-pressed',k===mode);
+  box=canvas&&mode==='person'&&bounds?bounds:canvas;
+  fit()
+ }
  const clamp=(v,b)=>Math.min(b,Math.max(-b,v));
  function paint(){
   if(!box)return;
@@ -48,7 +59,7 @@ function viewArt(id,kind='art',initial=0){
   if(!w||!h)return;
   const gutter=Math.max(6,Math.min(18,Math.min(w,h)*.035));
   base=Math.min((w-2*gutter)/box[2],(h-2*gutter)/box[3]);
-  zoom=1;x=y=0;tap=null;gesture=null;points.clear();paint()
+  zoom=1;x=y=0;tap=null;gesture=null;points.clear();area.classList.remove('av-grabbing');paint()
  }
  function focus(level,fromX=0,fromY=0,toX=fromX,toY=fromY){
   if(!box)return;
@@ -62,12 +73,17 @@ function viewArt(id,kind='art',initial=0){
   background(tone);
   index=(n+list.length)%list.length;
   if(kind==='art')lastArt=index;
+  panel.dataset.frame=String(Math.max(0,frames.indexOf(artList[lastArt])));
+  if(window.NaviHistory?.has('art'))window.NaviHistory.save();
   const art=list[index];
-  el('.av-options small').textContent='';
-  points.clear();gesture=null;tap=null;box=null;
+  el('.av-title small').textContent='';
+  points.clear();gesture=null;tap=null;box=canvas=null;
+  bounds=kind==='art'&&!/合影|介绍卡|签名立绘/.test(art.label||'')?window.NAVI_BOUNDS?.[art.key]:null;
+  el('.av-fit').hidden=!bounds;
+  setMode(mode);
   area.classList.remove('av-grabbing','av-pannable');
   image?.remove();
-  el('.av-title span').innerHTML=safe(brands[p.b][0])+(art.label?'<i> · </i><em>'+safe(art.label)+'</em>':'');
+  el('.av-title span').innerHTML=safe(brands[p.b]?.[0]||'相关人物')+(art.label?'<i> · </i><em>'+safe(art.label)+'</em>':'');
   if(multi)el('.av-tabs span').textContent=(index+1)+' / '+list.length;
   source.hidden=!art.url;if(art.url)source.href=art.page||art.url;
   if(el('.av-tools').contains(document.activeElement))ctrl('close').focus({preventScroll:true});
@@ -80,10 +96,18 @@ function viewArt(id,kind='art',initial=0){
   img.hidden=true;
   img.onload=()=>{
    if(img!==image||!panel.open)return;
-   box=[0,0,img.naturalWidth,img.naturalHeight];
-   el('.av-options small').textContent=box[2]+' × '+box[3];
+   const iw=img.naturalWidth,ih=img.naturalHeight;
+   if(kind==='art')viewed=frames.indexOf(art);
+   canvas=[0,0,iw,ih];
+   if(bounds){
+    const [left,top,bw,bh]=bounds;
+    if(art.size?.[0]!==iw||art.size?.[1]!==ih||!(left>=0&&top>=0&&bw>0&&bh>0&&left+bw<=iw&&top+bh<=ih)){
+     bounds=null;el('.av-fit').hidden=true
+    }
+   }
+   el('.av-title small').textContent=iw+' × '+ih;
    status.hidden=true;area.setAttribute('aria-busy','false');ctrl('reset').disabled=false;
-   fit();img.hidden=false
+   setMode(mode);img.hidden=false
   };
   img.onerror=()=>{
    if(img!==image||!panel.open)return;
@@ -100,6 +124,7 @@ function viewArt(id,kind='art',initial=0){
   switch(k){
    case 'art':case 'sign':if(kind!==k){kind=k;load(k==='sign'?0:lastArt)}break;
    case 'ink':case 'mist':case 'paper':background(k);break;
+   case 'person':case 'canvas':setMode(k);break;
    case 'prev':if(multi)load(index-1);break;
    case 'next':if(multi)load(index+1);break;
    case 'in':focus(zoom*1.5);break;
@@ -204,8 +229,13 @@ function viewArt(id,kind='art',initial=0){
  panel.addEventListener('close',()=>{
   document.removeEventListener('keydown',keys,true);
   observer?.disconnect();window.removeEventListener('resize',resize);
-  points.clear();image=null;panel.remove()
+  points.clear();image=null;panel.remove();
+  // Do not update a different profile after Back or a route change.
+  if(owner?.isConnected&&modal.open&&cur===id&&viewed!==initial&&artList.length>1){
+   swapLook(viewed);window.NaviHistory?.save()
+  }
  },{once:true});
  panel.showModal();observer?.observe(area);window.addEventListener('resize',resize);
- load(kind==='sign'?0:lastArt)
+ load(kind==='sign'?0:lastArt);
+ return panel
 }

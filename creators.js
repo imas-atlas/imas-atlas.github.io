@@ -196,12 +196,12 @@ function createCredits(api){
   const raw=e.sigs.map((s,j)=>s===-1&&j<3&&!e.v&&!e.disputes.includes(j)?roles[j]:'').filter(Boolean);
   return '<div class="cr-detail">'+roleLine(e)+(raw.length?'<p class="cr-muted">'+raw.join('、')+'暂缺</p>':'')+(e.disputes.length?'<p class="cr-review">'+e.disputes.map(j=>roles[j]).join('、')+'资料有分歧，暂不计入作品数。</p>':'')+sourcePanel(e)+'</div>'
  }
- function detail(d){
+ function detail(d,t){
   const ar=byDoc.get(d)||[],main=ar.find(e=>!e.v),versions=ar.filter(e=>e.v);
   const missing=uniq(d.records.filter(t=>!special.has(t.row)&&(t.type==='arrange'||/brand new ver|new version|2nd-mix/i.test(t.title))).map(t=>t.title));
   return '<section class="cr-credits"><div class="cr-flex"><h2>创作署名</h2>'+button('','创作者图鉴 '+icon('next',14),'cr-clear')+'</div>'+
    (main?'<div class="cr-flag">'+(main.official?'含官方资料':'曲目资料库')+' · 曲目署名</div>'+creditBody(main):'<p class="cr-muted">暂缺这首歌的创作署名。</p>')+
-   versions.map(e=>'<details class="cr-edition"><summary>'+esc(e.v)+'</summary>'+creditBody(e)+'</details>').join('')+
+   versions.map(e=>'<details class="cr-edition"'+(t&&e.tracks.includes(t)?' open':'')+'><summary>'+esc(e.v)+'</summary>'+creditBody(e)+'</details>').join('')+
    (missing.length?'<details class="cr-edition"><summary>另有 '+missing.length+' 个版本待核对</summary><p>'+missing.map(esc).join('<br>')+'</p></details>':'')+
    '<p class="cr-muted">'+(!d.records.length&&!d.games.length&&d.live.length?'这里列出原曲署名，现场改编与伴奏需另行核实。':'改编、混音和现场版本单独核对。未列出的版本不沿用上方编曲署名。')+'</p></section>'
  }
@@ -210,10 +210,10 @@ function createCredits(api){
   const a=lookup(q);
   return '<section class="cr-teaser"><div><strong>'+icon('music',18)+(q?'按创作署名检索':'音乐创作者图鉴')+'</strong><p>'+(q?esc(q)+' · '+a.authors.length+' 位创作者 · '+a.rows.length+' 首作品':'从作词、作曲、编曲找到更多喜欢的歌')+'</p></div>'+button(q,(q?'查看结果':'浏览图鉴')+icon('next',15),'cr-go')+'</section>'
  }
- function profile(p){
+ function profile(p,matched){
   const bio=Directory.real.find(m=>m.credit===p.name);
   const labels=uniq(p.aliases.filter((n,i,ar)=>ar.findIndex(x=>fold(x)===fold(n))===i&&fold(p.name)!==fold(n)));
-  return '<section class="cr-bio"><div class="cr-flex"><div><div class="cr-eyebrow">'+(p.org?'团队署名':'创作者')+'　/　'+p.works.size+' 首作品</div><h2>'+esc(p.name)+'</h2><p>'+esc(uniq([p.kana,p.roman].filter(Boolean)).join('　·　'))+'</p></div><div class="cr-metrics">'+p.by.map((s,j)=>!s.size?'':'<span>'+roles[j]+'<b>'+s.size+'</b></span>').join('')+'</div></div>'+
+  return '<section class="cr-bio"><div class="cr-flex"><div><div class="cr-eyebrow">'+(p.org?'团队署名':'创作者')+'　/　'+(matched!==p.works.size?'命中 '+matched+' 首 · ':'')+'共 '+p.works.size+' 首作品</div><h2>'+esc(p.name)+'</h2><p>'+esc(uniq([p.kana,p.roman].filter(Boolean)).join('　·　'))+'</p></div><div class="cr-metrics">'+p.by.map((s,j)=>!s.size?'':'<span>'+roles[j]+'<b>'+s.size+'</b></span>').join('')+'</div></div>'+
    (bio?'<button class="pd-link" data-person="'+bio.id+'">幕后制作团队 · '+esc(bio.cn)+icon('next',15)+'</button>':'')+(labels.length?'<p class="cr-alias">其他署名与写法　'+labels.map(esc).join('　/　')+'</p>':'')+(p.sources.length?'<div class="cr-proof">姓名资料　'+uniq(p.sources).map(link).join(' ')+'</div>':'')+'</section>'
  }
  const counts=(entries,fn)=>{
@@ -239,23 +239,31 @@ function createCredits(api){
    select('brand','企划',Object.entries(brandNames),o)+select('year','年份',years,o)+select('format','类型',[['solo','个人演唱'],['group','多人演唱'],['cover','翻唱记录'],['version','另有版本署名'],['record','有发行记录'],['game','有游戏记录'],['live','有 Live 记录']],o)+select('status','来源',[['official','含官方资料'],['supplement','仅补充来源']],o)+
    '<select data-cr="sort" aria-label="作品排序">'+[['','最新收录优先'],['old','最早收录优先'],['name','按曲名'],['live','Live 记录最多']].map(([v,t])=>'<option value="'+v+'" '+(o.sort===v?'selected':'')+'>'+t+'</option>').join('')+'</select></div></div>'
  }
- function tile(p,n=p.works.size){
-  return button(p.name,'<span><strong>'+esc(p.name)+'</strong><small>'+p.by.map((set,i)=>set.size?roles[i]:'').filter(Boolean).join(' / ')+'</small></span><b>'+n+' 首</b>'+icon('next',14),'cr-tile')
+ function tile(p,n,o={}){
+  // A search result represents the filtered works, not the author's entire catalogue.
+  const r=o.q?lookup(o.q):null;
+  n??=r?.ps?.get(p)?.size??p.works.size;
+  const a=r?.a,queryMatches=a?.clauses.find(c=>c.ps.includes(p)),rolesInQuery=queryMatches?.rs||[];
+  const extra=a&&(a.actors.length||a.groups.length||a.years.length||a.brands.length||a.rest.length||a.clauses.length>1||a.company);
+  const pinned=!!queryMatches&&(extra||rolesInQuery.length>1||(o.role&&rolesInQuery.length));
+  const selection={...o,q:pinned?o.q:p.name,role:o.role||(!pinned?roleKeys[rolesInQuery[0]]:''),take:''};
+  const label=n===p.works.size?n+' 首':'命中 '+n+' 首 / 共 '+p.works.size+' 首';
+  return '<button type="button" class="cr-tile" data-l="creator" data-state-creator="'+esc(pack(selection))+'"><span><strong>'+esc(p.name)+'</strong><small>'+p.by.map((set,i)=>set.size?roles[i]:'').filter(Boolean).join(' / ')+'</small></span><b>'+label+'</b>'+icon('next',14)+'</button>'
  }
  function work({d,entries,t,active}){
   const e=entries[0],desc=uniq(entries.flatMap(x=>x.credits.map((ps,j)=>ps.some(p=>active.includes(p))?roles[j]+' '+ps.filter(p=>active.includes(p)).map(p=>p.name).join('、'):'').filter(Boolean)));
   const artist=t?.artist||'';
-  return api.songButton(d.key,'<div class="cr-meta"><span>'+esc(brandNames[t?.b]||'曲目资料')+'</span>'+esc(e.date.slice(0,4))+(d.live.length?'　Live '+d.live.length:'')+'</div><h3>'+esc(d.name)+'</h3>'+(e.v?'<small>'+esc(e.v)+'</small>':'')+'<p>'+esc(desc.join('　·　')||'署名待核对')+'</p>'+(artist?'<small>'+esc(artist)+'</small>':'')+icon('next',16),'cr-work')
+  return api.songButton(d.key,'<div class="cr-meta"><span>'+esc(brandNames[t?.b]||'曲目资料')+'</span>'+esc(e.date.slice(0,4))+(d.live.length?'　Live '+d.live.length:'')+'</div><h3>'+esc(d.name)+'</h3>'+(e.v?'<small>'+esc(e.v)+'</small>':'')+'<p>'+esc(desc.join('　·　')||'署名待核对')+'</p>'+(artist?'<small>'+esc(artist)+'</small>':'')+icon('next',16),'cr-work',t)
  }
  function results(o){
   const r=find(o),{rows,person,authors,ps}=r,limit=Math.max(24,Math.min(9999,+o.take||24)),browse=!r.picked.length&&!r.a.rest.length&&!o.q;
   const artistMode=browse&&!o.status||!person&&r.a.partial;
   const list=artistMode?authors:rows;
   const heading=artistMode?'创作者':'歌曲';
-  return (person?profile(person):'')+(r.a.company?'<p class="cr-muted">仅匹配来源中带此团队名的署名，作品仍归入实际署名者。</p>':'')+filters(o)+related(r)+
+  return (person?profile(person,rows.length)+((o.q!==person.name||Object.keys(o).some(k=>!['q','take','sort'].includes(k)&&o[k]))?button(person.name,'查看全部作品 · '+person.works.size+' 首','cr-clear cr-all'):'' ):'')+(r.a.company?'<p class="cr-muted">仅匹配来源中带此团队名的署名，作品仍归入实际署名者。</p>':'')+filters(o)+related(r)+
     '<div class="cr-flex cr-heading"><strong>'+heading+' · '+print(list.length)+'</strong><span>'+(artistMode?print(rows.length)+' 首作品':print(authors.length)+' 位创作者')+'</span></div>'+
     (!list.length?'<div class="cr-empty"><h3>没有符合全部条件的记录</h3><p>试试单独搜索姓名，或取消分工和企划筛选。</p>'+button('','清除全部条件')+'</div>':
-    '<div class="cr-grid '+(artistMode?'cr-authors':'')+'">'+list.slice(0,limit).map(x=>artistMode?tile(x,ps.get(x).size):work(x)).join('')+'</div>'+
+    '<div class="cr-grid '+(artistMode?'cr-authors':'')+'">'+list.slice(0,limit).map(x=>artistMode?tile(x,ps.get(x).size,o):work(x)).join('')+'</div>'+
     (list.length>limit?'<button class="lv-more" data-l="cr-more">加载更多 · 还有 '+(list.length-limit)+' 条</button>':''))
  }
  function page(state,back){

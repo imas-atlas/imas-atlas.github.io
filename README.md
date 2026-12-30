@@ -4,6 +4,15 @@
 
 独立的非官方中文入门网站。解压后直接打开 index.html 就能使用。运行网页无需安装软件，也无需联网加载图片。打开官方名鉴或组合出处时需要网络。
 
+## 2.1 浏览与原图
+
+[人物与立绘](https://seija2023.github.io/imas-navi/#idols/gk/view/60003?look=2) · [双海姐妹](https://seija2023.github.io/imas-navi/#find/双海姐妹) · [百万现场 2023 年公演](https://seija2023.github.io/imas-navi/#live/filter?brand=ml&year=2023)
+
+- 查看多人歌曲时，个人页的上一位、下一位依照本次阵容切换。返回时继续查看原先的版本和筛选结果。浏览器的后退与前进也能恢复浏览位置。
+- 从歌曲、演出或关系页可按本页范围搜索，顶部放大镜用于全站搜索。查创作者时保留作词、作曲、编曲等筛选。
+- 在大图中可切换适应人物和完整画布。图片内容保持原样。大图里切换的版本在关闭后会同步到人物卡片。人物页可复制带页签和立绘版本的链接。
+- 可复制地址栏中的歌曲对照、场次、年表和人物链接。个人收藏、观看计时与逐页浏览记录留在本机。
+
 ## 2.0 晴空导览
 
 [系列发展时间线](https://seija2023.github.io/imas-navi/#guide/history) · [企划发展图](https://seija2023.github.io/imas-navi/#guide/history/branches) · [人物详情示例](https://seija2023.github.io/imas-navi/#idols/as/view/10002)

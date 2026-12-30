@@ -4,7 +4,7 @@
 
 ## 1. 从上次截止日继续
 
-使用 Python 3.10 以上、curl，浏览器测试另用 Node 和 Playwright。先在干净的工作副本中确认线上版本和本地提交一致。保留回退分支。设置核对日期，按日本当地日期记录游戏、唱片和公演。下例日期可替换。
+使用 Python 3.10 以上、curl，浏览器测试另用 Node 和 Playwright，图像边界检查用 Python 的 Pillow。先在干净的工作副本中确认线上版本和本地提交一致。保留回退分支。设置核对日期，按日本当地日期记录游戏、唱片和公演。下例日期可替换。
 
 ```sh
 python3 tools/maintain.py check
@@ -28,11 +28,14 @@ python3 tools/compare_idols.py "$review/people"
 
 签名、Logo、立绘均须有可核验的出处。按[素材维护说明](MARKS.md)处理。只使用已发布的原始官方素材，允许传统格式转换、等比缩放、透明通道分离与界面展示裁切。禁止生成式绘制、仿签名、AI 抠图、补全、修复和超分。来源存疑则留空。完整画布与预览分开，原图查看器不能叠加背景标识、站点装饰或签名。新增媒体前核对官方使用指引。
 
+立绘增删或更换后，在站点根目录执行 `python3 tools/check_gallery.py --write` 生成 bounds.js。只读取图像透明度，写入坐标表。对照官方原文件检查人物和配件是否全部可见。海报、合影、介绍卡等需要保留原排版。
+
 ## 3. 检查差异与版本
 
 ```sh
 python3 tools/maintain.py diff --since "$start" --through "$end"
-python3 tools/maintain.py bump --version 2.0.1
+python3 tools/check_gallery.py
+python3 tools/maintain.py bump --version 2.1.1
 python3 tools/maintain.py record --through "$end"
 python3 tools/maintain.py check
 python3 build.py "$review/offline.html"
@@ -44,9 +47,13 @@ python3 build.py "$review/offline.html"
 
 ```sh
 node tools/smoke.cjs 320 390 844 1440
+node tools/navigation.cjs 390 1440
+node tools/songs.cjs 390 1440
+node tools/guide.cjs 320 390 844 1440
+node tools/check_gallery_touch.cjs
 SHOTS="$review/screens" node tools/profiles.cjs
 ```
 
-Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK` 或 `FAST`。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
+Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK`、`GALLERY_ONLY` 或 `FAST`。资源受限时可以把 profiles.cjs 分两次运行，分别设置 GALLERY_ONLY=1 和 QUICK=1，两项都要通过。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
 
 通过后按原有 GitHub Pages 发布流程，将已测提交快进到 main。发布前重读远程 HEAD，发现外部变更先合并重测。上线后比对入口、版本、脚本、样式和变更图片，实际打开人物、时间线和歌曲深链接。若出错，用反向提交恢复上一版，避免覆盖后续提交或重写远程历史。

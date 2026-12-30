@@ -1,6 +1,6 @@
 'use strict';
 // The card is a viewport on the original photograph/illustration. The viewer
-// always starts over from the whole file, irrespective of this framing.
+// uses the full official file, independently of this card framing.
 function skyHeart(p){
  const on=favs.has(p.i);
  return `<button data-like="${p.i}" class="sn-heart" aria-pressed="${on}" aria-label="${on?'取消收藏':'收藏'}${safe(p.cn)}">${Sky.ic('heart',23)}</button>`
@@ -15,7 +15,7 @@ function skyProfile(p,pane,idx){
  const names=p.cn.length;
  return `<div class="sn-top"><div class="sn-width"><button data-page="guide" aria-label="首页">${Sky.logo}</button><div class="sn-nav">${skyTabs('idols')}</div><div class="sn-actions"><button data-sky="search" aria-label="搜索">${Sky.ic('search',22)}</button><button data-page="favs" aria-label="收藏">${Sky.ic('heart',21)}<span>我的收藏</span></button></div><button data-act="options" aria-label="更多">${Sky.ic('more')}</button></div></div>
  <div class="sn-width">
- <div class="sn-crumb"><button data-act="${prev?'return':'close'}">${Sky.ic('back',16)}${prev||kw||page!=='idols'?'返回':'人物图鉴'}</button><span>${Sky.ic('next',13)}<button data-atlas-brand="${p.b}">${b[0]}</button></span>${Sky.ic('next',13)}<strong>${safe(p.cn)}</strong>
+ <div class="sn-crumb"><button data-act="${prev?'return':'close'}">${Sky.ic('back',16)}${prev||kw||page!=='idols'||NaviHistory.has('person')?'返回':'人物图鉴'}</button><span>${Sky.ic('next',13)}<button data-atlas-brand="${p.b}">${b[0]}</button></span>${Sky.ic('next',13)}<strong>${safe(p.cn)}</strong>
  <aside>${idx>=0&&detailList.length>1?`<button data-act="prev">${Sky.ic('back',16)}上一位</button><button data-act="next">下一位${Sky.ic('next',16)}</button>`:''}<button data-act="close" class=sn-exit aria-label="关闭">${icon('x',19)}</button></aside></div>
  <div class="sn-layout" style="--accent:${b[3]}">
  <div class="sn-card s-breezy">${Sky.sky}<i class=sn-ring></i>
@@ -45,7 +45,7 @@ function swapLook(i){
  const im=box.querySelector('.sn-stage img');
  im.style.cssText=frameStyle(f);
  im.src=src(f.key);im.alt=people.get(cur).cn+' · '+f.label;
- box.querySelectorAll('[data-art]').forEach(b=>b.dataset.frame=i);
+ modal.querySelectorAll('[data-art],[data-sign]').forEach(b=>b.dataset.frame=i);
  box.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cut===i)));
  box.classList.toggle('has-signature',/签名|サイン/.test(f.label));
  box.classList.toggle('sn-print',/^va-/.test(f.key));

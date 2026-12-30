@@ -7,19 +7,19 @@
 <title>iM@S Navi · 偶像大师入坑指南、人物关系、歌曲与 Live</title>
 <meta name="description" content="第一次认识偶像大师？点开企划全景图，沿着一首歌、一个角色或一场 Live 探索 iM@S。含人物图鉴、事务所与学校、幕后制作团队、历史时间线和制作人用语辞典。">
 <style id="base">body{margin:0;background:#f6f9fe}button{cursor:pointer}#loading{margin-top:18vh;text-align:center;color:#3063af;font:600 18px system-ui}</style>
-<link rel="stylesheet" href="style.css?v=2.0.0">
-<link rel="stylesheet" href="guide.css?v=2.0.0">
-<link rel="stylesheet" href="stage.css?v=2.0.0">
-<link rel="stylesheet" href="journey.css?v=2.0.0">
-<link rel="stylesheet" href="search.css?v=2.0.0">
-<link rel="stylesheet" href="polish.css?v=2.0.0">
-<link rel="stylesheet" href="creators.css?v=2.0.0">
-<link rel="stylesheet" href="gallery.css?v=2.0.0">
-<link rel="stylesheet" href="directory.css?v=2.0.0">
-<link rel="stylesheet" href="fonts.css?v=2.0.0">
-<link rel="stylesheet" href="sky.css?v=2.0.0">
-<link rel="stylesheet" href="profile.css?v=2.0.0">
-<link rel="stylesheet" href="chronicle.css?v=2.0.0">
+<link rel="stylesheet" href="style.css?v=2.1.0">
+<link rel="stylesheet" href="guide.css?v=2.1.0">
+<link rel="stylesheet" href="stage.css?v=2.1.0">
+<link rel="stylesheet" href="journey.css?v=2.1.0">
+<link rel="stylesheet" href="search.css?v=2.1.0">
+<link rel="stylesheet" href="polish.css?v=2.1.0">
+<link rel="stylesheet" href="creators.css?v=2.1.0">
+<link rel="stylesheet" href="gallery.css?v=2.1.0">
+<link rel="stylesheet" href="directory.css?v=2.1.0">
+<link rel="stylesheet" href="fonts.css?v=2.1.0">
+<link rel="stylesheet" href="sky.css?v=2.1.0">
+<link rel="stylesheet" href="profile.css?v=2.1.0">
+<link rel="stylesheet" href="chronicle.css?v=2.1.0">
 </head>
 <body>
 <header class="sn-header"><div class="wrap mast">
@@ -33,7 +33,7 @@
 <path d="M11 0q.7 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7ZM44 30q1 5 6 6-5 .5-6 6-.8-5-6-6 5-1 6-6Z" fill="#ffc237"/>
 </svg><span>iM<span class="at">@</span>S <em>Navi</em></span></button>
 <nav id="nav" aria-label="主要功能"></nav>
-<div class="sn-actions"><button aria-label="全站搜索" data-sky="search"></button><button data-page="favs" aria-label="我的收藏"></button></div><label id="searchbox"><span class="ico"></span><input id="search" type="search" autocomplete="off" aria-label="跨企划搜索" placeholder="搜人物、歌曲、创作者…"><kbd>/</kbd><button type="button" data-act="clear" hidden aria-label="清空搜索"></button></label>
+<div class="sn-actions"><button aria-label="全站搜索" data-sky="search"></button><button data-page="favs" aria-label="我的收藏"></button></div><label id="searchbox"><span class="ico"></span><span id="searchmode">全站</span><input id="search" type="search" autocomplete="off" aria-label="跨企划搜索" placeholder="搜人物、歌曲、创作者…"><kbd>/</kbd><button type="button" data-act="clear" hidden aria-label="清空搜索"></button></label>
 <button id="more-menu" data-act="options" aria-haspopup="dialog" aria-label="更多功能与浏览模式"></button>
 </div></header>
 <div id="load-state" role="status" hidden></div>
@@ -44,20 +44,22 @@
 <div id="pd-more" hidden></div>
 <div id="banner"></div>
 <div id="ng-return" hidden></div>
+<button id="local-find" data-sky="local" hidden></button>
 <section id="list" aria-live="polite"></section>
 </main>
 <footer class="wrap"><button data-sky="news">版本与更新</button><div>iM@S Navi　·　非官方中文图鉴</div><button data-act="about">关于与资料来源</button></footer>
 <dialog id="dialog" aria-label="详情"></dialog><div id="toast" role="status"></div>
-<script src="release.js?v=2.0.0"></script>
-<script src="marks.js?v=2.0.0"></script>
-<script src="catalog.js?v=2.0.0"></script>
-<template id="extra-bundles" data-version="2.0.0" data-files="archive.js discs1.js discs2.js discs3.js live.js creators-data.js credits.js creators.js stories.js relations.js search.js gallery-data.js signs1.js signs2.js signs3.js signs4.js gallery.js"></template>
-<script src="guide-data.js?v=2.0.0"></script>
-<script src="guide.js?v=2.0.0"></script>
-<script src="people-data.js?v=2.0.0"></script>
-<script src="directory.js?v=2.0.0"></script>
-<script src="sky.js?v=2.0.0"></script>
-<script src="profile.js?v=2.0.0"></script>
-<script src="app.js?v=2.0.0"></script>
+<script src="release.js?v=2.1.0"></script>
+<script src="marks.js?v=2.1.0"></script>
+<script src="catalog.js?v=2.1.0"></script>
+<template id="extra-bundles" data-version="2.1.0" data-files="archive.js discs1.js discs2.js discs3.js live.js creators-data.js credits.js creators.js stories.js relations.js search.js gallery-data.js bounds.js signs1.js signs2.js signs3.js signs4.js gallery.js"></template>
+<script src="guide-data.js?v=2.1.0"></script>
+<script src="guide.js?v=2.1.0"></script>
+<script src="people-data.js?v=2.1.0"></script>
+<script src="directory.js?v=2.1.0"></script>
+<script src="sky.js?v=2.1.0"></script>
+<script src="profile.js?v=2.1.0"></script>
+<script src="navigation.js?v=2.1.0"></script>
+<script src="app.js?v=2.1.0"></script>
 </body>
 </html>

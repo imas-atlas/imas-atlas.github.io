@@ -16,7 +16,7 @@ function createGuide(data,api){
  const person=(id,name=true)=>`<button class="ng-person" data-id="${id}" aria-label="查看${esc(one(id).cn)}">${picture(one(id),'small',undefined,1,false)}${name?esc(one(id).cn):''}</button>`;
  const faces=(ids,limit=6)=>`<span class="ng-faces">${ids.filter(one).slice(0,limit).map(i=>picture(one(i),'small',undefined,1,false)).join('')}</span>`;
  const songDoc=s=>light?null:api.music.get(api.songKey(s||''));
- function tune(s,name){const d=songDoc(s);return d?api.songButton(d.key,icon('music',16)+esc(name||d.name)+arrow(),'ng-chip'):''}
+ function tune(s,name,version){const d=songDoc(s);return d?api.songButton(d.key,icon('music',16)+esc(name||d.name)+arrow(),'ng-chip',version):''}
  function gig(id,name,song){
   const s=showMap.get(id);if(light||!s)return '';
   const j=song?s.tracks.findIndex(r=>r.key===api.songKey(song)):-1;
@@ -41,41 +41,60 @@ function createGuide(data,api){
  if(!valid(resume))resume='';
  const decode=s=>{try{return decodeURIComponent(s||'')}catch{return ''}};
  const canonical=()=>typeof location==='undefined'?'':location.hash;
- function push(path){
-  try{if(location.hash!==path)history.pushState(null,'',location.pathname+location.search+path)}catch{}
+ let pendingView,previousView;
+ function nestedView(){
+  const plane=$('.ng-plane'),list=$('#ch-list'),years=$('#ch-years');
+  return {route,plane:plane?.view?.(),list:list?.scrollTop,years:years?.scrollLeft}
+ }
+ function snapshot(){
+  return {...nestedView(),via,previousView,searchQ,glossQ,eventQ}
+ }
+ function restoreSnapshot(s){
+  if(!s||!valid(s.route))return;
+  ({route,via,previousView,searchQ,glossQ,eventQ}=s);pendingView=s
+ }
+ function address(){
+  const q=route.startsWith('terms')?glossQ:route.startsWith('start/')?searchQ:route.startsWith('history/')?eventQ:'';
+  return (route==='map'?'#guide':'#guide/'+route)+(q?'?'+new URLSearchParams({find:q}):'')
+ }
+ function replace(path=address()){
+  try{if(location.hash!==path)history.replaceState(history.state,'',location.pathname+location.search+path)}catch{}
  }
  function readHash(){
-  const h=canonical().slice(1);
+  const h=canonical().slice(1).split('?')[0];
   if(h&&h!=='guide'&&!h.startsWith('guide/')&&!/^(idols|groups|favs|people)(\/|$)/.test(h))return;
-  if(modal.open)hide();reset();via='';glossQ='';searchQ='';eventQ='';
+  if(modal.open)hide();reset();via='';previousView=pendingView=null;glossQ='';searchQ='';eventQ='';
   if(h&&!h.startsWith('guide')){
    const [tab,b,n]=h.split('/');page=tab;if(tab==='people')Directory.fromPath(h.split('/'));else if(Object.hasOwn(brands,b))brand=b;
    if(page==='idols'&&units[+n]?.brand===brand)unit=+n;
   }else{page='guide';const r=h.slice(6),parts=r.split('/');
    if(parts[0]==='history'&&parts[3])parts[3]=decode(parts[3]);
    if(parts[0]==='terms'&&parts[1])parts[1]=decode(parts[1]);
-   route=valid(r)?parts.join('/'):'map'}
+   route=valid(r)?parts.join('/'):'map';
+   const q=new URLSearchParams(canonical().split('?')[1]).get('find')||'';
+   if(parts[0]==='history')eventQ=q;
+   if(parts[0]==='terms')glossQ=q;
+   if(parts[0]==='start')searchQ=q
+  }
  }
  function init(){
   readHash();
   if(typeof window.addEventListener!=='function')return;
   window.addEventListener('hashchange',()=>{
    if(/^#(songs|live|relations)(\/|$)/.test(canonical()))return;
-   const dest=location.hash.split('/view/')[1],saved=history.state;
-   readHash();all();locate(route==='map'||page!=='guide');
-   if(dest&&!modal.open){
-    if(people.has(+dest))profile(+dest,true,saved?.pane||'facts');
-    else if(Directory.lookup(dest))Directory.open(dest);
-    if(saved?.sheetY)modal.scrollTop=saved.sheetY;
-    if(saved?.pane)try{history.replaceState(saved,'',location.href)}catch{}
-   }
+   const rawHash=location.hash;
+   readHash();window.NaviHistory?.prepare(rawHash);all();
+   locate(route==='map'||page!=='guide');
+   window.NaviHistory?.initialProfile(rawHash)
   });
   wordEvents();
   document.addEventListener('input',e=>{
    const el=e.target;
-   if(el.id==='ng-history-input'){eventQ=el.value;matchEvent()}
-   if(el.id==='ng-term-input'){glossQ=el.value;$('#ng-term-results').innerHTML=termsList(route.split('/')[1])}
-   if(el.id==='ng-route-input'){searchQ=el.value;$('#ng-route-results').innerHTML=routeOptions(route.split('/')[1])}
+   if(el.id==='ng-history-input'){eventQ=el.value;route=route.split('/').slice(0,4).join('/');matchEvent()}
+   else if(el.id==='ng-term-input'){glossQ=el.value;route=route.split('/').slice(0,2).join('/');$('#ng-term-results').innerHTML=termsList(route.split('/')[1])}
+   else if(el.id==='ng-route-input'){searchQ=el.value;$('#ng-route-results').innerHTML=routeOptions(route.split('/')[1])}
+   else return;
+   replace()
   });
   document.addEventListener('change',e=>{
    const el=e.target;if(el.dataset.ngSelect!==undefined){
@@ -88,34 +107,52 @@ function createGuide(data,api){
   if(top||route.split('/')[0]==='history')return pageTop();
   const nav=$('.ng-tabs');if(nav)nav.scrollIntoView({block:'start'})
  }
- function go(r,top=false){
-  if(modal.open)hide();
+ function go(r,top=false,clear=false){
   if(!valid(r))r='map';
+  const local=page==='guide'&&!kw&&!modal.open;
+  const returning=via===r&&previousView?.route===r?previousView:null;
+  const timeline=local&&!!$('#ng-history-input')&&r.startsWith('history/')&&r!=='history/branches';
+  const selected=timeline&&r.split('/')[4];
+  const list=$('#ch-list'),scroll=list?.scrollTop,yearTop=$('.ch-years')?.getBoundingClientRect().top;
+  const move=clear||r!==route||!local;
+  if(move)window.NaviHistory?.push('guide');
+  if(modal.open)hide();
   if(r.split('/')[1]!==route.split('/')[1]||!r.startsWith('start/'))searchQ='';
-  if(!r.startsWith('terms/'))glossQ='';
-  if(!r.startsWith('history/')||!r.split('/')[4]||r.split('/').slice(0,4).join('/')!==route.split('/').slice(0,4).join('/'))eventQ='';
+  if(!r.startsWith('terms/')||!local&&!returning)glossQ='';
+  if(!timeline&&!returning||clear)eventQ='';
+  previousView=null;pendingView=returning;
   via='';route=r;page='guide';reset();
-  push(r==='map'?'#guide':'#guide/'+r);
-  all();locate(top)
+  replace();
+  all();
+  if(returning)window.scrollTo({top:returning.y,behavior:'instant'});
+  else if(timeline&&$('.ch-years')){
+   if(selected){
+    const box=$('#ch-list'),row=box?.querySelector('[aria-pressed=true]');
+    if(box&&row&&scroll!=null&&row.offsetTop>=scroll&&row.offsetTop+row.offsetHeight<=scroll+box.clientHeight)box.scrollTop=scroll;
+    const grid=$('#ch-results'),bounds=grid.getBoundingClientRect();
+    if(bounds.top<0||bounds.top>window.innerHeight*.5)grid.scrollIntoView({block:'start'})
+   }else if(yearTop!=null)window.scrollBy(0,$('.ch-years').getBoundingClientRect().top-yearTop)
+  }else if(r.startsWith('terms/')&&r.split('/')[2])$('#ng-term-focus')?.scrollIntoView({block:'start'});
+  else locate(top)
  }
  function depart(target){
-  via=route;
-  if(!modal.open||target)push(target?'#'+target+'/'+brand:'#explore');
+  previousView={...nestedView(),y:window.scrollY};via=route;
+  if(!modal.open||target)replace(target?'#'+target+'/'+brand:'#explore');
  }
  function exit(){
-  via='';push('#browse')
+  via='';previousView=null;replace('#browse')
  }
  function sync(){
   if(page==='guide'&&!kw&&/^#(live|songs|relations)(?:$|\/)/.test(canonical())){
-   try{history.replaceState(null,'',location.pathname+location.search+'#guide/'+route)}catch{}
+   replace()
   }
   const n=$('#ng-return');
   n.hidden=!via||page==='guide'||!!kw;
   n.innerHTML=n.hidden?'':btn(via,icon('back',16)+'返回'+labels[via.split('/')[0]],'ng-text');
-  if(page==='people'&&!kw&&!modal.open){try{history.replaceState(null,'',location.pathname+location.search+Directory.path())}catch{}}
+  if(page==='people'&&!kw&&!modal.open)replace(Directory.path());
   if(['idols','groups','favs'].includes(page)&&!kw&&!modal.open){
    const h='#'+page+(page==='favs'?'':'/'+brand+(page==='idols'&&unit>=0?'/'+unit:''));
-   try{history.replaceState(null,'',location.pathname+location.search+h)}catch{}
+   replace(h)
   }
  }
  function heroArt(){
@@ -135,7 +172,11 @@ function createGuide(data,api){
   $('#list').innerHTML=(root?heroArt():'')+`<div class="ng-tabs" role="group" aria-label="新手导航">${nav}</div><div class="ng-content">${body}</div>`+(root?`<div id="ng-daily">${daily()}</div>`:'');
   if(tab==='map')wireMap();
   if(tab==='history'){focusTrack()}
-  if(tab==='terms'&&args[1])document.querySelector('#ng-term-focus')?.scrollIntoView({block:'nearest'})
+  if(pendingView?.route===route){
+   if(pendingView.list!=null&&$('#ch-list'))$('#ch-list').scrollTop=pendingView.list;
+   if(pendingView.years!=null&&$('#ch-years'))$('#ch-years').scrollLeft=pendingView.years;
+  }else if(tab==='terms'&&args[1])document.querySelector('#ng-term-focus')?.scrollIntoView({block:'nearest'})
+  pendingView=null
  }
 
 
@@ -225,6 +266,8 @@ function createGuide(data,api){
   function zoom(next,px=0,py=0){
    const old=z;z=Math.min(2.5,Math.max(.78,next));x=clamp(px+(x-px)*z/old,plane.clientWidth*(z*.5-.24));y=clamp(py+(y-py)*z/old,plane.clientHeight*(z*.5-.24));world.style.transform=`translate(${x}px,${y}px) scale(${z})`
   }
+  plane.view=()=>({x,y,z});
+  if(pendingView?.route===route&&pendingView.plane){({x,y,z}=pendingView.plane);zoom(z)}
   plane.addEventListener('wheel',e=>{
    if(!e.ctrlKey&&!e.shiftKey)return;
    e.preventDefault();let r=plane.getBoundingClientRect();zoom(z*Math.exp(-e.deltaY/350),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
@@ -349,7 +392,8 @@ function createGuide(data,api){
    </div>
    ${buttons?`<div class="ch-actions">${buttons}</div>`:''}
    ${cards||staff?`<div class="ng-row ch-cast">${cards}${staff}</div>`:''}
-   ${tuneLink||links?`<div class="ng-row ch-refs">${tuneLink}${links}</div>`:''}</article>`
+   ${tuneLink||links?`<div class="ng-row ch-refs">${tuneLink}${links}</div>`:''}
+   ${btn('!returnEvents',icon('down',14)+' 回到事件列表','ch-back-list')}</article>`
  }
  // Search within the chosen year, project and medium. Compare Japanese and Chinese aliases as well.
  function historySearch(e){
@@ -371,16 +415,17 @@ function createGuide(data,api){
   const base=events.filter(e=>(t==='any'||e.type===t||t==='Live'&&e.show)&&inTrack(e,b)&&(y==='all'||e.date.startsWith(y)));
   const filters=`<div class="ch-filters">${pick(list,y,yearChoice,v=>v==='all'?'全部年份':v+' 年','选择年份')}${pick(['any',...tracks],b,v=>historyLink(y,v,t),v=>historyNames[v],'选择企划或作品')}${pick(['any',...types],t,v=>historyLink(y,b,v),v=>v==='any'?'全部类型':v,'选择类型')}
    <label>${hi('search',17)}<input id="ng-history-input" type="search" aria-label="在当前范围内搜索事件" placeholder="在当前范围内搜索" value="${esc(eventQ)}"></label></div>`;
-  refreshTimeline=()=>{
+  refreshTimeline=(focus=id)=>{
    const q=norm(eventQ),rows=q?base.filter(e=>historySearch(e).includes(q)):base;
-   if(!rows.length)return `<div class="ch-empty">这个范围还没有匹配的记录。${chip(historyLink(),'查看全部年份与企划','clock')}</div>`;
-   const active=rows.find(e=>e.id===id)||(y==='all'?rows[0]:rows.at(-1)),index=rows.indexOf(active);
+   if(!rows.length)return `<div class="ch-empty">这个范围还没有匹配的记录。${chip('!allEvents','清空筛选，查看全部记录','clock')}</div>`;
+   const active=rows.find(e=>e.id===focus)||(y==='all'?rows[0]:rows.at(-1)),index=rows.indexOf(active);
    const link=e=>e&&historyLink(y,b,t,e.id);
    const nav=`<div class="ch-steps">${move(link(rows[index-1]),true,'上一条记录')}<span>${index+1} / ${rows.length}</span>${move(link(rows[index+1]),false,'下一条记录')}</div>`;
    return `<div class="ch-grid"><div class="ch-count"><strong ${y==='all'?'':'data-year'}>${y==='all'?'历年':y}</strong><span>${q?'找到':'精选'} ${rows.length} 条</span>${nav}</div>
     <div id="ch-list" role="group" aria-label="事件列表">${rows.map(e=>{
-     const kind=e.show&&e.type==='合作'?'Live':e.type;
-     return btn(link(e),`<time>${hDate(e.date).slice(y==='all'?0:5)}</time><span>${esc(e.title)}</span>${kindBadge(kind)}`,'ch-row',`aria-pressed="${active===e}" style="--ink:${historyKinds[kind]}"`)
+     const dual=e.show&&e.type==='合作',kind=dual?'Live':e.type;
+     const badges=dual?`<span class="ch-dual">${kindBadge('Live')}${kindBadge('合作')}</span>`:kindBadge(kind);
+     return btn(link(e),`<time>${hDate(e.date).slice(y==='all'?0:5)}</time><span>${esc(e.title)}</span>${badges}`,'ch-row',`aria-pressed="${active===e}" style="--ink:${historyKinds[kind]}"`)
     }).join('')}</div>
     ${historyDetail(active)}</div>`
   };
@@ -396,7 +441,7 @@ function createGuide(data,api){
  }
  function matchEvent(){
   const results=$('#ch-results');
-  if(results&&refreshTimeline){results.innerHTML=refreshTimeline();focusTrack()}
+  if(results&&refreshTimeline){results.innerHTML=refreshTimeline('');focusTrack()}
  }
  function focusTrack(){
   for(const id of ['ch-years','ch-list']){
@@ -420,18 +465,18 @@ function createGuide(data,api){
   }
   return a.join('')+esc(text.slice(last))
  }
- function termBlock(t,j,focus=false){
+ function termBlock(t,j,focus=false,k='all'){
   return `<article class="ng-def" ${focus?'id="ng-term-focus"':''}><div>${flag(t.type)}<h3>${esc(t.term)}</h3></div>
   ${t.aliases.length?`<small>${esc(t.aliases.join(' · '))}</small>`:''}
-  <p>${esc(t.body)}</p><div class="ng-row">${source([t.source,t.url])}${focus?'':btn('terms/all/'+encodeURIComponent(t.term),'定位词条 '+arrow(),'ng-text')}</div></article>`
+  <p>${esc(t.body)}</p><div class="ng-row">${source([t.source,t.url])}${focus?(k?btn('!termsBack/'+k,icon('back',14)+' 返回结果','ng-text'):''):btn('terms/'+k+'/'+encodeURIComponent(t.term),'定位词条 '+arrow(),'ng-text')}</div></article>`
  }
  const matchTerm=(t,q)=>[t.term,...t.aliases].some(k=>norm(k).includes(q));
  function termsList(k,v){
   const query=norm(glossQ),selected=terms.find(x=>x.term===decode(v));
   let arr=terms.filter(t=>(k==='all'||!k||t.type===k)&&(!query||matchTerm(t,query)||norm(t.body).includes(query)));
   if(query)arr.sort((a,b)=>+matchTerm(b,query)-+matchTerm(a,query));
-  if(selected)arr=[selected,...arr.filter(t=>t!==selected)];
-  return `<div class="ng-count">${arr.length} 个词条</div><div class="ng-defs">${arr.map(t=>termBlock(t,terms.indexOf(t),t===selected)).join('')}</div>${arr.length?'':'<p class="ng-blank">没有找到这个词，试试简称、日文或清空筛选。</p>'}`
+  if(selected&&arr.includes(selected))arr=[selected,...arr.filter(t=>t!==selected)];
+  return `<div class="ng-count">${arr.length} 个词条</div><div class="ng-defs">${arr.map(t=>termBlock(t,terms.indexOf(t),t===selected,k||'all')).join('')}</div>${arr.length?'':'<p class="ng-blank">没有找到这个词，试试简称、日文或清空筛选。</p>'}`
  }
  function dictionary(k='all',v){
   const cats=['all',...unique(terms.map(t=>t.type))];if(!cats.includes(k))k='all';
@@ -450,7 +495,7 @@ function createGuide(data,api){
   const t=terms[+el.dataset.guide.split('/')[1]];if(!t)return;
   closeWord();anchor=el;pinned=pin;
   pop=document.createElement('aside');pop.className='ng-tooltip';pop.setAttribute('role','note');
-  pop.innerHTML=btn('!close',icon('x',16),'ng-close','aria-label="收起释义"')+termBlock(t,0,true);
+  pop.innerHTML=btn('!close',icon('x',16),'ng-close','aria-label="收起释义"')+termBlock(t,0,true,'');
   const host=modal.open?modal:document.body;host.appendChild(pop);
   if(pop.showPopover){pop.setAttribute('popover','manual');pop.showPopover()}
   const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
@@ -526,8 +571,9 @@ function createGuide(data,api){
  const verifiedRows=s=>s.tracks.filter(r=>vocalRow(r,s));
  const castName=i=>i===-11?'诗花（詩花）':api.name(i);
  function guests(ids,extra=[]){
-  const labels=unique([...ids.filter(i=>!one(i)).map(castName),...extra].filter(Boolean));
-  return labels.length?`<div class="jr-extras"><b>另有署名 · 暂无独立图鉴</b>${labels.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''
+  const labels=unique([...ids.filter(i=>i!==-1&&!one(i)).map(castName),...extra].filter(Boolean));
+  const joint=ids.includes(-1)?`<div class="jr-extras"><b>双海姐妹（合并署名）</b><span>下田麻美 · 角色未区分</span><div class="ng-row">${person(10009)}${person(10010)}</div></div>`:'';
+  return joint+(labels.length?`<div class="jr-extras"><b>另有署名 · 暂无独立图鉴</b>${labels.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'')
  }
  const rowBox=(title,html,cls='')=>html?`<div class="jr-box ${cls}"><strong>${esc(title)}</strong><div class="ng-row">${html}</div></div>`:'';
  const relationLink=ids=>ids.length>=2&&ids.length<=6?`<button class="ng-chip" data-rel="select" data-v="${ids.join(',')}">${icon('network',16)}查看共同关系 ${arrow()}</button>`:'';
@@ -585,7 +631,7 @@ function createGuide(data,api){
   if(q){
    if(k==='song')options=api.docs.filter(d=>norm(d.name).includes(q)||d.key===api.songKey(searchQ)).sort((a,b)=>+(b.key===api.songKey(searchQ))-+(a.key===api.songKey(searchQ)));
    if(k==='live')options=shows.filter(s=>norm([s.n,s.sub,s.d,s.day,s.v,s.g,brands[s.b]?.[0],s.id.startsWith('shinycolors_refrac')?'pj7':'',s.id.includes('idolworld')?'moiw'+s.d.slice(0,4):''].join(' ')).includes(q));
-   if(k==='idol')options=api.filterIds(q)
+   if(k==='idol')options=unique(api.filterIds(q).flatMap(i=>i===-1?[10009,10010]:[i]).filter(one))
   }else if(k==='idol')options=unique([...favs,...entries]);
   return `<p class="ng-count">${q?(options.length+' 个结果'+(options.length>24?' · 显示前 24 个，请补充关键词':'')):works[k]?'推荐起点':k==='idol'&&favs.size?'我的收藏与推荐':'从这些例子开始'}</p>
   <div class="ng-options">${options.slice(0,24).map(x=>{
@@ -653,10 +699,10 @@ function createGuide(data,api){
     const n=raw.length+(rec?.guests?.length||game?.guests?.length||0);
     const label=rec?doc.known?'原版录音':'本版录音':liveOnly?'舞台署名':game?'游戏名单':'署名';
     const first=rec?[rec.date,rec.code,rec.no?'第 '+rec.no+' 轨':''].filter(Boolean).join(' · '):'';
-    const detail=rec?(matched?'由 '+tag(matched)+' 演唱。':'')+(ids.length?(ids.length>1?'点头像认识其中一位，接着看队友和演出。':'点头像认识演唱者，接着看组合和舞台。'):'这版署名暂时没有对应的个人图鉴。'):
+    const detail=rec?(matched?'由 '+tag(matched)+' 演唱。':'')+(ids.length?(ids.length>1?'点头像认识其中一位，接着看队友和演出。':'点头像认识演唱者，接着看组合和舞台。'):raw.includes(-1)?'这里采用双海姐妹的合并署名，可以分别查看两人的档案。':'这版署名暂时没有对应的个人图鉴。'):
      liveOnly?'本站暂未收录完整录音名单，下面列出同一场演出的演唱者。':game?'从游戏关联的角色开始认识。游戏名单不代表共同录音或同台演唱。':'暂时没有可核实的个人演唱名单，可以打开歌曲版本查看来源。';
     const info=rec?`<div class="jr-note">${esc(rec.album)}${first?`<small>${esc(first)}</small>`:''}${rec.artist?`<details><summary>查看原始署名</summary>${esc(rec.artist)}</details>`:''}</div>`:liveOnly?trackLink(liveOnly.s,liveOnly.r):game?.url?source(['游戏资料',game.url]):'';
-    steps.push(['歌曲',doc.name,detail,rowBox(label+(n?' '+n+(raw.includes(-1)?' 项':' 人')+' · '+ids.length+' 人有图鉴':''),options+more+info)+tune(doc.name,'歌曲版本')+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')])
+    steps.push(['歌曲',doc.name,detail,rowBox(label+(n?' '+n+(raw.includes(-1)?' 项':' 人')+' · '+ids.length+' 人有图鉴':''),options+more+info)+tune(doc.name,'歌曲版本',rec||liveOnly)+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')])
    }
    if(show)steps.push(['公演',title,show.d+' · '+show.day+' · '+(show.v||'场地待补')+'。'+(!ids.length?'本场暂未关联个人图鉴，可查阅当日歌单。':rows.length?'选一位偶像，看看声优和本场演唱的曲目。':'目前仅有出演名单，具体演唱请查歌单。'),gig(show.id)+rowBox(rows.length?'按曲目列出的成员':'出演名单',options+more)]);
    if(work)steps.push([k==='anime'?'动画':'游戏',title,work[2],source([k==='anime'?'动画资料':'游戏官网',work[4]])+nodeChip(work[0])+options+(work[0]==='stella'?chip(start('song',songs.stella),'从《KAWAII ウォーズ》出发','music'):'')]);
@@ -675,7 +721,7 @@ function createGuide(data,api){
      `<div class="ng-profile">${person(id)}<span>${esc(p.jp)} · ${esc((p.b==='va'?'直播偶像':cv?'CV '+cv:'暂无声优资料')+(recorded?' · 预录':''))}</span></div>`+
      `<button data-rel="only" data-v="${id}" class="ng-chip">${icon('network',16)}关系探索</button>`+focusInfo+(split?`<div class="jr-intent">${split}</div>`:'')+choices]);
     const toggle=context&&regular&&regular!==matched?`<div class="ng-route-cast">${primary}</div>`:'';
-    if(sameRecording)steps.push(['队友','一起录制《'+doc.name+'》',p.cn+'和下面的成员共同署名。每个人还可以有自己的组合。',castList(ids)+more+relationLink(ids)+tune(doc.name,'比较演唱版本')+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')+toggle]);
+    if(sameRecording)steps.push(['队友','一起录制《'+doc.name+'》',p.cn+'和下面的成员共同署名。每个人还可以有自己的组合。',castList(ids)+more+relationLink(ids)+tune(doc.name,'比较演唱版本',rec)+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')+toggle]);
     if(g){
      const note=matched===g&&pickedLive?rowBox('本场《'+focus[1]+'》 · '+focus[2].length+' 人',castList(focus[2].filter(one))+guests(focus[2])+trackLink(show,focus)):'';
      steps.push(['队友',tag(g),g.intro,note+rowBox((g===matched?tip:g.kind)+' · '+g.members.length+' 人',castList(g.members)+guests([],g.guests))+`<button class="ng-chip" data-unit="${g.id}">查看分组 ${arrow()}</button>`+relationLink(g.members)+g.songs.slice(0,2).map(t=>tune(t)).join('')+toggle+refs([['分组资料',g.url]])])
@@ -739,14 +785,24 @@ function createGuide(data,api){
   
   if(k==='!info')return $('#ng-info').scrollIntoView({block:'start'});
   if(k==='!random')return profile(idols[Math.floor(Math.random()*idols.length)].i);
-  if(k==='!empty'){searchQ='';$('#ng-route-input').value='';$('#ng-route-results').innerHTML=routeOptions(route.split('/')[1]);return}
+  if(k==='!empty'){searchQ='';$('#ng-route-input').value='';$('#ng-route-results').innerHTML=routeOptions(route.split('/')[1]);replace();return}
+  if(k==='!allEvents')return go(historyLink(),false,true);
+  if(k==='!returnEvents'){
+   const box=$('#ch-list'),selected=box?.querySelector('[aria-pressed=true]');
+   if(!selected)return;
+   if(selected.offsetTop<box.scrollTop||selected.offsetTop+selected.offsetHeight>box.scrollTop+box.clientHeight)focusTrack();
+   box.scrollIntoView({block:'start'});selected.focus({preventScroll:true});return
+  }
+  if(k==='!termsBack'){
+   if(window.NaviHistory?.back('guide'))return;
+   return go('terms/'+v)
+  }
   if(k==='!idols'||k==='!groups'||k==='!favs'){
-   depart(k.slice(1));reset();page=k.slice(1);if(projects.includes(v))brand=v;all();pageTop();return
+   window.NaviHistory?.push('guide');depart(k.slice(1));reset();page=k.slice(1);if(projects.includes(v))brand=v;all();pageTop();return
   }
   if(k.startsWith('!'))return;
-  if(k==='terms'&&d.guide.split('/')[2])glossQ='';
   go(d.guide)
  }
  const entry=(type,key,name)=>btn(start(type,key),icon('route',15)+esc(name),'ng-direct');
- return {render,action,init,go,exit,depart,sync,annotate,hints,dailyUpdate,entry}
+ return {render,action,init,go,exit,depart,sync,snapshot,restoreSnapshot,annotate,hints,dailyUpdate,entry}
 }

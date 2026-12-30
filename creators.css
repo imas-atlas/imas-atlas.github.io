@@ -134,3 +134,5 @@
  .cr-bio .cr-eyebrow{letter-spacing:0}
  .cr-hero:has(#cr-query:not(:placeholder-shown))>.cr-eyebrow{display:none}
 }
+.cr-all{padding:3px 4px;margin:10px 0}
+.cr-tile b{white-space:normal;max-width:49%;text-align:right}

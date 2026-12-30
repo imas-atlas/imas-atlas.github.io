@@ -126,7 +126,7 @@ def collect():
         releases=sum(t[5] not in ('game','gamecast') for t in tracks),
         credits=stats['mapped'],creditedPeople=stats['people'],versions=stats['versions'])
     sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for glob in
-        ('catalog.js','people-data.js','guide-data.js','gallery-data.js','archive.js','discs*.js',
+        ('catalog.js','people-data.js','guide-data.js','gallery-data.js','bounds.js','archive.js','discs*.js',
          'stories.js','creators-data.js','credits.js','marks.js','signs*.js','art-sources.json')
         for f in sorted(ROOT.glob(glob))}
     snapshot={'counts':counts,'byProject':dict(sorted(Counter(p['b'] for p in profiles).items())),

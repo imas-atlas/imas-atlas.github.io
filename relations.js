@@ -35,14 +35,16 @@ function createRelations(api,stories){
    }
    for(const {r,s,j} of d.live){
     if(r[5]||r[2].length<2)continue;
-    add(indexes,{kind:'live',ids:uniq(r[2].filter(known)),size:r[2].length,d,r,s,j,day:s.d,full:isFull(r,s)});
+    const external=r.external?(s.externalCount?.[r[0]]??Infinity):0;
+    add(indexes,{kind:'live',ids:uniq(r[2].filter(known)),size:r[2].length+external,d,r,s,j,day:s.d,full:isFull(r,s)});
    }
   }
  }
  const fresh=()=>({ids:[],filter:'all',small:false,cross:false,metric:'mix',offset:0,limit:6});
  let state=fresh(),past=[],qz=null,observer;
  const seedPerson={as:10002,cg:20084,ml:30004,sm:40034,sc:50011,gk:60001,ds:70001,va:70003,rival:70007,st:70009};
- const starts=[['秋月家',[10001,40004]],['new generations',[20083,20084,20146]],['TSV',[30017,30020,30012]],['DRAMATIC STARS',[40034,40026,40015]],['大崎姐妹',[50005,50006]],['SyngUp!',[60002,60012,60015]]];
+ const twins=[10009,10010];
+ const starts=[['双海姐妹',twins],['秋月家',[10001,40004]],['new generations',[20083,20084,20146]],['TSV',[30017,30020,30012]],['DRAMATIC STARS',[40034,40026,40015]],['大崎姐妹',[50005,50006]],['SyngUp!',[60002,60012,60015]]];
  const topics=Object.keys(labels);
  const matchesKind=(e,k)=>k==='all'||(k==='notes'?!!e.v:k===e.kind);
  const tagColor=k=>`style="--rtype:${hues[k]}"`;
@@ -98,7 +100,7 @@ function createRelations(api,stories){
    if(!set.has(i))set.set(i,{i,items:[],weight:0});
    const p=set.get(i);
    p.items.push(e);
-   p.weight+=e.v?({official:22,story:15,cv:2,fan:4}[e.kind]):e.g?(e.kind==='unit'?10:2):e.full ? .02 : 1/(e.size-1);
+   p.weight+=e.v?({official:22,story:15,cv:2,fan:4}[e.kind]):e.g?(e.kind==='unit'?10:2):e.full||!Number.isFinite(e.size) ? .02 : 1/(e.size-1);
   }
   for(const p of set.values()){
    const {items}=p;
@@ -113,16 +115,32 @@ function createRelations(api,stories){
   }
   return [...set.values()].filter(p=>p[x.metric]>0).sort((a,b)=>(x.cross?+b.cross-+a.cross:0)||b[x.metric]-a[x.metric]||b.mix-a.mix||a.i-b.i)
  }
+ function snapshot(){
+  return {state:{...state},past:past.slice(-40),view:$('.rn-window')?.view?.()}
+ }
+ let view=null;
+ function restoreSnapshot(s){
+  if(!s?.state)return;
+  state={...fresh(),...s.state};past=s.past.slice();view=s.view||null;
+ }
  function hash(){
-  return '#relations/'+state.ids.join(',')+(state.filter!=='all'||state.small||state.cross?'/'+state.filter+(state.small?'+small':'')+(state.cross?'+cross':''):'')
+  const flags=[state.small&&'small',state.cross&&'cross',state.metric!=='mix'&&'by-'+state.metric,state.offset&&'at-'+state.offset,state.empty&&'empty'].filter(Boolean);
+  return '#relations/'+state.ids.join(',')+(state.filter!=='all'||flags.length?'/'+[state.filter,...flags].join('+'):'')
  }
  function restore(s){
   const [,list='',opts='']=s.split('/'),[f,...flags]=opts.split('+');
   state={...fresh(),ids:valid(list.split(',').map(Number)),filter:topics.includes(f)?f:'all',small:flags.includes('small'),cross:flags.includes('cross')};past=[];
+  const m=flags.find(f=>/^by-(unit|disc|live)$/.test(f))?.slice(3);
+  if(m&&['all',m].includes(state.filter))state.metric=m;
+  state.offset=Math.floor((Number(flags.find(f=>/^at-\d{1,5}$/.test(f))?.slice(3))||0)/6)*6;
+  state.empty=!state.ids.length&&flags.includes('empty');
  }
- function change(ids,k='all',push=true){
-  if(push&&state.ids.length){past.push({...state});if(past.length>40)past.shift()}
-  state={...fresh(),ids:valid(ids),filter:k};
+ function change(ids,k='all',push=true,inherit=false){
+  if(push){
+   window.NaviHistory?.push('rel');
+   past.push({...state,y:window.scrollY,view:$('.rn-window')?.view?.()});if(past.length>40)past.shift()
+  }
+  state={...fresh(),ids:valid(ids),filter:k,small:inherit&&state.small,cross:inherit&&state.cross,empty:!ids.length};
   kw=search.value='';
  }
  function story(e,omit=[]){
@@ -140,10 +158,11 @@ function createRelations(api,stories){
   const {g,d,s,r,t,j,kind}=e;
   if(g)return `<article class="rn-story"><div class="rn-line">${stamp(kind,g.kind)}<strong>${esc(tag(g))}</strong></div><p>${Guide.annotate(g.intro)}</p>${dots(e.ids.filter(i=>!ids.includes(i)))}<div class="rn-refs">${links(g.url,bandLabel(g)+' · 出处')}<button class="rn-link" data-unit="${g.id}">看成员 ${icon('next',13)}</button></div></article>`;
   const title=r?r[1]:t.title,details=r?`${esc(s.d)} · ${esc(fullName(s))} ${esc(s.day)} · ${esc(r[0])}${e.full?' · 全员':''}${r[2].some(i=>s.pre?.includes(i))?' · 含预录':''}`:esc([t.date,t.album,t.code,t.no?'#'+t.no:''].filter(Boolean).join(' · '));
-  const roster=(r?r[2]:t.ids).map(name).concat(t?.guests||[]);
+  const credited=r?r[2]:t.ids,roster=credited.map(i=>known(i)?`<button class="rn-link" data-id="${i}">${esc(name(i))}</button>`:esc(name(i))).concat((t?.guests||[]).map(esc));
+  const joint=credited.includes(-1);
   return `<article class="rn-story"><div class="rn-line">${stamp(kind,kind==='game'?type(t.type):labels[kind])}<strong>${esc(title)}</strong></div><p>${details}</p>
-   <details><summary>${roster.length} 人名单 ${icon('down',13)}</summary><p>${esc(roster.join('、'))}</p></details>
-   <div class="rn-refs">${songButton(d.key,'歌曲与版本 '+icon('next',13),'rn-link')}${r?trigger(s,'看本场曲序 '+icon('next',13),j,'rn-link'):links(t.url,kind==='game'?'游戏出处':'发行出处')}</div></article>`;
+   <details><summary>${roster.length} ${joint?'项署名':'人名单'} ${icon('down',13)}</summary><p>${roster.join('、')}</p>${joint?hint('双海姐妹联合署名，未分列个人。')+dots(twins):''}${r?.external?hint('共同出演 · '+esc(r.external)):''}</details>
+   <div class="rn-refs">${songButton(d.key,'歌曲与版本 '+icon('next',13),'rn-link',r?{r,s,j}:t)}${r?trigger(s,'看本场曲序 '+icon('next',13),j,'rn-link'):links(t.url,kind==='game'?'游戏出处':'发行出处')}</div></article>`;
  }
  function pathList(ids){
   if(ids.length<2)return '';
@@ -168,7 +187,10 @@ function createRelations(api,stories){
  }
  function lookup(q){
   const term=norm(q);
-  let candidates=term?uniq([...filterIds(term),...idols.filter(p=>norm(aliases[p.i]).includes(term)||belongs(p).some(g=>groupMatch(g,term))).map(p=>p.i)]):uniq([...favs,...Object.values(seedPerson)]);
+  const found=filterIds(term),hits=found.filter(known);
+  // ARMooo has a translated name containing the family name. Don't add
+  // Ritsuko to a query specifically asking for the Futami sisters.
+  const candidates=found.includes(-1)?twins:term?uniq([...hits,...idols.filter(p=>norm(aliases[p.i]).includes(term)||belongs(p).some(g=>groupMatch(g,term))).map(p=>p.i)]):uniq([...favs,...Object.values(seedPerson)]);
   const entries=term?stories.filter(v=>norm([v.title,v.spoiler?'':v.body,v.ids.map(name)].join(' ')).includes(term)):[];
   return [candidates,entries]
  }
@@ -228,6 +250,8 @@ function createRelations(api,stories){
    dx=clamp(dx,win.clientWidth*z*.52);dy=clamp(dy,win.clientHeight*z*.52);
    plane.style.transform=`translate(${dx}px,${dy}px) scale(${z})`;
   };
+  win.view=()=>({z,dx,dy});
+  if(view){({z,dx,dy}=view);view=null;transform()}
   win.zoom=action=>{if(action==='home'){dx=dy=0;z=1}else z=Math.max(.65,Math.min(2.4,z*(action==='in'?1.18:1/1.18)));transform()};
   const points=new Map();
   let last,drag=false,distance=0;
@@ -268,6 +292,7 @@ function createRelations(api,stories){
    const size=tracks===1&&cats.disc.length===1&&rec.size?'（'+rec.size+' 人版）':'';
    message=hint(title+size+'有共同录音。'+(state.small?'当前筛选下':'已收录的演出中')+'暂未查到这几位在同一首歌里合唱。','rn-notice')
   }
+  if(ids.some(id=>twins.includes(id)))message+=hint('亚美与真美按个人署名统计。下田麻美的联合署名单列。<button class="rn-link" data-l="twins">查看联合演出</button>');
   if(state.small){
    const removed=shared(ids,{small:false}).filter(e=>matchesKind(e,state.filter)).length-events.filter(e=>matchesKind(e,state.filter)).length;
    if(removed>0)message+=btn('small','人数筛选已隐藏 '+removed+' 条记录 · 显示全部阵容 '+icon('next',14),'','rn-restore')
@@ -284,7 +309,8 @@ function createRelations(api,stories){
   // Keep evidence types accessible even for a group with many story entries.
   const lead=k==='all'||k==='notes'?uniq(['official','story','fan','cv','unit','disc','live','game','other'].map(t=>order.find(e=>e.kind===t)).filter(Boolean)):[];
   const sorted=uniq([...lead,...order]);
-  return `<section class="rn-box rn-notes" id="rn-notes"><div class="rn-line rn-title"><h2>${ids.length>1?'共同记录':'关系手记'}</h2><small>${rows.length} 条</small></div>
+  const count=k==='disc'?countTitle(rows)+' 首歌 · '+rows.length+' 条录音记录':k==='game'?countTitle(rows)+' 首歌 · '+rows.length+' 条游戏记录':k==='live'?rows.length+' 次合唱':rows.length+' 条';
+  return `<section class="rn-box rn-notes" id="rn-notes"><div class="rn-line rn-title"><h2>${ids.length>1?'共同记录':'关系手记'}</h2><small>${count}</small></div>
    <div class="rn-tags">${['all',...c].map(t=>toggle(t,labels[t],t===k)).join('')}</div>
    ${guide[k]?hint(guide[k]):''}
    ${rows.length?sorted.slice(0,state.limit).map(e=>sourceCard(e,ids)).join(''):hint(k!=='all'?'这类资料暂未收录，换个类别看看。':state.small?'当前没有符合条件的记录。可以取消人数筛选，或看看间接路径。':ids.length>1?'暂未查到所有人都参与的记录，可以看看下方的最短路径。':'暂时没有可展示的记录。','rn-empty')}
@@ -292,12 +318,18 @@ function createRelations(api,stories){
   </section>`
  }
  const metrics={mix:'综合',disc:'录音曲数',live:'Live 次数',unit:'同组数'};
+ function partnerStats(p){
+  const fields={unit:'同组 '+p.unit,disc:'录音 '+p.disc+' 曲',live:'Live '+p.live+' 次'};
+  if(state.filter==='all')return Object.values(fields).join(' · ');
+  return fields[state.filter]||labels[state.filter]+' '+p.items.length+' 条'
+ }
  function ranking(rank){
   const m=state.metric;
   const start=state.offset;
   return `<section class="rn-box rn-ranking"><div class="rn-line rn-title"><h2>伙伴排行</h2><small>${rank.length} 人</small></div>
    <div class="rn-tags">${Object.entries(metrics).map(([k,s])=>toggle(k,s,k===m,'metric')).join('')}</div>
-   ${rank.length?rank.slice(start,start+6).map((p,n)=>btn('pair',`<b>${start+n+1}</b>${face(p.i)}<span>${esc(name(p.i))} ${p.cross?stamp('other','跨企划'):''}<small>同组 ${p.unit} · 录音 ${p.disc} 曲 · Live ${p.live} 次</small>${p.days.length?`<small>${p.days[0]}${p.days.at(-1)!==p.days[0]?' － '+p.days.at(-1):''}</small>`:''}</span>${icon('next',15)}`,p.i,'rn-rank')).join(''):hint('当前筛选下没有对应的伙伴。')}
+   ${state.filter!=='all'?hint('当前范围 · '+labels[state.filter]+'。选择其他指标会同步切换记录类型。'):''}
+   ${rank.length?rank.slice(start,start+6).map((p,n)=>btn('pair',`<b>${start+n+1}</b>${face(p.i)}<span>${esc(name(p.i))} ${p.cross?stamp('other','跨企划'):''}<small>${partnerStats(p)}</small>${p.days.length?`<small>${p.days[0]}${p.days.at(-1)!==p.days[0]?' － '+p.days.at(-1):''}</small>`:''}</span>${icon('next',15)}`,p.i,'rn-rank')).join(''):hint('当前筛选下没有对应的伙伴。')}
    ${rank.length>6?`<div class="rn-pager">${btn('cycle',icon('back',15)+' 上一批','prev','rn-link')}${start/6+1} / ${Math.ceil(rank.length/6)}${btn('cycle','下一批 '+icon('next',15),'','rn-link')}</div>`:''}
    ${hint('日期取自本页筛选出的录音发行与 Live 记录，显示最早和最近的已知日期。综合排序偏重人物故事和小组合作。')}</section>`
  }
@@ -319,7 +351,8 @@ function createRelations(api,stories){
  function draw(){
   observer?.disconnect();index();
   if(!state.ids.length&&!state.empty)state.ids=[[...favs].find(known)||seedPerson[brand]||10002];
-  if(state.empty&&!kw){
+  if(kw){$('#list').innerHTML=header()+results(kw);return}
+  if(state.empty){
    $('#list').innerHTML=header()+picker()+`<section class="rn-box rn-found"><h2>想从谁开始？</h2>${hint('从任意企划选一位，也可以直接搜索。')}<div class="rn-results">${[...Object.values(seedPerson)].map(i=>btn('only',face(i)+`<span>${esc(name(i))}<small>${brands[people.get(i).b][0]}</small></span>`,i,'rn-person')).join('')}</div></section>`;
    return
   }
@@ -329,17 +362,17 @@ function createRelations(api,stories){
   const graph=atlas(ids,rows,rank);
   const indirect=!single&&!events.length;
   const filters=`<div class="rn-options">${btn('small',icon(small?'check':'filter',14)+' 隐藏全员曲与超过 10 人的阵容','','rn-flag','aria-pressed="'+small+'"')}${single?toggle('cross','跨企划优先',cross,'cross'):''}${filter==='all'?'':btn('filter',labels[filter]+' '+icon('x',13),'all','rn-flag','aria-label="清除关系类型" aria-pressed="true"')}</div>`;
-  $('#list').innerHTML=header()+(kw?results(kw):picker()+filters+`<div class="rn-layout">
+  $('#list').innerHTML=header()+picker()+filters+`<div class="rn-layout">
     <div class="rn-atlas ${single?'':'rn-multi'}">${graph}${summary(events,ids)}${single?Directory.related(ids[0]):''}<div class="rn-mobile-jump">${btn('jump',single?'伙伴排行':'最短路径',single?'.rn-ranking':'.rn-path','rn-link')}${btn('jump','查看记录 '+icon('down',14),'#rn-notes','rn-link')}</div></div>
     ${indirect?`<div class="rn-indirect">${showRows(events,rows,ids)}${pathList(ids)}</div>`:showRows(events,rows,ids)}
     <div class="rn-morebox">${single?ranking(rank):indirect?'':pathList(ids)}${recommended()}</div>
-   </div>`);
-  if(!kw)mapWire();
+   </div>`;
+  mapWire();
  }
  function help(){
   show(`<div class="about-body"><h2>读懂关系图</h2><p>从头像进入交集，再点任一头像就能换中心。最多选 6 人，只有同一条记录里出现了所有人，才算共同记录。图中标出当前排序的 6 位伙伴，线条颜色对应资料类型或所选企划。</p>
   <p>已收录 ${stories.length} 条人物手记，按官方设定、具体作品剧情、声优互动、社区说法分列。设定与剧情也会引用二手资料，点出处可以核对。只在某个故事或剧中剧成立的关系，请以该故事为限。</p>
-  <p>组合含限定与衍生组合。唱片同曲同阵容只计一条，录音曲数按曲名合并，日期取最早有日期的发行。Live 合唱按场次中的曲目统计，包含标注的预录和角色演出，待核名单除外。游戏可选不计录音。小阵容筛选保留最多 10 人，并隐藏 Live 全员曲。</p>
+  <p>组合含限定与衍生组合。唱片同曲同阵容只计一条，录音曲数按曲名合并，日期取最早有日期的发行。Live 合唱按场次中的曲目统计，包含标注的预录和角色演出，待核名单除外。游戏可选不计录音。小阵容筛选保留最多 10 人，并隐藏 Live 全员曲。外部共同出演者计入人数，人数待核的合作不列入小阵容。</p>
   <p>最短路径按人物之间的步数计算，采用设定、剧情、组合、同版录音、Live 合唱和固定游戏阵容。排除粉丝解读、声优、其他分组与游戏可选名单。只跟随人数筛选，类型切换不影响找路。每一步都可点开。综合排序偏重设定、故事和小阵容，不衡量私交。所有统计仅限本站已收录的资料。</p></div>`,'about')
  }
  function questions(){
@@ -371,7 +404,7 @@ function createRelations(api,stories){
  function act(d,el){
   const {rel:a,v:x}=d,ids=state.ids;
   const parsed=x.split(',');
-  let anchor='';
+  let anchor='',returnY;
   if(a==='jump')return $(x)?.scrollIntoView({block:'start'});
   if(a==='help')return help();
   if(a==='quiz'){qz={items:questions(),n:0,score:0};challenge();return}
@@ -382,25 +415,26 @@ function createRelations(api,stories){
   if(a==='next'){qz.n++;challenge();return}
   if(a==='zoom')return $('.rn-window')?.zoom(x);
   if(a==='back'){
+   if(window.NaviHistory?.back('rel'))return;
    if(!past.length)return api.goUp();
-   state=past.pop();kw=search.value=''
+   const prev=past.pop();({y:returnY,view,...state}=prev);kw=search.value=''
   }else if(a==='select'||a==='only'||a==='edge'){
    const fromProfile=modal.open&&dmode==='detail',originKw=kw;
    if(modal.open&&!fromProfile)hide();
    const outside=page!=='relations';
    if(outside)past=[];
-   change(parsed.map(Number),a==='edge'?parsed[2]:'all',!outside);
+   change(parsed.map(Number),a==='edge'?parsed[2]:a==='only'&&!outside&&!kw?state.filter:'all',!outside,!outside&&a!=='select');
    if(outside){kw=originKw;return api.run('relations')}
    if(fromProfile)hide();
    if(a==='edge')anchor='#rn-notes';
   }else if(a==='random'){
    const z=shuffle(stories).find(v=>v.ids.join()!==ids.join()&&!v.spoiler&&v.ids.length<=6);
    if(z)change(z.ids,z.kind)
-  }else if(a==='add')change([...ids,+x]);
+  }else if(a==='add')change([...ids,+x],state.filter,true,true);
   else if(a==='remove'){
-   if(ids.length===1){past.push({...state});state={...fresh(),empty:true};all();$('#rn-search').focus();return}
-   change(ids.filter(i=>i!==+x))
-  }else if(a==='pair')change([ids[0],+x],state.filter);
+   change(ids.filter(i=>i!==+x),ids.length>1?state.filter:'all',true,ids.length>1);
+   if(ids.length===1){all();$('#rn-search').focus();return}
+  }else if(a==='pair')change([ids[0],+x],state.filter,true,true);
   else if(a==='small'||a==='cross'){
    state[a]=!state[a];state.offset=0;state.limit=6
   }else if(a==='cycle'){
@@ -410,6 +444,7 @@ function createRelations(api,stories){
   }else if(a==='filter'){
    state.filter=state.filter===x?'all':x;state.offset=0;state.limit=6;state.metric='mix';anchor='#rn-notes'
   }else if(a==='metric'){
+   if(x!=='mix'&&state.filter!=='all'&&state.filter!==x){state.filter=x;state.limit=6}
    state.metric=x;state.offset=0;anchor='.rn-ranking'
   }else if(a==='more'){state.limit+=10;anchor='keep'}
   else return;
@@ -417,7 +452,8 @@ function createRelations(api,stories){
   const expanded=anchor==='keep'?[...document.querySelectorAll('.rn-notes details')].map(e=>e.open):[];
   all();
   if(expanded.length)document.querySelectorAll('.rn-notes details').forEach((d,i)=>d.open=!!expanded[i]);
-  if(!anchor)pageTop();
+  if(returnY!=null)window.scrollTo(0,returnY);
+  else if(!anchor)pageTop();
   else if(anchor==='keep')window.scrollTo(0,scrollY);
   else if(a==='edge'||a==='filter'&&window.innerWidth<=860)$(anchor)?.scrollIntoView({block:'start'});
   else if(oldTop!=null)window.scrollTo(0,Math.max(0,scrollY+$(anchor).getBoundingClientRect().top-oldTop))
@@ -441,5 +477,5 @@ function createRelations(api,stories){
    }
   })
  }
- return {draw,init,restore,hash,profile,act,leave:()=>observer?.disconnect()}
+ return {draw,init,restore,snapshot,restoreSnapshot,hash,profile,act,leave:()=>observer?.disconnect()}
 }
