@@ -30,12 +30,16 @@ python3 tools/compare_idols.py "$review/people"
 
 立绘增删或更换后，在站点根目录执行 `python3 tools/check_gallery.py --write` 生成 bounds.js。只读取图像透明度，写入坐标表。对照官方原文件检查人物和配件是否全部可见。海报、合影、介绍卡等需要保留原排版。
 
+### 曲名与多语言别名
+
+歌曲、公演、游戏或署名有变化时，运行 [曲名维护流程](tools/titles/README.md)。用 `python3 tools/maintain_titles.py "$review/titles"` 导出本次实际曲库，按新旧键检查别名变化，离线复建三套来源并执行全量反查。待核候选放在工作目录。只在证据核实后更新源表，`--write` 生成网页检索表。审阅碰撞增量后才可带 `--reviewed`。别名不参与歌曲归并。
+
 ## 3. 检查差异与版本
 
 ```sh
 python3 tools/maintain.py diff --since "$start" --through "$end"
 python3 tools/check_gallery.py
-python3 tools/maintain.py bump --version 2.1.1
+python3 tools/maintain.py bump --version 2.2.1
 python3 tools/maintain.py record --through "$end"
 python3 tools/maintain.py check
 python3 build.py "$review/offline.html"
@@ -49,6 +53,8 @@ python3 build.py "$review/offline.html"
 node tools/smoke.cjs 320 390 844 1440
 node tools/navigation.cjs 390 1440
 node tools/songs.cjs 390 1440
+node tools/check_titles.cjs
+node tools/title_flows.cjs 320 390 844 1440
 node tools/guide.cjs 320 390 844 1440
 node tools/check_gallery_touch.cjs
 SHOTS="$review/screens" node tools/profiles.cjs

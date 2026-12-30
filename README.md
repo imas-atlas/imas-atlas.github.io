@@ -4,6 +4,16 @@
 
 独立的非官方中文入门网站。解压后直接打开 index.html 就能使用。运行网页无需安装软件，也无需联网加载图片。打开官方名鉴或组合出处时需要网络。
 
+## 2.2 多语言歌曲检索
+
+[未央 step](https://seija2023.github.io/imas-navi/#find/未央%20step) · [三颗星](https://seija2023.github.io/imas-navi/#find/三颗星) · [花组 Message](https://seija2023.github.io/imas-navi/#find/花组%20Message) · [歌曲图鉴](https://seija2023.github.io/imas-navi/#songs)
+
+全站搜索、歌曲图鉴和 Live 档案馆共用曲名索引。支持日文原名、简繁中文、国际发行名、社区译名、平假名、片假名和罗马音。完整歌名优先，歌曲卡片会说明匹配了哪种写法。在歌曲详情展开「其他检索名」，可查看别名及相关来源。
+
+- 试试 `step！`、`ステップ!` 和 `suteppu`。加上角色后，`未央 step` 找到本田未央的歌曲，`雪步 step` 找到萩原雪步的《First Step》。
+- 同名曲会分别展示。用空格加入企划、演唱者、组合或创作者，例如 `闪彩 Message`、`甘奈 sweet memories`、`灰姑娘 Love Letter`、`岡野裕次郎 编曲 step`。
+- 社区译名和读音便于检索。发行名按对应地区及版本核对。资料范围、未核项和后续更新见[曲名维护说明](tools/titles/README.md)。
+
 ## 2.1 浏览与原图
 
 [人物与立绘](https://seija2023.github.io/imas-navi/#idols/gk/view/60003?look=2) · [双海姐妹](https://seija2023.github.io/imas-navi/#find/双海姐妹) · [百万现场 2023 年公演](https://seija2023.github.io/imas-navi/#live/filter?brand=ml&year=2023)

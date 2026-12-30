@@ -51,19 +51,24 @@ window.imasSiteFinder??=(()=>{
   if(!index||index.api!==Live.network)index=build();
   const q=fold(raw),r=Object.fromEntries(Object.keys(labels).map(k=>[k,new Map()]));
   const add=(k,v,s)=>{if(v&&(r[k].get(v)??100)>s)r[k].set(v,s)};
-  const actors=new Set();
+  const actors=new Set(),titles=NaviTitles.search(raw),matched=NaviTitles.byCredits(raw,titles);
+  for(const h of titles.best)add('song',h.d,h.score<40?-.7+h.score/100:1.4+h.score/65);
   if(q){
-   const query=Live.network.songKey(raw);
-   const matched=Credits.lookup(raw);
    for(const p of matched.authors)add('creator',p,1);
-   for(const {d} of matched.rows)add('song',d,2);
+   for(const {d} of matched.rows)add('song',d,titles.out.size?4.5:2);
    for(const k of Object.keys(labels)){
     const rows=index[k];
+    if(k==='song'){
+     if(!titles.out.size&&!titles.filters.length&&!titles.minimal){
+      for(const {x,secondary} of rows)if(secondary.includes(q))add('song',x,5)
+     }
+     continue
+    }
     for(const {x,primary,secondary} of rows){
-     if(primary.includes(q)||k==='song'&&x.key===query)add(k,x,0);
-     else if(primary.some(p=>p.startsWith(q)))add(k,x,2);
-     else if(primary.some(p=>p.includes(q)))add(k,x,3);
-     else if(q.length>1&&secondary.includes(q))add(k,x,5)
+     if(primary.includes(q))add(k,x,0);
+     else if(!titles.full&&primary.some(p=>p.startsWith(q)))add(k,x,2);
+     else if(!titles.full&&primary.some(p=>p.includes(q)))add(k,x,3);
+     else if(!titles.full&&q.length>1&&secondary.includes(q))add(k,x,5)
     }
    }
    const related=new Set(),tracks=new Set();
@@ -120,7 +125,7 @@ window.imasSiteFinder??=(()=>{
    for(const p of idols)if(selected.has(p.b))add('person',p,4);
    for(const {x:t} of index.relation)if(together(t.ids))add('relation',t,4);
    for(const {x:d} of index.song){
-    if(r.song.get(d)===0){
+    if(titles.out.get(d)?.score<40){
      if(d.main&&!d.main.partial)d.main.ids.flatMap(i=>i===-1?[10009,10010]:[i]).forEach(i=>add('person',people.get(i),4));
      const orig=d.main&&!d.main.partial?d.main.ids:[];
      if(orig.length>1)for(const g of units)if(g.members.length===orig.length&&g.members.every(i=>orig.includes(i))&&g.songs.some(t=>Live.network.songKey(t)===d.key))add('team',g,4);
@@ -138,7 +143,7 @@ window.imasSiteFinder??=(()=>{
    return {k,rows,rank:r[k].get(rows[0])}
   }).sort((a,b)=>a.rank-b.rank);
   focus='';limit=24;order='rank';
-  return last={raw,api:Live.network,actors:[...actors],groups,total:groups.reduce((s,g)=>s+g.rows.length,0)}
+  return last={raw,titles,matched,api:Live.network,actors:[...actors],groups,total:groups.reduce((s,g)=>s+g.rows.length,0)}
  }
  function sorted(rows){
   if(order==='rank')return rows;
@@ -167,11 +172,14 @@ window.imasSiteFinder??=(()=>{
   }
   if(k==='song'){
    const totals=[x.records.length?'发行 '+x.records.length:'',x.games.length?'游戏 '+x.games.length:'',x.live.length?'舞台 '+x.live.length:''].filter(Boolean);
-   const hit=Credits.lookup(last.raw).rows.find(row=>row.d===x)?.t||
+   const h=last.titles.out.get(x),reason=NaviTitles.reason(h);
+   const hit=h?.t||last.matched.rows.find(row=>row.d===x)?.t||
     (last.actors.length&&x.records.find(t=>!t.partial&&last.actors.every(i=>t.ids.includes(i))))||x.main;
    const credits=hit&&!hit.partial?hit.ids:[],known=credits.filter(i=>people.has(i));
    const voices=credits.includes(-1)?'含双海亚美・真美合并署名':known.length!==credits.length?credits.length+' 人署名 · '+known.length+' 位有图鉴':names(credits,4);
-   return api.songButton(x.key,shell(x.name,totals.join(' · ')||'歌曲详情','',voices),'sf-open',hit)
+   const brand=hit?.b||x.games[0]?.b||x.live[0]?.s.b;
+   const label=brands[brand]?.[0]||(brand==='mix'?'跨企划':'');
+   return api.songButton(x.key,shell(x.name,[label,...totals].filter(Boolean).join(' · ')||'歌曲详情','',[reason,voices].filter(Boolean).join(' · ')),'sf-open',hit)
   }
   if(k==='show'){
    const jointly=last.actors.length>1&&last.actors.every(i=>x.cast.includes(i));
@@ -184,9 +192,9 @@ window.imasSiteFinder??=(()=>{
   const {groups,total}=lookup(raw);
   const filter=(k,title,n)=>'<button data-finder="filter" data-cat="'+k+'" aria-pressed="'+(focus===k)+'">'+title+' <span>'+n+'</span></button>';
   const twins=last.actors.length===2&&[10009,10010].every(i=>last.actors.includes(i));
-  const promo=(groups.some(g=>g.k==='creator')?Credits.teaser(raw):'')+(twins&&Live.twinLink?'<div class="v21-duo">'+Live.twinLink(10009)+'</div>':'');
+  const promo=(!last.titles.full&&groups.some(g=>g.k==='creator')?Credits.teaser(raw):'')+(twins&&Live.twinLink?'<div class="v21-duo">'+Live.twinLink(10009)+'</div>':'');
   const heading='<div class="sf-head"><h2>'+icon('search',23)+'搜索结果</h2><span>共 '+total+' 条</span></div>';
-  if(!total)return '<section class="sf">'+heading+'<div class="empty">'+icon('search',34)+'<h3>暂未找到匹配的内容</h3><p>试试「大崎姐妹」「花组」「星耀季节」或歌名。</p><button data-act="clear" class="primary">重新搜索</button></div></section>';
+  if(!total)return '<section class="sf">'+heading+'<div class="empty">'+icon('search',34)+'<h3>暂未找到匹配的内容</h3><p>试试角色名、日文歌名、罗马音，或用空格组合搜索，如「未央 step」。</p><button data-act="clear" class="primary">重新搜索</button></div></section>';
   const tabs='<div class="sf-types" role="group" aria-label="搜索结果分类">'+filter('','全部',total)+groups.map(g=>filter(g.k,labels[g.k][0],g.rows.length)).join('')+'</div>';
   const blocks=groups.filter(g=>!focus||g.k===focus).map(({k,rows})=>{
    const [title,glyph]=labels[k],n=rows.length,show=focus?limit:k==='person'?6:3;

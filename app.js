@@ -172,14 +172,14 @@ function all(){
  $('#searchmode').textContent=({songs:'搜歌曲',live:'搜公演',relations:'搜关系'})[page]||'全站';
  $('#search').setAttribute('aria-label',({songs:'在歌曲中搜索',live:'在公演中搜索',relations:'在人物关系中搜索'})[page]||'全站搜索');
  $('#local-find').hidden=true;
- search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'搜歌名、创作者、角色或品番':page==='live'?'搜公演、人或歌':'搜人物、歌曲、创作者…';
+ search.placeholder=page==='relations'?'搜人物、关系或梗':page==='songs'?'歌名、别名、角色或创作者':page==='live'?'搜公演、人或歌':'搜人物、歌曲、创作者…';
  Directory.sync();Guide.sync();
  $('#pd-more').hidden=!!kw||!['idols','groups'].includes(page);
  if(!$('#pd-more').hidden)$('#pd-more').innerHTML=Directory.shelf();
  if(page==='search'&&!kw){
   if(Live.active)Live.leave();
   $('#projects').hidden=$('#banner').hidden=true;$('#list').className='';
-  $('#list').innerHTML='<section class="v21-intro"><h2>全站搜索</h2><p>输入人物、组合、歌曲、创作者、演出或年份</p><div class=v21-chips>'+['双海姐妹','花组','中村彼方 作词','田中秀和 编曲','异次元歌合战'].map(q=>'<button class=v21-track data-query="'+q+'">'+q+'</button>').join('')+'</div></section>';return
+  $('#list').innerHTML='<section class="v21-intro"><h2>全站搜索</h2><p>试试日文、中文、英文或罗马音。用空格把歌名和人物、企划、创作者一起搜。</p><div class=v21-chips>'+['未央 step','花组 Message','双海姐妹','中村彼方 作词','田中秀和 编曲','异次元歌合战'].map(q=>'<button class=v21-track data-query="'+q+'">'+q+'</button>').join('')+'</div></section>';return
  }
  if(page==='people'&&!kw){
   if(Live.active)Live.leave();
@@ -628,7 +628,7 @@ async function loadBundle(){
  }
  const results=await Promise.allSettled(jobs);
 
- if(!window.NAVI_BOUNDS||!window.NAVI_MARKS||results.some(x=>x.status!=='fulfilled')||!window.DISCS?.tracks?.length||!window.LIVE_DB?.shows||!window.REL_STORIES||!window.NAVI_ART||!window.IMAS_CREDITS||!window.IMAS_CREATORS||typeof createCredits!=='function'||typeof viewArt!=='function')throw Error('资料载入中断');
+ if(!window.NaviTitles||!window.NAVI_TITLES?.[0]||!window.NAVI_BOUNDS||!window.NAVI_MARKS||results.some(x=>x.status!=='fulfilled')||!window.DISCS?.tracks?.length||!window.LIVE_DB?.shows||!window.REL_STORIES||!window.NAVI_ART||!window.IMAS_CREDITS||!window.IMAS_CREATORS||typeof createCredits!=='function'||typeof viewArt!=='function')throw Error('资料载入中断');
  startFull()
 }
 function needFull(action){

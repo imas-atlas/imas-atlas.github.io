@@ -127,8 +127,13 @@ def collect():
         credits=stats['mapped'],creditedPeople=stats['people'],versions=stats['versions'])
     sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for glob in
         ('catalog.js','people-data.js','guide-data.js','gallery-data.js','bounds.js','archive.js','discs*.js',
-         'stories.js','creators-data.js','credits.js','marks.js','signs*.js','art-sources.json')
+         'stories.js','titles[0-9][0-9].js','title-search.js','creators-data.js','credits.js','marks.js','signs*.js','art-sources.json')
         for f in sorted(ROOT.glob(glob))}
+    for pattern in ['tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
+        for f in sorted(ROOT.glob(pattern)):
+            sources[f.relative_to(ROOT).as_posix()]=hashlib.sha256(f.read_bytes()).hexdigest()
+    summaries=json.loads(read('tools/titles/summary.json'))
+    counts.update(songKeys=summaries['works'],titleAliases=summaries['aliases'])
     snapshot={'counts':counts,'byProject':dict(sorted(Counter(p['b'] for p in profiles).items())),
               'lastIncluded':{'show':max(s['d'] for s in live),'release':max(a[1] for a in albums),
               'event':max(e['date'] for e in events)},'dataFiles':sources}

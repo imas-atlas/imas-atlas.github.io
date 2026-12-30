@@ -1,0 +1,184 @@
+'use strict';
+// Titles are search evidence only. Never use an alias to change the recording,
+// performance, credit or URL key. A single spelling may identify several works.
+window.NaviTitles=(()=>{
+ const labels={intl:'国际发行名',zhOfficial:'官方中文名',zh:'中文常用名',fan:'社区通称',en:'英文别名',loan:'外来语写法',romaji:'罗马音',kana:'假名',edition:'版本曲名',stage:'舞台曲名',original:'原名'};
+ const weights={original:0,edition:10,stage:12,intl:14,zhOfficial:14,zh:16,en:17,loan:18,fan:19,kana:20,romaji:22};
+ const literal=s=>String(s??'').normalize('NFKC').replace(/[\u200b\ufe0e\ufe0f]/gu,'').trim().replace(/\s+/gu,' ');
+ const lower=s=>literal(s).toLowerCase();
+ const han=new Map();
+ function fold(s){
+  return lower(s).replace(/@/g,'a').replace(/[ァ-ヶ]/gu,k=>String.fromCodePoint(k.codePointAt(0)-96))
+   .normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC').replace(/\p{Script=Han}/gu,k=>han.get(k)||k)
+   .replace(/[\s\p{P}\p{S}]/gu,'');
+ }
+ const add=(map,k,v)=>{if(!k)return;const a=map.get(k);if(a)a.push(v);else map.set(k,[v])};
+ const uniq=v=>[...new Set(v)];
+ let api,fields,terms,exact,forms,peopleNames,teams,series,writers,sources,last;
+ function build(){
+  if(api===Live.network)return;
+  api=Live.network;
+  fields=new Map();terms=[];exact=new Map();forms=new Map();last=null;
+  const chunks=window.NAVI_TITLES,header=chunks[0];
+  if(header.count!==api.docs.length)throw Error('歌曲条目数量与检索表不一致');
+  han.clear();for(const p of header.han.split(' ')){const [a,b]=Array.from(p);han.set(a,b)}
+  sources=chunks.flatMap(c=>c.sources||[]);
+  const table=new Map(chunks.filter(Array.isArray).flat());
+  function insert(d,type,name,ref=-1,t=null){
+   const text=literal(name);if(!text)return;
+   const plain=text.toLowerCase(),key=fold(text);
+   const f={d,type,text,plain,key,ref,t};
+   add(exact,plain,f);add(forms,key,f);
+   if(key&&type!=='edition'&&type!=='stage')terms.push(f);
+   return f
+  }
+  for(const d of api.docs){
+   const names=table.get(d.key)||[],list=[],seen=new Set([lower(d.name)]);
+   insert(d,'original',d.name);
+   for(const [type,text,ref] of names){
+    const key=lower(text);
+    if(!key||seen.has(key))continue;
+    seen.add(key);list.push(insert(d,type,text,ref))
+   }
+   fields.set(d,list);
+   for(const t of [...d.records,...d.games]){
+    if(t.title&&!seen.has(lower(t.title))){seen.add(lower(t.title));insert(d,'edition',t.title,-1,t)}
+   }
+   for(const {r} of d.live)if(r[1]&&!seen.has(lower(r[1]))){
+    seen.add(lower(r[1]));insert(d,'stage',r[1])
+   }
+  }
+  peopleNames=new Map();teams=new Map();series=new Map();writers=new Map();
+  const suffixes=new Map();
+  for(const p of idols){
+   for(const n of [p.cn,p.jp,p.yomi,p.roman,p.en,p.roman.split(' ').reverse().join(' '),...p.nickC,...p.nickJ,...(aliases[p.i]||'').split(' ')]){
+    const k=fold(n);if(k.length>=2)add(peopleNames,k,p.i)
+   }
+   for(const n of [p.cn,p.jp]){
+    const k=fold(n);
+    for(let i=1;i<k.length-1;i++)add(suffixes,k.slice(i),p.i)
+   }
+  }
+  for(const [k,ids] of suffixes)if(!peopleNames.has(k)&&uniq(ids).length===1)add(peopleNames,k,ids[0]);
+  for(const g of units)for(const n of [g.name,g.cn,tag(g),...(g.cn==='花组'?['アルストロメリア','アルスト']:[])]){
+   const k=fold(n);if(k.length>=2)add(teams,k,g)
+  }
+  const ids={as:'本家|765AS|765|765PRO ALLSTARS',cg:'灰姑娘|灰姑娘女孩|灰灰|シンデレラガールズ|デレマス|デレステ|Cinderella Girls|346',ml:'百万|百万现场|ミリシタ|ミリオンライブ|MLTD|Million Live',sc:'闪彩|闪耀色彩|シャニマス|Shiny Colors|283|シャイニーカラーズ',sm:'SideM|315|男团',gk:'学偶|学园|学园偶像大师|学マス|学園アイドルマスター|Gakumas|初星学园',ds:'876|Dearly Stars',va:'vα-liv|valiv|ヴイアラ',rival:'961',st:'星耀季节|Starlit Season|スタマス',mix:'跨企划'};
+  for(const [b,words] of Object.entries(ids))for(const s of [b,...words.split('|')])series.set(fold(s),b);
+  for(const p of Credits.visible)for(const n of [p.name,...p.keys,...p.aliases]){
+   const k=fold(n);if(k.length>=2)add(writers,k,p)
+  }
+ }
+ function qualifier(text){
+  let k=fold(text);
+  if(k.length<2)return;
+  if(series.has(k))return {brand:series.get(k)};
+  const ids=peopleNames.get(k);
+  if(ids&&uniq(ids).length===1)return {id:ids[0]};
+  if(teams.has(k))return {groups:teams.get(k)};
+  const m=k.match(/^(作词|作曲|编曲|填词|作詩|remix)|(?:作词|作曲|编曲|填词|作詩|remix)$/u);
+  if(m)k=k.replace(m[0],'');
+  const authors=writers.get(k);
+  if(authors)return {authors,role:m?({作曲:1,编曲:2,remix:3}[m[0]]||0):-1};
+ }
+ // Keep multi-word titles together. Read complete, unambiguous filters from
+ // either edge only; never split an exact song title such as "First Step".
+ function parts(raw){
+  let tokens=literal(raw).split(' '),filters=[];
+  while(tokens.length>=2&&tokens.length<=24&&filters.length<5){
+   const joined=tokens.join(' ');
+   if(exact.has(lower(joined))||forms.has(fold(joined)))break;
+   let found;
+   for(let n=Math.min(5,tokens.length-1);n>0&&!found;n--){
+    for(const end of [false,true]){
+     const term=(end?tokens.slice(-n):tokens.slice(0,n)).join(' ');
+     const f=qualifier(term);if(!f)continue;
+     const rest=end?tokens.slice(0,-n):tokens.slice(n);
+     if(!fold(rest.join(' ')))continue;
+     filters.push(f);found=rest;break
+    }
+   }
+   if(!found)break;tokens=found
+  }
+  return {filters,term:tokens.join(' ')}
+ }
+ function conditions(d,filters){
+  const authors=filters.filter(f=>f.authors);
+  const credits=authors.length?Credits.byDoc.get(d)?.filter(e=>authors.every(f=>{
+   const a=f.role<0?e.participants:e.credits[f.role]||[];
+   return f.authors.some(p=>a.includes(p))
+  })):null;
+  if(authors.length&&!credits?.length)return;
+  const test=(ids,b,partial)=>filters.every(f=>{
+   if(f.brand)return f.brand===b;
+   if(f.id)return !partial&&ids.includes(f.id);
+   if(f.groups)return !partial&&f.groups.some(g=>g.members.length===ids.length&&g.members.every(i=>ids.includes(i)));
+   return true
+  });
+  const accept=t=>test(t.ids,t.b,t.partial)&&(!credits||credits.some(e=>e.tracks.includes(t)));
+  const stage=({s,r})=>test(r[2],s.b,r[5])&&!r.external;
+  const t=[...d.records,...d.games].find(accept);
+  if(!t&&(authors.length||!d.live.some(stage)))return;
+  return {accept,stage,t}
+ }
+ function search(raw){
+  build();
+  if(last?.raw===raw)return last;
+  let {term,filters}=parts(raw);
+  // Allow copied platform titles with a version suffix. Prefer the actual
+  // matching game row; a missing game recording must never be fabricated.
+  const gameSuffix=/\s*[(（]\s*game\s*(?:size|ver\.?|version)\s*[)）]$/i;
+  const game=gameSuffix.test(term)&&!exact.has(lower(term));
+  if(game)term=term.replace(gameSuffix,'');
+  const text=literal(term),simple=lower(text),key=fold(text),out=new Map();
+  const accepted=new Map();
+  function offer(f,score){
+   const d=f.d,old=out.get(d);
+   if(old&&old.score<=score)return;
+   if(filters.length&&!accepted.has(d))accepted.set(d,conditions(d,filters));
+   const c=accepted.get(d);
+   if(filters.length&&(!c||f.t&&!c.accept(f.t)))return;
+   const gameRow=game?d.games.find(t=>!c||c.accept(t)):null;
+   if(game&&!gameRow)return;
+   out.set(d,{...f,score,t:gameRow||f.t||c?.t,accept:game?(t=>t===gameRow):c?.accept,stage:c?.stage})
+  }
+  for(const f of exact.get(simple)||[])offer(f,weights[f.type]+(f.text===text?0:1));
+  for(const f of forms.get(key)||[])offer(f,weights[f.type]+3);
+  const full=out.size>0;
+  const minimal=key.length<2||/^[a-z0-9]{1,2}$/.test(key);
+  if(!minimal){
+   for(const f of terms){
+    if(f.key===key||!f.key.includes(key))continue;
+    if(f.type!=='original'&&key.length<3&&/^[\x00-\x7f]+$/.test(key))continue;
+    const starts=f.key.startsWith(key);
+    offer(f,(starts?40:70)+weights[f.type]+Math.min(0.95,f.key.length/200))
+   }
+  }
+  const best=[...out.values()].sort((x,y)=>x.score-y.score);
+  return last={raw,term,filters,out,best,full,minimal}
+ }
+ function byCredits(q,hits=search(q)){
+  const c=Credits.lookup(q);
+  // "Step" is a title, not a request for Stephanie Topalian's credits.
+  if(c.a?.partial&&(hits.out.size||hits.minimal))return {authors:[],rows:[]};
+  return c
+ }
+ function reason(hit){
+  if(!hit||hit.type==='original')return '';
+  return '匹配'+labels[hit.type]+'「'+hit.text+'」'
+ }
+ function details(d){
+  build();const seen=new Set(),names=fields.get(d)?.filter(f=>{
+   const k=f.key||f.plain;
+   if(seen.has(k))return false;
+   seen.add(k);return true
+  });
+  if(!names?.length)return '';
+  return '<details class="mt-names"><summary>其他检索名 · '+names.length+' '+icon('down',15)+'</summary><dl>'+names.map(f=>{
+   const url=sources[f.ref],link=url&&/^https?:\/\//.test(url)?'<a class="mt-proof" target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">出处 '+icon('out',13)+'</a>':'';
+   return '<div><dt>'+labels[f.type]+'</dt><dd>'+safe(f.text)+link+'</dd></div>'
+  }).join('')+'</dl><p>中文通称、罗马音和外来语写法仅用于查找。实际版本以发行页和演出资料为准。</p></details>'
+ }
+ return {search,byCredits,reason,details,fold,build,labels,
+  entries:()=>{build();return fields},qualifier}
+})();

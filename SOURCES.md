@@ -18,3 +18,7 @@
 2026 年 12 月 30 日的 346 份独立档案中，统一名鉴可对照 339 份。比对日文名、假名、CV、年龄、生日和身高，字段缺失时不作相等推论。第一轮有 5 页暂不可读，重试取回。335 份在比较的字段中一致，另 4 份单独看原文。安部菜菜、都筑圭和皮埃尔保留便于中文读者理解的特殊年龄或生日写法，玲音的未公开项改标不明。另 7 份按 vα-liv 的 3 个个人页、N.I.A 的 4 张官方介绍卡单独核对。名鉴自动对照不覆盖剧情、粉丝称呼和所有履历。
 
 [异次元歌合战](https://www.ijigen-fes.jp/utagassen/)按官网阵容和[首日](https://www.famitsu.com/news/202312/10327324.html)、[次日](https://www.vanitymix.jp/music/ijigen-fes-day2/)演出记录分开核查。示例中歌曲关联能检索到 765 本家，不据此增加 765PRO ALLSTARS 的登台记录。联合演出还需区分声优作为其他作品角色或个人名义登台的情况。
+
+## 歌曲别名
+
+[日本哥伦比亚原版曲目表](https://columbia.jp/prod-info/COCC-17142/)和 [Apple Music 美区同曲游戏版](https://music.apple.com/us/song/1670044136)可用于核对《ステップ！》和 Step! 的关系。国际对应依据地区发行元数据，中文与英语社区写法分别核对萌娘百科的曲目导航、重定向和 Project iM@S 的原题与别称。假名主要对照ふじわらはじめ和アイマスDB，疑难读法逐条记录。可查阅[中文](tools/zh_titles/README.md)、[国际发行与英文别名](tools/intl_titles/README.md)、[读音](tools/readings/README.md)和[排除记录](tools/titles/omit.json)。仅使用曲名及必要的索引资料，不收录录音或歌词。

@@ -1,0 +1,102 @@
+{
+  "catalog": "8888eef3d899ad81ce56eb96f4b63146f1deff79e3f1dcfcfe84f3d40e0b7caf",
+  "works": 2569,
+  "extra": 2564,
+  "aliases": 9184,
+  "entries": {
+    "en": 1437,
+    "fan": 17,
+    "intl": 717,
+    "kana": 2573,
+    "loan": 50,
+    "romaji": 3265,
+    "zh": 1125
+  },
+  "byBrand": {
+    "as": {
+      "total": 465,
+      "extra": 465,
+      "intl": 59,
+      "roman": 312,
+      "kana": 465,
+      "zh": 247,
+      "western": 306,
+      "reading": 465
+    },
+    "cg": {
+      "total": 619,
+      "extra": 619,
+      "roman": 401,
+      "kana": 619,
+      "zh": 279,
+      "western": 365,
+      "reading": 619,
+      "intl": 195
+    },
+    "gk": {
+      "total": 115,
+      "extra": 115,
+      "kana": 115,
+      "reading": 115,
+      "intl": 59,
+      "roman": 66,
+      "zh": 52,
+      "western": 70
+    },
+    "mix": {
+      "total": 158,
+      "extra": 156,
+      "roman": 80,
+      "kana": 156,
+      "zh": 43,
+      "western": 27,
+      "reading": 156,
+      "intl": 1
+    },
+    "ml": {
+      "total": 476,
+      "extra": 476,
+      "kana": 476,
+      "reading": 476,
+      "intl": 230,
+      "roman": 274,
+      "zh": 193,
+      "western": 269
+    },
+    "ot": {
+      "total": 61,
+      "extra": 59,
+      "kana": 59,
+      "reading": 59,
+      "roman": 34,
+      "western": 24,
+      "zh": 12
+    },
+    "sc": {
+      "total": 282,
+      "extra": 282,
+      "kana": 282,
+      "reading": 282,
+      "intl": 97,
+      "roman": 157,
+      "zh": 108,
+      "western": 154
+    },
+    "sm": {
+      "total": 393,
+      "extra": 392,
+      "kana": 392,
+      "reading": 392,
+      "intl": 76,
+      "roman": 138,
+      "western": 142,
+      "zh": 107
+    }
+  },
+  "missing": {
+    "western": 1212,
+    "zh": 1528,
+    "reading": 5
+  },
+  "collisions": 65
+}
