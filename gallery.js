@@ -1,22 +1,28 @@
 'use strict';
-// Bounds are measured on the actual file. Keep the whole source intact, and map
-// the nontransparent rectangle to the space between the tools and title.
-function viewArt(id){
+// Use the full original canvas, including its margins, for every fit and reset.
+function viewArt(id,kind='art',initial=0){
  const p=people.get(id)||Directory.lookup(id);
  if(!p||document.querySelector('.art-pop[open]'))return;
- const list=window.NAVI_ART?.[id]||Directory.images[id]||[{key:p.art,label:'立绘'}],multi=list.length>1;
+ const frames=window.NAVI_ART?.[id]||Directory.images[id]||[];
+ const artList=frames.filter(a=>!a.previewOnly),signs=window.NAVI_MARKS?.signs[id]||[];
+ if(!signs.length)kind='art';
+ let list=kind==='sign'?signs:artList,multi=list.length>1,tone='paper';
+ if(!list.length)return;
+ let lastArt=Math.max(0,artList.indexOf(frames[initial]));
  const panel=document.createElement('dialog');
  const button=(op,label,inside,cls='')=>'<button type="button" data-view="'+op+'" aria-label="'+label+'" title="'+label+'" class="'+cls+'">'+inside+'</button>';
  const zoomSymbol=plus=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14'+(plus?'M12 5v14':'')+'"/></svg>';
  panel.className='art-pop';
- panel.setAttribute('aria-label',p.cn+' · 立绘');
+ panel.setAttribute('aria-label',p.cn+' · 原图查看器');
  panel.style.setProperty('--tint',p.color||colors[id]||mark(p.b));
  panel.innerHTML='<div class="av-bar"><div class="av-title"><b>'+safe(p.cn)+'</b><span></span></div>'+
-  '<a class="av-src" target="_blank" rel="noopener noreferrer" title="在新窗口打开图片出处">原图 '+icon('out',15)+'</a>'+
-  button('close','关闭立绘',icon('x',21),'close')+'</div>'+
+  '<a class="av-src" target="_blank" rel="noopener noreferrer" title="在新窗口打开图片出处">出处 '+icon('out',15)+'</a>'+
+  button('close','关闭查看器',icon('x',21),'close')+
+  '<div class="av-options">'+(signs.length?button('art','官方原图','原图')+button('sign','官方角色签名','签名'):'')+'<small></small>'+
+  button('paper','白色背景','')+button('mist','灰色背景','')+button('ink','深色背景','')+'</div></div>'+
   '<div class="av-stage" role="group" aria-label="立绘，双击或双指缩放，放大后拖动查看'+(multi?'，查看全图时可左右滑动切换':'')+'">'+
    '<div class="av-status" role="status"></div></div>'+
-  '<div class="av-dock">'+(multi?'<div class="av-tabs">'+button('prev','上一张立绘',icon('back',20))+'<span aria-live="polite"></span>'+button('next','下一张立绘',icon('next',20))+'</div>':'')+
+  '<div class="av-dock"><div class="av-tabs">'+button('prev','上一张立绘',icon('back',20))+'<span aria-live="polite"></span>'+button('next','下一张立绘',icon('next',20))+ '</div>'+
   '<div class="av-tools">'+button('out','缩小',zoomSymbol(false))+button('reset','恢复全图','100%','av-reset')+button('in','放大',zoomSymbol(true))+'</div></div>';
  document.body.appendChild(panel);
  const el=s=>panel.querySelector(s),area=el('.av-stage'),status=el('.av-status'),source=el('.av-src');
@@ -50,37 +56,50 @@ function viewArt(id){
   x=toX-(fromX-x)*factor;y=toY-(fromY-y)*factor;zoom=next;paint()
  }
  function load(n){
+  list=kind==='sign'?signs:artList;multi=list.length>1;
+  el('.av-tabs').hidden=!multi;panel.dataset.kind=kind;
+  for(const k of ['art','sign'])ctrl(k)?.setAttribute('aria-pressed',k===kind);
+  background(tone);
   index=(n+list.length)%list.length;
+  if(kind==='art')lastArt=index;
   const art=list[index];
+  el('.av-options small').textContent='';
   points.clear();gesture=null;tap=null;box=null;
   area.classList.remove('av-grabbing','av-pannable');
   image?.remove();
   el('.av-title span').innerHTML=safe(brands[p.b][0])+(art.label?'<i> · </i><em>'+safe(art.label)+'</em>':'');
   if(multi)el('.av-tabs span').textContent=(index+1)+' / '+list.length;
-  source.hidden=!art.url;if(art.url)source.href=art.url;
+  source.hidden=!art.url;if(art.url)source.href=art.page||art.url;
   if(el('.av-tools').contains(document.activeElement))ctrl('close').focus({preventScroll:true});
   for(const k of ['out','reset','in'])ctrl(k).disabled=true;
   ctrl('reset').textContent='100%';
   area.setAttribute('aria-busy','true');
-  status.hidden=false;status.textContent='正在加载立绘…';
+  status.hidden=false;status.textContent='正在加载图片…';
   const img=image=new Image();
   img.draggable=false;img.alt=p.cn+' · '+(art.label||'立绘');
   img.hidden=true;
   img.onload=()=>{
    if(img!==image||!panel.open)return;
-   box=art.box||[0,0,img.naturalWidth,img.naturalHeight];
+   box=[0,0,img.naturalWidth,img.naturalHeight];
+   el('.av-options small').textContent=box[2]+' × '+box[3];
    status.hidden=true;area.setAttribute('aria-busy','false');ctrl('reset').disabled=false;
    fit();img.hidden=false
   };
   img.onerror=()=>{
    if(img!==image||!panel.open)return;
    area.setAttribute('aria-busy','false');
-   status.innerHTML='暂时无法载入这张立绘'+button('retry','重试','重试')
+   status.innerHTML='暂时无法载入这张图片'+button('retry','重试','重试')
   };
-  area.appendChild(img);img.src=src(art.key)
+  area.appendChild(img);img.src=art.src||src(art.key)
+ }
+ function background(shade){
+  panel.dataset.tone=tone=shade;
+  for(const k of ['paper','mist','ink'])ctrl(k).setAttribute('aria-pressed',k===tone)
  }
  function action(k){
   switch(k){
+   case 'art':case 'sign':if(kind!==k){kind=k;load(k==='sign'?0:lastArt)}break;
+   case 'ink':case 'mist':case 'paper':background(k);break;
    case 'prev':if(multi)load(index-1);break;
    case 'next':if(multi)load(index+1);break;
    case 'in':focus(zoom*1.5);break;
@@ -188,5 +207,5 @@ function viewArt(id){
   points.clear();image=null;panel.remove()
  },{once:true});
  panel.showModal();observer?.observe(area);window.addEventListener('resize',resize);
- load(0)
+ load(kind==='sign'?0:lastArt)
 }

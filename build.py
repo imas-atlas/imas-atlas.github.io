@@ -16,6 +16,9 @@ def check(value, message):
         raise ValueError(message)
 
 def build(output):
+    sys.dont_write_bytecode = True
+    from tools.maintain import release
+    release()
     data = read("catalog.js")
     check(data.startswith("window.IMAS="), "catalog.js 缺少 window.IMAS=")
     db = json.loads(data[len("window.IMAS="):].strip().rstrip(";"))
@@ -59,7 +62,7 @@ def build(output):
             check(key not in dimensions or dimensions[key] == [iw, ih], "立绘的原始尺寸已变化 " + key)
             check(0 <= x < x+w <= iw and 0 <= y < y+h <= ih, "人物可视范围异常 " + key)
     check(all(k in seen_images for k in refs if k.startswith("hd-")), "存在未使用的高清立绘")
-    print(f"已校验 {len(gallery)} 位偶像的 {len(seen_images)} 张大图。")
+    print(f"已校验 {len(gallery)} 位偶像的 {len(seen_images)} 条画面记录（含预览）。")
     shows = read("archive.js")
     live = json.loads(shows.split("=", 1)[1].strip().rstrip(";"))
     ids_live = ids | set(map(int,live["guests"]))
@@ -100,8 +103,8 @@ def build(output):
     check(sorted(event_dates) == event_dates and set(range(2005, 2027)) <= {d.year for d in event_dates}, "请检查时间线顺序与年份")
     check(len({(e['date'],e['title']) for e in events}) == len(events), '时间线存在重复事件')
     for e in events:
-        check(e['type'] in ('企划','动画','音乐','Live','游戏','合作','周年') and e['title'] and e['body'], e['title'])
-        check(e['brands'] and set(e['brands']) <= {'all','as','cg','ml','sm','sc','gk','va','ds'}, e['title'])
+        check(e['type'] in ('企划','动画','音乐','Live','游戏','合作','周年','人物','幕后') and e['title'] and e['body'], e['title'])
+        check(e['brands'] and set(e['brands']) <= {'all','as','cg','ml','sm','sc','gk','va','ds','rival','st'}, e['title'])
         if 'show' in e:
             check(shows_by_id.get(e['show'], {}).get('d') == e['date'], '公演与时间线不符 ' + e['title'])
         check_ref(e['source'], e['url'])
@@ -256,7 +259,7 @@ def build(output):
     for p in profiles:
         for item in portraits.get(p['id'], []):
             k = item['key']
-            check(k == p['art'] and refs.get(k) == item['url'] == p['artUrl'], '角色大图来源异常 '+k)
+            check(refs.get(p['art']) == p['artUrl'] and refs.get(k) == item['url'], '角色大图来源异常 '+k)
             x,y,w,h = item['box']
             iw,ih = item['size']
             check(0 <= x < x+w <= iw and 0 <= y < y+h <= ih, '角色大图范围异常 '+k)
@@ -276,7 +279,7 @@ def build(output):
     manifest = re.search(r'<template id="extra-bundles" data-version="[^"]+" data-files="([^"]+)"></template>', page)
     check(manifest, '缺少资料清单')
     deferred = manifest.group(1).split()
-    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "creators-data.js", "credits.js", "creators.js", "stories.js", "relations.js", "search.js", "gallery-data.js", "gallery.js"], "核对延迟加载顺序")
+    check(deferred == ["archive.js", *[f.name for f in files], "live.js", "creators-data.js", "credits.js", "creators.js", "stories.js", "relations.js", "search.js", "gallery-data.js", *sorted(f.name for f in ROOT.glob("signs*.js")), "gallery.js"], "核对延迟加载顺序")
     def inline_script(name):
         body = read(name)
         check(body.strip(), name + " 不能为空")

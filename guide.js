@@ -25,7 +25,7 @@ function createGuide(data,api){
  const chip=(path,t,ic)=>btn(path,(ic?icon(ic,16):'')+esc(t)+arrow(),'ng-chip');
  const section=(title,info,extra='')=>`<div class="ng-head"><div><h2>${title}</h2>${info?`<p>${info}</p>`:''}</div>${extra}</div>`;
  const kindDot=b=>`<i class="ng-dot" style="--dot:${tones[b]||'#607eb8'}"></i>`;
- const logo=b=>b==='as'?'<span class="ng-as"><svg xmlns="http://www.w3.org/2000/svg" width="216" height="168" viewBox="0 0 36 28" fill="#f34e6c"><path d="M31.54,14.47c1.39,.32,2.97,.1,3.63-.29,.31-.18,.42-.39,.33-.61-.14-.33-.85-.49-2.45-.56-3.93-.17-5.9-2.29-6.73-3.2,0,0-.27-.29-.27-.29l-.18-.2c-.77-.84-1.12-1.22-2.01-1.17-1.14,.06-1.77,1.75-2.32,3.24,0,0-.06,.16-.11,.3-.21-.32-1.69-2.67-1.69-2.67-.02-.04-.04-.11-.04-.19,0-.19,.13-.46,.67-.61,1.46-.39,2.48-1.1,2.58-1.81,.01-.06,.02-.11,.02-.17,.01-.76-.98-1.53-2.46-1.89-.99-.24-1.69-.28-2.26-.15t0,0c.24-.15,.62-.25,.87-.21,.58,.09,.81,.03,.89-.04,.07-.05,.07-.12,0-.21-.05-.06-.17-.11-.34-.15-.37-.07-.94-.03-1.2,.07-.28,.11-.48,.3-.57,.55h-.07c-.1-.27-.27-.44-.54-.55-.25-.1-.82-.14-1.19-.07-.18,.03-.29,.08-.34,.15-.03,.04-.04,.08-.04,.1,0,.04,.03,.08,.05,.09,.12,.1,.43,.11,.89,.05,.26-.04,.65,.1,.89,.26-.74-.15-1.9,.05-2.63,.34-.93,.37-1.65,1.05-1.88,1.55-.09,.21-.18,.37-.55,.45-.28-.14-.6-.16-.87-.05-.28,.12-.42,.35-.33,.55,.07,.15,.15,.28,.45,.43,.3,.15,.95,.21,1.39,.18,0,.03,.01,.06,.01,.06,.07,.14,.25,.25,.51,.38,.33,.17,.78,.21,1.23,.12,.03,.02,.22,.14,.22,.14,.4,.2,.96,.22,1.47,.07,.11,.12,.14,.24,.14,.34,0,.08-.03,.15-.04,.19,0,0-1.55,2.33-2.02,3.04-.09-.22-.18-.44-.24-.67,0,0-.16-.46-.16-.46-.5-1.49-.94-2.79-2.08-2.79-.91,0-1.29,.39-2.2,1.34l-.03,.03s-.28,.29-.28,.29c-.87,.91-2.89,3.02-6.83,3.2-1.6,.07-2.32,.23-2.47,.56-.1,.22,0,.43,.31,.61,.65,.39,2.22,.61,3.62,.29,.22-.04,.28-.02,.29-.01,0,0,.01,0,0,.03-.03,.07-.37,.27-1.25,.42-.71,.12-1.17,.34-1.3,.62-.1,.21,0,.44,.26,.62,.21,.15,.65,.25,1.17,.26,.45,0,1.61-.03,2.69-.68,0,0-.01,0-.02,0,.05-.02,.13-.06,.35-.18,.09-.04,.16-.05,.19-.03,.05,.03-.01,.21-.61,.6-.69,.46-.93,.84-.7,1.12,.2,.24,.9,.39,2.19,0,2.76-1.02,3.54-2.51,4.11-3.6,.34-.65,.58-1.11,1.12-1.17,.47-.05,.81,.47,.96,.93-1.65,2.38-2.34,3.18-2.8,3.71-.23,.26-.41,.47-.62,.78,0,.02-.36,.45-.98,.73-.03,.02-.05,.04-.05,.06,0,0,0,.01,0,.02,.01,.03,.06,.05,.11,.05h.26c.4,.02,.86,.04,1.32,.12,1.73,.31,2.54,.79,2.57,.81,.05,.03,.11,.07,.11,.11v.02s-.08,.07-.19,.09l-.23,.04c-.2,.03-.5,0-.67-.07,0,0-.02,0-.03,0l-.93-.24s-.45-.09-.45-.09c0,0-.08-.01-.08-.01-1.53-.21-2.42,.07-2.6,.43,0,0,0,.02,0,.02-.03,.05-.05,.11-.05,.16,0,.08,.03,.18,.11,.26,.25,.3,.93,.54,1.87,.67,0,0,.03,0,.03,0h.05s.48,.04,.48,.04c.02,0,1.11,0,1.11,0,.22-.02,.51,.03,.66,.11l.55,.29c.1,.05,.27,.19,.22,.32-.04,.12-.26,.21-.63,.27-.06,0-1.64,.21-3.24-.06-.43-.07-.87-.15-1.27-.25,0,0-.38-.11-.38-.11l-.35-.11c-1.22-.43-1.95-1-1.94-1.53v-.1s.02-.02,.02-.02c0,0,0,0,0-.01,0-.03-.03-.05-.07-.07-.05-.01-.11,0-.14,.02-.49,.33-.79,.69-.91,1.09-.03,.12-.05,.25-.06,.37-.02,1.41,2.13,2.72,5.01,3.04,1.83,.2,3.62,0,4.93-.59,.9-.4,1.47-.93,1.65-1.53,.03-.11,.05-.22,.05-.33,0-.54-.34-1.09-1.06-1.73,0,0-.26-.21-.26-.21-.26-.2-.46-.35-.45-.66,0-.13,.04-.28,.12-.48,0,0,.93-2.16,1.19-2.78,.58,.57,1.63,.9,2.29,.94,.25,0,.56-.07,.77-.12,.04-.01,.08-.03,.08-.06,0-.03-.01-.05-.05-.07l-.08-.03s-.03,0-.05,0h-.17c-.26,0-.58,0-.7-.11-.06-.05-.07-.11-.03-.18,.06-.11,.29-.12,.68-.12,.32,0,.48,0,.6-.06,.03-.01,.06-.02,.06-.05,0-.02,0-.03-.03-.05l-.09-.05c-.06-.02-.15-.02-.38-.01h-.14s-.15-.01-.15-.01c-.29,0-.55-.01-.61-.17,0-.02-.01-.04-.01-.06,0-.05,.03-.08,.05-.09,.11-.09,.33-.08,.53-.08h.13c.42-.02,.5-.04,.58-.12,0-.01,.02-.03,.02-.04v-.02s0-.05-.03-.06c-.03-.02-.06-.03-.1-.02h-.09s-.18,.01-.18,.01c0,0-.05,0-.05,0-.22,0-.5,.02-.66-.07-.09-.05-.13-.1-.13-.15v-.02s.04-.1,.22-.16c0,0,.24-.04,.24-.04,.18-.02,.27-.04,.3-.09,0,0,0-.02,0-.03,0-.02,0-.04-.03-.06-.03-.03-.11-.06-.41-.08-.01,0-.03,0-.04,0h-.02c-.58-.01-1.07-.17-1.58-.45,1.06-2.59,1.13-2.99,1.14-3.02,.15-.24,.29-.32,.57-.32h.03c.28,0,.42,.08,.57,.32,0,.1,.06,.44,1,2.96-.29,.2-.7,.34-1.05,.43-.04,0-.06,.03-.07,.05,0,0,0,.01,0,.02,0,.02,0,.03,.02,.04,.03,.03,.05,.06,.05,.1v.06c-.07,.12-.25,.15-.45,.17-.01,0-.16,.03-.16,.03-.01,0-.03,0-.04,.01h-.03s-.06,.05-.06,.07h0s0,.05,.02,.06h.01c.12,.08,.32,.07,.55,.07h.06s.16,0,.16,0c.18-.01,.32-.02,.39,.09,.01,.02,.02,.04,.02,.07,0,.06-.03,.12-.06,.14-.15,.15-.45,.16-.72,.17h-.13s-.29,.01-.29,.01c-.05,0-.09,.02-.1,.05-.02,.03,0,.06,.05,.08,.05,.03,.13,.04,.39,.05h.16s.11,.01,.11,.01c.18,0,.36-.01,.47,.02,.11,.04,.18,.09,.2,.16,.01,.06-.02,.11-.09,.15-.18,.1-.4,.09-.72,.09-.3,0-.39,0-.44,.02-.04,0-.08,.03-.09,.06,0,.03,0,.06,.04,.08,.06,.03,.17,.05,.54,.05,.14,0,.23,0,.28,.01,.08,.02,.15,.06,.2,.12,.03,.04,.1,.05,.16,.03,.53-.18,1.06-.42,1.35-.68,.12,.3,1.1,2.78,1.1,2.78,.08,.19,.11,.35,.11,.48,0,.22-.11,.35-.27,.49-.02,.01-.02,.03-.03,.05,0,.02,0,.04,.03,.05,.04,.03,.1,.03,.16,.01,.6-.23,1.3-.41,2.08-.53,1.72-.26,3.21,0,3.27,.02,.11,0,.17,.03,.18,.06,0,0,0,0,0,.01,0,.03-.03,.05-.08,.08,0,0-.4,.1-.4,.1-.02,0-.38,.13-.8,.09-.59-.05-1.04-.04-1.68,.05-.88,.12-1.53,.35-1.82,.64-.15,.15-.19,.3-.14,.45,.17,.46,1.42,.69,2.78,.53,.58-.07,1.39-.29,1.74-.57,.03-.03,.03-.06,.01-.09-.03-.03-.08-.04-.13-.04l-1.83,.19c-.21,.03-.41-.02-.45-.11l-.11-.29s0-.06,.03-.1c.06-.05,.17-.1,.3-.12,.02,0,1.95-.24,3.59-.31,.59-.03,.9,0,1.18,.19,.24,.17,.06,.46-.01,.58,0,0-.02,.04-.02,.04-.02,.06-.65,1.3-4.08,1.67-3.12,.34-4.69-.27-5.07-.89-.02-.03-.08-.05-.13-.05-.05,0-.1,.03-.1,.07l-.04,.3c0,.11,.01,.22,.04,.33,.16,.61,.71,1.14,1.6,1.53,1.29,.57,3.08,.79,4.91,.58,2.93-.33,5.08-1.64,5.1-3.04,0-.12-.02-.25-.04-.37-.27-1.02-1.72-1.8-3.97-2.13-1.05-.15-1.64-.91-1.66-.94-.21-.3-.38-.51-.59-.77-.46-.56-1.16-1.41-2.91-4.08,.13-.23,.41-.61,.82-.58,.54,.04,.75,.52,1.04,1.19,.5,1.15,1.18,2.72,4.05,3.58,1.29,.39,1.98,.24,2.19,0,.24-.28,0-.67-.66-1.12-.58-.39-.64-.57-.59-.6,.02-.02,.09-.01,.18,.03l.33,.18c1.06,.64,2.21,.69,2.66,.68,.52-.01,.96-.11,1.17-.26,.26-.18,.36-.41,.27-.62-.12-.28-.58-.5-1.28-.62-.87-.15-1.21-.35-1.23-.42,0-.02,0-.02,0-.03,.01,0,.07-.03,.29,.01m-13.58-7.73l.07,.07s-.03-.02-.03-.02c0,0,.02,.03,.05,.05-.01,.02-.01,.02-.02,.04-.03,.01-.06,.02-.09,0-.05-.02-.09-.06-.11-.09-.03-.03-.1-.05-.15-.04-.12,.03-.24,.05-.36,.06-.06,0-.11,.04-.11,.08,0,0,0,.02,0,.03,0,.01-.01,.02-.02,.04-.03,0-.03,0-.06,.02-.03,0-.07-.02-.07-.04,0,0,0-.03,0-.03,0,0,0-.02,0-.02,0-.03-.05-.07-.1-.08l-.3-.05s-.1,0-.13,.01c-.06,.03-.11,.06-.17,.08-.04,0-.07,0-.09-.02,0,0,0-.02,0-.03,.03-.02,.06-.04,.06-.04,.02-.01,.03-.04,.03-.06h0s-.02-.05-.04-.06c0,0-.13-.07-.15-.09,0-.01-.01-.03-.02-.05,.02-.02,.03-.03,.04-.05,.04-.01,.09-.01,.12,.01,.01,0,.32,.22,.78,.24,.33,.01,.67-.07,1.01-.25,.04-.02,.1-.02,.13,0,0,.02,.01,.03,.02,.04-.02,.02-.03,.03-.04,.05-.04,.02-.23,.1-.23,.1-.03,.01-.05,.03-.06,.05,0,0,0,0,0,.02,0,.01,0,.02,.02,.04m4.38,.04s0,.02,0,.03c-.02,.02-.05,.03-.08,.02-.05-.01-.11-.04-.17-.08-.03-.02-.09-.02-.14-.02l-.27,.05c-.05,.01-.1,.04-.1,.07v.06s-.03,.04-.07,.04c-.02,0-.03,0-.05-.02-.01-.02-.02-.03-.03-.04h0s-.05-.1-.11-.1c-.11,0-.23-.02-.34-.05-.06-.01-.12,0-.15,.04-.02,.03-.05,.06-.1,.08-.03,.01-.07,0-.09,0,0-.02,0-.02-.01-.03,.02-.02,.05-.05,.05-.05,0,0-.03,.02-.03,.02l.06-.04s.02-.02,.02-.04c0,0,0,0,0-.02,0-.02-.03-.04-.05-.05,0,0-.23-.1-.25-.11-.01-.02-.02-.02-.03-.04,0-.02,.02-.03,.03-.05,.03-.02,.08-.02,.12,0,.32,.17,.64,.25,.96,.23h0c.45-.02,.74-.22,.75-.23,.03-.02,.09-.03,.13,0,.02,.02,.02,.02,.03,.03-.01,.02-.02,.03-.03,.05-.03,.02-.13,.07-.13,.07-.03,.02-.03,.04-.03,.07,0,.03,0,.04,.11,.1m-2.46,.73c.09-.03,.15-.06,.19-.09,.03-.01,.06-.03,.06-.06,0,0,0-.04,.01-.07,.02,0,.03-.01,.05-.02,.02,0,.04,0,.06,0,.02,.01,.03,.03,.05,.04,0,0,0,.02,0,.03,0,.09-.13,.2-.35,.27-.36,.12-.92,.12-1.38-.25,0-.02-.01-.03-.02-.05,.02-.01,.02-.02,.03-.03,.03,0,.03,0,.05,0,.04,.01,.07,.02,.08,.03,.4,.31,.86,.31,1.16,.21m-1.11,9.27s-.02,.05-.06,.07c-.03,0-.06,0-.1,0,.1,0,.15-.02,.16-.07m-.04-5.57s0,0,0,0h0s0,0,0,0Z"></path><path d="M6.8,11.05c-.41-.56-1.04-1.22-1.57-1.63-.61-.46-1.25-.66-1.84-.75-.43-.06-.96-.06-1.31,.05-.26,.07-.55,.17-.71,.42-.22,.36,.03,.65,.53,.87,.04,.02,.04,.04-.02,.04-.62,.08-1.4,.39-1.57,.73-.14,.29-.07,.57,.15,.78,.2,.2,.52,.33,.94,.4,.59,.09,1.43,.08,2.39-.16,.06-.01,.11-.03,.16-.04,.35-.1,2.47-.67,2.84-.71Z"></path><path d="M29.2,11.05c.41-.56,1.04-1.22,1.57-1.63,.61-.46,1.24-.66,1.84-.75,.43-.06,.96-.06,1.31,.05,.26,.07,.55,.17,.71,.42,.23,.36-.03,.65-.53,.87-.04,.02-.04,.04,.02,.04,.62,.08,1.4,.39,1.57,.73,.14,.29,.06,.57-.15,.78-.2,.2-.52,.33-.94,.4-.59,.09-1.44,.08-2.39-.16-.06-.01-.11-.03-.16-.04-.35-.1-2.47-.67-2.84-.71Z"></path></svg><b>765PRO<small>ALLSTARS</small></b></span>':`<img alt="" src="${src('map-'+b)}">`;
+ const logo=b=>b==='as'?`<img class="ng-office" alt="765 Production" src="${NAVI_MARKS.logos['765'].src}">`:`<img alt="" src="${src('map-'+b)}">`;
  Object.assign(glyphs,{
   compass:'<circle cx="12" cy="12" r="9.6"/><path d="M16.8 7.2 14 14l-6.8 2.8L10 10z"/>',
   clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
@@ -61,7 +61,14 @@ function createGuide(data,api){
   if(typeof window.addEventListener!=='function')return;
   window.addEventListener('hashchange',()=>{
    if(/^#(songs|live|relations)(\/|$)/.test(canonical()))return;
-   const dest=location.hash.split('/view/')[1];readHash();all();locate(route==='map'||page!=='guide');if(dest&&!modal.open){if(people.has(+dest))profile(+dest);else if(Directory.lookup(dest))Directory.open(dest)}
+   const dest=location.hash.split('/view/')[1],saved=history.state;
+   readHash();all();locate(route==='map'||page!=='guide');
+   if(dest&&!modal.open){
+    if(people.has(+dest))profile(+dest,true,saved?.pane||'facts');
+    else if(Directory.lookup(dest))Directory.open(dest);
+    if(saved?.sheetY)modal.scrollTop=saved.sheetY;
+    if(saved?.pane)try{history.replaceState(saved,'',location.href)}catch{}
+   }
   });
   wordEvents();
   document.addEventListener('input',e=>{
@@ -78,7 +85,7 @@ function createGuide(data,api){
   })
  }
  function locate(top){
-  if(top)return pageTop();
+  if(top||route.split('/')[0]==='history')return pageTop();
   const nav=$('.ng-tabs');if(nav)nav.scrollIntoView({block:'start'})
  }
  function go(r,top=false){
@@ -86,7 +93,7 @@ function createGuide(data,api){
   if(!valid(r))r='map';
   if(r.split('/')[1]!==route.split('/')[1]||!r.startsWith('start/'))searchQ='';
   if(!r.startsWith('terms/'))glossQ='';
-  if(!r.startsWith('history/'))eventQ='';
+  if(!r.startsWith('history/')||!r.split('/')[4]||r.split('/').slice(0,4).join('/')!==route.split('/').slice(0,4).join('/'))eventQ='';
   via='';route=r;page='guide';reset();
   push(r==='map'?'#guide':'#guide/'+r);
   all();locate(top)
@@ -127,7 +134,7 @@ function createGuide(data,api){
   const body=tab==='map'?atlas(...args):tab==='history'?timeline(...args):tab==='terms'?dictionary(...args):guideRoute(...args);
   $('#list').innerHTML=(root?heroArt():'')+`<div class="ng-tabs" role="group" aria-label="新手导航">${nav}</div><div class="ng-content">${body}</div>`+(root?`<div id="ng-daily">${daily()}</div>`:'');
   if(tab==='map')wireMap();
-  if(tab==='history'){focusTrack();if(eventQ)matchEvent()}
+  if(tab==='history'){focusTrack()}
   if(tab==='terms'&&args[1])document.querySelector('#ng-term-focus')?.scrollIntoView({block:'nearest'})
  }
 
@@ -146,7 +153,7 @@ function createGuide(data,api){
    ${g.songs.slice(0,3).map(t=>tune(t)).join('')}</div>${refs([['组合出处',g.url]])}`
   }
   const id=n.id,isMain=id==='main',b=projects.includes(id);
-  const other={stella:[70009,30017,50005,50006],jupiter:[40008,40009,40043],ds:[70001,70002,40004],va:[70003,70004,70005],876:[70001,70002,40004,70003,70004,70005],961:[70006,70007,70008],goku:roster('gk').filter(p=>p.i>=60015).map(p=>p.i),pj7:[50020,50006,50014,50024,50027],100:[60011],school:[60001,60010],283:[50006,50020],315:[40004],765:[10002,30004],voy:[10006],u149:[20104,20075,20005]};
+  const other={stella:[70009,10002,20140,30004,50022],jupiter:[40008,40009,40043],ds:[70001,70002,40004],va:[70003,70004,70005],876:[70001,70002,40004,70003,70004,70005],961:[70006,70007,70008],goku:roster('gk').filter(p=>p.i>=60015).map(p=>p.i),pj7:[50020,50006,50014,50024,50027],100:[60011],school:[60001,60010],283:[50006,50020],315:[40004],765:[10002,30004],voy:[10006],u149:[20104,20075,20005]};
   const portrait=picks[id]||other[id];
   return `<div class="ng-tagline">${flag(n.kind)}<small>${esc(n.jp)}</small></div><h2>${esc(n.name)}</h2>
     <p class="ng-lead">${annotate(n.lead)}</p>
@@ -162,7 +169,7 @@ function createGuide(data,api){
     ${b?chip('!groups/'+id,'全部分组','cards'):''}
     ${b||id==='ds'||id==='va'?chip('history/all/'+id,'发展历程','clock'):''}
     ${songs[id]?tune(songs[id]):''}${id==='pj7'?tune('カウントダウンラブ')+gig(stageIDs[id],'DAY1 · 四人','カウントダウンラブ')+gig('shinycolors_refrac7ions_sb~1','DAY2 · 五人','カウントダウンラブ'):stageIDs[id]?gig(stageIDs[id]):''}
-    ${id==='stella'?'<button class="ng-chip" data-rel="select" data-v="30017,50005,50006">琴叶 × 大崎姐妹</button>':''}
+    ${id==='stella'?chip('history/all/st','作品历程','clock'):id==='961'?chip('history/all/rival','事务所历程','clock'):''}
     ${!isMain?n.links.filter(k=>nodes.has(k)).map(nodeChip).join(''):''}</div>
     ${refs(n.refs)}`
  }
@@ -245,67 +252,159 @@ function createGuide(data,api){
  }
 
 
- const years=unique(events.map(e=>e.date.slice(0,4))).sort(),tracks=['all',...projects,'ds','va'];
- const types=['游戏','动画','Live','音乐','企划','合作','周年'];
- function timeline(y='all',b='any',t='any'){
-  if(!years.includes(y))y='all';if(!tracks.includes(b))b='any';if(!types.includes(t))t='any';
-  const link=(year,branch,k)=>'history/'+year+'/'+branch+'/'+k;
-  const matches=events.filter(e=>t==='any'||e.type===t),basis=matches.filter(e=>b==='any'||e.brands.includes(b));
-  const picked=basis.filter(e=>y==='all'||e.date.startsWith(y));
-  const key=b=>b==='any'?'全部企划':b==='all'?'全系列':shortName(b);
-  const item=e=>`<article class="ng-event" style="--ac:${tones[e.brands[0]]}">
-   <time>${e.date.replaceAll('-','.')}</time><div>
-   <div class="ng-row">${flag(e.type)}${e.brands.map(k=>btn(k==='all'?'map':'map/'+k,kindDot(k)+esc(key(k)),'ng-text')).join('')}</div>
-   <h3>${esc(e.title)}</h3><p>${annotate(e.body)}</p>
-   <div class="ng-row">${e.song?tune(e.song):''}${e.show?gig(e.show,'',e.song):''}${source([e.source,e.url])}</div></div></article>`;
-  const prev=years[years.indexOf(y)-1],next=years[years.indexOf(y)+1];
-  const scales=tracks.map(k=>{
-   const row=matches.filter(e=>e.brands.includes(k));
-   return `<div style="--dot:${tones[k]}" class="ng-rail ${b!==k&&b!=='any'?'ng-dim':''}">${btn(link('all',b===k?'any':k,t),kindDot(k)+esc(key(k)),'ng-tag',`aria-pressed="${b===k}"`)}
-   ${years.map(v=>{
-    const hits=row.filter(e=>e.date.startsWith(v)),tip=key(k)+' '+v+' 年 '+hits.length+' 条';
-    return hits.length?btn(link(v,k,t),`<span>${hits.length}</span>`,'ng-stop',`title="${esc(tip)}" aria-label="${esc(tip)}" aria-pressed="${y===v&&b===k}"`):'<i></i>'
-   }).join('')}</div>`
+ // Stable event IDs are independent of ordering. Keep the old /year/project/type routes.
+ const years=unique(events.map(e=>e.date.slice(0,4))).sort(),tracks=['all',...projects,'ds','va','rival','st'];
+ const types=unique(events.map(e=>e.type)),eventIndex=new Map(events.map(e=>[e.id,e]));
+ const historyNames={any:'全部企划',all:'系列综合',as:'765 本家',cg:'灰姑娘女孩',ml:'百万现场',sm:'SideM',sc:'闪耀色彩',gk:'学园偶像大师',ds:'Dearly Stars',va:'vα-liv',rival:'961 事务所',st:'星耀季节'};
+ const historyColors={...tones,sc:'#9c75ef',rival:'#59598c',st:'#b461a3'};
+ const historicReps=[['hd-10002-td',.509,.16,.108],['hd-20084',.518,.282,.195],['hd-30004-td',.49,.181,.113],['hd-40034',.49,.17,.112],['hd-50011-2',.514,.291,.17],['gk-saki',.301,.324,.197]];
+ const debuts=['h20050726','h20111128','h20130227','h20140223','h20180424','h20240516'];
+ const historyLink=(y='all',b='any',t='any',id='')=>['history',y,b,t,id].join('/').replace(/\/$/,'');
+ const inTrack=(e,b)=>b==='any'||e.brands.includes(b)||e.songBrands?.includes(b);
+ const eventRoute=(e,b='any')=>historyLink(e.date.slice(0,4),b,'any',e.id);
+ const hi=(name,n=16)=>typeof Sky!=='undefined'?Sky.ic(name,n):icon('clock',n);
+ const hDate=(s)=>s.replaceAll('-','.');
+ const guideBranch=b=>b==='all'?'main':Directory.guideID(b);
+ function historyHero(){
+  const logos=projects.map((b,i)=>{
+   const [k,x,y,h]=historicReps[i],e=eventIndex.get(debuts[i]);
+   if(!e)return '';
+   return btn(eventRoute(e,b),`<span><img src="${esc(src(k))}" style="height:${(i===1?64:54)/h}%;left:50%;top:${i===5?50:49}%;transform:translate(-${100*x}%,-${100*y}%)" alt=""></span>${e.date.slice(0,4)}`,'ch-rep',`style="--pos:${[17,9,23,35,33,11][i]}%" aria-label="${historyNames[b]} · ${esc(e.title)}" title="${historyNames[b]}"`)
   }).join('');
-  return `<section class="ng-panel ng-timeline">
-   ${section('发展时间线',years[0]+' — '+years.at(-1)+'　选择年份或彩色数字，查看当年发生的事。',btn('history','重置筛选','ng-text'))}
-   <div class="ng-filters">${['any',...types].map(k=>btn(link(y,b,k),k==='any'?'全部类型':k,'',`aria-pressed="${t===k}"`)).join('')}</div>
-   <div class="jr-eras" aria-label="快速定位年份"><span>滑动年份，或跳到</span>
-    <div>${years.filter((v,i)=>!(i%5)).map(v=>btn('!era/'+v,v,'','aria-label="滚动到 '+v+' 年"')).join('')}</div>
-    ${btn('!events','看结果 '+picked.length+ ' '+icon('down',15),'ng-text')}</div>
-   <div class="ng-scroller" tabindex="0" aria-label="按企划与年份浏览事件"><div class="ng-matrix" style="--years:${years.length}">
-   <div class="ng-rail ng-axis">${btn(link('all','any',t),'全部企划','ng-tag',`aria-pressed="${b==='any'}"`)}${years.map(v=>btn(link(v,b,t),v,'',`aria-pressed="${y===v}"`)).join('')}</div>${scales}</div></div>
-   <div class="ng-footnote">数字为本站选录的事件数，联合事件在下方只列一次。日期以日本当地资料为准，深夜动画沿用各官网标注的放送日，24 点后对应次日凌晨。</div></section>
-   <section class="ng-panel ng-history">${section((y==='all'?'历年':y+' 年')+' · '+esc(key(b)),picked.length+' 条'+(t==='any'?'记录':t+'记录'),`<div class="ng-steps">${prev?btn(link(prev,b,t),icon('back',16),'','aria-label="上一年"'):''}<select data-ng-select aria-label="选择年份">${['all',...years].map(v=>`<option value="${link(v,b,t)}" ${y===v?'selected':''}>${v==='all'?'全部年份':v+' 年'}</option>`).join('')}</select>${y!=='all'&&next?btn(link(next,b,t),arrow(),'','aria-label="下一年"'):''}</div>`)}
-   ${picked.length?`<label class="ng-search">${icon('search',18)}<input id="ng-history-input" type="search" aria-label="搜索已筛选的历史事件" placeholder="在下方事件中找人物、歌曲或作品" value="${esc(eventQ)}"></label><div class="ng-count" id="ng-history-count"></div>`:''}
-   ${picked.length?picked.map(item).join(''):`<div class="ng-blank">这组条件下暂未收录事件。${chip('history','查看全部事件')}</div>`}</section>`
+  return `<div class="ch-hero"><div class="ch-sky s-breezy">${typeof Sky!=='undefined'?Sky.sky:''}</div>
+   <div class="ch-heading"><span>Our History ${typeof Sky!=='undefined'?Sky.spark('#ffbd16',20):''}</span><h1>发展时间线</h1></div>
+   <div class="ch-flow"><svg viewBox="0 0 820 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 108C195 -84 450 259 820 30" fill="none" stroke="white" stroke-width="5"/><path d="M0 116C195 -76 450 267 820 38" fill="none" stroke="#fff8" stroke-dasharray="5 6" stroke-width="2"/></svg>${logos}</div></div>`
+ }
+ function historyChoice(id,b='any'){
+  const e=eventIndex.get(id);
+  return e?btn(eventRoute(e,inTrack(e,b)?b:'any'),`<time>${hDate(e.date)}</time><span>${esc(e.title)}</span>${arrow()}`,'ch-link'):''
+ }
+ function historyOverview(){
+  const eras=[
+   ['2005','街机厅里的 765 事务所','最早的制作人先到街机厅选偶像、排练、参加试镜。两年后，Xbox 360 让人能在家里继续制作。随后登场的 961 带来对手，876 则让玩家从偶像的视角看故事。',['h20050726','h20070125','h20080727','h20090917']],
+   ['2011','从一间事务所到多个企划','电视动画讲述 765 的日常，灰姑娘和百万陆续在手机上登场。SideM 在联合公演上公布，让曾与 765 竞争的 Jupiter 有了新的舞台。',['h20110707','h20111128','h20130227','h20140223']],
+   ['2015','指尖上的舞台与组合故事','灰姑娘和百万把 3D 舞台带进节奏游戏，315 的偶像们走上电视。283 事务所从四个组合出发，让玩家在养成中体验成员之间的故事。',['h20150903','h20170629','h20171007','h20180424']],
+   ['2020','隔着屏幕，也能一起唱','线上公演、游戏联动与联合演出，给了不同企划更多相遇的机会。2023 年初，五个企划共登东京巨蛋。年底，两个系列又在这里交换了彼此的代表曲。',['h20201031','h20211014','h20230211','h20231209']],
+   ['2024','从初星学园到二十周年','随着学园偶像大师开服，六大企划集齐了。876 也迎来了新一代偶像。周年公演里，既能听见声优同台，也能看到偶像以角色形象站上舞台。',['h20240516','h20240623','h20251213','h20260726']]
+  ];
+  const last=events.at(-1);
+  return `<div class="ch-section"><h2>从第一台街机说起</h2>${btn(eventRoute(last),'最近收录 · '+hDate(last.date)+arrow(),'ch-next')}</div>
+  <div class="ch-eras">${eras.map(([year,name,desc,ids],i)=>`<section class="ch-era"><div><small>${year} — ${eras[i+1]?+eras[i+1][0]-1:'至今'}</small><h3>${name}</h3><p>${desc}</p></div><div>${ids.map(id=>historyChoice(id)).join('')}</div></section>`).join('')}</div>
+  <div class="ng-row">${chip('history/branches','按企划对照','map')}${chip(historyLink(),'浏览全部 '+events.length+' 条记录','clock')}</div>`
+ }
+ function historyBranches(){
+  const lanes=[
+   ['as','765PRO ALLSTARS','h20050726','h20110707','h20250802'],
+   ['cg','CINDERELLA GIRLS','h20111128','h20150903','h20261128'],
+   ['ml','765 MILLIONSTARS','h20130227','h20170629','h20231008'],
+   ['sm','315 事务所','h20140223','h20171007','h20260912'],
+   ['sc','283 事务所','h20180424','h20231114','h20240405'],
+   ['gk','初星学园','h20240516','h20250318','h20260516']
+  ];
+  const supplements=[
+   ['ds','876 的前辈','《Dearly Stars》从偶像的视角讲故事。秋月凉后来加入了 315 的 F-LAGS。','h20090917','h20150430'],
+   ['va','876 的新成员','从直播活动开始的三位候补生通过审查，正式在 876 出道。','h20230414','h20240623'],
+   ['rival','对手事务所','961 是故事里的事务所。Project Fairy、Jupiter、玲音和诗花曾在不同作品里与 765 相遇。','h20080727','h20100918'],
+   ['st','跨企划游戏','《星耀季节》让不同企划的偶像集结。游戏里的成员关系要结合这部作品来看。','h20211014','h20220113']
+  ];
+  const cap=b=>`<button class="ch-label" data-guide="map/${guideBranch(b)}">${historyNames[b]} ${arrow()}</button>`;
+  const latest=years.at(-1);
+  return `<div class="ch-section"><h2>六大企划从哪一年开始？</h2>${btn('map/main','企划全景图'+arrow(),'ch-next')}</div>
+   <p class="ch-note">色带从企划公开或首作上线开始，圆点标出选录的节点。点击节点看当年的故事，点击企划名看介绍。</p>
+   <div class="ch-lanes">${lanes.map(([b,office,...ids])=>{
+    const group=ids.map(id=>eventIndex.get(id)).filter(Boolean);
+    const pct=e=>100*(+e.date.slice(0,4)-years[0])/(latest-years[0])+'%';
+    return `<section style="--ink:${historyColors[b]};--begin:${pct(group[0])}"><div>${cap(b)}<small>${office}</small></div>
+    <div class="ch-track">${group.map(e=>btn(eventRoute(e,b),e.date.slice(0,4),'ch-stop',`title="${esc(e.title)}" aria-label="${esc(e.title)}" style="left:${pct(e)}"`)).join('')}</div>
+    ${btn(historyLink('all',b),events.filter(e=>inTrack(e,b)).length+' 条'+arrow(),'ch-next')}</section>`
+   }).join('')}</div>
+   <p class="ch-note">SideM 的首次公布、开服和恢复运营都在 2014 年。选中 2014 年的节点，可以在年表里逐条查看。</p>
+   <div class="ch-section"><h2>还有哪些事务所和作品？</h2></div>
+   <div class="ch-more">${supplements.map(([b,kind,body,...ids])=>`<section style="--ink:${historyColors[b]}"><div>${cap(b)}<small>${kind}</small></div><p>${body}</p>${ids.map(id=>historyChoice(id,b)).join('')}${btn(historyLink('all',b),'查看相关历程'+arrow(),'ch-next')}</section>`).join('')}</div>
+   <div class="ng-row">${chip('map/765','同在 765 的两支队伍','map')}${chip('map/876','876 的两代偶像','map')}${chip('map/jupiter','Jupiter 与 315','map')}</div>`
+ }
+ const historyKinds={游戏:'#e54862',动画:'#c57600',音乐:'#138474',合作:'#8954d6',Live:'#1672f8',企划:'#8954d6',周年:'#c64f8c',人物:'#14816c',幕后:'#5264ac'};
+ const kindBadge=kind=>`<span class="ch-kind" style="--kind:${historyKinds[kind]||historyKinds.合作}">${esc(kind)}</span>`;
+ const historyTag=b=>btn('map/'+guideBranch(b),`<i style="background:${historyColors[b]}"></i>${historyNames[b]}`,'ch-tag');
+ const stageRows=e=>(e.showLinks||[e.show]).map(id=>showMap.get(id)).filter(Boolean);
+ function historyDetail(e){
+  const stages=stageRows(e),s=showMap.get(e.show)||stages[0],place=e.place||s?.v;
+  const span=stages.at(-1)?.d>e.date?' – '+hDate(stages.at(-1).d).slice(stages.at(-1).d.slice(0,4)===e.date.slice(0,4)?5:0):'';
+  const links=(e.extra||[]).map(source).join('');
+  const tags=(title,list,detail='')=>list?.length?`<div class="ch-tags"><span>${title}</span><div>${list.map(historyTag).join('')}${detail?'<small>'+esc(detail)+'</small>':''}</div></div>`:'';
+  const img=!light&&s?.art?api.trigger(s,api.cover(s,true)+'<span>查看歌单</span>','',e.id==='h20231209'?'ch-art ch-ijigen':'ch-art'):'';
+  const buttons=!light?stages.map((r,i)=>{
+   const day=r.day==='DAY1'&&stages.length===2?'DAY 1　首日':r.day==='DAY2'&&stages.length===2?'DAY 2　次日':r.day||'查看';
+   return api.trigger(r,esc(day)+'歌单'+hi('arrow',17),'','ch-gig')
+  }).join(''):'';
+  const staff=(e.staff||[]).map(id=>Directory.lookup(id)).filter(Boolean).map(p=>`<button class="ng-chip" data-person="${esc(p.id)}">${esc(p.cn)}${arrow()}</button>`).join('');
+  const cards=(e.people||[]).filter(one).map(p=>person(p)).join('');
+  const tuneLink=e.song?tune(e.song):'';
+  return `<article class="ch-detail">
+   <div class="ch-top">${e.show&&e.type==='合作'?kindBadge('Live')+kindBadge('跨企划合作'):kindBadge(e.type)}${source([e.source,e.url])}</div>
+   <h2>${esc(e.title)}</h2>${e.subtitle?`<h3>${esc(e.subtitle)}</h3>`:''}
+   <div class="ch-time"><time>${hi('cal')} ${hDate(e.date)}${span}</time>${place?`<span>${hi('loc')} ${esc(place)}</span>`:''}</div>
+   <div class="ch-story">${img}<p>${annotate(e.body)}</p>
+    <div class="ch-related">${tags(e.lineup?'偶像大师出演':'相关企划',e.lineup||e.brands)}${tags('特邀出演',e.guests)}${tags('歌曲关联',e.songBrands,e.songNote)}</div>
+   </div>
+   ${buttons?`<div class="ch-actions">${buttons}</div>`:''}
+   ${cards||staff?`<div class="ng-row ch-cast">${cards}${staff}</div>`:''}
+   ${tuneLink||links?`<div class="ng-row ch-refs">${tuneLink}${links}</div>`:''}</article>`
+ }
+ // Search within the chosen year, project and medium. Compare Japanese and Chinese aliases as well.
+ function historySearch(e){
+  return norm([e.date,e.title,e.subtitle,e.body,e.song,e.songNote,e.place,e.type,...(e.aliases||[]),
+   ...[...e.brands,...(e.songBrands||[])].map(k=>historyNames[k]),
+   ...stageRows(e).map(s=>s.n+' '+s.v),...(e.people||[]).map(one).filter(Boolean).map(p=>p.cn+' '+p.jp),
+   ...(e.staff||[]).map(k=>Directory.lookup(k)).filter(Boolean).map(p=>p.cn+' '+p.jp)].join(' '))
+ }
+ let refreshTimeline;
+ function historyDetailView(y,b,t,id){
+  if(!years.includes(y))y='all';
+  if(!tracks.includes(b))b='any';
+  if(!types.includes(t))t='any';
+  const list=['all',...years],k=list.indexOf(y);
+  const yearChoice=v=>historyLink(v,b,t);
+  const move=(dest,prev,label)=>dest?btn(dest,hi(prev?'back':'next',18),'ch-step',`aria-label="${label}"`):`<button class="ch-step" disabled aria-label="${label}">${hi(prev?'back':'next',18)}</button>`;
+  const pick=(items,v,f,txt,label)=>`<select data-ng-select aria-label="${label}">${items.map(x=>`<option value="${esc(f(x))}" ${x===v?'selected':''}>${esc(txt(x))}</option>`).join('')}</select>`;
+  const yearStrip=`<div class="ch-years">${move(k?yearChoice(list[k-1]):'',true,'上一年')}<div id="ch-years">${list.map(v=>btn(yearChoice(v),v==='all'?'历年':v,'',`aria-pressed="${v===y}"`)).join('')}</div>${move(list[k+1]?yearChoice(list[k+1]):'',false,'下一年')}</div>`;
+  const base=events.filter(e=>(t==='any'||e.type===t||t==='Live'&&e.show)&&inTrack(e,b)&&(y==='all'||e.date.startsWith(y)));
+  const filters=`<div class="ch-filters">${pick(list,y,yearChoice,v=>v==='all'?'全部年份':v+' 年','选择年份')}${pick(['any',...tracks],b,v=>historyLink(y,v,t),v=>historyNames[v],'选择企划或作品')}${pick(['any',...types],t,v=>historyLink(y,b,v),v=>v==='any'?'全部类型':v,'选择类型')}
+   <label>${hi('search',17)}<input id="ng-history-input" type="search" aria-label="在当前范围内搜索事件" placeholder="在当前范围内搜索" value="${esc(eventQ)}"></label></div>`;
+  refreshTimeline=()=>{
+   const q=norm(eventQ),rows=q?base.filter(e=>historySearch(e).includes(q)):base;
+   if(!rows.length)return `<div class="ch-empty">这个范围还没有匹配的记录。${chip(historyLink(),'查看全部年份与企划','clock')}</div>`;
+   const active=rows.find(e=>e.id===id)||(y==='all'?rows[0]:rows.at(-1)),index=rows.indexOf(active);
+   const link=e=>e&&historyLink(y,b,t,e.id);
+   const nav=`<div class="ch-steps">${move(link(rows[index-1]),true,'上一条记录')}<span>${index+1} / ${rows.length}</span>${move(link(rows[index+1]),false,'下一条记录')}</div>`;
+   return `<div class="ch-grid"><div class="ch-count"><strong ${y==='all'?'':'data-year'}>${y==='all'?'历年':y}</strong><span>${q?'找到':'精选'} ${rows.length} 条</span>${nav}</div>
+    <div id="ch-list" role="group" aria-label="事件列表">${rows.map(e=>{
+     const kind=e.show&&e.type==='合作'?'Live':e.type;
+     return btn(link(e),`<time>${hDate(e.date).slice(y==='all'?0:5)}</time><span>${esc(e.title)}</span>${kindBadge(kind)}`,'ch-row',`aria-pressed="${active===e}" style="--ink:${historyKinds[kind]}"`)
+    }).join('')}</div>
+    ${historyDetail(active)}</div>`
+  };
+  return yearStrip+filters+`<div id="ch-results" aria-live="polite">${refreshTimeline()}</div>
+  <p class="ch-note">以日本当地日期为准。深夜动画沿用官网的放送日，24 点后对应次日凌晨。跨企划事件只记一次，参演阵容与歌曲关联分别标注。</p>`
+ }
+ function timeline(y='overview',b='any',t='any',id=''){
+  const pane=y==='overview'?0:y==='branches'?1:2;
+  refreshTimeline=null;
+  const tabs=[['history','历史总览'],['history/branches','企划发展图'],[historyLink(years.at(-1)),'详细年表']];
+  return `<section class="chronicle">${historyHero()}<div class="ch-tabs" role="group" aria-label="发展时间线视图">${tabs.map(([r,name],i)=>btn(r,name,'',`aria-pressed="${i===pane}"`)).join('')}</div>
+   ${pane===0?historyOverview():pane===1?historyBranches():historyDetailView(y,b,t,id)}</section>`
  }
  function matchEvent(){
-  let count=0;
-  const q=norm(eventQ);
-  document.querySelectorAll('.ng-event').forEach(el=>{
-   el.hidden=q&&!norm(el.textContent).includes(q);
-   if(!el.hidden)count++
-  });
-  const msg=$('#ng-history-count');
-  if(msg)msg.textContent=!q?'':count?'找到 '+count+' 条记录':'当前筛选中没有匹配记录，可以清空关键词或重置筛选。'
+  const results=$('#ch-results');
+  if(results&&refreshTimeline){results.innerHTML=refreshTimeline();focusTrack()}
  }
  function focusTrack(){
-  const pane=$('.ng-scroller'),item=$('.ng-axis button[aria-pressed=true]:not(.ng-tag)');
-  if(!pane||!pane.querySelectorAll)return;
-  const buttons=[...pane.querySelectorAll('.ng-axis button:not(.ng-tag)')],tag=pane.querySelector('.ng-tag');
-  const nav=[...document.querySelectorAll('.jr-eras [data-guide^="!era/"]')];
-  const offset=()=>tag?.offsetWidth||0;
-  const shift=el=>{if(el)pane.scrollLeft=el.offsetLeft-offset()};
-  const mark=()=>{
-   const first=buttons.find(el=>el.offsetLeft>=pane.scrollLeft+offset()-1)||buttons.at(-1);
-   const nearest=pane.scrollLeft+pane.clientWidth>=pane.scrollWidth-2?nav.at(-1):nav.filter(el=>el.textContent<=first?.textContent).at(-1);
-   nav.forEach(n=>n.setAttribute('aria-pressed',String(n===nearest)))
-  };
-  if(item)pane.scrollLeft=item.offsetLeft-(pane.clientWidth+offset()-item.offsetWidth)/2;
-  pane.addEventListener('scroll',mark,{passive:true});
-  nav.forEach(n=>n.addEventListener('click',()=>shift(buttons.find(el=>el.textContent===n.textContent))));
-  mark()
+  for(const id of ['ch-years','ch-list']){
+   const box=$('#'+id),item=box?.querySelector?.('[aria-pressed=true]');
+   if(!item)continue;
+   if(id==='ch-years')box.scrollLeft=item.offsetLeft-(box.clientWidth-item.offsetWidth)/2;
+   else box.scrollTop=item.offsetTop-(box.clientHeight-item.offsetHeight)/2
+  }
  }
  // Only annotate unambiguous words in narrative text. Keep the original phrase selectable.
  const idx=new Map();
@@ -386,8 +485,8 @@ function createGuide(data,api){
  const lanes={
   intro:['完全不了解','用六步理清企划、偶像和舞台','compass','#347bef',10002],
   song:['听到一首歌','从歌名找到歌手和组合','music','#e05389',20084],
-  live:['看了一场 Live','从公演歌单认人，分清角色与声优','live','#785bd9',30017],
-  idol:['喜欢一位偶像','了解她或他的队友、故事与歌曲','heart','#168e9a',50005],
+  live:['看了一场 Live','从公演歌单认人，分清角色与声优','live','#785bd9',30004],
+  idol:['喜欢一位偶像','了解她或他的队友、故事与歌曲','heart','#168e9a',50011],
   anime:['想从动画看起','按你喜欢的故事选择第一部','tv','#dd792b',40034],
   game:['想了解游戏','从养成、节奏和跨企划作品中选','game','#3675c4',60001]
  };
@@ -398,21 +497,21 @@ function createGuide(data,api){
    ['cg','灰姑娘女孩','从 2015 年的电视动画认识岛村卯月、涩谷凛和本田未央。想看年纪较小的偶像如何成长，可以再选《U149》。',20146,'https://cinderella-library.idolmaster-official.jp/history/detail/?p=20150109_1'],
    ['sm','SideM','从 315 事务所的男偶像开始，看不同职业的人为什么选择同一座舞台。对 Jupiter 感兴趣，可以先补《Episode of Jupiter》。',40034,'https://online.aniplex.co.jp/itemvmnHSnsM.html'],
    ['ml','百万现场！','想了解 765 的剧场，从春日未来、最上静香、伊吹翼的相遇看起。遇到熟悉的前辈时，试着回地图找找本家。',30004,'https://millionlive-anime.idolmaster-official.jp/'],
-   ['sc','闪耀色彩','喜欢组合故事，可以从第一季认识 283 事务所的四个组合，再看第二季。这里从花组的大崎甘奈出发。',50005,'https://shinycolors-anime.idolmaster-official.jp/introduction/']
+   ['sc','闪耀色彩','喜欢组合故事，可以从第一季认识 283 事务所的四个组合，再看第二季。可以沿着樱木真乃的故事认识队友。',50011,'https://shinycolors-anime.idolmaster-official.jp/introduction/']
   ],
   game:[
    ['gk','学园偶像大师','想陪一位偶像上课、练习、参加考试，就从初星学园开始。先认清花海咲季、月村手毬和藤田琴音。',60001,'https://gakuen.idolmaster-official.jp/'],
-   ['ml','Theater Days','想在节奏游戏里认识 765 的偶像，可以先看剧场和舞台。这里从田中琴叶开始，看看她加入过哪些组合。',30017,'https://millionlive-theaterdays.idolmaster-official.jp/'],
-   ['sc','闪耀色彩','想读角色剧情，先了解原版的偶像养成。跟着甘奈走进花组，再看同一件事在不同成员眼里是什么样子。',50005,'https://shinycolors.idolmaster-official.jp/'],
+   ['ml','Theater Days','想在节奏游戏里认识 765 的偶像，可以先看剧场和舞台。从春日未来出发，认识这个剧场里的伙伴。',30004,'https://millionlive-theaterdays.idolmaster-official.jp/'],
+   ['sc','闪耀色彩','想读角色剧情，先了解原版的偶像养成。跟着大崎甜花走进花组，再看同一件事在不同成员眼里是什么样子。',50006,'https://shinycolors.idolmaster-official.jp/'],
    ['sc','Song for Prism','想看 283 事务所的 3D 舞台和节奏玩法，可以从这部作品入手。这里带你认识樱木真乃和星组。',50011,'https://shinycolors-song-for-prism.idolmaster-official.jp/introduction/'],
-   ['stella','星耀季节','想了解跨企划合作，可以从主机、PC 上的《星耀季节》开始。田中琴叶通过追加内容登场，接着可以去看她与大崎姐妹的共同录音。',30017,'https://starlit-season.idolmaster.jp/dlc/idol.php']
+   ['stella','星耀季节','想了解跨企划合作，可以从主机、PC 上的《星耀季节》开始。从奥空心白认识来自四个企划的伙伴，再看她们合作的曲目。',70009,'https://starlit-season.idolmaster.jp/idol/']
   ]
  };
  const routeNames=Object.keys(lanes);
  const curated={
-  song:['ステップ！','Give me some more...','KAWAII ウォーズ','カウントダウンラブ','ラスト・アクトレス','DRIVE A LIVE','世界一可愛い私','自分REST@RT'].map(songDoc).filter(Boolean),
-  live:[stageIDs.moiw,stageIDs.pj7,'million_hpf2_day2~0','cinderella_cg_fes_oustars_stage4~0'].map(id=>showMap.get(id)).filter(Boolean),
-  idol:[50005,30017,10006,20146,60003,40004,50006,60002]
+  song:[...projects.map(k=>songs[k]),songs.stella,songs.voy].map(songDoc).filter(Boolean),
+  live:[stageIDs.moiw,'765as_sunrich_day1~0','cinderella_cg_fes_oustars_stage4~0','million_10th_act4_day2~0','sidem_11th_day1~0',stageIDs.pj7,'gakuen_2ndperiod_day1~0'].map(id=>showMap.get(id)).filter(Boolean),
+  idol:[10002,20084,30004,40034,50011,60001,70001,70003]
  };
  function start(k,id='',step=0,person='',unit=''){
   return ['start',k,encodeURIComponent(id),step,person,unit].join('/').replace(/\/+$/,'')
@@ -509,10 +608,10 @@ function createGuide(data,api){
   return [
    ['系列',m.name,m.body,projects.map(nodeChip).join('')+refs(m.refs)],
    ['企划','为什么本家和百万都写 765？',n.a,castList([10002,30004])+nodeChip('765')+nodeChip('ml')+refs(n.refs)],
-   ['偶像','先认识大崎甘奈',one(50005).bio,castList([50005])+chip('start/idol/50005','从甘奈出发')],
-   ['组合','花组是哪三个人？',units.find(t=>t.name==='ALSTROEMERIA').intro,castList([50005,50006,50008])+tune('Give me some more...')+`<button data-rel="select" data-v="50005,50006,50008" class="ng-chip">三人的关系 ${arrow()}</button>`],
-   ['合作','琴叶怎么会和大崎姐妹一起唱歌？',s.a,castList([30017,50005,50006])+tune('KAWAII ウォーズ')+nodeChip('stella')+refs(s.refs)],
-   ['舞台','同一首歌，舞台上会换人吗？','《KAWAII ウォーズ》的录音有 12 人。点开 HOTCHPOTCH 2 第二天的第 13 首，对比这次的四人阵容，看看哪些人也在原版里。',tune('KAWAII ウォーズ','比较演唱版本')+gig('million_hpf2_day2~0','HOTCHPOTCH 2 · 第 13 首','KAWAII ウォーズ')+chip('history','从街机时代看起','clock')]
+   ['偶像','秋月凉为什么有两间事务所？',one(40004).bio,castList([40004])+nodeChip('ds')+nodeChip('sm')+chip(eventRoute(eventIndex.get('h20150430')),'看他何时加入 315')],
+   ['组合','星组是哪三个人？',units.find(t=>t.name==='illumination STARS').intro,castList([50011,50007,50017])+tune(songs.sc)+`<button data-rel="select" data-v="50011,50007,50017" class="ng-chip">三人的关系 ${arrow()}</button>`],
+   ['合作','不同企划的偶像怎样组成一队？',s.body,castList([70009,10002,20140,30004,50022])+nodeChip('stella')+refs(s.refs)],
+   ['舞台','唱了本家的歌，就有本家出演吗？','异次元歌合战里，偶像大师这边的出演阵容来自灰姑娘、百万和闪耀色彩。《READY!!》和《M@STERPIECE》都是本家的歌，两天的演唱者却来自 Love Live!。',gig('ijigenfes_utagassen_day1~0','首日歌单')+gig('ijigenfes_utagassen_day2~0','次日歌单')+chip(eventRoute(eventIndex.get('h20231209')),'查看出演与歌曲关联')]
   ]
  }
  function guideRoute(k='',key='',at='0',who='',group=''){
@@ -607,7 +706,7 @@ function createGuide(data,api){
   let txt=labels[tab];
   if(tab==='map')txt+=' · '+label(k)+(v?.startsWith('u')&&units[+v.slice(1)]?' / '+units[+v.slice(1)].cn:'');
   if(tab==='start'&&routeNames.includes(k))txt+=' · '+lanes[k][0]+(step?' / 第 '+((+step||0)+1)+' 步':'');
-  if(tab==='history')txt+=' · '+(k==='all'?'历年':k+' 年')+(v&&v!=='any'?' / '+label(v):'');
+  if(tab==='history')txt+=' · '+(k==='branches'?'企划发展图':k==='all'?'历年':years.includes(k)?k+' 年':'历史总览')+(v&&v!=='any'&&tracks.includes(v)?' / '+historyNames[v]:'');
   return btn(resume,icon('clock',16)+'继续探索　'+esc(txt)+arrow(),'ng-continue')
  }
  function daily(){
@@ -625,7 +724,7 @@ function createGuide(data,api){
   return section('今日发现',dob+' · 每天换一个起点',resumeText())+`<div class="ng-daily">
    ${tile(birthday.length?'今天过生日 · 共 '+birthday.length+' 位':'今日偶像',p.cn+' · '+label(p.b),p.bio,birthday.length?castList(birthday.map(p=>p.i)):picture(p,'small',undefined,1,false),chip(start('idol',p.i),'从这里认识','user'),'star')}
    ${tile('今日歌曲',d.name,d.main.ids.map(api.name).join('、').slice(0,43)+(d.main.ids.map(api.name).join('、').length>43?'…':''),faces(d.main.ids,4),chip(start('song',d.name),'探索这首歌','music'),'music')}
-   ${tile(exact.length?'历史上的今天':'历史拾光',e.title,e.body,`<strong class="ng-date">${e.date.replaceAll('-','.')}</strong>`,chip('history/'+e.date.slice(0,4),'看这一年','clock'),'clock')}
+   ${tile(exact.length?'历史上的今天':'历史拾光',e.title,e.body,`<strong class="ng-date">${e.date.replaceAll('-','.')}</strong>`,chip(eventRoute(e),'看这一年','clock'),'clock')}
   </div>
   <section class="ng-panel ng-favs">${section('我的担当',group.length?'从收藏中挑一位，或回看近期已收录的出演。':'给偶像点心，就能在这里看到相关公演和入坑路线。',chip('!favs','我的收藏','heart'))}
    ${group.length?`<div class="ng-row">${group.slice(0,10).map(id=>btn(start('idol',id),picture(one(id),'small',undefined,1,false)+esc(one(id).cn),'ng-person')).join('')}</div>`:chip('!idols/sc','去偶像图鉴','user')}
@@ -637,7 +736,7 @@ function createGuide(data,api){
   const k=d.guide.split('/')[0],v=d.guide.split('/')[1];
   if(k==='!word')return displayWord(el,true);
   closeWord();
-  if(k==='!events')return $('.ng-history')?.scrollIntoView({block:'start'});
+  
   if(k==='!info')return $('#ng-info').scrollIntoView({block:'start'});
   if(k==='!random')return profile(idols[Math.floor(Math.random()*idols.length)].i);
   if(k==='!empty'){searchQ='';$('#ng-route-input').value='';$('#ng-route-results').innerHTML=routeOptions(route.split('/')[1]);return}

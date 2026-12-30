@@ -7,7 +7,7 @@ function createCredits(api){
  const brandNames={...Object.fromEntries(Object.entries(brands).map(([k,b])=>[k,b[0]])),mix:'跨企划',ot:'其他企划'};
  const uniq=a=>[...new Set(a)],esc=safe;
  const fold=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/(.)々/g,'$1$1').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'');
- const rolePattern=/(弦乐编配|弦楽編曲|弦编曲|弦編曲|strings?|作词|作詞|作詩|填词|歌词|歌詞|lyric(?:ist|s)?|words|作曲|composition|composer|compose|music|编曲|編曲|arrangement|arranger|arrange|混音|remix(?:er)?)/gi;
+ const rolePattern=/(弦乐编配|弦楽編曲|弦编曲|弦編曲|strings?|作[词詞詩诗](?:人|家|者)?|填[词詞]|歌[词詞]|lyric(?:ist|s)?|words|作曲(?:家|者|人)?|composition|composer|compose|music|[编編]曲(?:师|師|家|者|人)?|arrangement|arranger|arrange|混音|remix(?:er)?)/gi;
  const roleFor=s=>/弦|string/i.test(s)?4:/混音|remix/i.test(s)?3:/[編编]曲|arrang/i.test(s)?2:/作曲|compos|music/i.test(s)?1:0;
  const peopleByKey=new Map(), needles=new Map(), creators=raw.map(([name,aliases,search,kana,roman,sources,org],id)=>{
   const keys=uniq([name,...aliases,...search,kana,roman].map(fold).filter(Boolean));
@@ -54,7 +54,14 @@ function createCredits(api){
  const size=d=>d.works.size,print=n=>Number(n).toLocaleString('en-US');
  const companies=new Map([['monaca','monaca'],['もなか','monaca'],['bnsi','bnsi'],['nbgi','nbgi'],['arterefact','arterefact'],['trytonelabo','trytonelabo'],['elementsgarden','elementsgarden'],['dreammonster','dreammonster']]);
  const parse=text=>{
-  text=text.normalize('NFKC').trim().replace(/作[・与和、\/&]?编曲|作[・、\/&]?編曲/g,'作曲 编曲').replace(/作词作曲/g,'作词 作曲');
+  text=text.normalize('NFKC').trim();
+  // Preserve exact aliases, including those with spaces and punctuation.
+  if(!peopleByKey.has(text)&&!needles.has(fold(text))){
+   text=text.replace(/作[・与與和、\/&]?[编編]曲/g,'作曲 编曲')
+    .replace(/(?:作)?[词詞][・与與和、\/&]?曲(?:创作|創作)?/g,'作词 作曲')
+    .replace(/(?:所?(?:担任|擔任|负责|負責)|所|的|が|の)(?=作[词詞曲诗詩]|[编編]曲|填[词詞])/g,' ')
+    .replace(/(?:的(?:全部|所有)?(?:歌曲|曲目|作品|歌)|の(?:楽曲|曲|作品))$/,'')
+  }
   const exact=peopleByKey.get(text),q=fold(text),out={clauses:[],actors:[],groups:[],brands:[],years:[],rest:[],globalRoles:[],exact:false};
   const company=text.match(/(?:^|\s)(MONACA|モナカ|もなか|BNSI|NBGI|Arte\s*Refact|TRYTONELABO|Elements\s*Garden|Dream\s*Monster)(?=\s|$)/i);
   if(company&&!needles.get(fold(company[1]))?.some(p=>p.works.size&&p.org)){
@@ -196,7 +203,7 @@ function createCredits(api){
    (main?'<div class="cr-flag">'+(main.official?'含官方资料':'曲目资料库')+' · 曲目署名</div>'+creditBody(main):'<p class="cr-muted">暂缺这首歌的创作署名。</p>')+
    versions.map(e=>'<details class="cr-edition"><summary>'+esc(e.v)+'</summary>'+creditBody(e)+'</details>').join('')+
    (missing.length?'<details class="cr-edition"><summary>另有 '+missing.length+' 个版本待核对</summary><p>'+missing.map(esc).join('<br>')+'</p></details>':'')+
-   '<p class="cr-muted">改编、混音和现场版本单独核对。未列出的版本不沿用上方编曲署名。</p></section>'
+   '<p class="cr-muted">'+(!d.records.length&&!d.games.length&&d.live.length?'这里列出原曲署名，现场改编与伴奏需另行核实。':'改编、混音和现场版本单独核对。未列出的版本不沿用上方编曲署名。')+'</p></section>'
  }
  const examples=['中村彼方 作词','田中秀和 编曲 灰姑娘','井上拓','泷泽俊辅'];
  function teaser(q=''){

@@ -154,6 +154,9 @@ function createLive(data){
   const base=s.replace(/\s*(?:[~〜～]For SS3A rearrange Mix[~〜～]|-\d+ colors-)$/i,'').replace(/\s*[(（](?:M@STER VERSION|GAME VERSION|short ver\.?|short version|フルver\.?|LIVE VERSION)[）)]/ig,'');
   const k=txt(base.replace(/\s*[(（](?:TV SIZE|GAME SIZE|アコースティックver\.?|[^()（）]{0,65}(?:ver\.?|version|バージョン|REMIX|ChoruSp@rkle!! MIX)|REM@STER-[AB]|アンケート\d位)[）)]\s*$/i,'')
    .replace(/\s*(?:GAME Ver\.?|REM@STER-[AB]|[−\-－]?(?:Jazz |For SS3A |[^\s-]+ )?Rearrange MIX[−\-－]?|[-－]MR (?:re)?mix[-－]?|〜TV ARRANGE〜)$/i,'')).replace(/["”\uFE0E\uFE0F]/g,'');
+  // Legacy URLs use the former typo. Display the verified title.
+  if(k==='合縁事変'||k==='合缘事变')return '合緑事変';
+  if(/^[异異]次元[⭐❤]*bigbang$/u.test(k))return '異次元⭐❤bigbang';
   if((k==='star'&&/^STAR(?:\s*[(（][^)）]*[)）])?$/u.test(s.trim()))||k==='star〔cover〕')return 'star〔cover〕';
   if(homonyms.has(k)){
    const branch=homonyms.get(k);
@@ -191,11 +194,13 @@ function createLive(data){
  }
  for(const s of shows){
   index.set(s.id,s);add(events,s.g,s);
-  s.search=txt([s.cast.flatMap(i=>Directory.guest(i)?Directory.fields(Directory.guest(i)):[]).join(' '),s.n,s.day,s.v,s.d,s.sub,s.alias,alias(s),meta[s.b][0],s.g].join(' '));
+  s.search=txt([s.cast.flatMap(i=>Directory.guest(i)?Directory.fields(Directory.guest(i)):[]).join(' '),s.n,s.day,s.v,s.d,s.sub,s.alias,Object.values(s.external||{}).join(' '),alias(s),meta[s.b][0],s.g].join(' '));
   for(const i of s.cast)add(entries,i,s);
   if(s.visual) s.search+=txt(Object.keys(s.visual).map(i=>name(+i)).join(' '));
   s.tracks.forEach((r,j)=>{
    const k=songKey(r[1],s.b==='mix'?people.get(r[2][0])?.b:s.b);if(!k.includes('〔'))oldSongKeys.set(txt(r[1]),k);r.key=k;
+   // Cross-series credits refer to performers outside the local character index.
+   r.external=s.external?.[r[0]]||'';
    const rec={r,j,s};add(songs,k,rec);rowById.set(s.id+':'+j,rec);
    for(const i of r[2])add(refs,i,rec)
   })
@@ -250,7 +255,13 @@ function createLive(data){
   doc.search=Array.from(doc.brands).map(b=>txt(b+' '+groupName(b)+' '+(brands[b]?.[5]||'')));
  }
  const editions=docs.reduce((n,d)=>n+d.records.length,0),gameTotal=discData.tracks.length-editions;
- const picks=['KAWAII ウォーズ','ラスト・アクトレス','Give me some more...','ステップ！','自分REST@RT','世界一可愛い私','DRIVE A LIVE','ジレるハートに火をつけて','GO MY WAY!!','なんどでも笑おう','M@STERPIECE','初','お願い！シンデレラ','花ハ踊レヤいろはにほ'].map(songKey);
+ const picks=['なんどでも笑おう','CRYST@LOUD','アイ NEED YOU（FOR WONDERFUL STORY）','READY!!','お願い！シンデレラ','Thank You!','DRIVE A LIVE','Spread the Wings!!','初','“HELLO!!”','異次元★♥BIGBANG'].map(s=>songKey(s));
+ const six=[10002,20084,30004,40034,50011,60001];
+ function coverTrio(){
+  const today=new Date(),offset=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000);
+  const lead=six.findIndex(i=>people.get(i)?.b===category);
+  return [0,1,2].map(j=>six[((lead<0?offset:lead)+j)%six.length])
+ }
  const priority=k=>picks.includes(k)?picks.indexOf(k):50;
  const focusIds=d=>d.main?.ids.length?d.main.ids:d.games.find(t=>t.ids.length)?.ids||d.live.find(x=>x.r[2].length)?.r[2]||d.refs[0]?.ids||[];
  function recordingMatches(ids){
@@ -320,7 +331,7 @@ function createLive(data){
    <div class="mu-copy"><div class="lv-kicker">${icon('music',19)} SONG LIBRARY</div><h1>歌曲图鉴</h1>
    <p>${pretty(docs.length)} 首歌　·　${pretty(editions)} 条发行记录　·　${pretty(gameTotal)} 条游戏记录</p>
    <div class="lv-trends">${picks.slice(0,3).filter(k=>music.has(k)).map(k=>songButton(k,esc(music.get(k).name)+icon('next',13))).join('')}</div></div>
-   <div class="mu-art" aria-hidden="true">${[50006,30017,50005].map(i=>`<span class="mu-disc">${mug(i)}</span>`).join('')}</div></section>`}
+   <div class="mu-art" aria-hidden="true">${coverTrio().map(i=>`<span class="mu-disc">${mug(i)}</span>`).join('')}</div></section>`}
   ${!kw||Credits.lookup(kw).authors.length?Credits.teaser(kw):''}
   <section class="mu-filter">${styles}<div class="lv-filters">${chips(formats,'genre',genre)}
     <select data-lsel="order" aria-label="歌曲排序">${sorting.map(([k,v])=>`<option value="${k}" ${order===k?'selected':''}>${v}</option>`).join('')}</select></div></section>
@@ -346,6 +357,7 @@ function createLive(data){
   return `<div class="mu-proof"><span>${esc([t.date?(t.album.includes('MV公開')||t.url.includes('youtube.com')||t.name==='NAME US ZENITH!'?'公开日 ':'')+t.date.replaceAll('-','.') : '',t.code,t.no?'曲序 '+t.no:''].filter(Boolean).join('　'))}</span>${proofLink(t.url,sourceName(t.url))}${t.second?proofLink(t.second,'补充资料'):''}</div>`
  }
  function recPeople(t){
+  if(t.code==='LACA-9571'&&t.no==='22'&&!t.ids.length)return `<p class="mu-label">${esc(t.artist)}</p><p class="lv-muted">第 2 话版的两份资料对 W 是否参加记载不同。这里保留发行方的团体署名，暂不计入个人录音。${proofLink('https://www.joysound.com/web/search/song/673852','分组对照')}</p>`;
   if(!t.ids.length&&!t.guests.length)return `<p class="mu-label">${esc(t.artist)}</p><p class="lv-muted">保留原署名，暂未拆分到个人。</p>`;
   const sorted=[...t.ids].sort((a,b)=>(a>0?Math.floor(a/10000):9)-(b>0?Math.floor(b/10000):9));
   const members=sorted.map(i=>(i>0||Directory.guest(i))?person(i,{},false):`<span class="lv-person">${mug(i)}${esc(extraName(i))}</span>`).join('');
@@ -356,6 +368,7 @@ function createLive(data){
   return `<div class="mu-edition">${primary?'':`<strong>${esc(t.title)}</strong>`}
    <div class="mu-album">${primary&&t.title!==t.name?esc(t.title)+`<br>`:''}${esc(t.album)}${isRoster(t)?' · '+total+(t.ids.includes(-1)?' 项署名':' 人'+(gameOnly(t)?'':'录音')):''}</div>
    ${proof(t)}
+   ${t.name==='標'&&t.date==='2025-05-17'?'<p class="lv-muted">先行配信为 12 人版。2026 年 8 月特装盘另收录了 13 人版。</p>':''}
    ${recPeople(t)}
    ${t.artist&&(total||t.partial)?`<details class="mu-raw"><summary>日文署名 ${icon('down',13)}</summary><p>${esc(t.artist)}</p></details>`:''}
    ${eligible&&!primary?btn('mu-ref',reference===i?'当前对照版本':'用这个版本对比 Live',`data-val="${i}"`,'lv-jump'):''}</div>`
@@ -379,7 +392,7 @@ function createLive(data){
   <label>现场版本<select data-lsel="stagepick" aria-label="选择对照场次">${rows.map(({s:show,r:row},i)=>`<option value="${i}" ${i===stagePick?'selected':''}>${esc(when(show)+' · '+show.day+' #'+row[0]+' · '+trackMeta(row,show)+' · '+fullName(show))}</option>`).join('')}</select></label></div>
   <p class="mu-now">${esc(t.title)} · ${esc(t.album)}${t.no?' #'+esc(t.no):''}</p>
   <p class="lv-muted">${esc(fullName(s))} · ${esc(s.day)} · 第 ${esc(r[0])} 首 · ${trackMeta(r,s)}</p>
-  ${instrument(r)?'<p class="lv-muted">器乐演奏不参与演唱阵容对比。</p>':r[5]||!ids.length||t.guests.length?'<p class="lv-warn">两版的个人身份尚未全部对应，暂不计算阵容差异。</p>':`<div class="mu-diff">${panel(common.length,'两版都有',common)}${panel(added.length,'仅这场 Live',added)}${panel(left.length+t.guests.length,'仅此录音',left,t.guests)}</div>`}
+  ${instrument(r)?'<p class="lv-muted">器乐演奏不参与演唱阵容对比。</p>':r.external?`<p class="lv-muted">这场另有 ${esc(r.external)} 参与，跨系列阵容不计算人数差异。</p>`:r[5]||!ids.length||t.guests.length?'<p class="lv-warn">两版的个人身份尚未全部对应，暂不计算阵容差异。</p>':`<div class="mu-diff">${panel(common.length,'两版都有',common)}${panel(added.length,'仅这场 Live',added)}${panel(left.length+t.guests.length,'仅此录音',left,t.guests)}</div>`}
   </section>`
  }
  function musicHead(d){
@@ -431,8 +444,8 @@ function createLive(data){
   if(!confirmed(r))return '见署名';
   return s.format==='stage'?'现场演唱':'演唱'
  }
- const cross=r=>confirmed(r)&&new Set(r[2].map(i=>people.get(i)?.b).filter(Boolean)).size>1;
- const flag=(r,s)=>r[5]?'名单待核':instrument(r)?'器乐':isFull(r,s)?'全员':!r[2].length?'见署名':r[2].length===1?'独唱':cross(r)?'跨企划':'合唱';
+ const cross=r=>confirmed(r)&&(!!r.external||new Set(r[2].map(i=>people.get(i)?.b).filter(Boolean)).size>1);
+ const flag=(r,s)=>r[5]?'名单待核':instrument(r)?'器乐':r.external?'跨系列':isFull(r,s)?'全员':!r[2].length?'见署名':r[2].length===1?'独唱':cross(r)?'跨企划':'合唱';
  const options=[['all','全部'],['solo','独唱'],['small','小组合唱'],['cross','跨企划'],['mix','特别合作']];
  const stageTypes=[['vocal','演唱'],['instrument','器乐'],['recorded','含预录'],['xr','角色舞台'],['stage','确认现场'],['credit','仅列署名']];
  function stageMatch(r,s,f){
@@ -446,10 +459,14 @@ function createLive(data){
  function passes(r,s){return (!hideFull||!isFull(r,s))&&stageMatch(r,s,stageForm)}
  function test(r,s,m){
   const ids=r[2];
-  if(m==='solo')return confirmed(r)&&ids.length===1;
-  if(m==='small')return confirmed(r)&&ids.length>1&&ids.length<=8&&!isFull(r,s);
+  if(m==='solo')return confirmed(r)&&!r.external&&ids.length===1;
+  if(m==='small'){
+   if(r.external&&!s.externalCount?.[r[0]])return false;
+   const n=ids.length+(s.externalCount?.[r[0]]||0);
+   return confirmed(r)&&n>1&&n<=8&&!isFull(r,s)
+  }
   if(m==='cross')return cross(r);
-  if(m==='mix')return confirmed(r)&&ids.length>1&&!isFull(r,s)&&(cross(r)||(original.has(r.key)&&!original.get(r.key).some(x=>!x.guests?.length&&same(x.ids,ids))));
+  if(m==='mix')return confirmed(r)&&(r.external||ids.length>1)&&!isFull(r,s)&&(cross(r)||(original.has(r.key)&&!original.get(r.key).some(x=>!x.guests?.length&&same(x.ids,ids))));
   return true
  }
  function fullButton(hidden,act='hidefull'){
@@ -470,10 +487,10 @@ function createLive(data){
  const empty=(t,sub='')=>`<div class="lv-empty">${icon('music',24)}<strong>${esc(t)}</strong><p>${esc(sub)}</p></div>`;
  const chips=(opts,act,on)=>`<div class="lv-chips">${opts.map(([k,n])=>btn(act,esc(n),`data-val="${k}" aria-pressed="${k===on}"`)).join('')}</div>`;
  const yearSelect=(sel,field='year',a=yr)=>`<select data-lsel="${field}" aria-label="筛选年份"><option value="">全部年份</option>${a.map(y=>`<option ${sel===y?'selected':''}>${y}</option>`).join('')}</select>`;
- const up=()=>btn('up',icon('back',16)+(stack.length?'返回上一页':backProfile?'返回人物卡':page==='songs'?'歌曲图鉴':'Live 档案馆'),'','lv-back');
+ const up=()=>btn('up',icon('back',16)+(stack.length?'返回上一页':(backProfile||history.state?.fromPerson)?'返回人物卡':page==='songs'?'歌曲图鉴':'Live 档案馆'),'','lv-back');
  const path=()=>page==='relations'?Relations.hash():page==='songs'?(route==='creators'?'#songs/creators'+(selected?'/'+selected:''):route==='song'?'#songs/song/'+encodeURIComponent(selected):'#songs'):route==='home'?(scope==='joint'?'#live/joint/'+peoplePick.join(',')+'/'+joint+'/'+mode+(hideFull?'/less':'')+(stageForm?'/'+stageForm:''):'#live'):'#live/'+route+'/'+encodeURIComponent(selected)+(route==='stage'?'/'+spotlight:route==='show'&&focusRow!==''?'/'+focusRow:'');
  function address(){
-  try{history.replaceState(null,'',location.pathname+location.search+path())}catch{}
+  try{history.replaceState(history.state?.fromPerson?{fromPerson:true}:null,'',location.pathname+location.search+path())}catch{}
  }
  function restore(){
   if(typeof location==='undefined'||!/^#(live|songs|relations)(?:$|\/)/.test(location.hash))return;
@@ -503,6 +520,13 @@ function createLive(data){
  function run(to,k='',j='',replace=false){
   stop();
   if(modal.open){
+   // Keep the person and active tab reachable with browser Back.
+   if(['detail','person'].includes(dmode)&&/^#(idols|people)\/.*\/view\//.test(location.hash)){
+    try{
+     history.replaceState({pane:activePane,sheetY:modal.scrollTop},'',location.href);
+     history.pushState({fromPerson:true},'',location.href)
+    }catch{}
+   }
    if(['detail','person'].includes(dmode))backProfile=[cur,activePane,modal.scrollTop,Array.from(modal.querySelectorAll('details')).map(t=>t.open),detailList,['live','songs','relations'].includes(page)?Math.min(19,stack.length):0,page,kw,window.scrollY,[...trail]];
    hide()
   }
@@ -518,7 +542,8 @@ function createLive(data){
  }
  function scrollTrack(){requestAnimationFrame(()=>dest.querySelector('[data-track="'+focusRow+'"]')?.scrollIntoView({block:'center'}))}
  function goUp(){
-  stop();const p=stack.pop();
+  stop();if(!stack.length&&history.state?.fromPerson){history.back();return}
+  const p=stack.pop();
   if(p){({page,reference,stagePick,category,year,scope,order,genre,route,selected,focusRow,mode,historyMode,hideFull,stageForm,limit,kw,opened}=p);search.value=kw;all();dest.querySelectorAll('details').forEach((d,i)=>d.open=!!p.expanded[i]);window.scrollTo(0,p.y)}
   else if(route!=='home'){route='home';mode='all';hideFull=false;stageForm='';selected='';focusRow='';all();pageTop()}
   if(backProfile&&backProfile[5]===stack.length&&(!p||['live','songs','relations'].includes(backProfile[6]))){
@@ -543,12 +568,12 @@ function createLive(data){
  }
  function archiveCard(a){
   const s=a[0],badges=a.map(x=>`<i>${esc(x.day)}</i>`),sameDate=a.every(z=>z.d===s.d),how=uniqIds(a.flatMap(e=>e.cast)).length;
-  return trigger(s,`<span class="lv-image">${cover(s)}</span><span class="lv-card-info"><span class="lv-pair">${tagName(s)}<small>${when(s)}${sameDate?'':' – '+when(a.at(-1)).slice(5)}</small></span><strong>${esc(a.length>1?title(s).replace(/DAY\s*\d.*$/i,'').trim()||title(s):fullName(s))}</strong><span class="lv-loc">${new Set(a.map(t=>t.v)).size>1?'多地巡演':esc(s.v)} · ${how} 位</span><span class="lv-pair"><span class="lv-days">${a.length<=3?badges.join(''):a.length+' 个场次'}</span>${icon('next',16)}</span></span>`,'','lv-card')
+  return trigger(s,`<span class="lv-image">${cover(s)}</span><span class="lv-card-info"><span class="lv-pair">${tagName(s)}<small>${when(s)}${sameDate?'':' – '+when(a.at(-1)).slice(5)}</small></span><strong>${esc(a.length>1?title(s).replace(/DAY\s*\d.*$/i,'').trim()||title(s):fullName(s))}</strong><span class="lv-loc">${new Set(a.map(t=>t.v)).size>1?'多地巡演':esc(s.v)} · ${s.external?'偶像大师 ':''}${how} 位</span><span class="lv-pair"><span class="lv-days">${a.length<=3?badges.join(''):a.length+' 个场次'}</span>${icon('next',16)}</span></span>`,'','lv-card')
  }
  const uniqIds=a=>[...new Set(a)];
  function shortlist(){
   const q=txt(kw),exactSong=q?songKey(kw):'',ids=filterIds(norm(kw));
-  const filtered=shows.filter(s=>(!category||s.b===category||Directory.more.includes(category)&&(s.cast.some(i=>people.get(i)?.b===category)||category==='rival'&&s.id.startsWith('961production')) )&&(!year||listYear(s)===year));
+  const filtered=shows.filter(s=>(!category||s.b===category||(s.b==='mix'||s.external||Directory.more.includes(category))&&s.cast.some(i=>people.get(i)?.b===category)||category==='rival'&&s.id.startsWith('961production') )&&(!year||listYear(s)===year));
   const hits=filtered.filter(s=>!q||s.search.includes(q)||s.cast.some(i=>ids.includes(i)||txt(actor(i,s)).includes(q))||ids.some(i=>s.visual?.[i])||s.tracks.some(r=>r.key.includes(q)||r.key===exactSong));
   const groups=new Map();for(const s of hits)add(groups,s.g,s);
   const lists=[...groups.values()].map(a=>a.sort(byDay));
@@ -563,11 +588,11 @@ function createLive(data){
  }
  function more(n){return n>limit?btn('more',`加载更多 · 还有 ${n-limit} 项 ${icon('down',14)}`,'','lv-more'):''}
  function home(){
-  const hero=index.get('shinycolors_refrac7ions_sb~0')||shows[0];
+  const hero=index.get('idolmaster_iwsf_day3~0')||shows[0];
   return `${backProfile?up():''}<section class="lv-hero">
    <div><div class="lv-kicker">${icon('live',20)} LIVE ARCHIVE</div><h1>Live 档案馆</h1>
     <p>${shows.length} 个场次 <b>·</b> ${rowById.size.toLocaleString('en-US')} 条曲目记录</p>
-    <div class="lv-trends">${trigger(hero,'PJ7 · 看两天阵容 '+icon('next',14))}${songButton(songKey('ラスト・アクトレス'),'ラスト・アクトレス '+icon('next',14))}</div>
+    <div class="lv-trends">${trigger(hero,'IWSF 2026 · 三日阵容 '+icon('next',14))}${trigger(index.get('ijigenfes_utagassen_day1~0'),'异次元歌合战 '+icon('next',14))}</div>
    </div>
    ${trigger(hero,cover(hero,true),'','lv-feature')}</section>
    <div class="lv-pair lv-bar">${chips([['all','全部公演'],['joint','一起唱过什么'],['fav','我的担当']],'scope',scope)}
@@ -610,7 +635,7 @@ function createLive(data){
   <h2>${favorite?'担当的演出':'查询共同舞台'}</h2>
   <p class="lv-muted">${favorite?'按同场担当人数排序，点人物可查看个人演唱记录。':'选择两位或更多角色，分别查同场、同曲和共同录音。'}</p>
   <div class="lv-picks">${ids.map(i=>btn(favorite?'favperson':'drop',mug(i)+`<span>${esc(name(i))}<small>${count(i)} 场</small></span>`+icon(favorite?'next':'x',15),`data-i="${i}"`)).join('')}</div>
-  ${favorite?'':`<div class="lv-searchrow"><input id="lv-find" placeholder="输入角色名、别称或声优名" aria-label="选择同台人物" autocomplete="off">${btn('duo','甜花 × 冬优子')}${btn('tsv','TSV')}${btn('sisters','琴叶 × 大崎姐妹')}</div><div id="lv-suggestions"></div>`}
+  ${favorite?'':`<div class="lv-searchrow"><input id="lv-find" placeholder="输入角色名、别称或声优名" aria-label="选择同台人物" autocomplete="off">${btn('six','六企划代表')}${btn('ijigen','异次元主题曲')}${btn('cryst','CRYST@LOUD')}</div><div id="lv-suggestions"></div>`}
   ${common.length?`<div class="chips">${common.map(g=>`<button data-unit="${g.id}">${esc(tag(g))} ${icon('next',13)}</button>`).join('')}</div>`:''}
   ${first&&!favorite&&ids.length>=2?`<p class="lv-found">已收录的最早 Live 合唱　${trigger(first.s,when(first.s)+' · '+esc(first.r[1]),first.j)}</p>`:''}
   ${summary}${!favorite&&ids.length&&ids.length<=6&&ids.every(i=>people.has(i))?`<button class="rn-crosslink" data-rel="select" data-v="${ids.join(',')}">${icon('network',16)} 打开关系图 ${icon('next',14)}</button>`:''}</section>
@@ -636,10 +661,11 @@ function createLive(data){
  function lvTrack(s,j,context='show',expanded=false){
   const r=s.tracks[j], [num,n,ids,label,note,warning]=r,all=isFull(r,s);
   const kind=trackMeta(r,s);
-  const small=[label&&label!=='全员'?esc(label):'',ids.length?(warning?'已确认 ':'')+ids.length+' 人':'',kind!==label&&!['演唱','见署名'].includes(kind)?kind:'',note?esc(note):''].filter(Boolean).join(' · ');
+  const small=[label&&label!=='全员'?esc(label):'',ids.length?(warning?'已确认 ':r.external?'偶像大师 ':'')+ids.length+' 人':'',kind!==label&&!['演唱','见署名'].includes(kind)?kind:'',note?esc(note):''].filter(Boolean).join(' · ');
   return `<details class="lv-track" data-track="${j}" ${expanded?'open':''}>
-    <summary><span class="lv-no">${esc(String(num).padStart(2,'0'))}</span><span class="lv-tname"><strong>${esc(n)}</strong><small>${small}</small></span><span class="st-badges"><span class="lv-kind ${all?'many':ids.length===1?'one':''}">${flag(r,s)}</span>${all&&cross(r)?'<span class="lv-kind">跨企划</span>':''}</span>${icon('down',15)}</summary>
+    <summary><span class="lv-no">${esc(String(num).padStart(2,'0'))}</span><span class="lv-tname"><strong>${esc(n)}</strong><small>${small}</small></span><span class="st-badges"><span class="lv-kind ${all?'many':!r.external&&ids.length===1?'one':''}">${flag(r,s)}</span>${all&&cross(r)&&!r.external?'<span class="lv-kind">跨企划</span>':''}</span>${icon('down',15)}</summary>
     <div class="lv-credit">${warning?`<p class="lv-warn">${esc(warning)}</p>`:''}
+    ${r.external?`<p class="lv-muted">共同出演 · ${esc(r.external)}</p>`:''}
     ${ids.length?castList(ids,s):instrument(r)?'<p class="lv-muted">本曲为器乐演奏，保留原曲序，不计入演唱。</p>':'<p class="lv-muted">本条保留演出署名，暂不计入个人演唱。</p>'}
     <div class="lv-acts">${context!=='song'?songButton(r.key,icon('music',15)+(music.get(r.key)?.records.length?'发行版本 · '+music.get(r.key).records.length+'　':'')+'历次舞台 · '+(songs.get(r.key)?.length||1)):''}
     ${context!=='show'?trigger(s,'本场完整歌单 '+icon('next',14),j):btn('stage',icon('play',14)+'从这里认人',`data-j="${j}"`)}</div></div>
@@ -654,8 +680,8 @@ function createLive(data){
     <div class="lv-acts">${btn('stage',icon('play',15)+'看 Live 认人','data-j="0"','lv-primary')}${btn('jump','查看歌单 '+icon('down',14))}${Guide.entry('live',s.id,'从这场入坑')}</div></div></section>
     ${days.length>1?`<div class="lv-chips lv-days-select">${days.map(t=>btn('switch',esc(t.sub||t.day)+`<small>${when(t).slice(5)}</small>`,`data-show="${t.id}" aria-pressed="${t===s}"`)).join('')}</div>`:''}
     ${spot?`<p class="lv-highlight">${icon('star',16)}${esc(spot)}</p>`:''}
-    <details class="lv-cast"><summary><strong>出演阵容　${s.cast.length}</strong>${faces(s.cast,7)}${icon('down',17)}</summary>
-    <p class="lv-muted">按角色或演出署名计数。角色登台与声优本人到场有区别。${s.pre?.length?'预录音源已标记。':''}</p>${castList(s.cast,s)}</details>
+    <details class="lv-cast"><summary><strong>${s.external?'偶像大师一方':'出演阵容'}　${s.cast.length}</strong>${faces(s.cast,7)}${icon('down',17)}</summary>
+    <p class="lv-muted">${s.external?'人数仅计偶像大师一方，其他出演者见对应曲目。':'按角色或演出署名计数。角色登台与声优本人到场有区别。'}${s.pre?.length?'预录音源已标记。':''}</p>${castList(s.cast,s)}</details>
     <section class="lv-box lv-set" id="lv-set"><div class="lv-pair"><h2>演出歌单 <small>${rows.length}</small></h2>${btn('spread',icon('people',15)+'展开阵容','','lv-note-btn')}</div>
     ${groupControls(allRows)}
     ${rows.length?rows.map(({j})=>lvTrack(s,j,'show',j===focusRow)).join(''):empty('当前筛选下没有歌曲')}</section>${sources(s)}`
@@ -684,18 +710,18 @@ function createLive(data){
   return a.length?`<div class="lv-stack">${a.slice(0,limit).map(({r,j,s})=>{
    const id=s.id+':'+j;return `<article class="lv-line">${trigger(s,`<span><small>${details(s)} · ${esc(meta[s.b][0])}${s.format==='xr'?' · 角色舞台':s.format==='recorded'?' · 预录':''}</small><strong>${esc(fullName(s))}</strong></span>${icon('next',16)}`,j)}
     ${lvTrack(s,j,compare?'song':'joint',compare&&a.length<5)}
-    ${compare&&confirmed(r)?btn('choose',opened.includes(id)?'✓ 已选中':'对比这场',`data-ref="${id}" aria-pressed="${opened.includes(id)}"`,'lv-choose'):''}</article>`}).join('')}</div>${more(a.length)}`:empty('暂无符合条件的演唱记录')
+    ${compare&&confirmed(r)&&!r.external?btn('choose',opened.includes(id)?'✓ 已选中':'对比这场',`data-ref="${id}" aria-pressed="${opened.includes(id)}"`,'lv-choose'):''}</article>`}).join('')}</div>${more(a.length)}`:empty('暂无符合条件的演唱记录')
  }
  function lineup(r){
   const models=music.get(r.key)?.records.filter(isRoster)||[];
-  if(!models.length||!r[2].length||r[5])return 'other';
+  if(!models.length||!r[2].length||r[5]||r.external)return 'other';
   return models.some(x=>!x.guests?.length&&same(x.ids,r[2]))?'same':models.some(x=>x.ids.some(i=>r[2].includes(i)))?'part':'cover'
  }
  function historyPage(){
   const d=music.get(selected),a=d.live,orig=d.records.filter(isRoster);
   if(!a.length)return musicHead(d);
   const rows=a.filter(({r,s})=>passes(r,s)&&(!historyMode||lineup(r)===historyMode||historyMode==='special'&&/mix|ver[. ]|メドレー|ショート|アレンジ|remix|串烧|短版|重编/i.test(r[1]+' '+(r[4]||''))||historyMode==='cross'&&cross(r)));
-  const comparable=rows.filter(({r})=>confirmed(r));
+  const comparable=rows.filter(({r})=>confirmed(r)&&!r.external);
   const top=opened.map(k=>rowById.get(k)).filter(Boolean),common=top.length===2?top[0].r[2].filter(i=>top[1].r[2].includes(i)):[];
   return `${musicHead(d)}
   ${opened.length?`<div class="lv-compare"><div class="lv-pair"><strong>${top.length===2?'两场共有 '+common.length+' 位演唱者':'再选一场对比阵容'}</strong>${btn('unpick','清空')}</div>${top.length===2?castList(common,top[0].s):''}
@@ -713,7 +739,8 @@ function createLive(data){
    <div class="lv-pair"><span>${details(s)}</span><span>${spotlight+1} / ${s.tracks.length}</span></div>
    <p>${esc(fullName(s))}</p><div class="lv-progress"><i style="width:${(spotlight+1)*100/s.tracks.length}%"></i></div>
    <h1>${esc(r[0])}　${esc(r[1])}</h1>
-   <div class="lv-status">${r[5]?esc(r[5]):esc([...new Set([r[3]||flag(r,s),cross(r)?'跨企划':'',trackMeta(r,s)])].filter(Boolean).join(' · '))}${r[2].length?' · '+r[2].length+' 人':''}</div>
+   <div class="lv-status">${r[5]?esc(r[5]):esc([...new Set([r[3]||flag(r,s),cross(r)?'跨企划':'',trackMeta(r,s)])].filter(Boolean).join(' · '))}${r[2].length?(r.external?' · 偶像大师 ':' · ')+r[2].length+' 人':''}</div>
+   ${r.external?`<p>共同出演 · ${esc(r.external)}</p>`:''}
    ${castList(r[2],s,true)}
    <div class="lv-step">${btn('prev',icon('back',17)+'上一首',!spotlight?'disabled':'')}<select aria-label="跳转曲目" data-lsel="track">${s.tracks.map(([o,t],i)=>`<option value="${i}" ${i===spotlight?'selected':''}>${esc(o)}. ${esc(t)}${c[i]!=null?'　'+fmt(c[i]):''}</option>`).join('')}</select>${btn('next','下一首'+icon('next',17),spotlight===s.tracks.length-1?'disabled':'')}</div>
    </section>
@@ -834,15 +861,17 @@ function createLive(data){
    peoplePick.push(+d.i);limit=24;mode='all';hideFull=false;stageForm='';
    if(peoplePick.length>1)joint=recordingMatches(peoplePick).length&&!shows.some(s=>s.tracks.some(t=>peoplePick.every(i=>t[2].includes(i))))?'disc':'sing'
   }
-  if(cmd==='sisters'){hideFull=false;stageForm='';peoplePick=[30017,50005,50006];mode='all';limit=24;joint='disc'}
+  if(['six','ijigen','cryst'].includes(cmd)){
+   peoplePick=cmd==='six'?[...six]:cmd==='ijigen'?[20084,30034,50016]:[10002,20083,30001,40034,50017];
+   hideFull=false;stageForm='';mode='all';limit=24;joint=cmd==='six'?'sing':'disc'
+  }
   if(cmd==='drop'){stageForm='';peoplePick=peoplePick.filter(i=>i!==+d.i);limit=24;if(joint==='disc'&&peoplePick.length<2)joint='both'}
-  if(cmd==='duo'||cmd==='tsv'){limit=24;peoplePick=cmd==='duo'?[50006,50020]:[30017,30020,30012];mode='all';hideFull=true;stageForm='';joint='sing'}
   if(cmd==='favperson'){profile(+d.i,true,'live');return}
   if(cmd==='joint'){joint=d.val;limit=24}
   if(cmd==='history'){historyMode=d.val;limit=24}
   if(cmd==='unpick')opened=[];
   if(cmd==='choose')opened=opened.includes(d.ref)?opened.filter(e=>e!==d.ref):[...opened.slice(-1),d.ref];
-  if(cmd==='auto'){if(d.old&&d.new)opened=[d.old,d.new];else{const a=songs.get(selected).filter(({r})=>confirmed(r));if(a.length>1)opened=[a.at(-1),a[0]].map(t=>t.s.id+':'+t.j)}}
+  if(cmd==='auto'){if(d.old&&d.new)opened=[d.old,d.new];else{const a=songs.get(selected).filter(({r})=>confirmed(r)&&!r.external);if(a.length>1)opened=[a.at(-1),a[0]].map(t=>t.s.id+':'+t.j)}}
   const expanded=route==='song'||cmd==='more'?[...dest.querySelectorAll('details')].map(t=>t.open):null;
   render();
   if(expanded&&cmd!=='history'&&cmd!=='hidefull')dest.querySelectorAll('details').forEach((t,i)=>{if(i<expanded.length)t.open=expanded[i]});

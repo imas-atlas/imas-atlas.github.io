@@ -41,8 +41,8 @@ function createRelations(api,stories){
  }
  const fresh=()=>({ids:[],filter:'all',small:false,cross:false,metric:'mix',offset:0,limit:6});
  let state=fresh(),past=[],qz=null,observer;
- const seedPerson={ds:70001,va:70003,st:70009,rival:70007,sc:50005,gk:60002,as:10006,ml:30017,cg:20146,sm:40034};
- const starts=[['SyngUp!',[60002,60012,60015]],['大崎姐妹',[50005,50006]],['琴叶 × 大崎姐妹',[30017,50005,50006]],['手毬与美铃',[60002,60012]],['甜花 × 冬优子',[50006,50020]],['TSV',[30017,30020,30012]],['秋月家',[10001,40004]]];
+ const seedPerson={as:10002,cg:20084,ml:30004,sm:40034,sc:50011,gk:60001,ds:70001,va:70003,rival:70007,st:70009};
+ const starts=[['秋月家',[10001,40004]],['new generations',[20083,20084,20146]],['TSV',[30017,30020,30012]],['DRAMATIC STARS',[40034,40026,40015]],['大崎姐妹',[50005,50006]],['SyngUp!',[60002,60012,60015]]];
  const topics=Object.keys(labels);
  const matchesKind=(e,k)=>k==='all'||(k==='notes'?!!e.v:k===e.kind);
  const tagColor=k=>`style="--rtype:${hues[k]}"`;
@@ -168,7 +168,7 @@ function createRelations(api,stories){
  }
  function lookup(q){
   const term=norm(q);
-  let candidates=term?uniq([...filterIds(term),...idols.filter(p=>norm(aliases[p.i]).includes(term)||belongs(p).some(g=>groupMatch(g,term))).map(p=>p.i)]):uniq([...favs,...Object.values(seedPerson),50006,50008,50020,60012]);
+  let candidates=term?uniq([...filterIds(term),...idols.filter(p=>norm(aliases[p.i]).includes(term)||belongs(p).some(g=>groupMatch(g,term))).map(p=>p.i)]):uniq([...favs,...Object.values(seedPerson)]);
   const entries=term?stories.filter(v=>norm([v.title,v.spoiler?'':v.body,v.ids.map(name)].join(' ')).includes(term)):[];
   return [candidates,entries]
  }
@@ -318,7 +318,7 @@ function createRelations(api,stories){
  let rankSize=0;
  function draw(){
   observer?.disconnect();index();
-  if(!state.ids.length&&!state.empty)state.ids=[[...favs].find(known)||seedPerson[brand]||50005];
+  if(!state.ids.length&&!state.empty)state.ids=[[...favs].find(known)||seedPerson[brand]||10002];
   if(state.empty&&!kw){
    $('#list').innerHTML=header()+picker()+`<section class="rn-box rn-found"><h2>想从谁开始？</h2>${hint('从任意企划选一位，也可以直接搜索。')}<div class="rn-results">${[...Object.values(seedPerson)].map(i=>btn('only',face(i)+`<span>${esc(name(i))}<small>${brands[people.get(i).b][0]}</small></span>`,i,'rn-person')).join('')}</div></section>`;
    return
@@ -345,6 +345,9 @@ function createRelations(api,stories){
  function questions(){
   const bank=[
    [50005,50006,'谁是大崎甘奈的双胞胎姐姐？','甘奈是妹妹，甜花是姐姐。两人和桑山千雪一起在花组活动。'],
+   [20042,20143,'在 Triad Primus 里，除了涩谷凛，神谷奈绪的另一位队友是谁？','Triad Primus 由涩谷凛、神谷奈绪、北条加莲组成。'],
+   [10002,10005,'春香、美希和谁常被合称为本家的「信号机」？','这里的三人是天海春香、如月千早、星井美希。'],
+   [60003,60002,'和藤田琴音、花海咲季同属 Re;IRIS 的是谁？','月村手毬和两人组成了 Re;IRIS。'],
    [50006,50008,'除甘奈之外，谁也和甜花同属 ALSTROEMERIA？','花组由大崎姐妹与桑山千雪组成。'],
    [30017,30020,'除了琴叶，谁也同时属于 TSV 和灼热少女？','TSV 的另外两位是所惠美、岛原埃琳娜。其中惠美也参加了灼热少女。'],
    [30017,30023,'哪位棒球迷也参加了琴叶挑战棒球的《Blooming Clover》第 4 卷广播剧？','剧场的棒球迷是永吉昴。'],

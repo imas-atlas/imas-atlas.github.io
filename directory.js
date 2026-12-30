@@ -40,6 +40,8 @@ function createDirectory(db){
  const lookup=k=>peopleById.get(k);
  const tint=p=>p.color||mark(p.b||'as');
  const personImage=(p,big=false)=>{
+  const logo=p.cat==='org'&&window.NAVI_MARKS?.logos[p.id==='hatsu'?'school':p.id];
+  if(logo)return '<span class="pd-stamp sn-mark"><img src="'+logo.src+'" alt="'+escape(logo.label)+'"></span>';
   if(!p.art)return '<span class="pd-stamp">'+(p.cat==='org'?escape(p.code):p.cat==='real'?'<b>'+escape((p.aliases||[]).find(n=>/^[^ ]{1,5}P$/i.test(n))||p.roman?.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()||p.cn[0])+'</b>':p.cat==='other'?'<b>'+escape(p.cn[0])+'</b>':icon(icons[p.cat],big?46:23))+'</span>';
   return '<img alt="" '+(big?'':'loading="lazy" ')+'decoding="async" src="'+src(p.art)+'">'
  };
@@ -70,9 +72,9 @@ function createDirectory(db){
   }).join('')+'</section>'
  }
  const known=['as','ml','cg','sm','sc','gk','ds','st'];
- const status=p=>p.i>=60015&&p.i<70000?'wait':p.state||(known.includes(p.b)?'play':p.b==='va'?'stream':'guest');
+ const status=p=>p.state||(known.includes(p.b)?'play':p.b==='va'?'stream':'guest');
  const stateNames={play:'已实装',wait:'尚未实装',announced:'已官宣待实装',stream:'直播偶像',guest:'作品对手'};
- const stateTitle=p=>p.b==='va'?'直播与舞台活动':p.b==='rival'?'星耀季节 · 对手阵容':p.b==='ds'?'DS · 主角视角':p.i===60014?'学偶 · 2026.11.16 开放培育':p.b==='gk'?'学偶 · '+(status(p)==='wait'?'尚未开放培育':'可培育'):p.b==='st'?'星耀季节 · 可培育':p.b==='sm'?'SideM · 历代游戏收录':p.b==='cg'?'灰姑娘 · 历代游戏收录':bname(p.b)+' · 已实装';
+ const stateTitle=p=>p.b==='va'?'直播与舞台活动':p.b==='rival'?'星耀季节 · 对手阵容':p.b==='ds'?'DS · 主角视角':p.b==='gk'?'学偶 · '+(p.playableFrom?p.playableFrom.replaceAll('-','.')+' 开放培育':status(p)==='wait'?'尚未开放培育':status(p)==='announced'?'已官宣待开放培育':'可培育'):p.b==='st'?'星耀季节 · 可培育':p.b==='sm'?'SideM · 历代游戏收录':p.b==='cg'?'灰姑娘 · 历代游戏收录':bname(p.b)+' · 已实装';
  let section='idols',statusFilter='',scope='',job='',key='',requested='';
  function clear(){section='idols';scope=job=statusFilter=key=requested=''}
  function fromPath(parts){
@@ -185,6 +187,8 @@ function createDirectory(db){
   const detail=p.cat==='org'?officeContent(p):
    '<p class="pd-hint">'+escape(p.bio)+'</p>'+
    (p.notes||[]).map(([h,text])=>/剧透|核心剧情/.test(h)?'<details class="pd-note"><summary>'+escape(h)+'</summary><p>'+escape(text)+'</p></details>':'<article>'+heading(h)+'<p>'+escape(text)+'</p></article>').join('')+related(id)+archive(p);
+  const officialLogo=p.cat==='org'&&window.NAVI_MARKS?.logos[p.id==='hatsu'?'school':p.id];
+  if(officialLogo)tags.push(linkOut([officialLogo.label+' · 标志来源',officialLogo.page||officialLogo.url]));
   const image=p.art?'<button class="pd-portrait" data-illustration="'+id+'" aria-label="查看'+escape(p.cn)+'大图">'+personImage(p,true)+'<span>'+icon('expand',15)+' 看大图</span></button>':'<div class="pd-portrait pd-noart">'+personImage(p,true)+'</div>';
   const sub=[p.jp===p.cn?'':p.jp,p.yomi,p.roman].filter(Boolean).map(escape).join(' · ');
   const names=(p.aliases||[]).filter(x=>x!==p.cn&&x!==p.jp&&x!=='高山佑介'&&x!=='高山佑介P').slice(0,4).map(escape);

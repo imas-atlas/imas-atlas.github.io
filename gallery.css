@@ -75,3 +75,20 @@ dialog.art-pop{
  .av-tools .av-reset,.av-tabs span{min-width:52px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){dialog.art-pop[open]{animation:none}}
+.art-pop .av-stage{background:#fff}
+.art-pop .av-stage::before,.art-pop [hidden]{display:none}
+.art-pop[data-tone=mist] .av-stage{background:#e3ebf3}
+.art-pop[data-tone=ink] .av-stage{background:#192840}
+.art-pop[data-kind=sign]:not([data-tone=ink]) .av-stage img{filter:brightness(0)}
+.art-pop[data-kind=sign] .av-stage img{background:transparent}
+.art-pop .av-bar{flex-wrap:wrap;row-gap:4px}
+.av-options{display:flex;flex:0 0 100%;align-items:center;gap:5px;grid-column:1/-1;flex-wrap:wrap;padding:1px 0 6px}
+.av-options small{margin-left:auto;margin-right:6px;color:#617793;font-size:12px}
+.av-options button{height:33px;font-size:13px;padding:0 12px;border-radius:9px;background:#f1f6fd}
+.av-options button[aria-pressed=true]{color:#fff;background:#116ce6}
+.av-options button:nth-last-child(-n+3){min-width:28px;width:28px;height:28px;border-radius:50%;color:transparent;padding:0;background:#fff;border:3px solid white;box-shadow:0 0 0 1px #ccdbee}
+.av-options [data-view=mist]:nth-last-child(2){background:#dae4f0}
+.av-options [data-view=ink]:last-child{background:#192840}
+.av-options button[aria-pressed=true]:nth-last-child(-n+3){box-shadow:0 0 0 2px #1176eb}
+.art-pop .av-dock:has(.av-tabs[hidden]){justify-content:center}
+@media(orientation:landscape) and (max-height:560px){.av-options{justify-content:center;gap:6px}.av-options small{order:3;width:100%;text-align:center}.av-options button{padding:0 8px}}

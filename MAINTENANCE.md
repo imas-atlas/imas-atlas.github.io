@@ -1,0 +1,52 @@
+# iM@S Navi 更新手册
+
+后续只需交代「把 iM@S Navi 补到某日」。先读 [上次发布快照](UPDATE-STATUS.json)、[待核清单](PENDING.md) 与 [变更记录](CHANGELOG.md)。定期更新由维护者发起。候选发现、资料审校、打包和发布分开执行，自动检查不会直接更新线上网站。
+
+## 1. 从上次截止日继续
+
+使用 Python 3.10 以上、curl，浏览器测试另用 Node 和 Playwright。先在干净的工作副本中确认线上版本和本地提交一致。保留回退分支。设置核对日期，按日本当地日期记录游戏、唱片和公演。下例日期可替换。
+
+```sh
+python3 tools/maintain.py check
+start=$(python3 -c 'import json;print(json.load(open("UPDATE-STATUS.json"))["checkedThrough"])')
+end=2026-12-30
+review="$HOME/imas-private/$end"
+mkdir -p "$review"
+python3 tools/maintain.py diff --since "$start" --through "$end"
+python3 tools/watch_sources.py --since "$start" --through "$end" --output "$review/news" --refresh
+python3 tools/compare_idols.py "$review/people"
+```
+
+- `diff` 列出站内已收录记录和未确认的编号变动。首尾日都保留，避免遗漏当天晚些时候的公告。
+- `watch_sources.py` 收集目录里的候选，合并重复网址。返回码 2 表示仍有缺口，继续看报告中其他来源，并人工查看失败页。详见[公告工具说明](tools/WATCH.md)。长间隔要检查旧目录、临时公告、撤回与更正。跨年不要只查首页。
+- `compare_idols.py` 在私有目录生成名鉴页面缓存和 `report.json`。新一轮使用新目录。逐项区分确实变化、原文特殊写法、未列入统一名鉴和网页不可读。查不到资料时保留原记录。
+- 结合[来源表](SOURCES.md)检查六大企划、其他作品和跨企划。按公告日、发售日、公演日分别归档。预定出演写进人物预告，演后核对才转入歌单。过期预告会阻止发布快照更新。
+
+## 2. 审校并落库
+
+按[字段说明](DATA-SCHEMA.md)修改。新证据与旧结论不一致时记录双方来源和涉及版本，核实后再改。人物、作品、组合、唱片、署名、公演分别核对，禁止用相同声优或原唱推断出演。补录别名时同时测试简体、日文和原艺名。保留原始署名和变更前后的名字。
+
+签名、Logo、立绘均须有可核验的出处。按[素材维护说明](MARKS.md)处理。只使用已发布的原始官方素材，允许传统格式转换、等比缩放、透明通道分离与界面展示裁切。禁止生成式绘制、仿签名、AI 抠图、补全、修复和超分。来源存疑则留空。完整画布与预览分开，原图查看器不能叠加背景标识、站点装饰或签名。新增媒体前核对官方使用指引。
+
+## 3. 检查差异与版本
+
+```sh
+python3 tools/maintain.py diff --since "$start" --through "$end"
+python3 tools/maintain.py bump --version 2.0.1
+python3 tools/maintain.py record --through "$end"
+python3 tools/maintain.py check
+python3 build.py "$review/offline.html"
+```
+
+`record` 只在本轮审校完成后运行，生成编号表、统计、文件摘要和网页版本信息。旧编号冲突会阻止覆盖。若只是更正姓名，要先核对所有引用和历史链接，再用记录所提示的单个键，如 `--reviewed author/123`。逐条留痕。不可批量忽略。更新 `CHANGELOG.md` 和 `PENDING.md`，列清新增、纠错、删除原因和未查到的来源。检查 Git 差异，不要提交私有缓存、测试截图及离线大文件。
+
+## 4. 回归与上线
+
+```sh
+node tools/smoke.cjs 320 390 844 1440
+SHOTS="$review/screens" node tools/profiles.cjs
+```
+
+Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK` 或 `FAST`。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
+
+通过后按原有 GitHub Pages 发布流程，将已测提交快进到 main。发布前重读远程 HEAD，发现外部变更先合并重测。上线后比对入口、版本、脚本、样式和变更图片，实际打开人物、时间线和歌曲深链接。若出错，用反向提交恢复上一版，避免覆盖后续提交或重写远程历史。
