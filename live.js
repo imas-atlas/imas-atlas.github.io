@@ -1029,7 +1029,7 @@ function createLive(data){
   <div class="lv-pair lv-count"><strong>历次舞台 · ${rows.length}</strong>${comparable.length>1&&opened.length!==2?btn('auto','对比最早和最近', 'data-old="'+comparable.at(-1).s.id+':'+comparable.at(-1).j+'" data-new="'+comparable[0].s.id+':'+comparable[0].j+'"', 'lv-note-btn'):''}</div>
   ${groupControls(a,[['','全部'],...(orig.length?[['same','阵容一致'],['part','部分重合'],['cover','不同阵容']]:[]),['cross','跨企划'],['special','特别版本']],'history',historyMode)}${rowList(rows,true)}`
  }
- function cueKey(){return 'imasNavi.live.cues.'+selected}
+ function cueKey(){return 'imasAtlas.live.cues.'+selected}
  function times(){try{return JSON.parse(localStorage.getItem(cueKey())||'{}')||{}}catch{return {}}}
  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  function seconds(t){const a=t.trim().replace(/：/g,':').split(':');if(!a.every((x,i)=>/^\d+$/.test(x)&&(!i||+x<60))||a.length>3)return NaN;return a.reduce((n,x)=>n*60+Number(x),0)}

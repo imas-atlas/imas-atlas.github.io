@@ -1,4 +1,4 @@
-"""Build static lookup tables for iM@S Navi. No network, no changes to music data."""
+"""Build static lookup tables for iM@S Atlas. No network, no changes to music data."""
 from collections import Counter, defaultdict
 from pathlib import Path
 import argparse

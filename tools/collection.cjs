@@ -47,14 +47,24 @@ async function test(b,w){
   await library();await click('[data-nx=backup]');
   const download=p.waitForEvent('download');await click('[data-nx=export]');
   const f=await download,raw=fs.readFileSync(await f.path()),data=JSON.parse(raw);
+  assert.equal(f.suggestedFilename(),'iMAS-Atlas-收藏.json');
+  assert.equal(data.format,'imas-atlas/pins/1');
   assert.equal(data.pins.length,5);assert.equal(data.idols.length,1);assert(!data.recent);
   await click('dialog[open] [data-act=close]');await tab('song');await click('.nx-item .nx-save');
   await click('[data-nx=backup]');
   const restore=async buf=>{await p.setInputFiles('#nx-file',{name:'backup.json',mimeType:'application/json',buffer:buf})};
   await restore(Buffer.from('{}'));await p.waitForFunction(()=>document.querySelector('#nx-report').innerText.includes('无法读取'));
   await restore(raw);await p.waitForFunction(()=>document.querySelector('#nx-report').innerText.includes('已合并 1 项'));
+  // Old backups must merge, including valid additions alongside duplicates and unknown IDs.
+  const extraId=data.idols.includes(10002)?10003:10002;
+  const legacy={format:'imas-navi/pins/1',idols:[...data.idols,extraId,-99999],pins:data.pins};
+  await restore(Buffer.from(JSON.stringify(legacy)));
+  await p.waitForFunction(()=>document.querySelector('#nx-report').innerText.includes('无法识别 1 项'));
+  assert.match(await p.innerText('#nx-report'),/已合并 1 项/);
   await check('backup');await click('dialog[open] [data-act=close]');await p.reload({waitUntil:'domcontentloaded',timeout:110000});await wait('.nx-item');
   assert.equal(await p.locator('.nx-item').count(),1);
+  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('imasAtlas.likes.v1'))),[...data.idols,extraId]);
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('imasAtlas.library.v1')).pins.length),5);
   await tab('recent');await click('[data-nx=pause]');await click('[data-nx=wipe]');await click('[data-nx=confirm]');assert.equal(await p.locator('.nx-item').count(),0);
   await click('[data-nx=pause]');await check('recent');
   await go('find/'+encodeURIComponent('天海春香 如月千早'));await click('[data-l=joint-open][data-val=sing]');await wait('[data-lsel=pairYear]');

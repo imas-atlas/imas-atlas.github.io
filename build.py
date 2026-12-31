@@ -307,4 +307,4 @@ def build(output):
     print(f"已检查 {len(ids)} 位人物、{len(db['groups'])} 个分组和 {len(images)} 张图片。已生成 {output.name}。")
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv)>1 else ROOT.parent / "iMAS-Navi_偶像图鉴.html")
+    build(sys.argv[1] if len(sys.argv)>1 else ROOT.parent / "iMAS-Atlas_偶像图鉴.html")

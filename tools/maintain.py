@@ -1,4 +1,4 @@
-"""Offline release ledger for iM@S Navi. No network access or automatic publishing."""
+"""Offline release ledger for iM@S Atlas. No network access or automatic publishing."""
 import argparse
 import base64
 from collections import Counter

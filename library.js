@@ -1,7 +1,8 @@
 'use strict';
 // Keep only stable public IDs. Resolve all labels, URLs and voices from the current catalog.
 const NaviLibrary=(()=>{
- const storeKey='imasNavi.library.v1',types={idol:'偶像',group:'组合',song:'歌曲',version:'指定版本',show:'公演',track:'舞台曲目',recent:'最近浏览'};
+ const pinFormat='imas-atlas/pins/1';
+ const storeKey='imasAtlas.library.v1',types={idol:'偶像',group:'组合',song:'歌曲',version:'指定版本',show:'公演',track:'舞台曲目',recent:'最近浏览'};
  const read=()=>{try{return JSON.parse(localStorage.getItem(storeKey))||{}}catch{return {}}};
  let initial=read(),pins=new Map(),historyList=[],recording=initial.recording!==false,tab='idol',loaded=false,showMap,limit=36;
  const key=x=>JSON.stringify(x);
@@ -77,7 +78,7 @@ const NaviLibrary=(()=>{
   else box.innerHTML=bar+controls+content;
  }
  function backup(){
-  show(`<div class="about-body nx-backup"><h2>收藏备份</h2><p>收藏保存在当前浏览器。导出后可在另一设备合并，不会覆盖现有收藏。文件仅包含收藏的编号，不含浏览历史或观看计时。</p>
+  show(`<div class="about-body nx-backup"><h2>收藏备份</h2><p>收藏保存在当前浏览器。支持导入旧站或其他设备导出的备份，不会覆盖现有收藏。文件仅包含收藏的编号，不含浏览历史或观看计时。</p>
   <div class="chips"><button data-nx="export">导出收藏文件</button><button data-nx="import">选择备份文件</button></div>
   <input hidden type="file" id="nx-file" accept=".json,application/json"><p id="nx-report" role="status"></p><button class="primary" data-act="close">完成</button></div>`,'about')
  }
@@ -86,11 +87,11 @@ const NaviLibrary=(()=>{
   try{
    if(file.size>4194304)throw Error();
    const data=JSON.parse(await file.text());
-   if(data.format!=='imas-navi/pins/1'||!Array.isArray(data.idols)||!Array.isArray(data.pins)||data.idols.length+data.pins.length>35000)throw Error();
+   if(![pinFormat,'imas-navi/pins/1'].includes(data.format)||!Array.isArray(data.idols)||!Array.isArray(data.pins)||data.idols.length+data.pins.length>35000)throw Error();
    let added=0,ignored=0;
    for(const i of data.idols){if(!people.has(i)){ignored++;continue}if(!favs.has(i)){favs.add(i);added++}}
    for(const x of data.pins){const y=valid(x);if(!y){ignored++;continue}if(!pins.has(key(y))){pins.set(key(y),y);added++}}
-   let stored=save();try{localStorage.setItem('imasNavi.likes.v1',JSON.stringify([...favs]))}catch{stored=false}
+   let stored=save();try{localStorage.setItem('imasAtlas.likes.v1',JSON.stringify([...favs]))}catch{stored=false}
    all();report.textContent='已合并 '+added+' 项。重复项自动跳过，无法识别 '+ignored+' 项。'+(stored?'':'存储不可用，本次更改仅在当前页面有效。')
   }catch{report.textContent='无法读取备份。请选择本站导出的 JSON 收藏文件。'}
  }
@@ -106,8 +107,8 @@ const NaviLibrary=(()=>{
   }
   if(op==='backup')return backup();
   if(op==='export'){
-   const body=JSON.stringify({format:'imas-navi/pins/1',idols:[...favs],pins:[...pins.values()]},null,1);
-   const a=document.createElement('a');a.download='iMAS-Navi-收藏.json';a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
+   const body=JSON.stringify({format:pinFormat,idols:[...favs],pins:[...pins.values()]},null,1);
+   const a=document.createElement('a');a.download='iMAS-Atlas-收藏.json';a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
   if(op==='import'){const f=$('#nx-file');f.value='';f.click();return}
   if(op==='tab'){tab=d.v;limit=36;pageTop()}

@@ -1,18 +1,31 @@
-# iM@S Navi 更新手册
+# iM@S Atlas 更新手册
 
-后续只需交代「把 iM@S Navi 补到某日」。先读 [上次发布快照](UPDATE-STATUS.json)、[待核清单](PENDING.md) 与 [变更记录](CHANGELOG.md)。定期更新由维护者发起。候选发现、资料审校、打包和发布分开执行，自动检查不会直接更新线上网站。
+正式网址为 [https://imas-atlas.github.io/](https://imas-atlas.github.io/)。只在组织仓库 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io) 维护和发布。GitHub Pages 使用 `Deploy from a branch`，来源为 `main` 分支的 `/ (root)`。保留根目录的 `.nojekyll`，站内链接使用根网址加 `#` 路由。不要更新个人仓库或其 Pages 设置。
+
+先读[上次发布快照](UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](CHANGELOG.md)。V2.4.1 于 2026-12-31 迁移，资料核查仍截至 2026-12-30。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，自动检查不会直接更新线上网站。
 
 ## 1. 从上次截止日继续
 
-使用 Python 3.10 以上、curl，浏览器测试另用 Node 和 Playwright，图像边界检查用 Python 的 Pillow。先在干净的工作副本中确认线上版本和本地提交一致。保留回退分支。设置核对日期，按日本当地日期记录游戏、唱片和公演。下例日期可替换。
+使用 Python 3.10 以上、curl、Git，浏览器测试另用 Node 和 Playwright，图像边界检查用 Python 的 Pillow。先检查 `git remote -v` 中的拉取与推送地址，确定指向上述组织仓库。确认工作区干净，读取远程 `main`，核对 Pages 最近成功的部署提交、线上 `release.js` 与本地版本。记录当前提交以备回退，从该提交开工作分支。
+
+以下示例使用仓库全址，需在同一终端执行。远端与线上不一致时先查明原因。资料更新时将 `end` 改为本次核对目标日，按日本当地日期记录游戏、唱片和公演。只改界面、品牌或工具时保留 `end="$start"`，跳过来源采集。
 
 ```sh
+repo=https://github.com/imas-atlas/imas-atlas.github.io.git
+git fetch --no-tags "$repo" refs/heads/main
+base=$(git rev-parse FETCH_HEAD)
+git switch -c "review/atlas-$(date +%Y%m%d-%H%M%S)" "$base"
 python3 tools/maintain.py check
 start=$(python3 -c 'import json;print(json.load(open("UPDATE-STATUS.json"))["checkedThrough"])')
-end=2026-12-30
-review="$HOME/imas-private/$end"
-mkdir -p "$review"
+end="$start"  # 资料更新时改成目标日，例如 2027-01-31
+mkdir -p "$HOME/imas-private"
+review=$(mktemp -d "$HOME/imas-private/atlas-$end-XXXXXXXX")
 python3 tools/maintain.py diff --since "$start" --through "$end"
+```
+
+资料更新时继续采集来源。
+
+```sh
 python3 tools/watch_sources.py --since "$start" --through "$end" --output "$review/news" --refresh
 python3 tools/compare_idols.py "$review/people"
 ```
@@ -48,6 +61,8 @@ python3 tools/compare_idols.py "$review/people"
 
 ## 3. 检查差异与版本
 
+将示例中的 `2.4.2` 换为下一发布版本。运行 `record` 前确认 `end` 与实际核查范围一致。不要用发布日期代替 `checkedThrough`。
+
 ```sh
 python3 tools/maintain.py diff --since "$start" --through "$end"
 python3 tools/check_gallery.py
@@ -55,7 +70,7 @@ python3 tools/audit_versions.py
 node tools/shows/check.cjs
 node tools/calendar/check.cjs
 node tools/site_media.cjs
-python3 tools/maintain.py bump --version 2.4.1
+python3 tools/maintain.py bump --version 2.4.2
 python3 tools/maintain.py record --through "$end"
 python3 tools/maintain.py check
 python3 build.py "$review/offline.html"
@@ -63,11 +78,12 @@ python3 build.py "$review/offline.html"
 
 `record` 只在本轮审校完成后运行，生成编号表、统计、文件摘要和网页版本信息。旧编号冲突会阻止覆盖。若只是更正姓名，要先核对所有引用和历史链接，再用记录所提示的单个键，如 `--reviewed author/123`。逐条留痕。不可批量忽略。更新 `CHANGELOG.md` 和 `PENDING.md`，列清新增、纠错、删除原因和未查到的来源。检查 Git 差异，不要提交私有缓存、测试截图及离线大文件。
 
-## 4. 回归与上线
+## 4. 提交与回归
 
-在站点根目录运行 `bash tools/acceptance.sh "$review"` 可依次执行静态校验、曲名重建检查、离线打包、各页回归和完整双端图像检查。报告目录需在站点外。脚本不会执行上线或写入基线。单独排查时使用以下命令。
+检查差异，在工作分支提交本轮文件，确认 `git status --short` 为空。记录 `tested=$(git rev-parse HEAD)`。在此提交的站点根目录运行 `bash tools/acceptance.sh "$review"`，依次执行静态校验、曲名重建检查、离线打包、本地 HTTP 根路径检查、各页回归和完整双端图像检查。报告目录需在站点外。脚本不会执行上线或写入基线。修改后须提交并重新验收。单独排查时使用以下命令。
 
 ```sh
+node tools/check_atlas.cjs
 node tools/calendar/flows.cjs 320 390 844 1440
 node tools/smoke.cjs 320 390 844 1440
 node tools/navigation.cjs 390 1440
@@ -86,4 +102,22 @@ SHOTS="$review/screens" node tools/profiles.cjs
 
 Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK`、`GALLERY_ONLY` 或 `FAST`。资源受限时可以把 profiles.cjs 分两次运行，分别设置 GALLERY_ONLY=1 和 QUICK=1，两项都要通过。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
 
-通过后按原有 GitHub Pages 发布流程，将已测提交快进到 main。发布前重读远程 HEAD，发现外部变更先合并重测。上线后比对入口、版本、脚本、样式和变更图片，实际打开人物、时间线和歌曲深链接。若出错，用反向提交恢复上一版，避免覆盖后续提交或重写远程历史。
+检查「我的收藏」的导出文件名和数据格式。用旧站 JSON 备份测试合并、重复项处理和刷新后保留。浏览器按来源隔离数据，跨域迁移步骤见[使用说明](README.md)。
+
+## 5. 发布、线上复核与回退
+
+验收通过并确认本轮需要发布后，重新读取远程 `main`。若它已前进，在工作分支合并最新提交、更新 `base`，重新审阅并测试。以下命令仅在基准未变、工作区干净、当前提交就是已测提交且可快进时发布。推送被拒绝时核对仓库状态，禁止强制推送。
+
+```sh
+git fetch --no-tags "$repo" refs/heads/main &&
+  test "$(git rev-parse FETCH_HEAD)" = "$base" &&
+  test -z "$(git status --porcelain)" &&
+  test "$(git rev-parse HEAD)" = "$tested" &&
+  git merge-base --is-ancestor "$base" "$tested" &&
+  git push "$repo" "$tested:refs/heads/main"
+```
+
+1. 在组织仓库确认远程 `main` 和 Pages 成功部署的提交均为 `$tested`。记录提交号、部署结果和时间。
+2. 运行 `SITE=https://imas-atlas.github.io/ node tools/check_atlas.cjs`。用新浏览器会话核对首页、版本与更新、`release.js` 和 `UPDATE-STATUS.json`，对照已测提交检查缓存版本、脚本、样式和改动的图片。
+3. 分别在手机和电脑打开[人物](https://imas-atlas.github.io/#idols/as/view/10002)、[时间线](https://imas-atlas.github.io/#guide/history)、[歌曲](https://imas-atlas.github.io/#songs/song/crystloud)、[Live](https://imas-atlas.github.io/#live) 和[日历](https://imas-atlas.github.io/#guide/calendar)，刷新并检查返回、资源加载和分享链接。部署或实站检查未通过时，记录未完成项。
+4. 需要回退时，从最新远程 `main` 开修复分支，核对 `$base..$tested` 与后续改动。用 `git revert` 逐个撤销本轮有问题的提交，保留其他人的更新。按上述流程重测、快进发布并复验实际网站。不要重写历史，也不要将原站作为回退目标。

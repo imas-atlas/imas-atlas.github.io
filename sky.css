@@ -63,7 +63,7 @@ html{overflow-x:clip}body{background:#fff}body:not([data-view=guide]){background
 .sn-header .mast,.sn-top>.sn-width{display:flex;align-items:center;height:78px;justify-content:space-between;gap:19px}
 #logo,.s-logo,.s-line,.sn-actions,.sn-actions button,.sn-nav,.sn-nav button{display:flex;align-items:center}
 .s-logo{gap:5px;flex:none;white-space:nowrap}.s-logo i{font:italic 700 32px/1 Poppins,sans-serif;color:#0a3c82;letter-spacing:-1.5px;-webkit-text-stroke:.6px}
-.s-logo b{color:var(--blue);margin-left:6px}.s-logo i span{color:#229dfe}
+.s-logo b{color:var(--blue)}.s-logo i span{color:#229dfe}
 .sn-actions{gap:18px;color:#345375}
 .sn-actions button{gap:7px;min-height:40px;font-weight:600;font-size:15px}
 .sn-actions button+button{border-left:1px solid #e3eaf5;padding-left:20px}

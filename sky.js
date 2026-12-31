@@ -24,7 +24,7 @@ share:'M10 8H5q-2 0-2 2v9q0 2 2 2h14q2 0 2-2v-9q0-2-2-2h-5M12 14V2m-4 4 4-4 4 4'
 more:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z'
 }
 const ic=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${paths[name]}"/></svg>`;
-const logo=`<div class=s-logo><svg width="47" height="44" viewBox="0 0 52 48"><path d="M29 7 30.5 19 43 20 31 27 30 41 21 33 6 40 15 25 6 18 21 17Z" fill="#1680ff"/><path d="m21 17 8-10 1.5 12L43 20 21 26 6 18Z" fill="#31c8ff"/><path d="M8 29C-9 52 41 28 46 10" fill="none" stroke="#fff" stroke-width="5"/><path d="M8 29C-9 52 41 28 46 10" fill="none" stroke="#1453d6" stroke-width="3"/><path d="M42 0q1 8 9 9-8 1-9 9-1-8-9-9Q41 8 42 0" fill="#ffb900"/><path d="M9 4q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5" fill="#ff628c"/></svg><i>iM<span>@</span>S<b>Navi</b></i></div>`
+const logo=`<div class=s-logo><svg width="47" height="44" viewBox="0 0 52 48"><path d="M29 7 30.5 19 43 20 31 27 30 41 21 33 6 40 15 25 6 18 21 17Z" fill="#1680ff"/><path d="m21 17 8-10 1.5 12L43 20 21 26 6 18Z" fill="#31c8ff"/><path d="M8 29C-9 52 41 28 46 10" fill="none" stroke="#fff" stroke-width="5"/><path d="M8 29C-9 52 41 28 46 10" fill="none" stroke="#1453d6" stroke-width="3"/><path d="M42 0q1 8 9 9-8 1-9 9-1-8-9-9Q41 8 42 0" fill="#ffb900"/><path d="M9 4q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5" fill="#ff628c"/></svg><i>iM<span>@</span>S <b>Atlas</b></i></div>`
 const colors=['#f05268','#2779ed','#ff9c13','#15ac89','#9d7dec','#fa7246'];
 const brandnames=['765 本家','灰姑娘女孩','百万现场','SideM','闪耀色彩','学园偶像大师']
 const tiny=['765PRO','CINDERELLA','MILLION','SideM','SHINY COLORS','GAKUMAS']
@@ -91,8 +91,8 @@ function skyAction(k,target){
   pageTop();search.focus();return
  }
  if(k==='share'||k==='copy'){
-  const url=new URL(location.href);
-  if(k==='share'||(modal.open&&dmode==='detail'))url.hash=NaviHistory.personURL();
+  const url=new URL(document.querySelector('link[rel="canonical"]').href);
+  url.hash=k==='share'||(modal.open&&dmode==='detail')?NaviHistory.personURL():location.hash;
   const fallback=()=>{const e=document.createElement('input');e.value=url.href;e.setAttribute('readonly','');e.setAttribute('aria-label',k==='share'?'人物页面地址':'当前页面地址');e.className='sn-copylink';target.parentElement.querySelector('input')?.remove();target.after(e);e.select();e.onblur=()=>e.remove()};
   if(location.protocol==='file:')return fallback();
   if(navigator.clipboard)navigator.clipboard.writeText(url.href).then(()=>{
@@ -101,7 +101,7 @@ function skyAction(k,target){
    target.restore=setTimeout(()=>target.innerHTML=target.dataset.normal,1700)
   },fallback);else fallback()
  }
- if(k==='news')needFull(()=>show(`<div class="about-body"><h2>版本与更新</h2><h3>V${NAVI_RELEASE.version} · iM@S 日历</h3><p>首页月历可以按企划查生日、回顾往年同日的公演与大事。切换日本时间或设备本地时间，收藏的偶像会在生日当天标上金色星星。点日期下的歌曲可查收录或舞台版本。</p><p>本批核对至 ${NAVI_RELEASE.checkedThrough}。最近收录的公演在 ${NAVI_RELEASE.lastIncluded.show}，发行记录到 ${NAVI_RELEASE.lastIncluded.release}。</p><p>全站和入坑路线支持多语种曲名。试试「未央 step」「闪彩 Message」「百万10th」或两位偶像的名字。Live 可从命中曲序直达阵容。收藏支持指定版本和演出曲目，可在当前浏览器导入和导出。在歌曲详情可展开其他检索名。</p><p>发展时间线提供历史总览、企划发展图和详细年表。联合活动分别标注实际出演与歌曲关联。年表和公演均为选录，未收录不代表没有发生。</p><p>目前收录 ${people.size} 位偶像、${NAVI_RELEASE.counts.birthday} 位角色的生日、${NAVI_RELEASE.counts.gallery} 张原图、${NAVI_RELEASE.counts.signs} 份独立签名、${units.length} 个组合与分组、${window.NAVI.events.length} 条历史事件、${LIVE_DB.shows.length} 场公演。人物资料按作品核对，部分署名、关系和图像仍在补充。</p><div class="chips"><button data-act="about">关于与资料来源</button><a href="https://github.com/Seija2023/imas-navi/blob/main/CHANGELOG.md" target="_blank" rel="noopener">完整更新记录 ↗</a></div></div>`,'about'))
+ if(k==='news')needFull(()=>show(`<div class="about-body"><h2>版本与更新</h2><h3>V${NAVI_RELEASE.version} · iM@S Atlas</h3><p>偶像大师入坑指南与全企划图鉴的新网址是 <a href="https://imas-atlas.github.io/" target="_blank" rel="noopener">imas-atlas.github.io</a>。如需迁移收藏，请在原站的「我的收藏」中导出备份，再到这里选择「导入与导出」合并收藏。</p><h4>iM@S 日历</h4><p>首页月历可以按企划查生日、回顾往年同日的公演与大事。切换日本时间或设备本地时间，收藏的偶像会在生日当天标上金色星星。点日期下的歌曲可查收录或舞台版本。</p><p>本批核对至 ${NAVI_RELEASE.checkedThrough}。最近收录的公演在 ${NAVI_RELEASE.lastIncluded.show}，发行记录到 ${NAVI_RELEASE.lastIncluded.release}。</p><p>全站和入坑路线支持多语种曲名。试试「未央 step」「闪彩 Message」「百万10th」或两位偶像的名字。Live 可从命中曲序直达阵容。收藏支持指定版本和演出曲目，可在当前浏览器导入和导出。在歌曲详情可展开其他检索名。</p><p>发展时间线提供历史总览、企划发展图和详细年表。联合活动分别标注实际出演与歌曲关联。年表和公演均为选录，未收录不代表没有发生。</p><p>目前收录 ${people.size} 位偶像、${NAVI_RELEASE.counts.birthday} 位角色的生日、${NAVI_RELEASE.counts.gallery} 张原图、${NAVI_RELEASE.counts.signs} 份独立签名、${units.length} 个组合与分组、${window.NAVI.events.length} 条历史事件、${LIVE_DB.shows.length} 场公演。人物资料按作品核对，部分署名、关系和图像仍在补充。</p><div class="chips"><button data-act="about">关于与资料来源</button><a href="https://github.com/imas-atlas/imas-atlas.github.io/blob/main/CHANGELOG.md" target="_blank" rel="noopener">完整更新记录 ↗</a></div></div>`,'about'))
 }
 document.addEventListener('submit',e=>{
  if(e.target.id!=='sky-search')return;

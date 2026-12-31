@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.4.1",
   "checkedThrough": "2026-12-30",
   "scope": "各板块按收录范围校核。checkedThrough 是本批审校截止日，不代表此前已穷尽官方发布。lastIncluded 按数据中的最近日期统计。",
   "reviewQueue": "PENDING.md",
@@ -66,7 +66,7 @@
       "guide-data.js": "2f35fac3c4fa842d55e010eb724aa63c018a9dc04952054a31786733c6b201fe",
       "calendar-data.js": "4f72582a04b5661419a153150dae64b8f35ce221cf60137ad3fa17fc63f9c592",
       "dayindex.js": "2319043e7c5ace9ce3f49fcec0da93a76e9863bc412dc8adf248dace87b762e6",
-      "calendar.js": "07b68fe82c3cadaddf5ee012d03dab4231b90f92987ba162a91a1bf414d3fa0f",
+      "calendar.js": "4893449dc609fe911e943c437a7f88900f6cfabaf090befd09c97fe3390ffea8",
       "gallery-data.js": "507e6f48ed3bf219c1ef73747bdbe2c978e3124b5a0c2c2de928c768de16bc10",
       "bounds.js": "86019fcc7be1d9a294a787504cfbbd9472680bd3f11e4ceb22042393cb415c6d",
       "archive.js": "de35134ed18d1aacd0ab4d73cdbcad6d1fe588b1dadf7cde3443ab31f0ce50d1",
@@ -75,7 +75,7 @@
       "discs3.js": "7b9783ecfe24cbb654adf217f2f8e5cfd8fbe8cc28274e6e0ddc773d8ec007f7",
       "origins.js": "212fcc6eba4ca8d40a63b233634d1b4c66cb48b5b029d048745851f257305a51",
       "ui-index.js": "e15c188d908801b3daa2b8b5dcd2516392c2f9e3c5abe73649633050ab2bb0ae",
-      "library.js": "3b1148a656cab93a925a3f334928eebbfc7b754ff13551f9c5c533ed90dbddc0",
+      "library.js": "6977600205fce10e198ecde880deaa620e0c209898c843c0294eb67b384b68c4",
       "shows.js": "eef6f5016aa4ab0eb84ca6d27b1932936c3d0afcfc0d3e31036e422893fe575f",
       "stories.js": "b7c6a1d07cf01305bdb9221794511bfa1a0a45a09d1531b6b028ecf40b13cb02",
       "titles00.js": "6680fd87925585499749c63f3ecd5b550b172c0a16d72e0554e2702b8e745818",
@@ -137,7 +137,7 @@
       "tools/alias_chinese.py": "bbf631244c475a984f9124d4d0ae675aee7dd6f0b15d5824298a44d6cc24f6a9",
       "tools/alias_intl.py": "6588e9f7596830244dfaffa3c1517ef407667b4452900d99e5cc17ba0fb83169",
       "tools/alias_readings.py": "f3a02ba2375fd69abfc7eaf6ecb0ab4f8ad1b6a999d686f75ad66977af9bfa29",
-      "tools/build_titles.py": "e262240775581c480a25d62db705d12b264b110d27119207d15a873e054237d1"
+      "tools/build_titles.py": "27aa25b25425567ec382f64dcb6e93221ba9487a5a8aef765e1442e6e69d31dc"
     }
   }
 }

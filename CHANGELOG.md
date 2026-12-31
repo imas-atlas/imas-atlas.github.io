@@ -1,5 +1,11 @@
 # 变更记录
 
+## V2.4.1 · iM@S Atlas 迁移 · 2026-12-31
+
+- 站名改为「iM@S Atlas · 偶像大师入坑指南与全企划图鉴」。[新站](https://imas-atlas.github.io/)从域名根目录提供服务，沿用人物、歌曲、Live 和日历的链接片段。维护和发布转至 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io)。
+- 迁移基准为原仓库 `Seija2023/imas-navi` 的 `main` 提交 `274cd150342e9a8fd5a7ba5b8a91fa428f7467a5`。原仓库保持不变。资料核对截止日仍为 **2026-12-30**，收录数量、永久编号和原始素材沿用 V2.4.0。
+- 新站可合并旧版 JSON 收藏备份。浏览器不会跨域同步收藏，操作步骤见[使用说明](README.md)。同步更新网页、离线文件名、缓存版本和[维护手册](MAINTENANCE.md)。
+
 ## V2.4.0 · iM@S 日历与星轨图标 · 2026-12-30
 
 - 首页加入月历。支持日本时间和本地时间、企划筛选、跨月滑动、生日与担当提醒、往年同日回顾、歌曲版本和返回原日期。为标签页和手机主屏提供星轨图标。
@@ -40,7 +46,7 @@
 
 ## V2.0.0 · 晴空导览 · 2026-12-30
 
-[首页](https://seija2023.github.io/imas-navi/) · [发展时间线](https://seija2023.github.io/imas-navi/#guide/history) · [人物图鉴](https://seija2023.github.io/imas-navi/#idols/as)
+[首页](https://imas-atlas.github.io/) · [发展时间线](https://imas-atlas.github.io/#guide/history) · [人物图鉴](https://imas-atlas.github.io/#idols/as)
 
 - 首页呈现六大企划，另设更多企划与作品、关系、歌曲、Live、制作人辞典和全景图入口。简体和日文搜索可直接找到历史事件。保留旧链接与本地收藏存储键。
 - 346 份偶像资料采用统一的响应式详情页。人物、关系、组合、歌曲、Live 和历程分栏显示。已确认 993 张完整画布、238 人的单色角色签名、7 个机构或学校标志、7 个企划或作品标志和 30 个组合标志。309 人可切换多个原图版本。

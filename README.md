@@ -1,12 +1,23 @@
-# iM@S Navi · 偶像大师入坑指南、人物关系、歌曲与 Live
+# iM@S Atlas · 偶像大师入坑指南与全企划图鉴
 
-[在线打开图鉴](https://seija2023.github.io/imas-navi/)
+[在线打开图鉴](https://imas-atlas.github.io/) · [入坑路线](https://imas-atlas.github.io/#guide/start) · [人物图鉴](https://imas-atlas.github.io/#idols/as) · [更新记录](CHANGELOG.md)
 
-独立的非官方中文入门网站。解压后直接打开 index.html 就能使用。运行网页无需安装软件，也无需联网加载图片。打开官方名鉴或组合出处时需要网络。
+从喜欢的角色、一首歌或一场 Live 开始，了解偶像大师的各个企划和作品。这是一份非官方中文图鉴。想离线浏览，可以下载[站点仓库](https://github.com/imas-atlas/imas-atlas.github.io)的完整压缩包，解压后打开 `index.html`。图片和资料随包提供，访问外部出处时需要联网。
+
+## 2.4.1 新网址与收藏迁移
+
+2026 年 12 月 31 日起，图鉴使用新站名 **iM@S Atlas** 和新网址 **[imas-atlas.github.io](https://imas-atlas.github.io/)**。本次沿用 2026 年 12 月 30 日的[资料快照](UPDATE-STATUS.json)。已有书签可以保留从 `#` 开始的全部内容，只把前面的网址换成 `https://imas-atlas.github.io/`。
+
+浏览器按网址分别保存数据。要迁移收藏，请在清理旧站数据前完成以下两步。
+
+1. 在原来使用的浏览器中打开旧站，进入「我的收藏」→「导入与导出」→「导出收藏文件」，保存 JSON 备份。
+2. 打开新站的[我的收藏](https://imas-atlas.github.io/#favs)，进入「导入与导出」→「选择备份文件」，选中刚保存的 JSON。确认合并结果后再关闭页面。
+
+导入会保留新站已有的收藏并跳过重复项。最近浏览、观看计时和偏好设置留在原浏览器的旧站数据中。
 
 ## 2.4 生日、Live 与那年今天
 
-[打开月历](https://seija2023.github.io/imas-navi/#guide/calendar) · [日期和来源核查](tools/calendar/README.md)
+[打开月历](https://imas-atlas.github.io/#guide/calendar) · [日期和来源核查](tools/calendar/README.md)
 
 点首页「从这里出发」旁的「iM@S 日历」，或向下滚动到月历。粉色代表生日，蓝色代表演出，紫色代表大事记，金星表示已收藏偶像的生日。选择企划后，月份标记、人物、当日记录和歌曲会同步切换。
 
@@ -16,7 +27,7 @@
 
 ## 2.3 在不同版本里找到你想听的人
 
-[未央与 GO MY WAY!!](https://seija2023.github.io/imas-navi/#find/本田未央%20GO%20MY%20WAY!!) · [从 step！入坑](https://seija2023.github.io/imas-navi/#guide/start/song?find=step%EF%BC%81) · [东京巨蛋](https://seija2023.github.io/imas-navi/#live/filter?q=东京巨蛋) · [我的收藏](https://seija2023.github.io/imas-navi/#favs)
+[未央与 GO MY WAY!!](https://imas-atlas.github.io/#find/本田未央%20GO%20MY%20WAY!!) · [从 step！入坑](https://imas-atlas.github.io/#guide/start/song?find=step%EF%BC%81) · [东京巨蛋](https://imas-atlas.github.io/#live/filter?q=东京巨蛋) · [我的收藏](https://imas-atlas.github.io/#favs)
 
 - 从人物或组合进入歌曲时，优先展示与当时署名相符的版本。点开「原唱依据」可以查阅对应唱片或数字发行资料。看一场演出时，可以从歌单回到当场的实际曲序。
 - 全站搜两位偶像，可分开查同曲合唱、共同录音和同场出演。按年份、企划筛选，点「仅所选成员」查看小组合唱。个人 Live 的筛选条件可随链接一起分享。
@@ -25,7 +36,7 @@
 
 ## 2.2 多语言歌曲检索
 
-[未央 step](https://seija2023.github.io/imas-navi/#find/未央%20step) · [三颗星](https://seija2023.github.io/imas-navi/#find/三颗星) · [花组 Message](https://seija2023.github.io/imas-navi/#find/花组%20Message) · [歌曲图鉴](https://seija2023.github.io/imas-navi/#songs)
+[未央 step](https://imas-atlas.github.io/#find/未央%20step) · [三颗星](https://imas-atlas.github.io/#find/三颗星) · [花组 Message](https://imas-atlas.github.io/#find/花组%20Message) · [歌曲图鉴](https://imas-atlas.github.io/#songs)
 
 全站搜索、歌曲图鉴和 Live 档案馆共用曲名索引。支持日文原名、简繁中文、国际发行名、社区译名、平假名、片假名和罗马音。完整歌名优先，歌曲卡片会说明匹配了哪种写法。在歌曲详情展开「其他检索名」，可查看别名及相关来源。
 
@@ -35,7 +46,7 @@
 
 ## 2.1 浏览与原图
 
-[人物与立绘](https://seija2023.github.io/imas-navi/#idols/gk/view/60003?look=2) · [双海姐妹](https://seija2023.github.io/imas-navi/#find/双海姐妹) · [百万现场 2023 年公演](https://seija2023.github.io/imas-navi/#live/filter?brand=ml&year=2023)
+[人物与立绘](https://imas-atlas.github.io/#idols/gk/view/60003?look=2) · [双海姐妹](https://imas-atlas.github.io/#find/双海姐妹) · [百万现场 2023 年公演](https://imas-atlas.github.io/#live/filter?brand=ml&year=2023)
 
 - 查看多人歌曲时，个人页的上一位、下一位依照本次阵容切换。返回时继续查看原先的版本和筛选结果。浏览器的后退与前进也能恢复浏览位置。
 - 从歌曲、演出或关系页可按本页范围搜索，顶部放大镜用于全站搜索。查创作者时保留作词、作曲、编曲等筛选。
@@ -44,7 +55,7 @@
 
 ## 2.0 晴空导览
 
-[系列发展时间线](https://seija2023.github.io/imas-navi/#guide/history) · [企划发展图](https://seija2023.github.io/imas-navi/#guide/history/branches) · [人物详情示例](https://seija2023.github.io/imas-navi/#idols/as/view/10002)
+[系列发展时间线](https://imas-atlas.github.io/#guide/history) · [企划发展图](https://imas-atlas.github.io/#guide/history/branches) · [人物详情示例](https://imas-atlas.github.io/#idols/as/view/10002)
 
 首页从六大企划和全站检索出发。人物详情按个人档案、人物关系、组合、歌曲、Live、历程浏览。历史总览与详细年表分开呈现，支持查看跨企划活动的参与方式、日期和出处。点页脚「版本与更新」查看当期覆盖范围。
 
@@ -55,21 +66,21 @@
 
 ## 1.9 人物与事务所
 
-[事务所与学校](https://seija2023.github.io/imas-navi/#people/org) · [工作人员](https://seija2023.github.io/imas-navi/#people/staff) · [其他角色](https://seija2023.github.io/imas-navi/#people/other) · [幕后制作团队](https://seija2023.github.io/imas-navi/#people/real)
+[事务所与学校](https://imas-atlas.github.io/#people/org) · [工作人员](https://imas-atlas.github.io/#people/staff) · [其他角色](https://imas-atlas.github.io/#people/other) · [幕后制作团队](https://imas-atlas.github.io/#people/real)
 
 人物页把偶像、剧中工作人员、其他角色、机构和现实制作团队分开。共 346 位偶像、34 位工作人员、66 个其他角色、9 家机构和 33 位幕后人员。幕后第一批选录在系列发展、官方节目和制作访谈中比较常见的人物，职务以对应作品和时间为准。可以从几个熟悉的名字开始探索。
 
-- [音无小鸟](https://seija2023.github.io/imas-navi/#people/staff/view/kotori) → 青羽美咲，也可以从小鸟的卡片进入歌曲和演出。
-- [876 事务所](https://seija2023.github.io/imas-navi/#people/org/view/876) → Dearly Stars 与 vα-liv。秋月凉共用一张人物卡，保留 876 和 315 两段经历。
-- [961 事务所](https://seija2023.github.io/imas-navi/#people/org/view/961) → Project Fairy、Jupiter、DIAMANT。不同作品的名单按时期单列，学校和事务所各有入口。
-- [贺阳燐羽](https://seija2023.github.io/imas-navi/#idols/gk/view/60015) → SyngUp!、初星与极月。单独标明游戏开放培育的状态与已公布演出，资料截至 2026 年 12 月 30 日。
-- [高山祐介](https://seija2023.github.io/imas-navi/#people/real/view/takayama) → 作词署名与作品。输入高山P或常见误写高山佑介也能找到。
+- [音无小鸟](https://imas-atlas.github.io/#people/staff/view/kotori) → 青羽美咲，也可以从小鸟的卡片进入歌曲和演出。
+- [876 事务所](https://imas-atlas.github.io/#people/org/view/876) → Dearly Stars 与 vα-liv。秋月凉共用一张人物卡，保留 876 和 315 两段经历。
+- [961 事务所](https://imas-atlas.github.io/#people/org/view/961) → Project Fairy、Jupiter、DIAMANT。不同作品的名单按时期单列，学校和事务所各有入口。
+- [贺阳燐羽](https://imas-atlas.github.io/#idols/gk/view/60015) → SyngUp!、初星与极月。单独标明游戏开放培育的状态与已公布演出，资料截至 2026 年 12 月 30 日。
+- [高山祐介](https://imas-atlas.github.io/#people/real/view/takayama) → 作词署名与作品。输入高山P或常见误写高山佑介也能找到。
 
 查看器收录 993 张可单独打开的偶像原图，309 人可切换多个版本，238 人可查看独立签名。另有 29 位工作人员和 14 位其他角色配图。部分作品只公布了半身像、游戏画面、介绍卡或四格漫画。图片点开后提供完整画布和出处。
 
 ## 1.8 音乐创作者图鉴
 
-[打开音乐创作者图鉴](https://seija2023.github.io/imas-navi/#songs/creators) · [中村彼方作词](https://seija2023.github.io/imas-navi/#songs/creators/中村彼方?role=l) · [田中秀和编曲](https://seija2023.github.io/imas-navi/#songs/creators/田中秀和?role=a) · [井上拓](https://seija2023.github.io/imas-navi/#songs/creators/井上拓)
+[打开音乐创作者图鉴](https://imas-atlas.github.io/#songs/creators) · [中村彼方作词](https://imas-atlas.github.io/#songs/creators/中村彼方?role=l) · [田中秀和编曲](https://imas-atlas.github.io/#songs/creators/田中秀和?role=a) · [井上拓](https://imas-atlas.github.io/#songs/creators/井上拓)
 
 从顶部搜索框、歌曲图鉴或更多功能进入。点歌曲页里的作者名可以查其他作品。人物卡的歌曲页也能按演唱者查创作署名。创作者页面可按分工、企划、收录年份、演唱类型与来源筛选，地址栏保留筛选条件。展开「合作创作者、演唱阵容与年份」可以继续查两位作者的共同作品，或限定演唱阵容。
 
@@ -112,17 +123,17 @@
 
 - 在首页、偶像、组合或收藏中搜索，按人物关系、偶像、组合与分组、歌曲、Live、企划和词条查看结果。可以试试「琴叶 × 大崎姐妹」「花組」「爸爸妈妈女儿」。关系、歌曲和 Live 页面保留各自的专用搜索。
 - 点击右上角的四格按钮可以打开组合与收藏，在新人模式与制作人模式之间切换。新人模式优先推荐歌曲和舞台，制作人模式展开更多人物印象与出处，有发行曲时默认打开这一栏。偏好只在本机保存。点人物卡立绘可以放大，有多幅立绘时可以切换。
-- 从[《カウントダウンラブ》](https://seija2023.github.io/imas-navi/#guide/start/song/カウントダウンラブ)选大崎甜花，先看这首歌的五人阵容，再切换到常设组合。路线中保留曲目原始署名，尚未建档的人物也会列出。手机时间线可按五年跳转。
+- 从[《カウントダウンラブ》](https://imas-atlas.github.io/#guide/start/song/カウントダウンラブ)选大崎甜花，先看这首歌的五人阵容，再切换到常设组合。路线中保留曲目原始署名，尚未建档的人物也会列出。手机时间线可按五年跳转。
 - 本站新增 45 条关系手记，原先只有一条记录的 60 位人物都有了第二条。多人关系中遇到人数筛选隐藏记录时，可以直接恢复完整阵容。
-- 舞台记录按署名分成可对应人物的演唱、器乐、仅列署名三类。全员曲可同时属于跨企划曲，例如[《CRYST@LOUD》](https://seija2023.github.io/imas-navi/#songs/song/crystloud)。合并 27 个独立编曲索引，保留全部演出曲序与旧歌曲链接。
+- 舞台记录按署名分成可对应人物的演唱、器乐、仅列署名三类。全员曲可同时属于跨企划曲，例如[《CRYST@LOUD》](https://imas-atlas.github.io/#songs/song/crystloud)。合并 27 个独立编曲索引，保留全部演出曲序与旧歌曲链接。
 - 首页优先载入地图与人物资料，打开详细功能或滚到「iM@S 日历」后载入其他索引。资料下载中断时可重试。离线单文件仍包含所有资料。
 
 ## 1.7 走进偶像大师
 
-- **[企划全景图](https://seija2023.github.io/imas-navi/)** 从六个主要企划展开分组或按头像认人。点开[765 事务所](https://seija2023.github.io/imas-navi/#guide/map/765)可以看本家与百万，点开[星耀季节](https://seija2023.github.io/imas-navi/#guide/map/stella)可以看琴叶和大崎姐妹。共 23 个介绍节点，含其他企划、事务所、学校和跨企划作品。地图可拖动、双指缩放，或用右上角的按钮缩放和复位。普通滚轮用于翻页，按住 Ctrl 或 Shift 滚动可缩放地图。
-- **[发展时间线](https://seija2023.github.io/imas-navi/#guide/history)** 选录 2005 至 2026 年的 129 个事件。可按年份、企划、事件类型筛选，也可在筛选结果中搜索。一个事件可以同时关联歌曲和演出。点开演出时，如果关联了曲目，会直接展开对应演唱阵容。
-- **[入坑路线](https://seija2023.github.io/imas-navi/#guide/start)** 提供初识、歌曲、演出、偶像、动画、游戏六种起点。试试[从《ステップ！》认识本田未央](https://seija2023.github.io/imas-navi/#guide/start/song/ステップ！)或[从大崎甘奈认识花组](https://seija2023.github.io/imas-navi/#guide/start/idol/50005)。点人物、分组可改变后续路线。动画与游戏部分提供入门选片和玩法建议，作品资料与推荐顺序分开看。
-- **[制作人黑话辞典](https://seija2023.github.io/imas-navi/#guide/terms)** 共 106 个词条、318 个别名。区分官方术语、日本社区、中文社区与网络梗。人物印象、关系手记和导航介绍中，鼠标悬停或轻触虚线词语即可查看释义。点出处可查阅原始页面。分类表示用法，部分解释参考玩家整理。
+- **[企划全景图](https://imas-atlas.github.io/)** 从六个主要企划展开分组或按头像认人。点开[765 事务所](https://imas-atlas.github.io/#guide/map/765)可以看本家与百万，点开[星耀季节](https://imas-atlas.github.io/#guide/map/stella)可以看琴叶和大崎姐妹。共 23 个介绍节点，含其他企划、事务所、学校和跨企划作品。地图可拖动、双指缩放，或用右上角的按钮缩放和复位。普通滚轮用于翻页，按住 Ctrl 或 Shift 滚动可缩放地图。
+- **[发展时间线](https://imas-atlas.github.io/#guide/history)** 选录 2005 至 2026 年的 129 个事件。可按年份、企划、事件类型筛选，也可在筛选结果中搜索。一个事件可以同时关联歌曲和演出。点开演出时，如果关联了曲目，会直接展开对应演唱阵容。
+- **[入坑路线](https://imas-atlas.github.io/#guide/start)** 提供初识、歌曲、演出、偶像、动画、游戏六种起点。试试[从《ステップ！》认识本田未央](https://imas-atlas.github.io/#guide/start/song/ステップ！)或[从大崎甘奈认识花组](https://imas-atlas.github.io/#guide/start/idol/50005)。点人物、分组可改变后续路线。动画与游戏部分提供入门选片和玩法建议，作品资料与推荐顺序分开看。
+- **[制作人黑话辞典](https://imas-atlas.github.io/#guide/terms)** 共 106 个词条、318 个别名。区分官方术语、日本社区、中文社区与网络梗。人物印象、关系手记和导航介绍中，鼠标悬停或轻触虚线词语即可查看释义。点出处可查阅原始页面。分类表示用法，部分解释参考玩家整理。
 - 首页月历按所选日期展示角色生日、往年演出与事件，说明歌曲推荐理由。「我的担当」根据浏览器中的爱心收藏列出生日倒计时和本站已收录的近期演出。查看具体节点、时间线筛选或路线后，回到首页可以继续上次探索。进度和收藏都保存在当前浏览器，不需要账号。
 
 地图、时间线和辞典共引用 230 个不同网页。历史与资料为选录，不涵盖每款游戏、每场活动或每种圈内说法。数字与简称应结合具体作品理解。游戏名单、唱片署名、同场出演和同曲合唱分别记录。
@@ -163,9 +174,9 @@
 
 从人物卡的「关系」或顶部的「关系探索」进入。选一人可以拖动、缩放头像图，查伙伴排行、合作时间和相关手记。选 2 至 6 人时，只有同一条记录涵盖所有人，才算共同记录。可以复制地址，把阵容和筛选结果分享出去。
 
-- [从大崎甘奈开始](https://seija2023.github.io/imas-navi/#relations/50005)，点头像查看交集。想认识更多人可以试试「随机发现」和「猜关系」。
-- [琴叶和大崎姐妹](https://seija2023.github.io/imas-navi/#relations/30017,50005,50006)可以对照同一首歌的录音、游戏与现场名单。[甜花与冬优子](https://seija2023.github.io/imas-navi/#relations/50006,50020)可以查限定组合。
-- [TSV](https://seija2023.github.io/imas-navi/#relations/30017,30020,30012)按事件和出处讲三人的关系。[手毬与美铃](https://seija2023.github.io/imas-navi/#relations/60002,60012/fan)的「社区与梗」收录粉丝对她们与燐羽的称呼。尚未列入图鉴的人物可以出现在正文中，暂时不能单独选取。
+- [从大崎甘奈开始](https://imas-atlas.github.io/#relations/50005)，点头像查看交集。想认识更多人可以试试「随机发现」和「猜关系」。
+- [琴叶和大崎姐妹](https://imas-atlas.github.io/#relations/30017,50005,50006)可以对照同一首歌的录音、游戏与现场名单。[甜花与冬优子](https://imas-atlas.github.io/#relations/50006,50020)可以查限定组合。
+- [TSV](https://imas-atlas.github.io/#relations/30017,30020,30012)按事件和出处讲三人的关系。[手毬与美铃](https://imas-atlas.github.io/#relations/60002,60012/fan)的「社区与梗」收录粉丝对她们与燐羽的称呼。尚未列入图鉴的人物可以出现在正文中，暂时不能单独选取。
 
 346 位偶像各有至少两条人物手记。共 534 条，含官方设定 77 条、剧情 410 条、社区与梗 28 条和声优互动 19 条，60 条有剧透提示，合计 404 个不同的出处网址。
 
@@ -173,7 +184,7 @@
 
 ## 1.5 歌曲图鉴
 
-[打开歌曲图鉴](https://seija2023.github.io/imas-navi/#songs) · [KAWAII ウォーズ](https://seija2023.github.io/imas-navi/#songs/song/kawaiiウォーズ) · [ラスト・アクトレス](https://seija2023.github.io/imas-navi/#songs/song/ラストアクトレス) · [Brand New Theater!](https://seija2023.github.io/imas-navi/#songs/song/brandnewtheater)
+[打开歌曲图鉴](https://imas-atlas.github.io/#songs) · [KAWAII ウォーズ](https://imas-atlas.github.io/#songs/song/kawaiiウォーズ) · [ラスト・アクトレス](https://imas-atlas.github.io/#songs/song/ラストアクトレス) · [Brand New Theater!](https://imas-atlas.github.io/#songs/song/brandnewtheater)
 
 按曲名、角色、声优、组合、品番或专辑检索。人物卡的「歌曲」可在代表曲、发行曲和 Live 演唱曲之间切换。代表曲按阵容选录，后两项按曲名合并统计。在 Live 档案馆搜索曲名也能进入歌曲详情。可选一条录音和一场演出对照，也能在历次舞台里选两场对照。
 
@@ -199,7 +210,7 @@
 
 ## 1.4 版 Live 档案馆
 
-[全部公演](https://seija2023.github.io/imas-navi/#live) · [多人合唱](https://seija2023.github.io/imas-navi/#live/joint/50006,50020/sing/less) · [历次演唱](https://seija2023.github.io/imas-navi/#live/song/ラストアクトレス) · [PJ7 第二天第 26 首](https://seija2023.github.io/imas-navi/#live/show/shinycolors_refrac7ions_sb~1/25)
+[全部公演](https://imas-atlas.github.io/#live) · [多人合唱](https://imas-atlas.github.io/#live/joint/50006,50020/sing/less) · [历次演唱](https://imas-atlas.github.io/#live/song/ラストアクトレス) · [PJ7 第二天第 26 首](https://imas-atlas.github.io/#live/show/shinycolors_refrac7ions_sb~1/25)
 
 - 可按企划、年份、歌名、人物、声优和场地查公演。人物卡「Live」按天列出曲目。展开一首歌可以看角色、当场声优和合唱者，点头像可在人物间跳转。「我的担当」汇总本机收藏角色的出演。
 - 「一起唱过什么」支持多选。「同场出演」要求同一场次，「Live 合唱」还要求同一曲目。「共同录音」依据图鉴中的游戏与唱片演唱名单独立匹配，不会额外增加 Live 次数。可以隐藏全员曲，或只看 2 至 8 人的小组合唱。「特别合作」依据跨企划和图鉴已知阵容对照，不能据此判断角色是否属于常设组合。
@@ -210,11 +221,13 @@
 
 ### 1.4.1 补录与统计口径
 
-- [田中琴叶的演出](https://seija2023.github.io/imas-navi/#live/idol/30017)分场统计，19 场声优登台共 115 条演唱。包含 2016 年 LTD06、2018 年 MTG06 与 MS08、2019 年 MTG16 与 MTG17 的昼夜场，以及 2018 年ミリシタ感謝祭。另计 2020 年特别节目及 2025 年管弦乐夜场的两条预录。2017 年武道馆的 3D 影像单独展示。
-- [琴叶与大崎姐妹](https://seija2023.github.io/imas-navi/#live/joint/30017,50005,50006/disc/all)可以查看《KAWAII ウォーズ》的游戏、唱片署名，另可进入 HOTCHPOTCH 2 第二天第 13 首，对照四人舞台版。相关场次底部附唱片和游戏出处。
+- [田中琴叶的演出](https://imas-atlas.github.io/#live/idol/30017)分场统计，19 场声优登台共 115 条演唱。包含 2016 年 LTD06、2018 年 MTG06 与 MS08、2019 年 MTG16 与 MTG17 的昼夜场，以及 2018 年ミリシタ感謝祭。另计 2020 年特别节目及 2025 年管弦乐夜场的两条预录。2017 年武道馆的 3D 影像单独展示。
+- [琴叶与大崎姐妹](https://imas-atlas.github.io/#live/joint/30017,50005,50006/disc/all)可以查看《KAWAII ウォーズ》的游戏、唱片署名，另可进入 HOTCHPOTCH 2 第二天第 13 首，对照四人舞台版。相关场次底部附唱片和游戏出处。
 - 《ラスト・アクトレス》补录了感谢祭、两场 TB03 发售活动和一次角色直播翻唱。每条记录按当场阵容统计。
 
 ## 资料维护
+
+后续更新使用 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io) 的 `main` 分支。详见[资料审校、测试和发布流程](MAINTENANCE.md)。
 
 - people-data.js 保存工作人员、其他角色、机构、幕后人员与配图。人物关系保留原始方向，反查同一条关系时应显示原人物。机构按作品区分名单。Live 中不能确定具体角色的合并署名保留原状。
 - directory.js 与 directory.css 负责人物分类、所属、资料跳转和角色状态。更换立绘须同步维护图库尺寸、图片来源与卡片上的取景位置。执行 python build.py 可检查编号、关系、名单、曲目、图片与交叉引用。
@@ -244,11 +257,11 @@
 - live.js 负责公演检索、阵容比对和认人时间轴。archive.js 保存 window.LIVE_DB，包含公演图片出处 art、人物卡之外的署名 guests 及逐场歌单 shows。assets/live/ 保存本地缩略图。
 - 每个场次有独立的 id 和公演组 g，d 使用 YYYY-MM-DD，day 表示场次，v 为场馆。cast 是本场出演编号，cv 保留当场的声优名义，pre 记录已知预录人员。format 区分已核实的现场、角色舞台与预录。visual 将只出现在影像中的人物关联到曲序，不并入演唱阵容。recordings 用歌名关联原曲背景和不同舞台。tracks 中每行依次为原曲序、歌名、演唱编号、可选署名、说明及差异提示。f 对应アイマスDB的场次文件名，其他来源使用 source，补充对照见 proof。页面会由同一份数据生成各人物的记录。更新时应保留场次 ID 和已有曲目顺序，避免影响用户分享的定位和本机标记。
 - assets/art/ 保存 WebP 图片。art-sources.json 按图片键保留原图网址。每位人物的官方资料可通过人物页底部的「官方名鉴」访问。图鉴入口为 [アイドル名鑑](https://idollist.idolmaster-official.jp/search)。
-- 修改内容后可在项目根目录运行 `python build.py`，校验人物、分组和图片并在上一级目录生成独立 HTML。可用第二个参数指定另一个 HTML 输出路径。打包程序只使用 Python 3.9 以上版本的标准库。
+- 在项目根目录运行 `python3 build.py`，校验人物、分组和图片并在上一级目录生成 `iMAS-Atlas_偶像图鉴.html`。也可用 `python3 build.py ../offline.html` 指定输出路径。完整维护流程使用 Python 3.10 以上版本。
 - 企划或收录量变动时请同步更新「关于与资料来源」及本说明。增加新企划时还需在 app.js 的 brands 和首页立绘设置中登记。
 
 ## 图片与资料来源
 
-本项目为非官方中文入门图鉴，与官方及各企划没有隶属关系。图片、角色及商标的权利归各自权利人所有。图片来源见 [art-sources.json](art-sources.json)，组合资料出处见网页的分组详情。若有需要更正或移除的内容，请通过本仓库的 Issues 提交具体条目与相关依据。
+本项目为非官方中文入门图鉴，与官方及各企划没有隶属关系。图片、角色及商标的权利归各自权利人所有。图片来源见 [art-sources.json](art-sources.json)，组合资料出处见网页的分组详情。若有需要更正或移除的内容，请通过[本站仓库的 Issues](https://github.com/imas-atlas/imas-atlas.github.io/issues) 提交具体条目与相关依据。
 
 © THE IDOLM@STER™ & © Bandai Namco Entertainment Inc.

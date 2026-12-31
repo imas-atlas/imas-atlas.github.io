@@ -82,7 +82,7 @@ function list(){
  return x;
 }
 function time(p){return +(naviBirthMD(p)?.replace('-','')||9999)}
-try{favs=new Set(JSON.parse(localStorage.getItem('imasNavi.likes.v1')||'[]').filter(i=>people.has(i)))}catch(e){canSave=false}
+try{favs=new Set(JSON.parse(localStorage.getItem('imasAtlas.likes.v1')||'[]').filter(i=>people.has(i)))}catch(e){canSave=false}
 units.forEach((g,i)=>{g.id=g.uid;g.color=g.brand==='sc'?seed[i%seed.length]:palettes[(i+1)%palettes.length]});
 function picture(p,kind='',k=p.art,scale=1,alt=true){
  let a=db.anchors[k]||[50,33,1.361,107];
@@ -376,7 +376,7 @@ function pickPane(name){
 
 function like(id){
  const had=favs.has(id);had?favs.delete(id):favs.add(id);
- try{localStorage.setItem('imasNavi.likes.v1',JSON.stringify([...favs]))}catch(e){canSave=false}
+ try{localStorage.setItem('imasAtlas.likes.v1',JSON.stringify([...favs]))}catch(e){canSave=false}
  document.querySelectorAll(`[data-like="${id}"]`).forEach(el=>el.outerHTML=el.classList.contains('sn-heart')?skyHeart(people.get(id)):heart(people.get(id)));
  if(page==='favs'&&!kw||['live','songs','relations'].includes(page)&&Live.isFavorites())all();
  const toast=$('#toast');toast.textContent=(had?'已取消收藏':'已收藏 '+people.get(id).cn)+(canSave?'':'（仅本次打开有效）');toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),1300);if(page==='guide'&&!kw)Guide.dailyUpdate()
@@ -419,7 +419,7 @@ function answer(btn){
  modal.querySelector('.feedback button').focus()
 }
 function about(){
- show(`<div class="about-body"><h2>关于 iM@S Navi · ${NAVI_RELEASE.version}</h2><p>为刚入坑的制作人整理的中文认人图鉴，非官方项目。当前收录 ${idols.length} 位偶像、${Directory.staff.length} 位工作人员、${Directory.other.length} 位重要角色、${Directory.org.length} 家机构、${Directory.real.length} 位现实制作人员和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
+ show(`<div class="about-body"><h2>关于 iM@S Atlas · ${NAVI_RELEASE.version}</h2><p>iM@S Atlas 是由爱好者整理的偶像大师入坑指南与全企划图鉴，非官方项目。当前收录 ${idols.length} 位偶像、${Directory.staff.length} 位工作人员、${Directory.other.length} 位重要角色、${Directory.org.length} 家机构、${Directory.real.length} 位现实制作人员和 ${window.REL_STORIES.length} 条人物手记。角色资料参照日本官方名鉴，中文译名与简短介绍供入门参考。</p><p>首页收录 ${window.NAVI.nodes.length} 个地图节点、${window.NAVI.events.length} 个历史事件及 ${window.NAVI.terms.length} 个词条。点击资料来源可查看原文。入坑建议由本站选编。浏览进度仅在本机保存。</p><p>本家 13 人单列，百万现场展示 39 位新成员，跨组仍可查看队友。灰姑娘与百万现场选录代表性组合。分组还包含班级、限定组合和粉丝通称。歌曲按演唱阵容选录，部分偶像暂无已核实的曲目。</p>
  <p>姓名下的「中」「日」分别列出中文圈和日文圈的常见称呼，也包含角色间的昵称。人物印象里有少量剧情提示。「游戏传闻」来自游戏内的「ウワサ」，「社区梗」和「玩家解读」单独标注。展开人物页的出处可查看参考资料。</p>
  <p>关系探索按人物资料、剧情、声优访谈与社区讨论分别标明出处。录音、游戏名单和 Live 从各自的署名记录统计，交集和路径仅表示资料中的关联。故事卡是选编，含剧透的内容点开可读。</p><p>歌曲图鉴将录音、游戏与 Live 分开统计。唱片版参考日本哥伦比亚、Lantis、各企划官网和アイマスDB，每条发行记录附有核对来源。人物补充资料参考游戏剧情、デレ研、萌娘百科、日中玩家整理和讨论。称呼、组合与歌曲仍在补充中。</p>
  <p>Live 按场次整理。来源包括アイマスDB、官方演出与发行资料、Fami通等演后报道。每场附出处，未收录不代表没有出演。角色与声优分别展示，角色演出、录制音源和真人登台的形式请以原场次资料为准。</p><p>收藏与最近浏览仅保存在当前浏览器。收藏中心可以导出与合并备份，也可以暂停或清空浏览记录。</p>
@@ -509,7 +509,7 @@ search.addEventListener('input',event=>{if(!event.isComposing)needFull(runQuery)
 search.addEventListener('compositionend',()=>needFull(runQuery));
 $('#searchbox .ico').innerHTML=icon('search',19);$('#searchbox button').innerHTML=icon('x',16);
 // Compact phone navigation and two reading modes share the same records and routes.
-const viewKey='imasNavi.reading.v1';
+const viewKey='imasAtlas.reading.v1';
 let advanced=false;
 try{advanced=localStorage.getItem(viewKey)==='producer'}catch{}
 const phoneLabels={guide:'首页',idols:'人物',relations:'关系',songs:'歌曲',live:'Live'};
@@ -681,7 +681,7 @@ function boot(){
   }
   window.addEventListener('hashchange',()=>{if(!ready)needFull(()=>{if(!openWithMap())pageTop()})})
  }else{
-  $('#loading').textContent='正在打开 iM@S Navi…';
+  $('#loading').textContent='正在打开 iM@S Atlas…';
   needFull()
  }
 }

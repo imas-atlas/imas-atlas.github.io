@@ -44,7 +44,7 @@ function createGuide(data,api){
   tv:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>',
   game:'<path d="M6 6h12c3 0 5 11 4 12s-2 2-6-2H8c-4 4-5 3-6 2S3 6 6 6ZM6 11h4M8 9v4m7-1h.2m2.4-2h.2"/>'
  });
- const localKey='imasNavi.continue.1';
+ const localKey='imasAtlas.continue.1';
  let route='map',via='',resume='',searchQ='',glossQ='',eventQ='';
  try{resume=localStorage.getItem(localKey)||''}catch{}
  const valid=r=>Object.hasOwn(labels,(r||'').split('/')[0])&&r.length<900;

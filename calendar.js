@@ -6,7 +6,7 @@ function createCalendar(){
  const filters=[['all','全部企划'],['as','765 本家'],['cg','灰姑娘'],['ml','百万现场'],['sm','SideM'],['sc','闪耀色彩'],['gk','学园偶像'],['other','其他']];
  const hue=['#1671ed','#eb5279','#2679ea','#fca107','#11aa90','#9373ee','#f77448','#889aba'];
  const state={zone:'Asia/Tokyo',filter:'all',picked:'',follow:true,choose:false,chooserYear:null,open:false,moreB:false,moreH:false};
- const zoneKey='imasNavi.calendar.zone.v1';
+ const zoneKey='imasAtlas.calendar.zone.v1';
  try{if(localStorage.getItem(zoneKey)==='local')state.zone=''}catch{}
  const fmt=(zone)=>new Intl.DateTimeFormat('en-CA',{...(zone?{timeZone:zone}:{}),year:'numeric',month:'2-digit',day:'2-digit'});
  const iso=(y,m,d)=>new Date(Date.UTC(y,m-1,d)).toISOString().slice(0,10);
