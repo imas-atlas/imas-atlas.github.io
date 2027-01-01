@@ -1,5 +1,10 @@
 # iM@S Atlas 数据字段与引用
 
+## V2.6.1 歌曲社区检索名
+
+- [逐条记录](../tools/zh_titles/community.json)中的 `key`、`title`、`brand` 必须共同对应曲库键、原题和主企划。`alias` 保留实际写法。`kind` 为 `fan`（社区通称）或 `zhAlt`（社区译名）。`url` 是名称用例，`other` 为空串或佐证地址，`proof` 说明对应依据，`checked` 是逐条核查日。
+- 索引只发布类型、用名与直接出处引用。历史统计中的 `byBrand.zh` 包括社区通称，含部分外文缩写和日文用名。分类型数量见 `entries`。同一写法可指向多个键，不能用于合并录音或分配演唱者。见[核查记录](audits/aliases-2.6.1.md)。
+
 ## V2.6.0 人物延伸阅读
 
 - `reviews/reading.json` 保存人物与站点的核查状态和依据。`checked` 为本次核查日。`people` 的键沿用 `data/catalog.js` 和 `data/people-data.js` 的人物 ID，按字符串查找。`name` 用于核对身份。核查范围和日期见[专项记录](audits/reading-2.6.0.md)。

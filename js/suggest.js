@@ -12,7 +12,7 @@ window.AtlasSuggest=(()=>{
   const brand=b=>brands[b]?.[0]||({mix:'跨企划',ot:'其他企划'}[b]||'');
   function row(cat,name,sub,action,aliases=[],cv=''){
    const labels=[name,cv||''].concat([...new Set(aliases.filter(t=>typeof t==='string'&&t.trim()&&t!==name))]);
-   index.push({cat,name,sub,action,labels,keys:labels.map(fold)})
+   index.push({cat,name,sub,action,labels,keys:labels.map(fold),songKeys:cat==='歌曲'?labels.map(NaviTitles.fold):null})
   }
   for(const p of idols)row('偶像',p.cn,brand(p.b),{id:p.i},[p.jp,p.yomi,p.en,p.roman,p.roman.split(' ').reverse().join(' '),...p.nickJ,...p.nickC],p.cv);
   for(const n of NAVI.nodes)if(!Directory.org.some(o=>o.cn===n.name))row('企划',n.name,n.kind,{guide:'map/'+n.id},[n.jp,...(window.imasSiteFinder?.nodes[n.id]||[]),n.id]);
@@ -30,7 +30,7 @@ window.AtlasSuggest=(()=>{
   const names=NaviTitles.entries();
   for(const doc of Live.network.docs){
    const labels=[...new Set([...doc.brands].map(brand).filter(Boolean))];
-   row('歌曲',doc.name,labels.length>2?'跨企划':labels.join(' / '),{l:'song',key:doc.key},(names.get(doc)||[]).map(f=>f.text))
+   row('歌曲',doc.name,labels.length>2?'跨企划':labels.join(' / '),{l:'song',key:doc.key},(names.get(doc)||[]).flatMap(f=>f.variant?[f.text,f.variant]:[f.text]))
   }
   for(const s of LIVE_DB.shows){
    row('Live',Live.network.fullName(s),[s.d,s.day,s.v].filter(Boolean).join(' · '),{l:'show',show:s.id},[s.n,s.alias,s.v,s.d,s.id.startsWith('shinycolors_refrac')?'PJ7':'',s.g.startsWith('moiw')?'MOIW'+s.d.slice(0,4):''])
@@ -39,26 +39,35 @@ window.AtlasSuggest=(()=>{
  }
  function lookup(q){
   const key=fold(q);if(!key)return [];
-  build();const found=[];
+  build();const found=[],songKey=ready?NaviTitles.fold(q):'';
   for(const item of index){
    let score=99,hit=0;
    for(let i=0;i<item.keys.length;i++){
-    const name=item.keys[i],at=name.indexOf(key);
+    // Match Japanese character variants in songs as in the full music search.
+    const name=item.keys[i];
+    let at=name.indexOf(key);
+    if(at<0&&item.songKeys&&songKey)at=item.songKeys[i].indexOf(songKey);
     if(at<0)continue;
-    const value=(name===key?0:at===0?3:6)+(i===0?0:i===1?1:2);
+    const exact=name===key||(item.songKeys&&songKey&&item.songKeys[i]===songKey);
+    const value=(exact?0:at===0?3:6)+(i===0?0:i===1?1:2);
     if(value<score){score=value;hit=i}
     if(!score)break
    }
    if(score<99)found.push({item,score,hit})
   }
-  return found.sort((a,b)=>a.score-b.score||(a.item.cat==='Live'&&b.item.cat==='Live'?b.item.sub.slice(0,10).localeCompare(a.item.sub.slice(0,10)):0)||order.compare(a.item.name,b.item.name)||order.compare(a.item.sub,b.item.sub))
+  // Show both spellings when two works share an abbreviation. On ties,
+  // respect the typed capitalization before the usual alphabetical order.
+  const typed=q.normalize('NFKC').trim();
+  const spelling=h=>h.item.labels[h.hit].normalize('NFKC')===typed?0:1;
+  return found.sort((a,b)=>a.score-b.score||(a.score===2?spelling(a)-spelling(b):0)||(a.item.cat==='Live'&&b.item.cat==='Live'?b.item.sub.slice(0,10).localeCompare(a.item.sub.slice(0,10)):0)||order.compare(a.item.name,b.item.name)||order.compare(a.item.sub,b.item.sub))
  }
- function highlight(value,q){
-  const k=fold(q),start=fold(value).indexOf(k);if(start<0||!k)return safe(value);
+ function highlight(value,q,song=false){
+  const normalize=song&&!fold(value).includes(fold(q))?NaviTitles.fold:fold;
+  const k=normalize(q),start=normalize(value).indexOf(k);if(start<0||!k)return safe(value);
   const points=[];
   for(let i=0;i<value.length;){
    const c=String.fromCodePoint(value.codePointAt(i));
-   for(let j=0;j<fold(c).length;j++)points.push([i,i+c.length]);
+   for(let j=0;j<normalize(c).length;j++)points.push([i,i+c.length]);
    i+=c.length
   }
   const left=points[start]?.[0],right=points[start+k.length-1]?.[1];
@@ -106,7 +115,7 @@ window.AtlasSuggest=(()=>{
     const alias=hit&&!(cat==='Live'&&/^moiw/i.test(labels[hit]))&&!fold(name).includes(fold(q))&&fold(labels[hit])!==fold(sub)?(hit===1?'声优 · ':'')+labels[hit]:'';
     const info=[alias,sub].filter(Boolean).join(' · ');
     const fixed=['歌曲','Live','创作者','组合'].includes(cat)?' translate="no"':'';
-    a.innerHTML='<i>'+Sky.ic(icon,19)+'</i><span class="suggest-copy"><b'+fixed+'>'+highlight(name,q)+'</b>'+(info?'<small'+(cat==='Live'?' translate="no"':'')+'>'+highlight(info,q)+'</small>':'')+'</span><span class="suggest-type">'+cat+'</span>'+Sky.ic('next',16);
+    a.innerHTML='<i>'+Sky.ic(icon,19)+'</i><span class="suggest-copy"><b'+fixed+'>'+highlight(name,q,cat==='歌曲')+'</b>'+(info?'<small'+(cat==='Live'?' translate="no"':'')+'>'+highlight(info,q,cat==='歌曲')+'</small>':'')+'</span><span class="suggest-type">'+cat+'</span>'+Sky.ic('next',16);
     a.title=name+'  '+info;box.append(a)
    }
    const more=document.createElement('button');more.className='suggest-all';more.dataset.query=q;

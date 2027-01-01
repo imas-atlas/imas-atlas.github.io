@@ -22,6 +22,7 @@ FOUR = [320, 390, 768, 1440]
 FIVE = [320, 390, 768, 844, 1440]
 WIDE = [320, 390, 760, 761, 768, 844, 1024, 1440]
 OFFLINE = [390, 768, 1440]
+ALIAS_STEPS = ('suggest', 'source', 'global', 'songs')
 
 
 def require(ok, reason):
@@ -85,6 +86,7 @@ def plan(out):
     add('profile23', 'profile23.cjs', FIVE, rows=9, shots='profile23')
     add('navigation', 'navigation.cjs', PAIR, rows=10)
     add('title_flows', 'title_flows.cjs', FIVE, rows=7, shots='title_flows', images=7)
+    add('alias_flows', 'alias_flows.cjs', FOUR, rows=4, shots='alias_flows', images=4)
     add('search23', 'search23.cjs', FIVE, rows=7, shots='search23', images=7)
     add('songs', 'songs.cjs', PAIR, rows=11)
     add('fair_guide', 'fair_guide.cjs', PAIR, rows=3, via='env', shots='guide', images=3)
@@ -98,6 +100,7 @@ def plan(out):
     add('version_links', 'version_links.cjs')
     site = (out/HTML).as_uri()
     add('offline_title_flows', 'title_flows.cjs', [390], rows=7, SITE=site)
+    add('offline_alias_flows', 'alias_flows.cjs', OFFLINE, rows=4, shots='offline_alias_flows', images=4, SITE=site)
     add('offline_calendar_flows', 'calendar/flows.cjs', [390], rows=3, SITE=site)
     add('offline_reading', 'reading.cjs', OFFLINE, SITE=site)
     add('offline', 'offline.cjs', OFFLINE, via='internal', args=[out/HTML])
@@ -138,6 +141,7 @@ def observations(t, out):
         r = read(out/'titles/reverse-check.json')
         require(r['works'] == r['originals'] == c['songKeys'] and r['aliases'] == c['titleAliases']
                 and r['queries'] == r['works'] + r['aliases'] > 0 and not r['issues'], '曲名反查未覆盖全库')
+        require(r['community'] == len(read(ROOT/'tools/zh_titles/community.json')) > 0, '社区别名反查未覆盖全表')
         return r['queries']
     if key.startswith('profiles'):
         w, = widths
@@ -204,6 +208,13 @@ def observations(t, out):
                 require(f'Opened {width} {persons}\n' in body, '缺少档案弹窗检查')
         if key == 'check_atlas':
             lines = {s for s in lines if 'profile share OK' in s}
+        if key in ('alias_flows','offline_alias_flows'):
+            mode = 'site' if key == 'alias_flows' else 'offline'
+            expected = {f'{mode} {step} OK' for step in ALIAS_STEPS}
+            require(expected <= lines, f'{key} {width}px 别名检查缺失 {sorted(expected-lines)}')
+            for step in ALIAS_STEPS:
+                image = Path(t['env']['SHOTS'])/f'{width}-{step}.png'
+                require(image.is_file() and image.stat().st_size > 0, f'{key} 缺少截图 {image.name}')
         if key == 'offline':
             require(any('network notice, new tab and collection round-trip OK' in s for s in lines),
                     '缺少离线联网提示、外链或收藏往返')

@@ -136,6 +136,9 @@ window.imasSiteFinder??=(()=>{
   const q=fold(raw),r=Object.fromEntries(Object.keys(labels).map(k=>[k,new Map()]));
   const add=(k,v,s)=>{if(v&&(r[k].get(v)??100)>s)r[k].set(v,s)};
   const actors=new Set(),titles=NaviTitles.search(raw),matched=NaviTitles.byCredits(raw,titles);
+  // A community shorthand can also be part of a person's or a group's name.
+  // Keep their earlier results without weakening priority for a formal title.
+  const allowNames=!titles.full||titles.best.every(h=>h.score>=40||['fan','zhAlt'].includes(h.type));
   const concerts=window.NaviShows?.lookup(raw),positions=window.NaviShows?.tracks(raw,titles)||new Map();
   const scoped=titles.filters.length>0||titles.best[0]?.type==='stage';
   const work=workFor(q);
@@ -159,9 +162,9 @@ window.imasSiteFinder??=(()=>{
     }
     for(const {x,primary,secondary} of rows){
      if(primary.includes(q))add(k,x,0);
-     else if(!titles.full&&primary.some(p=>p.startsWith(q)))add(k,x,2);
-     else if(!titles.full&&primary.some(p=>p.includes(q)))add(k,x,3);
-     else if(!titles.full&&q.length>1&&secondary.includes(q))add(k,x,5)
+     else if(allowNames&&primary.some(p=>p.startsWith(q)))add(k,x,2);
+     else if(allowNames&&primary.some(p=>p.includes(q)))add(k,x,3);
+     else if(allowNames&&q.length>1&&secondary.includes(q))add(k,x,5)
     }
    }
    const related=new Set(),tracks=new Set();

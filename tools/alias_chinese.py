@@ -27,6 +27,11 @@ def identity(value):
 
 
 def collect(catalog):
+    if __package__:
+        from . import alias_community
+    else:
+        import alias_community
+
     table = json.loads((ROOT / 'sources.json').read_text(encoding='utf-8'))
     by_key = {row['key']: row for row in catalog}
     verify(len(by_key) == len(catalog), '曲库键不唯一，需重新核对')
@@ -61,6 +66,7 @@ def collect(catalog):
             verify(parts.scheme == 'https' and parts.hostname == 'zh.moegirl.org.cn', tag + ' 未知来源')
             rows.append([d['i'], kind, alias, url])
     verify(rows, '未读到中文曲目对照表')
+    rows.extend(alias_community.collect(ROOT / 'community.json', by_key, seen, identity))
     return sorted(rows)
 
 

@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'tools' / 'titles'
-TYPES = ['intl', 'zhOfficial', 'zh', 'en', 'loan', 'fan', 'kana', 'romaji']
+TYPES = ['intl', 'zhOfficial', 'zh', 'zhAlt', 'en', 'loan', 'fan', 'kana', 'romaji']
 FILES = ['readings', 'chinese', 'intl']
 def dump(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
@@ -71,7 +71,7 @@ def make(catalog, path, write=False, audit=None, review=False):
         if 'romaji' in raw[i]:b['roman']+=1
         if 'kana' in raw[i]:b['kana']+=1
         gaps=[]
-        for label,kinds in [('zh',{'zh','zhOfficial','fan'}),('western',{'intl','loan','en'}),('reading',{'kana','romaji'})]:
+        for label,kinds in [('zh',{'zh','zhAlt','zhOfficial','fan'}),('western',{'intl','loan','en'}),('reading',{'kana','romaji'})]:
             if (raw[i] if label=='reading' else types)&kinds:b[label]+=1
             else:gaps.append(label);missing[label]+=1
         if gaps:pending.append([k,original,s['brand'],gaps])

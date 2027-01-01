@@ -49,8 +49,9 @@ window.AtlasLocale=(()=>{
   }return result
  }
  function fold(txt){return transliterate(String(txt??''),backwards,d.back)}
- function display(txt){
-  if(!traditional||!txt||original.has(txt)||!/[\u3400-\u9fff]/u.test(txt))return txt;
+ function display(txt){return traditional?asTraditional(txt):txt}
+ function asTraditional(txt){
+  if(!txt||original.has(txt)||!/[\u3400-\u9fff]/u.test(txt))return txt;
   return txt.split(/(https?:\/\/[^\s<>]+)/gu).map(part=>{
    if(part.startsWith('http')||original.has(part))return part;
    return transliterate(part,words,main)
@@ -124,5 +125,5 @@ window.AtlasLocale=(()=>{
   window.addEventListener('storage',e=>{if(e.key===key){traditional=e.newValue==='hant';sync()}})
  }
  if(observer&&typeof document?.querySelectorAll==='function')document.addEventListener('DOMContentLoaded',attach,{once:true});
- return {toggle,fold,insignia,display,get traditional(){return traditional}}
+ return {toggle,fold,insignia,display,asTraditional,get traditional(){return traditional}}
 })();

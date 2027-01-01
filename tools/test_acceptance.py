@@ -59,6 +59,50 @@ class TestAcceptance(unittest.TestCase):
         with patch.dict(os.environ,dirty):
             self.assertFalse(set(dirty).intersection(qa.child_env()))
 
+    def test_alias_flows(self):
+        for mode, name, widths in [('site', 'alias_flows', [320,390,768,1440]),
+                                   ('offline', 'offline_alias_flows', [390,768,1440])]:
+            task = self.by_id[name]
+            self.assertEqual(task['widths'], widths)
+            self.assertEqual(task['argv'], ['node','tools/alias_flows.cjs',*map(str,widths)])
+            self.assertEqual(task['env'].get('SITE'), (self.out/qa.HTML).as_uri() if mode=='offline' else None)
+            self.assertEqual((task['rows'], task['images']), (4,4))
+            shots = self.out/name
+            self.assertEqual(task['env']['SHOTS'], str(shots))
+            shots.mkdir()
+            lines = []
+            for width in widths:
+                for step in ('suggest','source','global','songs'):
+                    lines.append(f'{width} {mode} {step} OK\n')
+                    (shots/f'{width}-{step}.png').write_bytes(b'test')
+            log = self.out/task['log']
+            log.write_text(''.join(lines))
+            self.assertEqual(qa.observations(task,self.out), len(lines))
+            for bad in (lines[:-4], [*lines[:-1], '1440 unrelated OK\n'],
+                        [line.replace('offline','site') if mode=='offline' else line.replace('site','offline')
+                         for line in lines]):
+                log.write_text(''.join(bad))
+                with self.assertRaisesRegex(ValueError, '别名'):
+                    qa.observations(task,self.out)
+            log.write_text(''.join(lines))
+            (shots/'390-source.png').rename(shots/'390-unrelated.png')
+            with self.assertRaisesRegex(ValueError, '截图'):
+                qa.observations(task,self.out)
+
+    def test_community_reverse_coverage(self):
+        task = self.by_id['maintain_titles']
+        (self.out/task['log']).write_text('OK')
+        report = self.out/'titles/reverse-check.json'
+        report.parent.mkdir()
+        works, aliases = qa.COUNTS['songKeys'], qa.COUNTS['titleAliases']
+        data = dict(works=works, originals=works, aliases=aliases, queries=works+aliases, issues=[])
+        count = len(qa.read(qa.ROOT/'tools/zh_titles/community.json'))
+        report.write_text(json.dumps(dict(data, community=count)))
+        self.assertEqual(qa.observations(task,self.out), works+aliases)
+        report.write_text(json.dumps(dict(data, community=count-1)))
+        with self.assertRaisesRegex(ValueError, '社区别名'):
+            qa.observations(task,self.out)
+
     def test_missing_width_and_zero_checks(self):
         task = self.by_id['smoke']
         raw = self.out/task['log']

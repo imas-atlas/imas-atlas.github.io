@@ -11,7 +11,7 @@ const site=process.env.SITE||require('node:url').pathToFileURL(path.resolve(__di
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(site+'#songs',{waitUntil:'domcontentloaded',timeout:90000});
   await page.waitForFunction(()=>typeof ready!=='undefined'&&ready,null,{timeout:90000});
-  const stats=await page.evaluate(()=>{
+  const stats=await page.evaluate(community=>{
    const {docs,music}=Live.network,mt=NaviTitles,expected=new Map(),issues=[],risks=[];
    const data=window.NAVI_TITLES.filter(Array.isArray).flat();
    const total=new Set(data.map(r=>r[0]));
@@ -52,8 +52,36 @@ const site=process.env.SITE||require('node:url').pathToFileURL(path.resolve(__di
      }
     }
    }
-   return {works:docs.length,queries,originals,aliases,unique,collisions,ms:Math.round(performance.now()-start),risks,issues}
-  });
+   let traditional=0;
+   for(const [k,rows] of data)for(const [type,name] of rows){
+    if(!['zh','zhAlt','zhOfficial','fan'].includes(type))continue;
+    const q=AtlasLocale.asTraditional(name);
+    if(q===name)continue;
+    traditional++;
+    const hits=mt.search(q);
+    if(!(hits.out.get(music.get(k))?.score<40))issue('traditional title',k,name,q);
+    if(!AtlasSuggest.lookup(q).some(o=>o.item.action?.l==='song'&&o.item.action.key===k&&o.score<=2))issue('traditional suggestion',k,name,q);
+    if(key(q)!==key(name)){
+     const known=owners.get(key(q));
+     if(known&&[...known].some(id=>id!==k))issue('new traditional homonym',k,name,q,...known);
+     add(q,k)
+    }
+   }
+   if(!traditional)issue('empty traditional spelling test');
+   for(const {key:k,alias:q,kind,url} of community){
+    const d=music.get(k),hit=mt.search(q).out.get(d);
+    if(!hit||hit.type!==kind||hit.score>=40)issue('community',k,q,hit?.type);
+    if(!AtlasSuggest.lookup(q).slice(0,4).some(o=>o.item.action?.l==='song'&&o.item.action.key===k&&o.score<=2))issue('home',k,q);
+    const el=document.createElement('div');
+    el.innerHTML=mt.details(d);
+    if(![...el.querySelectorAll('dd')].some(cell=>{
+     const a=cell.querySelector('a');
+     return cell.firstChild?.textContent===q&&cell.previousElementSibling?.textContent===mt.labels[kind]&&
+      a?.getAttribute('href')===url&&a.target==='_blank'&&['noopener','noreferrer'].every(rel=>a.relList.contains(rel))
+    }))issue('community detail',k,q);
+   }
+   return {traditional,community:community.length,works:docs.length,queries,originals,aliases,unique,collisions,ms:Math.round(performance.now()-start),risks,issues}
+  },require('./zh_titles/community.json'));
   if(process.env.REPORT)fs.writeFileSync(process.env.REPORT,JSON.stringify(stats,null,2)+'\n');
   console.log(JSON.stringify({...stats,risks:undefined}));
   assert.deepEqual(errors,[]);assert.deepEqual(stats.issues,[]);

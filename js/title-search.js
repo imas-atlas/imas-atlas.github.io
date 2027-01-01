@@ -2,8 +2,8 @@
 // Titles are search evidence only. Never use an alias to change the recording,
 // performance, credit or URL key. A single spelling may identify several works.
 window.NaviTitles=(()=>{
- const labels={intl:'国际发行名',zhOfficial:'官方中文名',zh:'中文常用名',fan:'社区通称',en:'英文别名',loan:'外来语写法',romaji:'罗马音',kana:'假名',edition:'版本曲名',stage:'舞台曲名',original:'原名'};
- const weights={original:0,edition:10,stage:12,intl:14,zhOfficial:14,zh:16,en:17,loan:18,fan:19,kana:20,romaji:22};
+ const labels={intl:'国际发行名',zhOfficial:'官方中文名',zh:'中文常用名',zhAlt:'社区译名',fan:'社区通称',en:'英文别名',loan:'外来语写法',romaji:'罗马音',kana:'假名',edition:'版本曲名',stage:'舞台曲名',original:'原名'};
+ const weights={original:0,edition:10,stage:12,intl:14,zhOfficial:14,zh:16,zhAlt:18,en:17,loan:18,fan:19,kana:20,romaji:22};
  const literal=s=>String(s??'').normalize('NFKC').replace(/[\u200b\ufe0e\ufe0f]/gu,'').trim().replace(/\s+/gu,' ');
  const lower=s=>literal(s).toLowerCase();
  const han=new Map();
@@ -25,11 +25,22 @@ window.NaviTitles=(()=>{
   sources=chunks.flatMap(c=>c.sources||[]);
   const table=new Map(chunks.filter(Array.isArray).flat());
   function insert(d,type,name,ref=-1,t=null){
-   const text=literal(name);if(!text)return;
-   const plain=text.toLowerCase(),key=fold(text);
+   // Keep the documented spelling (e.g. ⑨) while also indexing its NFKC form.
+   const text=type==='fan'||type==='zhAlt'?String(name??'').trim():literal(name);if(!text)return;
+   const plain=lower(text),key=fold(text);
    const f={d,type,text,plain,key,ref,t};
    add(exact,plain,f);add(forms,key,f);
    if(key&&type!=='edition'&&type!=='stage')terms.push(f);
+   // A reader can copy the displayed traditional spelling back into search.
+   // Keep phrase-level conversions out of names, source records and work IDs.
+   if(['zh','zhAlt','zhOfficial','fan'].includes(type)){
+    const variant=AtlasLocale.asTraditional(text),vkey=fold(variant);
+    if(vkey&&vkey!==key){
+     f.variant=variant;
+     const alt={...f,key:vkey};
+     add(forms,vkey,alt);terms.push(alt)
+    }
+   }
    return f
   }
   for(const d of api.docs){
@@ -194,7 +205,7 @@ window.NaviTitles=(()=>{
    if(f.type==='stage'&&!d.live.some(stage))return;
    out.set(d,{...f,score,t:gameRow||edition||(f.type==='stage'?null:c?.t),accept:game?(t=>t===gameRow):c?.accept,stage})
   }
-  for(const f of exact.get(simple)||[])offer(f,weights[f.type]+(f.text===text?0:1));
+  for(const f of exact.get(simple)||[])offer(f,weights[f.type]+(literal(f.text)===text?0:1));
   for(const f of forms.get(key)||[])offer(f,weights[f.type]+3);
   const full=out.size>0;
   const minimal=key.length<2||/^[a-z0-9]{1,2}$/.test(key);
@@ -237,7 +248,7 @@ window.NaviTitles=(()=>{
   return '<details class="mt-names"><summary>其他检索名 · '+names.length+' '+icon('down',15)+'</summary><dl>'+names.map(f=>{
    const url=sources[f.ref],link=url&&/^https?:\/\//.test(url)?'<a class="mt-proof" target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">出处 '+icon('out',13)+'</a>':'';
    return '<div><dt>'+labels[f.type]+'</dt><dd>'+safe(f.text)+link+'</dd></div>'
-  }).join('')+'</dl><p>中文通称、罗马音和外来语写法仅用于查找。实际版本以发行页和演出资料为准。</p></details>'
+  }).join('')+'</dl><p>社区译名和通称来自歌迷整理，方便查找。曲名、版本与演唱者请以发行及演出资料为准。</p></details>'
  }
  return {search,byCredits,reason,details,fold,build,labels,context,pair,groupAliases,
   entries:()=>{build();return fields},qualifier}

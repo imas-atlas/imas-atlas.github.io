@@ -155,6 +155,8 @@ python3 tools/acceptance.py --check "$verification/release"
 
 ZIP、校验文件及验证产生的目录不进 Git。离线包随正式版作为 Release 附件分发。读者应下载带 `-offline.zip` 的文件，解压后打开 HTML。GitHub 自动生成的源码压缩包只供获取源码。
 
+网站发版时同步更新 [站内版本摘要](../js/sky.js) 的正文和固定的 `data-news-version`，将旧说明移到「往期更新」。[网页版与离线版检查](../tools/reading.cjs)会打开弹窗，比对摘要版本和 ZIP 下载地址。维护工具单独更新时保持站内摘要不变。
+
 ## 5. 发布、线上复核与回退
 
 ### 5.1 验收候选与快进主分支

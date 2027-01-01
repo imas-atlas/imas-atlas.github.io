@@ -101,6 +101,9 @@ async function check(browser,width){
   }
   await page.locator('#dialog .close').first().click();
   await page.locator('footer [data-sky=news]').click();
+  const news=page.locator('#dialog[open] h3 + p[data-news-version]');
+  assert.equal(await news.getAttribute('data-news-version'),version,'请同步更新 js/sky.js 的版本摘要');
+  assert.ok((await news.innerText()).trim());
   assert.equal(await page.locator('#dialog[open] a[href$=".zip"]').getAttribute('href'),download);
   await page.locator('dialog[open] [data-act=close]').first().click();
   await page.locator('.sn-header [data-script=hant]').first().click();

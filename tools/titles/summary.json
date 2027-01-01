@@ -2,15 +2,16 @@
   "catalog": "20159b06c0ead2b5a93e8a9a67aa04e11b196732331a3a0e1dd0b0ef6ec4b3fc",
   "works": 2569,
   "extra": 2564,
-  "aliases": 9184,
+  "aliases": 9564,
   "entries": {
     "en": 1437,
-    "fan": 17,
+    "fan": 160,
     "intl": 717,
     "kana": 2573,
     "loan": 50,
     "romaji": 3265,
-    "zh": 1125
+    "zh": 1125,
+    "zhAlt": 237
   },
   "byBrand": {
     "as": {
@@ -19,7 +20,7 @@
       "intl": 58,
       "roman": 310,
       "kana": 461,
-      "zh": 245,
+      "zh": 258,
       "western": 303,
       "reading": 461
     },
@@ -28,7 +29,7 @@
       "extra": 623,
       "roman": 403,
       "kana": 623,
-      "zh": 281,
+      "zh": 308,
       "western": 368,
       "reading": 623,
       "intl": 196
@@ -37,10 +38,10 @@
       "total": 115,
       "extra": 115,
       "kana": 115,
+      "zh": 67,
       "reading": 115,
       "intl": 59,
       "roman": 66,
-      "zh": 52,
       "western": 70
     },
     "mix": {
@@ -48,7 +49,7 @@
       "extra": 156,
       "roman": 80,
       "kana": 156,
-      "zh": 43,
+      "zh": 58,
       "western": 27,
       "reading": 156,
       "intl": 1
@@ -57,10 +58,10 @@
       "total": 476,
       "extra": 476,
       "kana": 476,
+      "zh": 225,
       "reading": 476,
       "intl": 230,
       "roman": 274,
-      "zh": 193,
       "western": 269
     },
     "ot": {
@@ -70,33 +71,33 @@
       "reading": 59,
       "roman": 34,
       "western": 24,
-      "zh": 12
+      "zh": 16
     },
     "sc": {
       "total": 282,
       "extra": 282,
       "kana": 282,
+      "zh": 191,
       "reading": 282,
       "intl": 97,
       "roman": 157,
-      "zh": 108,
       "western": 154
     },
     "sm": {
       "total": 393,
       "extra": 392,
       "kana": 392,
+      "zh": 118,
       "reading": 392,
       "intl": 76,
       "roman": 138,
-      "western": 142,
-      "zh": 107
+      "western": 142
     }
   },
   "missing": {
     "western": 1212,
-    "zh": 1528,
+    "zh": 1328,
     "reading": 5
   },
-  "collisions": 65
+  "collisions": 68
 }
