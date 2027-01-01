@@ -37,9 +37,21 @@ const home=process.env.SITE||require('node:url').pathToFileURL(require('node:pat
      pins.add(pin);cues.add(token)
     }
    }
+   const backgrounds=new Set();
+   for(const title of Object.keys(LIVE_DB.recordings)){
+    const key=a.songKey(title),d=a.music.get(key);
+    check(d&&!backgrounds.has(key)&&[...d.records,...d.games,...d.refs].some(t=>t.name===title),'background',title);
+    backgrounds.add(key)
+   }
+   let notes=0;
+   for(const s of LIVE_DB.shows)for(const number of Object.keys(s.trackNotes||{})){
+    const rows=s.tracks.filter(r=>String(r[0])===number);
+    check(rows.length===1&&a.music.get(rows[0].key)?.live.some(e=>e.s===s&&e.r===rows[0]),'stage note',s.id,number);
+    notes++
+   }
    check(checked.size===expected.size,'omitted evidence');
    check(records.size===raw.length&&cues.size===LIVE_DB.shows.reduce((n,x)=>n+x.tracks.length,0),'totals');
-   return {version:NAVI_RELEASE.version,works:a.docs.length,verifiedOriginals:checked.size,versions:records.size,performances:cues.size,pins:pins.size,bad}
+   return {version:NAVI_RELEASE.version,works:a.docs.length,verifiedOriginals:checked.size,versions:records.size,performances:cues.size,pins:pins.size,backgrounds:backgrounds.size,notes,bad}
   });
   console.log(JSON.stringify(result));assert.deepEqual(errors,[]);assert.deepEqual(result.bad,[])
  }finally{await browser.close()}

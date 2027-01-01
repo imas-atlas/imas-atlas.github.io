@@ -6,7 +6,7 @@ function createGuide(data,api){
  const tones={as:'#e95379',cg:'#4175dc',ml:'#e39b05',sm:'#0b9e83',sc:'#208ce6',gk:'#f0783f',ds:'#8159d8',va:'#c05291',all:'#6175bc'};
  const projects=Directory.primary, offices={as:'765',ml:'765',cg:'346',sm:'315',sc:'283',gk:'school',va:'876',ds:'876'};
  const picks={as:[10002,10005,10011],cg:[20084,20083,20146],ml:[30004,30034,30001],sm:[40034,40026,40015],sc:[50011,50007,50017],gk:[60001,60002,60003]};
- const songs={as:'自分REST@RT',cg:'お願い！シンデレラ',ml:'Brand New Theater!',sm:'DRIVE A LIVE',sc:'Spread the Wings!!',gk:'初',stella:'KAWAII ウォーズ',voy:'VOY@GER'};
+ const songs={as:'自分REST@RT',cg:'お願い！シンデレラ',ml:'Brand New Theater!',sm:'DRIVE A LIVE',sc:'Spread the Wings!!',gk:'初',stella:'GR@TITUDE',voy:'VOY@GER'};
  const stageIDs={moiw:'idolmaster_idolworld2023_day1~0',pj7:'shinycolors_refrac7ions_sb~0',va:'idolmaster_876pro_fes_day3~0',ds:'idolmaster_876pro_fes_day3~1'};
  const unique=a=>[...new Set(a)],one=(id)=>people.get(+id), label=id=>nodes.get(id)?.name||brands[id]?.[0]||'全系列';
  const btn=(route,html,cls='',attrs='')=>`<button data-guide="${esc(route)}" class="${cls}" ${attrs}>${html}</button>`;
@@ -26,6 +26,15 @@ function createGuide(data,api){
   const suffix=v?.s&&v?.r?'|s'+api.rowToken(v):Number.isInteger(v?.row)?'|r'+v.row:'';
   return '@'+d.key+suffix
  }
+ // Keep the record, not just the title, when a route represents an exact cast.
+ const featured=new Map();
+ for(const [s,code,count] of [[songs.stella,'COCC-17914',29],[songs.voy,'COCC-17911',15]]){
+   const d=songDoc(s),r=d?.records.find(t=>t.code===code&&+t.no===1&&t.ids.length===count&&!t.partial);
+   if(r)featured.set(d.key,r);
+ }
+ const guideSong=s=>{const d=songDoc(s);return d?featured.get(d.key):null};
+ const workSong=(s,title)=>{const r=guideSong(s);return r?tune(s,title||s+' · '+r.ids.length+' 人版',r):''};
+ const linkedWork=d=>d?.records.find(r=>r.album.includes('STARLIT SEASON'))?'stella':d?.key===api.songKey(songs.voy)?'voy':'';
  function tune(s,name,version){const d=songDoc(s);return d?api.songButton(d.key,icon('music',16)+esc(name||d.name)+arrow(),'ng-chip',version):''}
  function gig(id,name,song){
   const s=showMap.get(id);if(light||!s)return '';
@@ -192,31 +201,59 @@ function createGuide(data,api){
  const displayNames={'765':'765PRO','876':'876PRO','961':'961PRO','346':'346PRO','315':'315PRO','283':'283PRO',va:'vα-liv',ds:'Dearly Stars',moiw:'MOIW',stella:'星耀季节',jupiter:'Jupiter',voy:'VOY@GER',u149:'U149',pj7:'PJ7'};
  const shortName=b=>displayNames[b]||label(b);
  function nodeChip(k){return btn('map/'+k,kindDot(k)+esc(shortName(k))+arrow(),'ng-chip')}
+ const coreUnits=b=>getUnits(b).filter(g=>g.kind==='组合');
+ const pjUnits=()=>getUnits('sc').filter(g=>g.series==='PJ: REFRAC7IONS');
+ const unitButton=g=>g?btn(branchPath(g.brand,g),esc(g.brand==='sc'&&g.kind==='组合'?g.cn:tag(g))+arrow(),'ng-chip'):'';
+ const unitGrid=(title,groups)=>'<div class="ng-cast-grid"><strong>'+esc(title)+'</strong><div class="ng-row">'+groups.map(unitButton).join('')+'</div></div>';
+ const u149=[20104,20075,20005,20154,20180,20076,20187,20020,20061];
+ function workLinks(id){
+   if(id==='stella')return '<div class="ng-row">'+[['initial','初始阵容'],['extra','追加偶像'],['rival','对手 DIAMANT']].map(([k,title])=>'<button class="ng-chip" data-starlit="'+k+'">'+title+' · '+starlitRosters[k].length+' 人'+arrow()+'</button>').join('')+'</div>';
+   if(id==='voy'){
+     const ids=guideSong(songs.voy)?.ids||[];
+     return projects.map(b=>{const team=ids.filter(i=>one(i)?.b===b);return team.length?'<div class="ng-cast-grid"><strong>'+esc(label(b))+'</strong><div class="ng-row">'+team.map(i=>person(i)).join('')+'</div></div>':''}).join('')
+   }
+   if(id==='pj7')return unitGrid('七支企划组合',pjUnits())+'<div class="ng-row">'+gig(stageIDs.pj7,'Still blue · DAY1')+gig('shinycolors_refrac7ions_sb~1','Still blue · DAY2')+'</div>';
+   if(['283','315','sc'].includes(id)){
+     const b=id==='315'?'sm':'sc',gs=coreUnits(b);
+     return unitGrid(gs.length+' 支常设组合',gs)
+   }
+   if(id==='gk')return chip(eventRoute(eventIndex.get('h20241003')),'漫画《GOLD RUSH》','book');
+   return ''
+ }
+ function reshuffle(g){
+   if(g.brand!=='sc'||g.kind!=='组合')return '';
+   const related=getUnits('sc').filter(h=>['HOPEFUL FE@THERS','PJ: REFRAC7IONS'].includes(h.series));
+   return '<details class="ng-answer"><summary>队友在跨组企划里去了哪里？'+icon('down',17)+'</summary>'+g.members.map(i=>'<div class="ng-cast-grid"><strong>'+esc(one(i).cn)+'</strong><div class="ng-row">'+related.filter(h=>h.members.includes(i)).map(unitButton).join('')+'</div></div>').join('')+'</details>'
+ }
  function sideInfo(n,g){
   if(g){
    return `${flag(g.kind)}<h2>${esc(tag(g))}</h2><p>${annotate(g.intro)}</p><div class="ng-row">${g.members.map(i=>person(i)).join('')}</div>
    ${g.guests?.length?`<p>另有 ${esc(g.guests.join('、'))}</p>`:''}
    <div class="ng-row"><button data-unit="${g.id}" class="ng-chip">${icon('people',16)}看组合详情 ${arrow()}</button>
    ${g.members.length>=2&&g.members.length<=6?`<button data-rel="select" data-v="${g.members}" class="ng-chip">${icon('network',16)}查共同关系 ${arrow()}</button>`:''}
-   ${g.songs.slice(0,3).map(t=>tune(t)).join('')}</div>${refs([['组合出处',g.url]])}`
+   ${g.songs.slice(0,3).map(t=>tune(t)).join('')}</div>${reshuffle(g)}
+   ${g.series==='PJ: REFRAC7IONS'?nodeChip('pj7'):''}
+   ${g.name==="I'm a Cutie Finder"?'<details class="ng-answer"><summary>为什么两天的演唱人数不同？'+icon('down',17)+'</summary><p>大崎甜花和黛冬优子原本分属花组与迷光，在这里成为队友。Still blue 首日，五位成员中有四位的声优登台。次日，园田智代子的声优白石晴香也加入了《カウントダウンラブ》。</p><div class="ng-row">'+gig(stageIDs.pj7,'DAY1 · 四人','カウントダウンラブ')+gig('shinycolors_refrac7ions_sb~1','DAY2 · 五人','カウントダウンラブ')+'</div>'+refs([nodes.get('pj7').refs.at(-1)])+'</details>':''}
+   ${refs([['组合出处',g.url],...(g.refs||[])])}`
   }
   const id=n.id,isMain=id==='main',b=projects.includes(id);
-  const other={stella:[70009,10002,20140,30004,50022],jupiter:[40008,40009,40043],ds:[70001,70002,40004],va:[70003,70004,70005],876:[70001,70002,40004,70003,70004,70005],961:[70006,70007,70008],goku:roster('gk').filter(p=>p.i>=60015).map(p=>p.i),pj7:[50020,50006,50014,50024,50027],100:[60011],school:[60001,60010],283:[50006,50020],315:[40004],765:[10002,30004],voy:[10006],u149:[20104,20075,20005]};
+  const other={stella:[70009],jupiter:[40008,40009,40043],ds:[70001,70002,40004],va:[70003,70004,70005],876:[70001,70002,40004,70003,70004,70005],961:[70006,70007,70008],goku:roster('gk').filter(p=>p.i>=60015).map(p=>p.i),100:[60011],school:[60001,60010],765:[10002,30004],u149};
   const portrait=picks[id]||other[id];
   return `<div class="ng-tagline">${flag(n.kind)}<small>${esc(n.jp)}</small></div><h2>${esc(n.name)}</h2>
     <p class="ng-lead">${annotate(n.lead)}</p>
     ${isMain?`<div class="ng-stats">${[[idols.length,'位偶像'],[units.length,'个分组'],[(light?(window.GUIDE_TOTALS?.songs||2569):api.docs.length).toLocaleString('en-US'),'首歌'],[light?(window.GUIDE_TOTALS?.shows||494):shows.length,'场 Live']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('')}</div>`:''}
-    <p>${annotate(n.body)}</p>
+    <p>${annotate(n.detail||n.body)}</p>
     ${Directory.fromMap(id)}
-    ${['ds','va','961','stella'].includes(id)?'<button class="ng-chip" data-atlas-brand="'+({961:'rival',stella:'st'}[id]||id)+'">查看偶像图鉴 '+arrow()+'</button>':''}
+    ${['ds','va','961'].includes(id)?'<button class="ng-chip" data-atlas-brand="'+({961:'rival'}[id]||id)+'">查看偶像图鉴 '+arrow()+'</button>':''}
     ${isMain?`<div class="ng-ask">${[['765','为什么本家和百万都叫 765？'],['346','灰姑娘和 346 是一回事吗？'],['ds','秋月凉怎么会出现在两个企划里？']].map(([b,q])=>btn('map/'+b,q+arrow())).join('')}</div>`:''}
     <details class="ng-answer" ${!isMain&&!b?'open':''}><summary>${esc(n.q)}${icon('down',17)}</summary><p>${annotate(n.a)}</p></details>
     ${portrait?`<div class="ng-row">${portrait.filter(one).map(i=>person(i)).join('')}</div>`:''}
+    ${workLinks(id)}
     <div class="ng-row">
     ${b?chip('!idols/'+id,'认识 '+roster(id).length+' 位偶像','people'):''}
     ${b?chip('!groups/'+id,'全部分组','cards'):''}
     ${b||id==='ds'||id==='va'?chip('history/all/'+id,'发展历程','clock'):''}
-    ${songs[id]?tune(songs[id]):''}${id==='pj7'?tune('カウントダウンラブ')+gig(stageIDs[id],'DAY1 · 四人','カウントダウンラブ')+gig('shinycolors_refrac7ions_sb~1','DAY2 · 五人','カウントダウンラブ'):stageIDs[id]?gig(stageIDs[id]):''}
+    ${['stella','voy'].includes(id)?workSong(songs[id]):songs[id]?tune(songs[id]):''}${stageIDs[id]&&id!=='pj7'?gig(stageIDs[id]):''}
     ${id==='stella'?chip('history/all/st','作品历程','clock'):id==='961'?chip('history/all/rival','事务所历程','clock'):''}
     ${!isMain?n.links.filter(k=>nodes.has(k)).map(nodeChip).join(''):''}</div>
     ${refs(n.refs)}`
@@ -356,7 +393,7 @@ function createGuide(data,api){
    ['ds','876 的前辈','《Dearly Stars》从偶像的视角讲故事。秋月凉后来加入了 315 的 F-LAGS。','h20090917','h20150430'],
    ['va','876 的新成员','从直播活动开始的三位候补生通过审查，正式在 876 出道。','h20230414','h20240623'],
    ['rival','对手事务所','961 是故事里的事务所。Project Fairy、Jupiter、玲音和诗花曾在不同作品里与 765 相遇。','h20080727','h20100918'],
-   ['st','跨企划游戏','《星耀季节》让不同企划的偶像集结。游戏里的成员关系要结合这部作品来看。','h20211014','h20220113']
+   ['st','跨企划游戏','《星耀季节》让不同企划的偶像集结。游戏里的成员关系要结合这部作品来看。','h20200120','h20211014']
   ];
   const cap=b=>`<button class="ch-label" data-guide="map/${guideBranch(b)}">${historyNames[b]} ${arrow()}</button>`;
   const latest=years.at(-1);
@@ -394,7 +431,7 @@ function createGuide(data,api){
   }).join(''):'';
   const staff=(e.staff||[]).map(id=>Directory.lookup(id)).filter(Boolean).map(p=>`<button class="ng-chip" data-person="${esc(p.id)}">${esc(p.cn)}${arrow()}</button>`).join('');
   const cards=(e.people||[]).filter(one).map(p=>person(p)).join('');
-  const tuneLink=e.song?tune(e.song):'';
+  const tuneLink=(e.songs||[e.song]).filter(Boolean).map(song=>guideSong(song)?workSong(song):tune(song,'',e.type==='音乐'&&songDoc(song)?.records.find(t=>t.date===e.date&&(e.record?t.code===e.record:t.url===e.url||e.extra?.some(link=>link[1]===t.url))&&(!e.no||+t.no===e.no)))).join('')+(e.node?nodeChip(e.node):'')+(e.group?unitButton(units.find(g=>g.name===e.group)):'');
   return `<article class="ch-detail">
    <div class="ch-top">${e.show&&e.type==='合作'?kindBadge('Live')+kindBadge('跨企划合作'):kindBadge(e.type)}${source([e.source,e.url])}</div>
    <h2>${esc(e.title)}</h2>${e.subtitle?`<h3>${esc(e.subtitle)}</h3>`:''}
@@ -409,7 +446,7 @@ function createGuide(data,api){
  }
  // Search within the chosen year, project and medium. Compare Japanese and Chinese aliases as well.
  function historySearch(e){
-  return norm([e.date,e.title,e.subtitle,e.body,e.song,e.songNote,e.place,e.type,...(e.aliases||[]),
+  return norm([e.date,e.title,e.subtitle,e.body,e.song,...(e.songs||[]),e.group,e.record,e.songNote,e.place,e.type,...(e.aliases||[]),
    ...[...e.brands,...(e.songBrands||[])].map(k=>historyNames[k]),
    ...stageRows(e).map(s=>[s.n,s.v,s.sub].join(' ')),...(e.people||[]).map(one).filter(Boolean).map(p=>p.cn+' '+p.jp),
    ...(e.staff||[]).map(k=>Directory.lookup(k)).filter(Boolean).map(p=>p.cn+' '+p.jp)].join(' '))
@@ -481,7 +518,7 @@ function createGuide(data,api){
  function termBlock(t,j,focus=false,k='all'){
   return `<article class="ng-def" ${focus?'id="ng-term-focus"':''}><div>${flag(t.type)}<h3>${esc(t.term)}</h3></div>
   ${t.aliases.length?`<small>${esc(t.aliases.join(' · '))}</small>`:''}
-  <p>${esc(t.body)}</p><div class="ng-row">${source([t.source,t.url])}${focus?(k?btn('!termsBack/'+k,icon('back',14)+' 返回结果','ng-text'):''):btn('terms/'+k+'/'+encodeURIComponent(t.term),'定位词条 '+arrow(),'ng-text')}</div></article>`
+  <p>${esc(t.body)}</p><div class="ng-row">${t.group?unitButton(units.find(g=>g.name===t.group)):t.node?nodeChip(t.node):''}${source([t.source,t.url])}${focus?(k?btn('!termsBack/'+k,icon('back',14)+' 返回结果','ng-text'):''):btn('terms/'+k+'/'+encodeURIComponent(t.term),'定位词条 '+arrow(),'ng-text')}</div></article>`
  }
  const matchTerm=(t,q)=>[t.term,...t.aliases].some(k=>norm(k).includes(q));
  function termsList(k,v){
@@ -552,16 +589,17 @@ function createGuide(data,api){
  const works={
   anime:[
    ['as','偶像大师（2011）','想从 765 本家开始，可以先看电视动画《偶像大师》。从天海春香认起，之后再看剧场版《走向光辉的彼岸！》。',10002,'https://www.aniplex.co.jp/lineup/idolmaster/'],
-   ['cg','灰姑娘女孩','从 2015 年的电视动画认识岛村卯月、涩谷凛和本田未央。想看年纪较小的偶像如何成长，可以再选《U149》。',20146,'https://cinderella-library.idolmaster-official.jp/history/detail/?p=20150109_1'],
-   ['sm','SideM','从 315 事务所的男偶像开始，看不同职业的人为什么选择同一座舞台。对 Jupiter 感兴趣，可以先补《Episode of Jupiter》。',40034,'https://online.aniplex.co.jp/itemvmnHSnsM.html'],
-   ['ml','百万现场！','想了解 765 的剧场，从春日未来、最上静香、伊吹翼的相遇看起。遇到熟悉的前辈时，试着回地图找找本家。',30004,'https://millionlive-anime.idolmaster-official.jp/'],
-   ['sc','闪耀色彩','喜欢组合故事，可以从第一季认识 283 事务所的四个组合，再看第二季。可以沿着樱木真乃的故事认识队友。',50011,'https://shinycolors-anime.idolmaster-official.jp/introduction/']
+   ['cg','灰姑娘女孩','从 2015 年的电视动画认识岛村卯月、涩谷凛和本田未央。三人组成了 new generations。',20084,'https://cinderella-library.idolmaster-official.jp/history/detail/?p=20150109_1',picks.cg],
+   ['sm','SideM','从 315 事务所的男偶像开始，看不同职业的人为什么选择同一座舞台。对 Jupiter 感兴趣，可以先补《Episode of Jupiter》。',40034,'https://online.aniplex.co.jp/itemvmnHSnsM.html',picks.sm],
+   ['ml','百万现场！','想了解 765 的剧场，从春日未来、最上静香、伊吹翼的相遇看起。遇到熟悉的前辈时，试着回地图找找本家。',30004,'https://millionlive-anime.idolmaster-official.jp/',picks.ml],
+   ['sc','闪耀色彩','第一季从 283 事务所的四支组合讲起。看完之后可以接着看第二季，认识更多组合。',50011,'https://shinycolors-anime.idolmaster-official.jp/introduction/',coreUnits('sc').slice(0,4).flatMap(g=>g.members)],
+   ['u149','灰姑娘女孩 U149','可以直接从第 3 艺能课看起，跟着九位女孩和刚到任的制作人一起经历出道前的挑战。',20104,'https://idolmaster-official.jp/cinderellagirls/u149_anime/character',u149]
   ],
   game:[
-   ['gk','学园偶像大师','想陪一位偶像上课、练习、参加考试，就从初星学园开始。先认清花海咲季、月村手毬和藤田琴音。',60001,'https://gakuen.idolmaster-official.jp/'],
+   ['gk','学园偶像大师','想陪一位偶像上课、练习、参加考试，就从初星学园开始。先认清花海咲季、月村手毬和藤田琴音。',60001,'https://gakuen.idolmaster-official.jp/',picks.gk],
    ['ml','Theater Days','想在节奏游戏里认识 765 的偶像，可以先看剧场和舞台。从春日未来出发，认识这个剧场里的伙伴。',30004,'https://millionlive-theaterdays.idolmaster-official.jp/'],
-   ['sc','闪耀色彩','想读角色剧情，先了解原版的偶像养成。跟着大崎甜花走进花组，再看同一件事在不同成员眼里是什么样子。',50006,'https://shinycolors.idolmaster-official.jp/'],
-   ['sc','Song for Prism','想看 283 事务所的 3D 舞台和节奏玩法，可以从这部作品入手。这里带你认识樱木真乃和星组。',50011,'https://shinycolors-song-for-prism.idolmaster-official.jp/introduction/'],
+   ['sc','闪耀色彩','喜欢读角色故事，可以从原作的偶像养成开始。先选一组伙伴，看看同一件事在不同成员眼里是什么样子。',50011,'https://shinycolors.idolmaster-official.jp/',coreUnits('sc').flatMap(g=>g.members)],
+   ['sc','Song for Prism','想看 283 事务所的 3D 舞台，也喜欢节奏游戏，可以在这里选择组合和成员。',50011,'https://shinycolors-song-for-prism.idolmaster-official.jp/introduction/',coreUnits('sc').flatMap(g=>g.members)],
    ['stella','星耀季节','想了解跨企划合作，可以从主机、PC 上的《星耀季节》开始。从奥空心白认识来自四个企划的伙伴，再看她们合作的曲目。',70009,'https://starlit-season.idolmaster.jp/idol/']
   ]
  };
@@ -663,7 +701,7 @@ function createGuide(data,api){
   <div class="ng-options">${options.slice(0,24).map(x=>{
    let id,art,title,sub;
    if(k==='song'){
-    const v=evidence.get(x),ids=v?.ids||v?.r?.[2]||songPeople(x),brand=v?.b||v?.s?.b||x.main?.b||x.live[0]?.s.b||x.games[0]?.b;
+    const v=evidence.get(x)||(!q&&featured.get(x.key)),ids=v?.ids||v?.r?.[2]||songPeople(x),brand=v?.b||v?.s?.b||x.main?.b||x.live[0]?.s.b||x.games[0]?.b;
     const by=ids.slice(0,3).map(castName).join('、')+(ids.length>3?' 等 '+ids.length+' 人':'');
     id=songParam(x,v);art=faces(ids);title=x.name;
     sub=[brand==='mix'?'跨企划':label(brand),v?.s?v.s.d+' #'+v.r[0]:v?.code,by||x.live.length+' 条现场记录'].filter(Boolean).join(' · ')
@@ -672,7 +710,7 @@ function createGuide(data,api){
    }else if(k==='idol'){
     id=x;art=picture(one(id),'small',undefined,1,false);title=one(id).cn;sub=label(one(id).b)
    }else{
-    id=works[k].indexOf(x);art=picture(one(x[3]),'small',undefined,1,false);title=x[1];sub=x[2]
+    id=works[k].indexOf(x);art=x[5]?.length>3?'<span class="ng-work-count">'+x[5].length+' 人</span>':x[5]?faces(x[5]):picture(one(x[3]),'small',undefined,1,false);title=x[1];sub=x[2]
    }
    return btn(start(k,id),`${art}<span><b>${esc(title)}</b><small>${esc(sub)}</small></span>${arrow()}`,'ng-opt')
   }).join('')}</div>${options.length?'':`<p class="ng-blank">换一个关键词试试。${chip('!empty','清空搜索')}</p>`}`
@@ -685,7 +723,7 @@ function createGuide(data,api){
    ['企划','为什么本家和百万都写 765？',n.a,castList([10002,30004])+nodeChip('765')+nodeChip('ml')+refs(n.refs)],
    ['偶像','秋月凉为什么有两间事务所？',one(40004).bio,castList([40004])+nodeChip('ds')+nodeChip('sm')+chip(eventRoute(eventIndex.get('h20150430')),'看他何时加入 315')],
    ['组合','星组是哪三个人？',units.find(t=>t.name==='illumination STARS').intro,castList([50011,50007,50017])+tune(songs.sc)+`<button data-rel="select" data-v="50011,50007,50017" class="ng-chip">三人的关系 ${arrow()}</button>`],
-   ['合作','不同企划的偶像怎样组成一队？',s.body,castList([70009,10002,20140,30004,50022])+nodeChip('stella')+refs(s.refs)],
+   ['合作','不同企划的偶像怎样组成一队？',s.body,workLinks('stella')+workSong(songs.stella)+nodeChip('stella')+refs(s.refs)],
    ['舞台','唱了本家的歌，就有本家出演吗？','异次元歌合战里，偶像大师这边的出演阵容来自灰姑娘、百万和闪耀色彩。《READY!!》和《M@STERPIECE》都是本家的歌，两天的演唱者却来自 Love Live!。',gig('ijigenfes_utagassen_day1~0','首日歌单')+gig('ijigenfes_utagassen_day2~0','次日歌单')+chip(eventRoute(eventIndex.get('h20231209')),'查看出演与歌曲关联')]
   ]
  }
@@ -702,7 +740,7 @@ function createGuide(data,api){
   const top=btn('start',icon('back',15)+'全部路线','ng-text');
   if(k!=='intro'&&!title){
    return `<section class="ng-panel ng-routes">${section(lanes[k][0],lanes[k][1],top)}
-   ${works[k]?'':`<label class="ng-search">${icon('search',20)}<input id="ng-route-input" type="search" value="${esc(searchQ)}" aria-label="搜索路线起点" placeholder="${k==='live'?'搜公演名、场馆或日期':k==='song'?'原名、译名、罗马音或「未央 step」':'输入偶像名、声优或昵称'}"></label>`}
+   ${works[k]?'':`<label class="ng-search">${icon('search',20)}<input id="ng-route-input" type="search" value="${esc(searchQ)}" aria-label="搜索路线起点" placeholder="${k==='live'?'搜公演名、场馆或日期':k==='song'?'输入歌名，或用空格加上演唱者':'输入偶像名、声优或昵称'}"></label>`}
    <div id="ng-route-results">${routeOptions(k)}</div></section>`
   }
   const steps=[];
@@ -718,7 +756,7 @@ function createGuide(data,api){
    const origin=rec||liveOnly||game;
    if(token&&!origin)return `<section class="ng-panel">${section(esc(doc.name),'该版本暂未找到，仍可查看歌曲或重选版本。',top)}${tune(doc)}${chip('start/song','重新选歌')}</section>`;
    const stageVocals=liveOnly&&vocalRow(liveOnly.r,liveOnly.s);
-   const raw=unique(doc?(rec?.ids||(stageVocals?liveOnly.r[2]:null)||game?.ids||[]):show?(rows.length?rows.flatMap(r=>r[2]):show.cast):[work?work[3]:+input]);
+   const raw=unique(doc?(rec?.ids||(stageVocals?liveOnly.r[2]:null)||game?.ids||[]):show?(rows.length?rows.flatMap(r=>r[2]):show.cast):work?.[5]||[work?work[3]:+input]);
    const ids=raw.filter(one),id=ids.includes(+who)?+who:ids[0],p=one(id);
    const groups=p?belongs(p).filter(g=>g.members.length>=2):[];
    const vocals=rows.filter(r=>r[2].includes(id));
@@ -729,7 +767,7 @@ function createGuide(data,api){
    const chosen=groups.find(g=>group!==''&&g.id===+group);
    const sameRecording=joined&&!chosen;
    const g=sameRecording?null:(chosen||matched||regular);
-   const options=memberChoices(k,input,ids);
+   const options=work?.[5]?.length>15?'<div class="jr-large">'+coreUnits(work[0]).filter(g=>g.members.some(i=>ids.includes(i))).map(g=>'<details><summary>'+esc(g.cn)+' · '+esc(tag(g))+icon('down',16)+'</summary><div class="ng-row">'+memberChoices(k,input,g.members.filter(i=>ids.includes(i)))+'</div></details>').join('')+'</div>':memberChoices(k,input,ids);
    const more=guests(raw,rec?.guests||game?.guests);
    if(doc){
     const n=raw.length+(rec?.guests?.length||game?.guests?.length||0);
@@ -738,10 +776,10 @@ function createGuide(data,api){
     const detail=rec?(matched?'由 '+tag(matched)+' 演唱。':'')+(ids.length?(ids.length>1?'点头像认识其中一位，接着看队友和演出。':'点头像认识演唱者，接着看组合和舞台。'):raw.includes(-1)?'这里采用双海姐妹的合并署名，可以分别查看两人的档案。':'这版署名暂时没有对应的个人图鉴。'):
      liveOnly?(stageVocals?'以下是这场演出中该曲的舞台署名，可点头像继续认识成员。':'这次舞台暂无可核实的个人演唱名单，请查阅当日歌单。'):game?'从游戏关联的角色开始认识。游戏名单不代表共同录音或同台演唱。':'暂时没有可核实的个人演唱名单，可以打开歌曲版本查看来源。';
     const info=rec?`<div class="jr-note">${esc(rec.album)}${first?`<small>${esc(first)}</small>`:''}${rec.artist?`<details><summary>查看原始署名</summary>${esc(rec.artist)}</details>`:''}</div>`:liveOnly?trackLink(liveOnly.s,liveOnly.r):game?.url?source(['游戏资料',game.url]):'';
-    steps.push(['歌曲',doc.name,detail,rowBox(label+(n?' '+n+(raw.includes(-1)?' 项':' 人')+' · '+ids.length+' 人有图鉴':''),options+more+info)+tune(doc,'歌曲版本',origin)+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')])
+    steps.push(['歌曲',doc.name,detail,rowBox(label+(n?' '+n+(raw.includes(-1)?' 项':' 人')+' · '+ids.length+' 人有图鉴':''),options+more+info)+tune(doc,'歌曲版本',origin)+(linkedWork(doc)?nodeChip(linkedWork(doc)):'')])
    }
    if(show)steps.push(['公演',title,show.d+' · '+show.day+' · '+(show.v||'场地待补')+'。'+(!ids.length?'本场暂未关联个人图鉴，可查阅当日歌单。':rows.length?'选一位偶像，看看声优和本场演唱的曲目。':'目前仅有出演名单，具体演唱请查歌单。'),gig(show.id)+rowBox(rows.length?'按曲目列出的成员':'出演名单',options+more)]);
-   if(work)steps.push([k==='anime'?'动画':'游戏',title,work[2],source([k==='anime'?'动画资料':'游戏官网',work[4]])+nodeChip(work[0])+options+(work[0]==='stella'?chip(start('song',songs.stella),'从《KAWAII ウォーズ》出发','music'):'')]);
+   if(work)steps.push([k==='anime'?'动画':'游戏',title,work[2],source([k==='anime'?'动画资料':'游戏官网',work[4]])+nodeChip(work[0])+options+(work[0]==='stella'?workLinks('stella')+chip(start('song',songParam(songDoc(songs.stella),guideSong(songs.stella))),'从《GR@TITUDE》29 人版出发','music'):'')]);
    if(p){
     const a=steps.length,context=matched||joined,tip=doc?'本曲组合':'本场组合';
     const option=(name,x,subtitle)=>btn(start(k,input,a+1,id,x?.id??'cast'),`<span><small>${esc(name)}</small><b>${esc(subtitle)}</b></span>${arrow()}`,'ng-chip jr-choice',`aria-pressed="${x?x===g:!!sameRecording}"`);
@@ -757,12 +795,12 @@ function createGuide(data,api){
      `<div class="ng-profile">${person(id)}<span>${esc(p.jp)} · ${esc((p.b==='va'?'直播偶像':cv?'CV '+cv:'暂无声优资料')+(recorded?' · 预录':''))}</span></div>`+
      `<button data-rel="only" data-v="${id}" class="ng-chip">${icon('network',16)}关系探索</button>`+focusInfo+(split?`<div class="jr-intent">${split}</div>`:'')+choices]);
     const toggle=context&&regular&&regular!==matched?`<div class="ng-route-cast">${primary}</div>`:'';
-    if(sameRecording)steps.push(['队友','一起录制《'+doc.name+'》',p.cn+'和下面的成员共同署名。每个人还可以有自己的组合。',castList(ids)+more+relationLink(ids)+tune(doc,'比较演唱版本',rec)+(doc.key===api.songKey(songs.stella)?nodeChip('stella'):'')+toggle]);
+    if(sameRecording)steps.push(['队友','一起录制《'+doc.name+'》',p.cn+'和下面的成员共同署名。每个人还可以有自己的组合。',castList(ids)+more+relationLink(ids)+tune(doc,'比较演唱版本',rec)+(linkedWork(doc)?nodeChip(linkedWork(doc)):'')+toggle]);
     if(g){
      const note=matched===g&&pickedLive?rowBox('本场《'+focus[1]+'》 · '+focus[2].length+' 人',castList(focus[2].filter(one))+guests(focus[2])+trackLink(show,focus)):'';
      steps.push(['队友',tag(g),g.intro,note+rowBox((g===matched?tip:g.kind)+' · '+g.members.length+' 人',castList(g.members)+guests([],g.guests))+`<button class="ng-chip" data-unit="${g.id}">查看分组 ${arrow()}</button>`+relationLink(g.members)+g.songs.slice(0,2).map(t=>tune(t)).join('')+toggle+refs([['分组资料',g.url]])])
     }
-    const linked=matched===g&&g?.series==='PJ: REFRAC7IONS'?'pj7':sameRecording&&doc.key===api.songKey(songs.stella)?'stella':'';
+    const linked=matched===g&&g?.series==='PJ: REFRAC7IONS'?'pj7':sameRecording?linkedWork(doc):'';
     const br=nodes.get(linked||Directory.guideID(g?.brand||p.b));
     steps.push(['企划',br.name,br.body,nodeChip(br.id)+(linked?nodeChip(Directory.guideID(p.b)):'')+(tracks.includes(p.b)?chip('history/all/'+p.b,'查看'+label(p.b)+'历程','clock'):Directory.fromMap(br.id))+refs(br.refs)]);
     steps.push(['舞台',p.cn+'的下一站',show&&!vocals.length?'这场演出暂未核实到个人曲目，下面推荐其他作品。':'点开场次可以直接跳到对应歌曲，查看当时的演唱阵容。',
@@ -770,14 +808,15 @@ function createGuide(data,api){
    }
   }
   const index=Math.max(0,Math.min(steps.length-1,parseInt(at)||0)),[step,h,copy,links]=steps[index];
+  const chooseFirst=work?.[5]?.length>1&&!index&&!who;
   const url=i=>start(k,input,i,who,group);
   return `<section class="ng-panel ng-journey">
    ${section(esc(title||'第一次认识偶像大师'),'第 '+(index+1)+' 步，共 '+steps.length+' 步',top)}
-   <div class="ng-line">${steps.map(([t],j)=>btn(url(j),`<i>${j+1}</i>${esc(t)}`,'',`aria-pressed="${index===j}"`)).join('')}</div>
+   <div class="ng-line">${steps.map(([t],j)=>chooseFirst&&j?'<button disabled><i>'+(j+1)+'</i>'+esc(t)+'</button>':btn(url(j),`<i>${j+1}</i>${esc(t)}`,'',`aria-pressed="${index===j}"`)).join('')}</div>
    <div class="ng-stage">${show&&!index&&show.art?`<div class="ng-stage-art">${api.cover(show,true)}</div>`:''}
    <div>${flag(step)}<h2>${esc(h)}</h2><p>${annotate(copy)}</p><div class="ng-row">${typeof links==='function'?links():links}</div></div></div>
    <div class="ng-pager">${btn(index?url(index-1):k==='intro'?'start':'start/'+k,icon('back',15)+(index?'上一步':'重选起点'),'ng-text')}
-   ${index<steps.length-1?btn(url(index+1),'下一步 · '+steps[index+1][0]+arrow(),'primary'):btn('start','选择新路线 '+arrow(),'primary')}</div>
+   ${chooseFirst?'<span class="ng-choice-note">选一位偶像，继续下一步</span>':index<steps.length-1?btn(url(index+1),'下一步 · '+steps[index+1][0]+arrow(),'primary'):btn('start','选择新路线 '+arrow(),'primary')}</div>
   </section>`
  }
 

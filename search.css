@@ -75,7 +75,8 @@
 .mu-tile .mt-why{display:block;color:#275a9d;grid-column:1/-1;min-width:0}
 .sf-song .sf-copy small{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .mt-names{max-width:760px;min-width:0;margin:14px 0 0;line-height:1.65;font-size:13px;color:#395474}
-.mt-names[open] summary svg{transform:rotate(180deg)}\n.mt-names summary{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;padding:5px 0;font-weight:650;cursor:pointer;color:#1858a9}
+.mt-names[open] summary svg{transform:rotate(180deg)}
+.mt-names summary{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;padding:5px 0;font-weight:650;cursor:pointer;color:#1858a9}
 .mt-names dl{display:block;margin:7px 0;background:#f4f8ff;border:1px solid #dce9fa;padding:4px 14px;border-radius:13px}
 .mt-names dl>div{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline;gap:10px;padding:6px 0}
 .mt-names dl>div+div{border-top:1px solid #e1ecf9}
@@ -98,3 +99,17 @@
 .mu-source button{justify-self:start}
 .mu-route-picks{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
 .mu-route-picks button{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:11px;min-height:38px;background:#edf5ff;color:#185d9e;font:inherit;font-size:13px;font-weight:650}
+
+.sf-cast{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sf-cast button,.sf-external-index{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:8px 12px;font-size:14px;font-weight:650;border-radius:11px;color:var(--sf-ink)}
+.sf-cast button{background:var(--sf-tint)}
+.sf-cast button:first-child{color:white;background:#146eaa}
+.sf-external-index{display:flex;width:max-content;max-width:100%;margin:21px auto 0;font-size:13px}
+.sf-cast button:hover,.sf-external-index:hover{box-shadow:inset 0 0 0 1px #73abe1}
+@media(max-width:560px){.sf-cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sf-cast button{padding:7px 4px;font-size:13px}}
+
+.mt-background{margin:12px 0;line-height:1.7;font-size:14px;color:#355675}
+.mt-background summary{display:flex;align-items:center;gap:5px;cursor:pointer;color:#18589d;font-weight:650;min-height:36px}
+.mt-background[open] summary svg{transform:rotate(180deg)}
+.mt-background p{margin:2px 0 5px}
+.mt-background a{display:inline-flex;align-items:center;color:#175aaa;font-size:13px}

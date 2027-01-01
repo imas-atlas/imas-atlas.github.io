@@ -2,6 +2,7 @@
 import base64
 import json
 from pathlib import Path
+import re
 import sys
 from datetime import date
 from urllib.parse import urlparse
@@ -15,9 +16,16 @@ def check(value, message):
     if not value:
         raise ValueError(message)
 
+def online_directory_links(source):
+    # The directory is a separate website page, absent from the single-file copy.
+    # Handle both anchor markup and location.href, preserving dynamic query strings.
+    source=source.replace("location.protocol==='file:'?'links/index.html':'links/'","'links/'")
+    return re.sub(r"""(\bhref\s*=\s*['"])links/""", r'\1https://imas-atlas.github.io/links/', source)
+
 def build(output):
     sys.dont_write_bytecode = True
     from tools.maintain import release
+    from tools.audit_versions import check_contexts
     release()
     data = read("catalog.js")
     check(data.startswith("window.IMAS="), "catalog.js 缺少 window.IMAS=")
@@ -141,10 +149,6 @@ def build(output):
         for row in e['tracks']:
             check(3<=len(row)<=6 and row[0] and (row[2] or (len(row)>3 and row[3])), "请核对曲序与署名 "+e['id'])
             check(row[1] and set(row[2]) <= set(e["cast"]) and len(set(row[2]))==len(row[2]), str(row[:2]))
-    for title, credit in live.get('recordings',{}).items():
-        check(any(title == t[0] for t in db['tracks']) and is_url(credit['url']), "录音来源 "+title)
-        check(any(e["id"]==credit["show"] and any(r[1]==title for r in e["tracks"]) for e in live["shows"]), "演出对照 "+title)
-    import re
     files = sorted(ROOT.glob("discs*.js"))
     check(files, "找不到歌曲图鉴")
     tracks = []
@@ -183,6 +187,7 @@ def build(output):
                 check(unique not in seen, f"盘号及曲序重复 {unique} {song}")
                 seen.add(unique)
     check(len(used) == len(albums), "存在未引用的唱片")
+    check_contexts(live, db, albums, tracks)
     print(f"已校验 {records} 条正式发行、{games} 条游戏资料及 {len(albums)} 组来源。")
 
     # Source signatures and chosen roles are kept apart. Disputed fields may
@@ -273,7 +278,7 @@ def build(output):
         check(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", "公演图片格式异常 "+key)
         posters[key]='data:image/webp;base64,'+base64.b64encode(raw).decode('ascii')
     print(f"""已校验 {len(live["shows"])} 个场次、{sum(len(e["tracks"]) for e in live["shows"])} 条曲目及 {len(posters)} 张公演图片。""")
-    page = read("index.html")
+    page = online_directory_links(read("index.html"))
     # The online edition delays the larger indexes. Embed them in the same
     # order for the fully disconnected copy so it never requests local scripts.
     manifest = re.search(r'<template id="extra-bundles" data-version="[^"]+" data-files="([^"]+)"></template>', page)
@@ -281,7 +286,7 @@ def build(output):
     deferred = manifest.group(1).split()
     check(deferred == ["archive.js", *[f.name for f in files], "origins.js", "live.js", "shows.js", "creators-data.js", "credits.js", "creators.js", "stories.js", "relations.js", *sorted(f.name for f in ROOT.glob("titles[0-9][0-9].js")), "title-search.js", "search.js", "gallery-data.js", "bounds.js", "gallery.js"], "核对延迟加载顺序")
     def inline_script(name):
-        body = read(name)
+        body = online_directory_links(read(name))
         check(body.strip(), name + " 不能为空")
         if name == "ui-index.js":
             body = read("marks.js")+"\n"+"\n".join(read(f.name) for f in sorted(ROOT.glob("signs*.js")))

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="application-name" content="iM@S Atlas">
+<meta name="apple-mobile-web-app-title" content="iM@S Atlas">
+<link rel="canonical" href="https://imas-atlas.github.io/links/">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/icons/star-512.png?v=2.5.0">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/star-192.png?v=2.5.0">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="../assets/icons/star-180.png?v=2.5.0">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/star-32.png?v=2.5.0">
+<link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="../assets/icons/star-dark-32.png?v=2.5.0">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/star-16.png?v=2.5.0">
+<link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)" href="../assets/icons/star-dark-16.png?v=2.5.0">
+<title>站点与社群 · iM@S Atlas</title>
+<meta name="description" content="查找偶像大师各企划的官方门户、论坛、资料工具、同人活动和多语种社群。">
+<link rel="stylesheet" href="../fonts.css?v=2.5.0">
+<link rel="stylesheet" href="../style.css?v=2.5.0">
+<link rel="stylesheet" href="../sky.css?v=2.5.0">
+<link rel="stylesheet" href="links.css?v=2.5.0">
+</head>
+<body data-view="links">
+<header class="sn-header"><div class="wrap mast">
+<button id="logo" data-act="home" aria-label="iM@S Atlas 首页">
+<svg width="49" height="44" viewBox="0 0 52 46" fill="none" aria-hidden="true">
+<path d="M29 3q1-2 2 0l3 11 11 2q3 0 0 3l-10 7-1 12q0 3-3 1l-8-7-12 5q-2 1-1-2l5-12-5-9q-1-2 2-2l11 1Z" fill="#29adf3"/>
+<path d="M12 14l11-1 6-10q1-2 2 0l3 11-8 7-11 2Z" fill="#75ddfc"/>
+<path d="M10 37l16-16 8 5-1 13-10-7Z" fill="#2972f2"/>
+<path d="M14 20Q-6 31 4 35c9 4 38-8 45-19 3-5-1-6-6-6" stroke="white" stroke-width="5.4" stroke-linecap="round"/>
+<path d="M14 20Q-5 31 5 34c10 3 38-9 44-19 2-4-1-5-6-5" stroke="#fe6398" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M11 0q.7 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7ZM44 30q1 5 6 6-5 .5-6 6-.8-5-6-6 5-1 6-6Z" fill="#ffc237"/>
+</svg><span>iM<span class="at">@</span>S <em>Atlas</em></span></button>
+<nav id="nav" aria-label="主要功能"></nav>
+<div class="sn-actions"><button aria-label="全站搜索" data-sky="search"></button><button data-page="favs" aria-label="我的收藏"></button></div><button id="more-menu" data-act="options" aria-expanded="false" aria-controls="shortcuts" aria-label="更多功能"></button>
+</div></header>
+<div id="shortcuts" hidden>
+ <a href="../#guide/start">入坑路线</a><a href="../#guide/map/main">企划全景图</a>
+ <a href="../#relations">人物关系</a><a href="../#live">Live 档案馆</a>
+ <a href="../#guide/calendar">iM@S 日历</a><a href="../#groups/as">组合一览</a>
+ <a href="../#guide/terms">制作人辞典</a><a href="../#favs">我的收藏</a>
+</div>
+<main>
+ <section class="s-breezy" id="banner">
+  <div class="wrap link-intro">
+   <div><div class="ld-kicker">ATLAS &nbsp; / &nbsp; LINKS</div>
+    <h1>站点与社群</h1><p>找资料、逛社区，看看各地 P 在办什么活动。</p>
+   </div>
+   <label id="site-search"><input id="query" type="search" aria-label="搜索站点与社群" maxlength="150" placeholder="搜索平台、企划、工具或活动…" autocomplete="off"><button id="cancel" type="button" aria-label="清空搜索" hidden>×</button></label>
+  </div>
+ </section>
+ <noscript>请开启 JavaScript 查看目录。<a href="../">返回首页</a></noscript>
+ <div class="wrap ld-body">
+  <aside><h2>按用途浏览</h2><div id="categories" role="group" aria-label="按用途浏览"></div></aside>
+  <section aria-label="站点目录" id="results">
+   <div class="ld-filters">
+    <select id="project" aria-label="筛选企划"></select>
+    <select id="lang" aria-label="筛选语言"></select>
+    <select id="origin" aria-label="筛选来源"><option value="">全部来源</option><option>官方</option><option>民间</option><option value="other">媒体及其他机构</option></select>
+    <button id="saved" aria-pressed="false">已收藏</button>
+   </div>
+   <div class="ld-status"><p id="total" role="status"></p><button data-clear hidden>重置筛选</button></div>
+   <div id="cards"></div>
+  </section>
+ </div>
+</main>
+<footer class="wrap"><a href="../">‹ 返回首页</a><div><span id="checked"></span>　·　部分旧站点仅供查阅，登录、地区与社群邀请限制以外站为准。</div><a href="#banner">回到顶部 ↑</a></footer>
+<div role="status" id="toast" hidden></div>
+<script src="../site-pins.js?v=2.5.0"></script>
+<script src="../sky.js?v=2.5.0"></script>
+<script src="data.js?v=2.5.0"></script>
+<script src="links.js?v=2.5.0"></script>
+</body></html>

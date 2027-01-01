@@ -244,6 +244,8 @@ function createLive(data){
   if(!r||r[0]!==name||discData.albums[r[2]][2]!==code||r[3]!==no||r[6].join()!==ids.join()||r[7].length||r[9])continue;
   verifiedFirst.set(row,{url,note})
  }
+ // Editorial notes are independent of the selected recording and stage.
+ const backgrounds=new Map(Object.entries(data.recordings||{}).map(([name,entry])=>[songKey(name),entry]));
  const docs=Array.from(music.values());
  for(const doc of docs){
   const {records,live,games,refs}=doc;
@@ -372,14 +374,14 @@ function createLive(data){
   ${kw?'':`<section class="mu-hero">
    <div class="mu-copy"><div class="lv-kicker">${icon('music',19)} SONG LIBRARY</div><h1>歌曲图鉴</h1>
    <p>${pretty(docs.length)} 首歌　·　${pretty(editions)} 条发行记录　·　${pretty(gameTotal)} 条游戏记录</p>
-   <p class="mt-tip">歌名可用中、日、英文或罗马音，也可组合搜索「未央 step」。</p>
+   <p class="mt-tip">可按曲名、歌手、组合或唱片编号搜索。</p>
    <div class="lv-trends">${picks.slice(0,3).filter(k=>music.has(k)).map(k=>songButton(k,esc(music.get(k).name)+icon('next',13))).join('')}</div></div>
    <div class="mu-art" aria-hidden="true">${coverTrio().map(i=>`<span class="mu-disc">${mug(i)}</span>`).join('')}</div></section>`}
   ${collective(kw)?`<p class="lv-twin-info">${duoNote}</p>`:!kw||!titles.full&&NaviTitles.byCredits(kw,titles).authors.length?Credits.teaser(kw):''}
   <section class="mu-filter">${styles}<div class="lv-filters">${chips(formats,'genre',genre)}
     <select data-lsel="order" aria-label="歌曲排序">${sorting.map(([k,v])=>`<option value="${k}" ${order===k?'selected':''}>${v}</option>`).join('')}</select></div></section>
   <div class="lv-pair lv-count"><strong>${kw?'搜索结果':'歌曲一览'} · ${pretty(found.length)}</strong>${btn('musicinfo','收录说明','','lv-note-btn')}</div>
-  ${found.length?`<div class="mu-grid">${found.slice(0,limit).map(({d,stage,stageFirst,count})=>brief(d,false,NaviTitles.reason(titles.out.get(d)),stage,count,stageFirst)).join('')}</div>${more(found.length)}`:empty('没有找到符合条件的歌曲','可输入原名、中文名、英文名、罗马音或品番，也可以试试「未央 step」。')+btn('mu-clear','清空筛选','','lv-more')}`
+  ${found.length?`<div class="mu-grid">${found.slice(0,limit).map(({d,stage,stageFirst,count})=>brief(d,false,NaviTitles.reason(titles.out.get(d)),stage,count,stageFirst)).join('')}</div>${more(found.length)}`:empty('没有找到符合条件的歌曲','可以清除企划或版本筛选，再试试原名、译名或罗马音。')+btn('mu-clear','清空筛选','','lv-more')}`
  }
  function hints(kw,inside=false){
   const q=songKey(kw);
@@ -418,7 +420,6 @@ function createLive(data){
    <div class="mu-album">${primary&&t.title!==t.name?esc(t.title)+`<br>`:''}${esc(t.album)}${isRoster(t)?' · '+total+(t.ids.includes(-1)?' 项署名':' 人'+(gameOnly(t)?'':'录音')):''}</div>
    ${proof(t)}
    ${verifiedFirst.has(t.row)?`<p class="mu-evidence">${esc(verifiedFirst.get(t.row).note)} ${proofLink(verifiedFirst.get(t.row).url,'原唱依据')}</p>`:''}
-   ${t.name==='標'&&t.date==='2025-05-17'?'<p class="lv-muted">先行配信为 12 人版。2026 年 8 月特装盘另收录了 13 人版。</p>':''}
    ${recPeople(t)}
    ${t.artist&&(total||t.partial)?`<details class="mu-raw"><summary>日文署名 ${icon('down',13)}</summary><p>${esc(t.artist)}</p></details>`:''}
    ${NaviLibrary.pin(['version',t.key,t.row])}
@@ -434,8 +435,11 @@ function createLive(data){
  function comparison(d,rows){
   const options=d.records.filter(isRoster),t=d.records[reference];
   if(!rows.length||!t||!isRoster(t))return '';
-  const hot=data.recordings?.[d.name]?.show;
-  if(stagePick<0||!rows[stagePick])stagePick=Math.max(0,rows.findIndex(x=>hot?x.s.id===hot:x.r[2].length&&!x.r[5]));
+  // A linked performance takes precedence. The archive is newest first.
+  if(!rows[stagePick]){
+   const preferred=rows.findIndex(({r})=>confirmed(r)&&!r.external);
+   stagePick=preferred>=0?preferred:Math.max(0,rows.findIndex(({r})=>confirmed(r)))
+  }
   const {r,s,j}=rows[stagePick],ids=r[2],common=ids.filter(i=>t.ids.includes(i)),added=ids.filter(i=>!t.ids.includes(i)),left=t.ids.filter(i=>!ids.includes(i));
   const panel=(n,label,group,extras=[])=>`<section><strong>${label} <b>${n}</b></strong>${n?recPeople({ids:group,guests:extras}):'<small>无</small>'}</section>`;
   return `<section class="lv-box mu-compare" id="mu-compare"><div class="lv-pair"><h2>录音与 Live 对比</h2>${trigger(s,'查看完整歌单 '+icon('next',14),j,'lv-note-btn')}</div>
@@ -456,17 +460,20 @@ function createLive(data){
    <span>${esc(trackMeta(r,s))} · ${esc(ids.length?ids.map(name).join('、'):r[3]||'个人署名暂未确认')}</span>
    ${trigger(s,'定位到本场歌单 '+icon('next',14),j,'lv-jump')}</section>`
  }
+ function background(key){
+  const entry=backgrounds.get(key);
+  if(!entry)return '';
+  const links=entry.links.map(([caption,url])=>proofLink(url,caption)).join('　');
+  return '<details class="mt-background"><summary>歌曲背景与版本 '+icon('down',14)+'</summary><p>'+esc(entry.text)+'</p><div>'+links+'</div></details>'
+ }
  function musicHead(d){
   const origin=sourceStage?d.live.find(x=>rowToken(x)===sourceStage):null;
-  const t=leadVersion(d),a=d.live,context=data.recordings?.[d.name],info=t&&gameOnly(t)?'命中游戏版本':d.known&&t===d.main?'原唱阵容':t?.type==='cd'?'CD 演唱阵容':'演唱阵容';
-  const note=d.key===songKey('Brand New Theater!')?'2017 年 LACM-14631 的 51 人版没有收录田中琴叶。2018 年 LACA-15678 的 52 人版加入了她的声音。':d.key===songKey('ラスト・アクトレス')?'这首歌来自《THE@TER BOOST 03》的剧场悬疑企划。录音版由五人合唱，下面可以查每场的实际演唱阵容。':'';
+  const t=leadVersion(d),a=d.live,info=t&&gameOnly(t)?'命中游戏版本':d.known&&t===d.main?'原唱阵容':t?.type==='cd'?'CD 演唱阵容':'演唱阵容';
   return `${up()}<section class="lv-box lv-song-head mu-song"><div class="lv-kicker">${icon('music',17)} 歌曲图鉴　/　演唱历史</div>
    <h1>${esc(d.name)}</h1><div class="mu-links">${NaviLibrary.pin(['song',d.key])}${d.records.length?btn('mu-jump','发行记录 '+d.records.length,d.records.length>1||t&&gameOnly(t)?'data-val="mu-discs"':'data-val="mu-primary"'):''}${d.games.length?btn('mu-jump','游戏 '+d.games.length,t&&gameOnly(t)?'data-val="mu-primary"':'data-val="mu-games"'):''}${a.length?btn('mu-jump','Live '+a.length,'data-val="mu-live"'):''}${d.records[reference]&&isRoster(d.records[reference])&&a.length?btn('mu-jump','对比阵容','data-val="mu-compare"'):''}${Guide.entry('song',d.key,'从这首歌入坑',origin||t)}</div>
    ${origin?stageIntro(origin):''}
    ${NaviTitles.details(d)}
-   ${d.key===songKey('吉兆全開ハレの日です！！')?'<p class="lv-disctext">已公布三人合唱版及 14 个 Solo 版，CD 预计 2027 年 4 月 14 日发行。<a href="https://gakuen-label.idolmaster-official.jp/news/gravure3" target="_blank" rel="noopener noreferrer">官方预告</a></p>':''}
-   ${note?`<p class="lv-disctext">${note}</p>`:''}
-   ${context?`<p class="lv-disctext">${esc(context.text)} ${proofLink(context.url,'企划出处')}</p>`:''}
+   ${background(d.key)}
    ${t?`<div class="mu-primary" id="mu-primary"><h2>${info} <small>${discTypes[t.type]}</small></h2>${edition(t,d.records.indexOf(t),true)}</div>`:`<p class="lv-muted">暂未收录可核实的正式发行版本。</p>${!d.games.length&&d.refs.length?`<details><summary>人物图鉴中的关联曲目 ${icon('down',16)}</summary>${d.refs.map(o=>`<div class="lv-ref"><strong>${esc(o.unitName)}</strong>${rosterText(o)}</div>`).join('')}</details>`:''}`}</section>
    ${Credits.detail(d,t)}
    ${comparison(d,a)}
@@ -668,7 +675,10 @@ function createLive(data){
    if(ref>=0)reference=ref;
    else if(!params.has('rec')&&d.main&&isRoster(d.main))reference=d.records.indexOf(d.main);
    stagePick=d.live.findIndex(x=>rowToken(x)===params.get('stage'));
-   if(params.has('via')&&d.live.some(x=>rowToken(x)===params.get('via')))sourceStage=params.get('via');
+   if(params.has('via')&&d.live.some(x=>rowToken(x)===params.get('via'))){
+    sourceStage=params.get('via');
+    if(stagePick<0)stagePick=d.live.findIndex(x=>rowToken(x)===sourceStage)
+   }
    if(other.length>=6)versionType=valid('kind',other.map(t=>t.type));
    const expanded=new Set((params.get('open')||'').split(','));
    expandedRows=all.filter(t=>expanded.has(String(t.row))).map(t=>t.row);
@@ -794,7 +804,7 @@ function createLive(data){
   const visible=new Set(hits);
   const sh=q?titleHits.best.map(({d})=>[d.key,d.live.filter(t=>visible.has(t.s)&&positions.get(t.s)?.includes(t.j))]).filter(([,v])=>v.length):[];
   const nav=chips([['','全部'],...Object.entries(meta).map(([k,v])=>[k,v[0]])],'brand',category);
-  const hint=sh.length?`点击曲序即可展开本场阵容`:concerts.strong?'按公演、场馆或日期匹配':'试试「百万10th」「东京巨蛋」或「未央 step」';
+  const hint=sh.length?`点击曲序即可展开本场阵容`:concerts.strong?'按公演、场馆或日期匹配':'可按公演简称、场馆或日期查找，例如 MOIW、东京巨蛋、2023-12-09。';
   return `<div class="lv-filters ls-archive">${nav}${yearSelect(year)}</div>
   <p class="ls-note">${hint}</p>
   ${sh.length?'<div class="mu-search">'+brief(music.get(sh[0][0]),true,NaviTitles.reason(titleHits.out.get(music.get(sh[0][0]))),sh[0][1][0],sh[0][1].length)+'</div>':''}
@@ -823,11 +833,11 @@ function createLive(data){
  }
  const songCount=t=>t.ids.length+(t.guests?.length||0);
  function discInfo(t,showRoster=false){
-  const dataRow=data.recordings?.[t.name],s=index.get(dataRow?.show);
-  const j=s?s.tracks.findIndex(r=>r.key===songKey(t.name)):-1;
-  const body=showRoster?`<details class="lv-disc-singers"><summary>查看 ${countCredits(t.ids,songCount(t))}阵容 ${icon('down',14)}</summary>${rosterText(t)}</details>`:'';
-  return `${dataRow?`<p class="lv-disctext">${esc(dataRow.text)}</p>`:''}${body}
-   ${j<0?'':`<div class="lv-acts">${trigger(s,'看 '+when(s)+' · '+s.day+' 第 '+s.tracks[j][0]+' 首 '+icon('next',14),j)}</div>`}`
+  const d=music.get(t.key);
+  const body=showRoster?'<details class="lv-disc-singers"><summary>查看 '+countCredits(t.ids,songCount(t))+'阵容 '+icon('down',14)+'</summary>'+rosterText(t)+'</details>':'';
+  const examples=d?.live.filter(({r,s})=>s.trackNotes?.[r[0]])||[];
+  const list=examples.map(({s,r,j})=>trigger(s,when(s)+' · '+fullName(s)+' · '+s.day+' 第 '+r[0]+' 首 '+icon('next',14),j)).join('');
+  return background(t.key)+body+(list?'<div class="lv-acts">'+list+'</div>':'')
  }
  function recordingList(titles){
   return `<section class="lv-box lv-discs"><h2>共同录音 <small>${titles.length}</small></h2>
@@ -870,10 +880,8 @@ function createLive(data){
 
  function sources(s){
   const related=s.tracks.flatMap(t=>{
-   const rec=data.recordings?.[t[1]];
-   if(!rec)return [];
-   const recording=db.tracks.find(r=>r[0]===t[1]);
-   return [[rec.url,rec.title+'剧情资料'],[recording?.[3],'唱片演唱名单']]
+   const entry=backgrounds.get(t.key);
+   return entry?entry.links.map(([label,url])=>[url,t[1]+' · '+label]):[]
   });
   const links=[[s.source||'https://imas-db.jp/song/event/'+s.f,s.source?'歌单出处':'アイマスDB · 场次与歌单'],[s.site,'公演资料'],...(s.proof||[]).map(a=>[a[0],(a[1]?'曲目对照 · ':'补充资料 · ')+a[0].split('/')[2]]),...related,[data.art[s.art],'主视觉出处']];
   const seen=new Set();
@@ -887,7 +895,7 @@ function createLive(data){
   const small=[label&&label!=='全员'?esc(label):'',ids.length?(warning?'已确认 ':r.external?'偶像大师 ':'')+countCredits(ids):'',kind!==label&&!['演唱','见署名'].includes(kind)?kind:'',note?esc(note):''].filter(Boolean).join(' · ');
   return `<details class="lv-track" data-track="${j}" ${expanded?'open':''}>
     <summary><span class="lv-no">${esc(String(num).padStart(2,'0'))}</span><span class="lv-tname"><strong>${esc(n)}</strong><small>${small}</small></span><span class="st-badges"><span class="lv-kind ${all?'many':!r.external&&ids.length===1?'one':''}">${flag(r,s)}</span>${all&&cross(r)&&!r.external?'<span class="lv-kind">跨企划</span>':''}</span>${icon('down',15)}</summary>
-    <div class="lv-credit">${warning?`<p class="lv-warn">${esc(warning)}</p>`:''}
+    <div class="lv-credit">${s.trackNotes?.[num]?'<p class="lv-muted">'+esc(s.trackNotes[num])+'</p>':''}${warning?`<p class="lv-warn">${esc(warning)}</p>`:''}
     ${r.external?`<p class="lv-muted">共同出演 · ${esc(r.external)}</p>`:''}
     ${ids.length?castList(ids,s):instrument(r)?'<p class="lv-muted">本曲为器乐演奏，保留原曲序，不计入演唱。</p>':'<p class="lv-muted">本条保留演出署名，暂不计入个人演唱。</p>'}
     <div class="lv-acts">${NaviLibrary.pin(NaviLibrary.track(s,j))}${context!=='song'?songButton(r.key,icon('music',15)+(music.get(r.key)?.records.length?'发行版本 · '+music.get(r.key).records.length+'　':'')+'历次舞台 · '+(songs.get(r.key)?.length||1),'',{r,s,j}):''}

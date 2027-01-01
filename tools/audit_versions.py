@@ -6,17 +6,62 @@ import json
 from collections import Counter, defaultdict
 from datetime import date
 from urllib.parse import urlparse
-from maintain import ROOT, load, discs, require, fingerprint, save
+if __package__:
+    from .maintain import ROOT, load, discs, require, fingerprint, save
+else:
+    from maintain import ROOT, load, discs, require, fingerprint, save
 
 REVIEW = ROOT/'tools'/'version-review.json'
 LABELS = {'columbia.jp','idolmaster-official.jp','www.lantis.jp','shinycolors.lantis.jp',
           'gakuen-label.idolmaster-official.jp','asobinotes.bn-ent.net'}
 
 
+def check_contexts(archive, catalog, albums, tracks):
+    """Validate the same background and stage references for both release checks and offline builds."""
+    def nonempty(value):
+        return isinstance(value, str) and value.strip()
+
+    backgrounds = archive.get('recordings')
+    require(isinstance(backgrounds, dict) and backgrounds, '缺少歌曲背景')
+    sources = defaultdict(set)
+    for title, _, _, url, *_ in catalog['tracks']:
+        sources[title].add(url)
+    for title, _, album, *_ in tracks:
+        if title in backgrounds:
+            sources[title].update(albums[album][3:])
+    for title, credit in backgrounds.items():
+        require(title in sources and isinstance(credit, dict) and nonempty(credit.get('text')), '歌曲背景 '+title)
+        links = credit.get('links')
+        require(isinstance(links, list) and links, '缺少录音来源 '+title)
+        urls = set()
+        for link in links:
+            require(isinstance(link, list) and len(link)==2 and all(map(nonempty,link)), '录音来源格式 '+title)
+            url = link[1]
+            ref = urlparse(url)
+            require(ref.scheme=='https' and ref.hostname and not any(c.isspace() for c in url)
+                    and url not in urls, '录音来源无效或重复 '+title)
+            urls.add(url)
+        require(urls & sources[title], '录音来源未对应同名歌曲 '+title)
+        if 'show' in credit:
+            require(any(s['id']==credit['show'] and any(r[1]==title for r in s['tracks'])
+                        for s in archive['shows']), '演出对照 '+title)
+    total = 0
+    for show in archive['shows']:
+        notes = show.get('trackNotes', {})
+        require(isinstance(notes, dict), '曲目注记格式 '+show['id'])
+        if notes:
+            numbers = Counter(str(row[0]) for row in show['tracks'])
+            for number, text in notes.items():
+                require(numbers[number]==1 and nonempty(text), f"曲目注记缺失或曲序不唯一 {show['id']}/{number}")
+            total += len(notes)
+    print(f'歌曲背景 {len(backgrounds)}，现场曲目注记 {total}')
+
+
 def collect():
     albums, tracks = discs()
     archive = load('archive.js')
-    ids = {p['i'] for p in load('catalog.js')['idols']} | set(map(int,archive['guests']))
+    catalog = load('catalog.js')
+    ids = {p['i'] for p in catalog['idols']} | set(map(int,archive['guests']))
     origins = load('origins.js')
     approved, discs_by_id, checks = {}, defaultdict(list), {}
     by_brand = Counter()
@@ -53,6 +98,7 @@ def collect():
             require(set(r[2]) <= cast and len(r[2])==len(set(r[2])), '单曲演唱与公演名单冲突 '+ref)
             stage[show['b']] += 1
         checks[k] = fingerprint({x:y for x,y in show.items() if x not in ('art','alias')})
+    check_contexts(archive, catalog, albums, tracks)
     print(f'原唱证据 {len(approved)}，发行及游戏版本 {len(tracks)}',dict(sorted(by_brand.items())))
     print(f'公演 {len(archive["shows"])}，曲序 {sum(stage.values())}',dict(sorted(stage.items())))
     return checks

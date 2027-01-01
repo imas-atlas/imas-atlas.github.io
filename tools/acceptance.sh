@@ -21,7 +21,10 @@ node tools/calendar/check.cjs
 python3 tools/maintain_titles.py "$review/titles"
 python3 tools/check_gallery.py
 python3 build.py "$review/offline.html"
-node tools/check_atlas.cjs
+SHOTS="$review/atlas" node tools/check_atlas.cjs
+SHOTS="$review/directory" node tools/directory_links.cjs
+SHOTS="$review/guide" node tools/fair_guide.cjs
+node tools/fair_profiles.cjs 320 390 1440
 SHOTS="$review/calendar" node tools/calendar/flows.cjs 320 390 844 1440
 node tools/version_links.cjs
 node tools/navigation.cjs 390 1440

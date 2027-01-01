@@ -21,6 +21,7 @@ async function coverage(p){
    element.innerHTML=html;
    const nodes=[...element.content.querySelectorAll('[data-l=song][data-record]')];
    const clicked=nodes.map(n=>versions.find(t=>t.row===+n.dataset.record&&n.dataset.key===key));
+   if(Number.isInteger(s.record)&&!clicked.some(t=>t?.row===s.record))issue('wrong edition',s.name,id,s.record);
    if(clicked.some(t=>!t||t.partial))return issue('unverified link',s.name,id);
    if(direct.length&&!clicked.some(t=>direct.includes(t)))issue('exact not linked',s.name,id);
    if(id&&clicked.some(t=>!roster(t)&&!(t.ids.includes(-1)&&[10009,10010].includes(id)&&element.content.querySelector('.pr-choice'))))issue('unrelated candidate',s.name,id);
@@ -49,6 +50,15 @@ async function coverage(p){
   for(const g of units)for(const title of g.songs){
    const s={name:title,brand:g.brand,ids:g.members,guests:g.guests||[]};
    check(s,null,ProfileLinks.song(s,null,title,'v21-track'),true)
+  }
+  totals.sameCast=0;
+  for(const g of units){
+   element.innerHTML=matchingRecordings(g,new Set(g.songs.map(t=>a.songKey(t,g.brand))));
+   for(const b of element.content.querySelectorAll('[data-record]')){
+    const t=a.music.get(b.dataset.key).records.find(t=>t.row===Number(b.dataset.record));
+    if(!t||t.partial||t.guests.length||!equal(t.ids,g.members))issue('wrong cast',g.uid,b.dataset.record);
+    totals.sameCast++;
+   }
   }
   return {totals,issues}
  });
@@ -81,12 +91,15 @@ async function exercise(browser,w,full){
  try{
   await go('idols/cg/view/20041');
   if(full)await coverage(p);
-  await click('.sn-tracks [data-record="3332"]');await lead(3332,/上条春菜/);
-  assert.match(await p.innerText('.mu-primary'),/荒木比奈/);
+  // The preview now shows different kinds of songs. Test a preview link,
+  // then check both credited singers on the named remix in the full list.
+  const first=await p.locator('.sn-tracks [data-record]').first().getAttribute('data-record');
+  await click('.sn-tracks [data-record]');await lead(+first,/上条春菜/);
   await back('#dialog[open] .sn-crumb');
   await click('.profile-tabs [data-pane=songs]');
-  await click('.track:has-text("Flip Flop") > summary');
+  await click('.track:has([data-record="3332"]) > summary');
   await click('.track [data-record="3332"]');await lead(3332,/上条春菜/);
+  assert.match(await p.innerText('.mu-primary'),/荒木比奈/);
   await back('#dialog[open] .track[open] [data-record="3332"]');await check('named remix and return');
   await go('idols/ml/view/30020');
   await click('.sn-tracks [data-record="10933"]');await lead(10933,/所惠美/);
@@ -95,6 +108,13 @@ async function exercise(browser,w,full){
   await click('.chosen [data-record="11015"]');await lead(11015,/游戏/);
   await back('.chosen');await click('.chosen [data-record="10933"]');await lead(10933,/所惠美/);
   await check('unit recording and game cast');
+  await go('idols/cg/180','.chosen');
+  assert.equal(await p.locator('.grid [data-id="20165"]').count(),1);
+  await click('.chosen [data-record="4940"]');await lead(4940,/栋方爱海|棟方愛海/);
+  await go('idols/gk/125','.chosen');
+  await click('.same-cast summary');await check('same roster only');
+  await click('.same-cast [data-record]');await p.waitForSelector('.mu-primary');
+  assert.match(await p.innerText('.mu-song h1'),/SEARCH RIGHT/);
   await go('idols/cg/view/20044?tab=songs');
   const track='.track:has(.track-info strong:text-is("Memories"))';
   await click(track+' > summary');await click(track+' .pr-choice > summary');

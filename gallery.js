@@ -17,7 +17,7 @@ function viewArt(id,kind='art',initial=0){
  const zoomSymbol=plus=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14'+(plus?'M12 5v14':'')+'"/></svg>';
  panel.className='art-pop';
  panel.setAttribute('aria-label',p.cn+' · 原图查看器');
- panel.style.setProperty('--tint',p.color||colors[id]||mark(p.b));
+ panel.style.setProperty('--tint',p.color||brands[p.b]?.[3]||'#1678ee');
  panel.innerHTML='<div class="av-bar"><div class="av-title"><b>'+safe(p.cn)+'<small></small></b><span></span></div>'+
   '<a class="av-src" target="_blank" rel="noopener noreferrer" title="在新窗口打开图片出处">出处 '+icon('out',15)+'</a>'+
   button('close','关闭查看器',icon('x',21),'close')+

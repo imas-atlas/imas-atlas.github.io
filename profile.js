@@ -55,28 +55,51 @@ function placeLook(){swapLook(0)}
 function skyHeading(title,pane,cta){
  return `<div class="sn-heading">${Sky.spark('#39afff',19)}<h3>${title}</h3><button data-pane="${pane}">${cta}${Sky.ic('next',15)}</button></div>`
 }
-function profileFriends(id,groups){
+// These are the catalog's work-level ensembles, not a priority list of individuals.
+// The two "signal light" trios are presented under their recorded name or nickname.
+function coreEnsemble(g){
+ return [16,20,34,315,316,318].includes(g.uid) ||
+  (g.kind==='组合'&&!g.series&&g.members.length<=5&&g.brand!=='rival')
+}
+function profilePeers(id,groups){
  const peers=new Map();
- const add=(i,tag,reason,rank)=>{
-  if(i===id||!people.has(i)||peers.get(i)?.rank<=rank)return;
-  peers.set(i,{i,tag,reason,rank})
+ const compare=(a,b)=>a.rank-b.rank||a.size-b.size||a.reason.localeCompare(b.reason,'ja')||a.i-b.i;
+ const add=(i,tag,reason,rank,size=2)=>{
+  if(i===id||!people.has(i))return;
+  const candidate={i,tag,reason,rank,size};
+  if(!peers.has(i)||compare(candidate,peers.get(i))<0)peers.set(i,candidate)
  };
  for(const [i,{source,description}] of Directory.relatedList(id)){
-  if(!people.has(i)||/剧透|核心剧情|涉及剧情/.test(description))continue;
-  // Descriptions are relative to their source. Do not invert kinship.
-  if(source===id)add(i,'人物设定',description,0)
+  if(source!==id||/剧透|核心剧情|涉及剧情/.test(description))continue;
+  // Never invert a directional role when traversing a reverse link.
+  const kin=/^(姐姐|妹妹|哥哥|弟弟)$/.test(description);
+  const stage=/《.*》搭档|演出.*搭档/.test(description);
+  add(i,kin?description:stage?'演出搭档':description.includes('对手')?'作品对手':'人物设定',description,kin?0:stage?6:2)
  }
- const labels={official:['官方设定',1],story:['作品剧情',2],cv:['声优互动',5],fan:['社区话题',6]};
+ for(const g of groups){
+  if(g.members.length>6||g.members.length<2)continue;
+  const base=coreEnsemble(g),past=g.kind==='过往组合';
+  if(!base&&!past&&!['组合','衍生组合'].includes(g.kind))continue;
+  const label=base?(g.kind==='通称'?'常见合称':g.kind==='组合'?'同组成员':'同作成员'):past?'昔日队友':g.kind==='衍生组合'?'跨组合作':'组合搭档';
+  for(const i of g.members)add(i,label,g.name,base?(g.brand===people.get(id).b?1:1.5):past?3:g.kind==='组合'?4:7,g.members.length)
+ }
  for(const n of REL_STORIES){
-  if(n.spoiler||!labels[n.kind]||n.ids.length>5||!n.ids.includes(id))continue;
-  const [type,rank]=labels[n.kind];
-  for(const i of n.ids)add(i,type,n.title,rank)
+  if(n.spoiler||n.recordings||n.evidence||n.unit!=null||!n.ids.includes(id))continue;
+  if(n.kin&&n.ids.length===2){
+   const at=n.ids.indexOf(id);
+   add(n.ids[1-at],n.kin[at],n.title,0);
+  }else if(n.ids.length===2&&people.get(n.ids[0])?.b===people.get(n.ids[1])?.b){
+   const i=n.ids.find(i=>i!==id);
+   if(n.kind==='official')add(i,'人物设定',n.title,2);
+   if(n.kind==='story')add(i,n.context||'剧情互动',n.title,5)
+  }
  }
- for(const g of groups.slice().sort((a,b)=>a.members.length-b.members.length)){
-  const unit=['组合','衍生组合','过往组合'].includes(g.kind);
-  for(const i of g.members)add(i,unit?'同组成员':'共同企划',tag(g),unit&&g.members.length<=5?3:unit?4:7)
- }
- const rows=Array.from(peers.values()).sort((a,b)=>a.rank-b.rank).slice(0,3);
+ const ranked=[...peers.values()].sort(compare);
+ // A temporary collaboration never displaces a main unit. The full list stays one click away.
+ return ranked.filter(p=>p.rank<=5||!ranked.some(q=>q.rank<=2)).slice(0,3)
+}
+function profileFriends(id,groups){
+ const rows=profilePeers(id,groups);
  if(!rows.length)return '';
  const subjects=new Map();
  for(const r of rows){
@@ -84,12 +107,14 @@ function profileFriends(id,groups){
   if(!subjects.has(label))subjects.set(label,[]);
   subjects.get(label).push(people.get(r.i).cn)
  }
+ const core=groups.filter(coreEnsemble);
  return skyHeading('身边的人','relations','全部关系')+
    '<div class="sn-friends">'+rows.map(({i,tag:type,reason})=>{
     const a=people.get(i);
-    return `<button data-id="${i}" title="${safe(reason)}">${picture(a,'small')}<div><b>${safe(a.cn)}</b><small>${type}</small></div></button>`
+    return `<button data-id="${i}" title="${safe(reason)}">${picture(a,'small')}<div><b>${safe(a.cn)}</b><small>${safe(type)}</small></div></button>`
    }).join('')+'</div>'+
-   '<details class="pr-why"><summary>他们有什么联系？</summary>'+Array.from(subjects,([label,names])=>'<p><b>'+safe(names.join('、'))+'</b><span>'+safe(label)+'</span></p>').join('')+'<button data-pane="relations">查看关系与出处 '+icon('next',14)+'</button></details>'
+   (core.length?'<div class="pr-rosters">'+core.map(g=>`<button data-unit="${g.uid}">${safe(g.name)} · 查看全部 ${g.members.length} 人 ${icon('next',12)}</button>`).join('')+'</div>':'')+
+   '<details class="pr-why"><summary>他们有什么联系？</summary>'+Array.from(subjects,([label,names])=>'<p><b>'+safe(names.join('、'))+'</b><span>'+safe(label)+'</span></p>').join('')+'<button data-pane="relations">查看关系与出处</button></details>'
 }
 function skyFacts(p,groups){
  const id=p.i,scope=ProfileLinks.scope(id);
@@ -149,6 +174,10 @@ const ProfileLinks=(()=>{
   if(!d)return {key,choices:[],live:[]};
   const verified=t=>!t.partial&&t.ids.length>0&&t.ids.every(i=>i!==-1);
   const exact=t=>verified(t)&&same(t.ids,group)&&same(t.guests,guests);
+  if(Number.isInteger(s.record)){
+   const target=d.records.find(t=>t.row===s.record&&exact(t));
+   if(target)return {key,d,row:target,choices:[target],exact:true,live:[]}
+  }
   const preferred=t=>{
    const name=spelling(t.title);
    if(name===spelling(s.name))return 0;

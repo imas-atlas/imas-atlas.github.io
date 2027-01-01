@@ -1,5 +1,13 @@
 # iM@S Atlas 数据字段与引用
 
+## V2.5.0 外部链接与录音依据
+
+- `links/data.js` 以 `checked` 记录目录整理日。每个平台有唯一主目录，站点与子分区可分别带首页。链接的 `group` 表示分区路径，`projects` 按该链接实际涵盖的企划确认，`origin` 保留主办方、媒体等身份，`notice` 仅针对当前入口。无专属企划的链接可以留空数组。
+- 链接 ID 为原始 HTTPS 网址 UTF-8 字节的 SHA-256 前 16 位十六进制。仅存入 `imasAtlas.sites.v1` 和备份可选的 `sites` 数组。原有收藏格式保持兼容。发布时由 `record` 同步 `site-pins.js` 中的可用编号。导入只接受已收录编号。换址前先制定旧 ID 迁移方案。
+- `catalog.js` 的 `tracks` 依次保存标准曲名、录音说明、成员、来源、可选外部署名、可选录音行号。行号、实际阵容、来源和歌名必须相符。组合的 `reference` 可提供第二个发行依据，`crossover` 保存成员 ID 与跨组队伍 uid，`firstRelease` 仅用于按收录的同阵容作品发行日期排序。
+- `stories.js` 的 `kin` 按成员顺序说明亲属称谓，`unit` 引用组合，`context` 和 `evidence` 说明合作性质。`recordings` 通过品番或来源网址和曲序映射到实际演唱阵容。`fact` 可关联记述同一事实的多篇手记。
+- `archive.js` 的 `recordings` 用标准曲名对应说明文字和来源链接。`shows[].trackNotes` 仅在场内印刷曲序唯一时按曲序填写。共同录音和同场记录相互独立。指定录音、指定舞台与收藏定位优先于默认对照。
+
 ## V2.4.1 站点与本地数据
 
 站点根地址为 `https://imas-atlas.github.io/`。保留原有 `#` 路由、查询参数和资料编号。静态数据中的 `NAVI_*` 全局变量与已有脚本接口继续沿用。版本由 `UPDATE-STATUS.json` 记录，`checkedThrough` 只随资料复核推进。本次迁移日期为 2026-12-31，资料截止日为 2026-12-30。

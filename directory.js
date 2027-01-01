@@ -107,13 +107,20 @@ function createDirectory(db){
  function restoreSnapshot(s){if(s){({section,statusFilter,scope,job,key}=s);requested=''}}
  function readParams(v){
   const statusKey=v.get('status');
-  if(page==='idols'&&['wait','play','announced'].includes(statusKey)&&!['rival','va'].includes(brand))statusFilter=statusKey;
+  if(page==='idols'&&brand==='st'&&unit<0&&Object.hasOwn(starlitRosters,v.get('cast')))starlitPart=v.get('cast');
+  if(page==='idols'&&brand!=='st'&&['wait','play','announced'].includes(statusKey)&&!['rival','va'].includes(brand))statusFilter=statusKey;
   if(page==='people'){
    if(v.get('job')&&db[section]?.some(p=>p.job===v.get('job')))job=v.get('job');
    if(v.has('q'))key=v.get('q')
   }
  }
  function filters(){
+  if(brand==='st'){
+   const rows=Object.keys(starlitRosters).map(k=>'<button data-starlit="'+k+'" aria-pressed="'+(starlitPart===k)+'">'+starlitLabels[k]+'<small>'+starlitRosters[k].length+'</small></button>');
+   const note={initial:'奥空心白和来自四个企划的 28 位偶像组成最初的 Project LUMINOUS。',extra:'高垣枫、田中琴叶和田中摩美美随后以追加内容登场。',rival:'DIAMANT 是 961 事务所派出的对手组合。'};
+   const urls={initial:'https://starlit-season.idolmaster.jp/idol/',extra:'https://starlit-season.idolmaster.jp/dlc/idol.php',rival:'https://www.961pro.jp/'};
+   return '<div class="pd-states st-roles" role="group" aria-label="按星耀季节阵容查看">'+rows.join('')+'</div><div class="st-info">'+note[starlitPart]+' '+linkOut(['出处',urls[starlitPart]])+(starlitPart==='initial'&&unit<0?'<button data-unit="'+units.find(g=>g.name==='Project LUMINOUS').id+'">查看组合与歌曲 '+icon('next',14)+'</button>':'')+'</div>'
+  }
   if(brand==='va'||brand==='rival')return '';
   const labels=[['','全部偶像'],['play','已实装'],['wait','尚未实装'],['announced','已官宣待实装']];
   const local=unit>=0?units[unit].members.map(i=>people.get(i)):roster(brand);
@@ -127,7 +134,7 @@ function createDirectory(db){
  }
  function banner(){
   const b=brands[brand],pic=b[4].map(i=>'<button data-id="'+i+'" aria-label="查看'+name(i)+'">'+picture(people.get(i),'crop')+'</button>').join('');
-  return '<section class="pd-banner" style="--pc:'+b[3]+'"><div><small>'+escape(b[2])+'</small><h1>'+escape(b[0])+'</h1><button data-guide="map/'+guideID(brand)+'">查看作品介绍 '+icon('next',14)+'</button></div><div>'+pic+'</div></section>'
+  return '<section class="pd-banner" style="--pc:'+b[3]+'"><div><small>'+escape(b[2])+'</small><h1>'+escape(b[0])+'</h1><button data-guide="map/'+guideID(brand)+'">查看作品介绍 '+icon('next',14)+'</button></div><div>'+pic+(brand==='st'?'<span class="st-lead">奥空心白</span>':'')+'</div></section>'
  }
  const fields=p=>[p.cn,p.jp,p.yomi,p.roman,p.roman?.split(' ').reverse().join(' '),p.cv,p.cvAlt,p.job,p.work,p.code,...(p.aliases||[]),...(p.org||[]).flatMap(k=>[orgLabel(k),orgName(k)]),...(p.cat==='org'?[p.id+'pro',p.id+'事务所',p.id+'プロ']:[])].filter(Boolean);
  const terms=p=>[...fields(p),...p.brands.map(bname),p.bio];

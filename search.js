@@ -5,13 +5,14 @@ window.imasSiteFinder??=(()=>{
  const kind={story:'剧情',official:'官方设定',fan:'社区与梗',cv:'声优互动'};
  const families={'双海姉妹':[10009,10010],'双海亚美真美':[10009,10010],'双海亚美双海真美':[10009,10010],'双海双子':[10009,10010],'双海姊妹':[10009,10010],'双海':[10009,10010],'大崎姐妹':[50005,50006],'花海姐妹':[60001,60010],'双海姐妹':[10009,10010],'久川姐妹':[20131,20132],'城崎姐妹':[20086,20087]};
  const phrases={60003:['suki薯条','薯条梗','薯ki薯条','suki薯条梗'],60002:['手毬炸猪排','手球炸猪排','炸猪排事件'],50005:['甘奈pl','甘奈对p','甘奈对pl','甘奈plove'],30017:['剧场禁止打棒球','琴叶棒球']};
- const shortcuts={'琴叶和大崎姐妹':[30017,50005,50006],'琴叶与大崎姐妹':[30017,50005,50006],'琴叶大崎姐妹':[30017,50005,50006],'甜花和冬优子':[50006,50020],'甜花与冬优子':[50006,50020],'手毬与美铃':[60002,60012],'秋月家':[10001,40004]};
- const nodes={main:['IMAS','iM@S','爱马仕'],as:['765AS','本家'],ml:['百万','MLTD','Million Live','ミリシタ'],cg:['灰姑娘','Cinderella Girls','デレマス','デレステ'],sc:['闪彩','シャニマス','Shiny Colors'],gk:['学偶','gakumas','学マス'],sm:['男团'],va:['valiv'],stella:['星耀季節','スタマス','Starlit Season'],moiw:['合同Live','联合Live','M@STERS OF IDOL WORLD'],pj7:['REFRACTIONS','REFRAC7IONS']};
+ Object.assign(families,{'秋月家':[10001,40004],'双海亜美真美':[10009,10010],'双海亜美双海真美':[10009,10010],'亜美真美':[10009,10010],'亚美真美':[10009,10010],'ふたみしまい':[10009,10010]});
+ const nodes={main:['IMAS','iM@S','爱马仕'],as:['765AS','本家'],ml:['百万','MLTD','Million Live','ミリシタ'],cg:['灰姑娘','Cinderella Girls','デレマス','デレステ'],sc:['闪彩','シャニマス','Shiny Colors'],gk:['学偶','gakumas','学マス'],sm:['男团'],va:['valiv'],stella:['星耀季節','スタマス','スターリットシーズン','Starlit Season'],moiw:['合同Live','联合Live','M@STERS OF IDOL WORLD'],pj7:['REFRACTIONS','REFRAC7IONS','闪彩重组']};
  const variants={...{"並":"并","亙":"亘","亞":"亚","來":"来","係":"系","俠":"侠","倉":"仓","個":"个","倖":"幸","倫":"伦","偉":"伟","側":"侧","偵":"侦","偽":"伪","傳":"传","傷":"伤","僕":"仆","儀":"仪","儘":"尽","優":"优","兒":"儿","內":"内","凜":"凛","別":"别","則":"则","剛":"刚","創":"创","劇":"剧","劍":"剑","動":"动","務":"务","勝":"胜","勢":"势","協":"协","員":"员","唄":"呗","唸":"念","啓":"启","喬":"乔","嗚":"呜","嘆":"叹","國":"国","園":"园","團":"团","堅":"坚","報":"报","場":"场","塚":"冢","夢":"梦","奧":"奥","奪":"夺","學":"学","宮":"宫","實":"实","寧":"宁","審":"审","寬":"宽","寵":"宠","寶":"宝","將":"将","尋":"寻","對":"对","導":"导","層":"层","岡":"冈","峯":"峰","島":"岛","嵐":"岚","嶽":"岳","巖":"岩","師":"师","帳":"帐","幹":"干","幾":"几","廣":"广","張":"张","強":"强","彈":"弹","彌":"弥","彥":"彦","後":"后","徹":"彻","愛":"爱","慄":"栗","慟":"恸","慶":"庆","憂":"忧","憐":"怜","憲":"宪","憶":"忆","戰":"战","戶":"户","掛":"挂","換":"换","撫":"抚","敵":"敌","昇":"升","時":"时","暉":"晖","暢":"畅","曉":"晓","書":"书","會":"会","朧":"胧","東":"东","査":"查","梔":"栀","條":"条","棟":"栋","棲":"栖","楊":"杨","楓":"枫","業":"业","極":"极","樂":"乐","標":"标","樫":"㭴","樹":"树","橋":"桥","機":"机","橫":"横","櫻":"樱","氣":"气","決":"决","沖":"冲","涼":"凉","淵":"渊","淺":"浅","測":"测","湊":"凑","湯":"汤","準":"准","滅":"灭","漢":"汉","漣":"涟","潤":"润","澤":"泽","濘":"泞","濱":"滨","瀧":"泷","瀨":"濑","灣":"湾","烏":"乌","無":"无","煉":"炼","熱":"热","燈":"灯","燦":"灿","獄":"狱","環":"环","産":"产","異":"异","監":"监","盤":"盘","眞":"真","磯":"矶","礎":"础","礒":"𥐟","禍":"祸","禎":"祯","禦":"御","禮":"礼","種":"种","穀":"谷","窪":"洼","竈":"灶","競":"竞","筆":"笔","節":"节","範":"范","築":"筑","篠":"筿","篤":"笃","籠":"笼","紀":"纪","約":"约","紅":"红","純":"纯","紗":"纱","紘":"纮","紙":"纸","級":"级","紬":"䌷","細":"细","紺":"绀","終":"终","組":"组","絆":"绊","結":"结","統":"统","絶":"绝","網":"网","綺":"绮","綾":"绫","綿":"绵","緋":"绯","緑":"绿","緒":"绪","線":"线","締":"缔","編":"编","練":"练","縛":"缚","總":"总","織":"织","繚":"缭","繪":"绘","纏":"缠","羅":"罗","義":"义","習":"习","聖":"圣","聞":"闻","聰":"聪","脩":"修","莊":"庄","華":"华","葉":"叶","蒼":"苍","蓮":"莲","蔦":"茑","薔":"蔷","藍":"蓝","蘭":"兰","衆":"众","術":"术","衛":"卫","裏":"里","補":"补","製":"制","襲":"袭","見":"见","規":"规","視":"视","親":"亲","計":"计","討":"讨","記":"记","訪":"访","設":"设","証":"证","詞":"词","詠":"咏","詣":"诣","試":"试","詩":"诗","話":"话","誇":"夸","認":"认","誕":"诞","誘":"诱","語":"语","誠":"诚","説":"说","誰":"谁","課":"课","調":"调","談":"谈","諏":"诹","諒":"谅","論":"论","諫":"谏","諭":"谕","諸":"诸","講":"讲","謝":"谢","謹":"谨","譚":"谭","譯":"译","議":"议","譽":"誉","讓":"让","豐":"丰","豬":"猪","貝":"贝","財":"财","販":"贩","貫":"贯","貴":"贵","貿":"贸","賀":"贺","賞":"赏","賢":"贤","賭":"赌","購":"购","贈":"赠","跡":"迹","躍":"跃","車":"车","軍":"军","軟":"软","輔":"辅","輝":"辉","輩":"辈","輪":"轮","輸":"输","輿":"舆","轍":"辙","轟":"轰","這":"这","連":"连","週":"周","進":"进","遊":"游","運":"运","過":"过","達":"达","違":"违","遠":"远","選":"选","遼":"辽","還":"还","邊":"边","鄉":"乡","釘":"钉","針":"针","鈴":"铃","銀":"银","銃":"铳","鋭":"锐","錦":"锦","録":"录","鍋":"锅","鏑":"镝","鏡":"镜","鐘":"钟","鐵":"铁","長":"长","閃":"闪","閉":"闭","開":"开","間":"间","閣":"阁","闇":"暗","關":"关","陣":"阵","陰":"阴","陸":"陆","陽":"阳","隊":"队","階":"阶","際":"际","隱":"隐","雛":"雏","離":"离","難":"难","雲":"云","電":"电","霧":"雾","靜":"静","響":"响","頂":"顶","頃":"顷","順":"顺","須":"须","頑":"顽","領":"领","頭":"头","題":"题","顔":"颜","願":"愿","類":"类","風":"风","颯":"飒","飛":"飞","飯":"饭","飼":"饲","飾":"饰","養":"养","餞":"饯","館":"馆","饗":"飨","馬":"马","駒":"驹","駿":"骏","騎":"骑","驚":"惊","鬚":"须","鬥":"斗","魚":"鱼","鮭":"鲑","鳥":"鸟","鳩":"鸠","鳴":"鸣","鴇":"鸨","鵜":"鹈","鶴":"鹤","鷹":"鹰","鷺":"鹭","鹽":"盐","麗":"丽","齊":"齐","齋":"斋","龍":"龙","龜":"龟"},齋:'斋',齊:'齐',錢:'钱',貓:'猫',輝:'辉',寫:'写',麗:'丽',陽:'阳',姉:'姐',臺:'台',環:'环',業:'业',隱:'隐',請:'请',聽:'听',誰:'谁',總:'总',選:'选',劍:'剑',辦:'办',遠:'远',瀨:'濑',瀬:'濑',蓮:'莲',蓋:'盖',飛:'飞',啟:'启',鶴:'鹤',烏:'乌',綠:'绿',體:'体',檔:'档',雲:'云',淺:'浅',藍:'蓝',靜:'静',觀:'观',問:'问',達:'达',彌:'弥',風:'风',劇:'剧',慶:'庆',輕:'轻',與:'与',綜:'综',隨:'随',廣:'广',陸:'陆',產:'产',將:'将',轉:'转',曉:'晓',綺:'绮',緣:'缘',賽:'赛',練:'练',憶:'忆',華:'华',獨:'独',雙:'双',龍:'龙',響:'响',號:'号',難:'难',網:'网',緋:'绯',條:'条',凜:'凛',愛:'爱',熱:'热',煙:'烟',楓:'枫',蘭:'兰',夥:'伙',絕:'绝',燒:'烧',許:'许',養:'养',蘋:'苹',辭:'辞',賣:'卖',貝:'贝',兩:'两',讓:'让',組:'组',團:'团',姊:'姐',學:'学',園:'园',節:'节',閃:'闪',萬:'万',現:'现',場:'场',葉:'叶',聲:'声',優:'优',榮:'荣',島:'岛',鈴:'铃',櫻:'樱',兒:'儿',媽:'妈',燈:'灯',貴:'贵',宮:'宫',實:'实',織:'织',擔:'担',當:'当',屬:'属',槓:'杠',澀:'涩',夢:'梦',見:'见',亞:'亚',邊:'边',戀:'恋',飲:'饮',飯:'饭',聖:'圣',氣:'气',階:'阶',頭:'头',豬:'猪',髮:'发',戰:'战',隊:'队',屆:'届',樂:'乐',聯:'联',師:'师',藝:'艺',顏:'颜',課:'课',後:'后',馬:'马',蘇:'苏',滿:'满',間:'间',紀:'纪',親:'亲',魚:'鱼',語:'语',話:'话',傳:'传',說:'说',賀:'贺',詩:'诗',書:'书',醬:'酱',桜:'樱',渋:'涩',沢:'泽',澤:'泽',黒:'黑',東:'东',適:'适',関:'关',關:'关',係:'系',靈:'灵',綾:'绫',動:'动',畫:'画',歡:'欢',運:'运',製:'制',陣:'阵'};
  const rx=new RegExp('['+Object.keys(variants).join('')+']','g');
  const fold=t=>String(t??'').normalize('NFKC').toLowerCase().replace(/@/g,'a').normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(rx,k=>variants[k]).replace(/[\s\p{P}\p{S}]/gu,'');
  const keys=arr=>[...new Set(arr.map(fold).filter(Boolean))];
  const record=(x,primary,extra=[])=>({x,primary:keys(primary),secondary:keys(extra).join('|')});
+ const household=new Map(Object.entries(families).map(([key,ids])=>[fold(key),ids]));
  let index,last,focus='',limit=24,order='rank';
  const face=p=>picture(p,'small',p.art,1,false);
  const fullName=i=>people.get(i)?.cn||Live.network.name(i);
@@ -22,12 +23,13 @@ window.imasSiteFinder??=(()=>{
    const names=[p.cn,p.jp,p.yomi,p.en,p.roman,p.roman.split(' ').reverse().join(' '),p.cv,...p.nickJ,...p.nickC,...(aliases[p.i]||'').split(' ')];
    const item=record(p,[...names,...p.terms,...(phrases[p.i]||[])],p.notes.map(n=>n[1]));
    item.names=keys(names);
+   item.spellings=keys([p.cn,p.jp,p.roman,p.en,p.yomi]);
    return item
   });
   const team=units.map(g=>{
    // Reuse the same aliases as group filters, including temporary units.
    groupMatch(g,'__');const custom=(groupKeys.get(g)||'').split('|');
-   return record(g,[tag(g),g.name,g.cn,...custom,...(g.cn==='花组'?['アルストロメリア','アルスト']:[])],[g.series,...(g.guests||[])])
+   return record(g,[tag(g),g.name,g.cn,...custom,...NaviTitles.groupAliases(g)],[g.series,...(g.guests||[])])
   });
   const project=window.NAVI.nodes.map(p=>record(p,[p.id,p.name,p.jp,...(nodes[p.id]||[]),...(/^\d+$/.test(p.id)?[p.id+'pro']:[])]));
   const word=window.NAVI.terms.map(t=>record(t,[t.term,...t.aliases]));
@@ -36,15 +38,97 @@ window.imasSiteFinder??=(()=>{
   const show=window.LIVE_DB.shows.map(s=>record(s,[api.fullName(s),s.n,s.g,s.alias,s.d,s.id.startsWith('shinycolors_refrac')?'PJ7':'',s.id.includes('idolworld')?'MOIW'+s.d.slice(0,4):''],[s.v,s.search]));
   const directory=Directory.all.map(p=>record(p,Directory.fields(p),p.brands.map(b=>brands[b]?.[0])));
   const event=window.NAVI.events.map(e=>record(e,[e.title,e.subtitle,e.date,e.date.slice(0,4),e.song,...(e.aliases||[])],[e.type,e.place]));
-  return {api,event,directory,person,team,project,word,relation,creator:[],song,show}
+  // Cast membership belongs to works, not to a performer's primary brand or nicknames.
+  const casts=new Map();
+  function register(id,parts){
+   const roles=new Map(),node=project.find(p=>p.x.id===id);
+   if(!node)return;
+   for(const [label,ids] of parts)for(const i of ids)if(people.has(i))roles.set(i,label);
+   if(roles.size)for(const key of node.primary)casts.set(key,{node:node.x,roles});
+  }
+  register('stella',[['初始成员',starlitRosters.initial],['追加成员',starlitRosters.extra],['对手 · DIAMANT',starlitRosters.rival]]);
+  register('pj7',units.filter(g=>g.series==='PJ: REFRAC7IONS').map(g=>[tag(g),g.members]));
+  const voyager=api.music.get(api.songKey('VOY@GER'))?.records.find(t=>t.code==='LACM-24164'&&+t.no===1);
+  if(voyager)register('voy',[['五企划联合版',voyager.ids]]);
+  register('moiw',[['已收录的合同 Live',window.LIVE_DB.shows.filter(s=>s.g.startsWith('moiw')).flatMap(s=>s.cast)]]);
+  return {api,event,directory,person,team,project,word,relation,creator:[],song,show,casts}
  }
  // A nickname or unique given name can identify a singer. A meme alone cannot.
  function identify(q){
   const exact=index.person.filter(p=>p.names.includes(q));
   if(exact.length)return exact.map(p=>p.x.i);
   if(q.length<2)return [];
+  const given=index.person.filter(p=>p.spellings.some(n=>n.endsWith(q)));
+  if(given.length===1)return [given[0].x.i];
   const partial=index.person.filter(p=>p.names.some(n=>n.includes(q)));
   return partial.length===1?[partial[0].x.i]:[]
+ }
+ // In a work query the full name takes priority over a nickname. Keep all
+ // equally plausible candidates visible, but never convert them into a duet.
+ function membersFor(key){
+  const family=household.get(key);
+  if(family)return family;
+  const full=index.person.filter(p=>p.names.includes(key)).map(p=>p.x.i);
+  if(full.length)return full;
+  const teams=index.team.filter(t=>t.primary.includes(key));
+  if(teams.length===1)return teams[0].x.members;
+  if(key.length<2)return [];
+  const related=index.person.filter(p=>p.spellings.some(name=>name.startsWith(key)||name.endsWith(key)));
+  return related.map(p=>p.x.i)
+ }
+ function workFor(q){
+  const exact=index.casts.get(q);
+  if(exact)return {...exact,all:true,ids:[...exact.roles.keys()]};
+  for(const [key,cast] of index.casts){
+   const rest=q.startsWith(key)?q.slice(key.length):q.endsWith(key)?q.slice(0,-key.length):'';
+   if(!rest)continue;
+   const ids=membersFor(rest);
+   if(ids.length)return {...cast,all:false,ids:ids.filter(i=>cast.roles.has(i))}
+  }
+ }
+ // Only exact group names, family labels and unambiguous people can be
+ // expanded. A word inside a person's name (和泉爱依) is not a separator.
+ function combinedPeople(raw){
+  const compact=fold(raw),family=household.get(compact);
+  if(family)return family;
+  const read=key=>{
+   if(household.has(key))return household.get(key);
+   const groups=index.team.filter(t=>t.primary.includes(key));
+   if(groups.length===1)return groups[0].x.members;
+   const ids=identify(key);
+   return ids.length===1?ids:[]
+  };
+  const parts=raw.normalize('NFKC').trim().split(/\s*(?:×|\+|\s&\s|、|,|，)\s*/u);
+  if(parts.length>6||parts.some(t=>!t))return [];
+  const readPart=text=>{
+   const key=fold(text),whole=read(key);
+   if(whole.length)return whole;
+   // Try an intact name on both sides before parsing lists of three or more.
+   for(let i=1;i<text.length-1;i++){
+    if(!'和与與'.includes(text[i]))continue;
+    const a=read(fold(text.slice(0,i))),b=read(fold(text.slice(i+1)));
+    if(a.length&&b.length)return a.concat(b)
+   }
+   for(const separator of ['与','和',' ']){
+    const slices=text.replaceAll('與','与').split(separator).map(fold).filter(Boolean);
+    if(slices.length<2||slices.length>6)continue;
+    const matches=slices.map(read);
+    if(matches.every(ids=>ids.length))return matches.flat()
+   }
+   // Preserve old compact queries such as a name immediately before a family label.
+   for(const [alias,ids] of household){
+    const rest=key.endsWith(alias)?key.slice(0,-alias.length):key.startsWith(alias)?key.slice(alias.length):'';
+    if(!rest)continue;
+    const other=read(rest);
+    if(other.length)return key.endsWith(alias)?other.concat(ids):ids.concat(other)
+   }
+   return []
+  };
+  if(parts.length===1&&read(compact).length)return [];
+  const sets=parts.map(readPart);
+  if(sets.some(ids=>!ids.length))return [];
+  const ids=[...new Set(sets.flat())];
+  return ids.length>=2&&ids.length<=6?ids:[]
  }
  function lookup(raw){
   if(last?.raw===raw&&last.api===Live.network)return last;
@@ -54,7 +138,9 @@ window.imasSiteFinder??=(()=>{
   const actors=new Set(),titles=NaviTitles.search(raw),matched=NaviTitles.byCredits(raw,titles);
   const concerts=window.NaviShows?.lookup(raw),positions=window.NaviShows?.tracks(raw,titles)||new Map();
   const scoped=titles.filters.length>0||titles.best[0]?.type==='stage';
-  const peopleQuery=NaviTitles.pair(raw);
+  const work=workFor(q);
+  let peopleQuery=NaviTitles.pair(raw);
+  if(!peopleQuery.length&&!work&&!titles.full)peopleQuery=combinedPeople(raw);
   const sameAsTitle=concerts?.strong&&!titles.full;
   for(const [s,hit] of concerts?.hits||[])if(concerts.strong||!titles.full&&!scoped)add('show',s,hit.score);
   for(const [s,indices] of positions)if(indices.length)add('show',s,titles.full?1:4);
@@ -106,14 +192,7 @@ window.imasSiteFinder??=(()=>{
    if([...r.word.values()].includes(0)&&!named.length){
     for(const [p,v] of r.person)if(v===0)r.person.set(p,1)
    }
-   const family=families[q]||shortcuts[q]||(['双海亜美真美','双海亜美双海真美','亜美真美','亚美真美','ふたみしまい'].includes(q)?[10009,10010]:null);
-   if(Array.isArray(family))family.forEach(i=>actors.add(i));
    peopleQuery.forEach(i=>actors.add(i));
-   const pair=raw.split(/\s*(?:×|\+|\s&\s|、|与|與|和|,|，)\s*/u).filter(Boolean);
-   if(pair.length>=2&&pair.length<=6){
-    const matches=pair.map(t=>families[fold(t)]||identify(fold(t)));
-    if(matches.every((ids,i)=>Array.isArray(ids)&&ids.length&&(ids.length===1||families[fold(pair[i])])))matches.flat().forEach(i=>actors.add(i));
-   }
    if(actors.size>1&&actors.size<=6){
     const ids=[...actors];
     add('relation',{ids,title:names(ids,6),direct:true},-1);
@@ -156,12 +235,17 @@ window.imasSiteFinder??=(()=>{
     else if(actors.size&&r.show.get(s)===5)r.show.delete(s)
    }
   }
+  if(work){
+   r.person.clear();
+   for(const id of work.ids)add('person',people.get(id),work.all?-1:-2);
+   if(work.all)add('project',work.node,-2)
+  }
   const groups=Object.keys(r).filter(k=>r[k].size).map(k=>{
    const rows=[...r[k].keys()].sort((a,b)=>r[k].get(a)-r[k].get(b));
    return {k,rows,rank:r[k].get(rows[0])}
   }).sort((a,b)=>a.rank-b.rank);
   focus='';limit=24;order='rank';
-  return last={raw,titles,matched,concerts,positions,api:Live.network,actors:[...actors],groups,total:groups.reduce((s,g)=>s+g.rows.length,0)}
+  return last={raw,work,titles,matched,concerts,positions,api:Live.network,actors:[...actors],groups,total:groups.reduce((s,g)=>s+g.rows.length,0)}
  }
  function sorted(rows){
   if(order==='rank')return rows;
@@ -173,7 +257,8 @@ window.imasSiteFinder??=(()=>{
   const shell=(title,sub,art='',meta='')=>(art||'<span class="sf-icon">'+icon(labels[k][1],21)+'</span>')+'<span class="sf-copy"><strong>'+safe(title)+'</strong><span>'+safe(sub)+'</span>'+(meta?'<small>'+safe(meta)+'</small>':'')+'</span>'+icon('next',15);
   const button=(attrs,body)=>'<button class="sf-open" '+attrs+'>'+body+'</button>';
   if(k==='person'){
-   const lines=[brands[x.b][0],x.cn!==x.jp?x.jp:'',x.roman].filter(Boolean).join(' · ');
+   const role=last.work?.roles.get(x.i);
+   const lines=[role?last.work.node.name+' · '+role:'',brands[x.b][0],x.cn!==x.jp?x.jp:'',x.roman].filter(Boolean).join(' · ');
    return '<div class="sf-idol">'+button('data-id="'+x.i+'"',shell(x.cn,lines,face(x),x.cv?'CV '+x.cv:''))+heart(x)+'</div>'
   }
   if(k==='directory')return Directory.tile(x,'pd-search');
@@ -217,9 +302,14 @@ window.imasSiteFinder??=(()=>{
   const twins=last.actors.length===2&&[10009,10010].every(i=>last.actors.includes(i));
   const pair=last.actors.length>1&&last.actors.length<=6;
   const shortcuts=pair?'<div class="sf-joint">'+['sing','disc','both'].map((v,i)=>'<button data-l="joint-open" data-val="'+v+'" data-v="'+last.actors.join(',')+'">'+['同曲合唱','共同录音','同场出演'][i]+icon('next',14)+'</button>').join('')+'</div>':'';
-  const promo=shortcuts+(!last.titles.full&&groups.some(g=>g.k==='creator')?Credits.teaser(raw):'')+(twins&&Live.twinLink?'<div class="v21-duo">'+Live.twinLink(10009)+'</div>':'');
+  const work=last.work;
+  const castNav=work?.node.id==='stella'&&work.all&&(!focus||focus==='person'||focus==='project')?
+   '<nav class="sf-cast" aria-label="星耀季节阵容"><button data-guide="map/stella">星耀季节 · 作品介绍 '+icon('next',14)+'</button>'+
+   [['initial','初始阵容'],['extra','追加成员'],['rival','对手 DIAMANT']].map(([id,label])=>'<button data-starlit="'+id+'">'+label+' · '+starlitRosters[id].length+' 人</button>').join('')+'</nav>':'';
+  const promo=castNav+shortcuts+(!last.titles.full&&groups.some(g=>g.k==='creator')?Credits.teaser(raw):'')+(twins&&Live.twinLink?'<div class="v21-duo">'+Live.twinLink(10009)+'</div>':'');
   const heading='<div class="sf-head"><h2>'+icon('search',23)+'搜索结果</h2><span>共 '+total+' 条</span></div>';
-  if(!total)return '<section class="sf">'+heading+'<div class="empty">'+icon('search',34)+'<h3>暂未找到匹配的内容</h3><p>试试角色名、日文歌名、罗马音，或用空格组合搜索，如「未央 step」。</p><button data-act="clear" class="primary">重新搜索</button></div></section>';
+  const directoryLink='<a class="sf-external-index" href="links/?q='+encodeURIComponent(raw.toWellFormed?.()??raw)+'">在站点与社群中查找 '+icon('next',14)+'</a>';
+  if(!total)return '<section class="sf">'+heading+'<div class="empty">'+icon('search',34)+'<h3>暂未找到匹配的内容</h3><p>试试全名、日文名或罗马音，也可以删去一个关键词。</p><button data-act="clear" class="primary">重新搜索</button></div>'+directoryLink+'</section>';
   const tabs='<div class="sf-types" role="group" aria-label="搜索结果分类">'+filter('','全部',total)+groups.map(g=>filter(g.k,labels[g.k][0],g.rows.length)).join('')+'</div>';
   const blocks=groups.filter(g=>!focus||g.k===focus).map(({k,rows})=>{
    const [title,glyph]=labels[k],n=rows.length,show=focus?limit:k==='person'?6:3;
@@ -228,7 +318,7 @@ window.imasSiteFinder??=(()=>{
    const more=n<=show?'':focus?'<button data-finder="more" class="sf-next">继续显示 · 还剩 '+(n-show)+' 条 '+icon('down',15)+'</button>':'<button data-finder="filter" data-cat="'+k+'" class="sf-next">查看全部 '+n+' 条 '+icon('next',15)+'</button>';
    return '<section class="sf-block sf-'+k+'"><div class="sf-heading"><h3>'+icon(glyph,18)+title+' <span>'+n+'</span></h3>'+options+'</div><div class="sf-grid">'+set.slice(0,show).map(x=>tile(k,x)).join('')+'</div>'+more+'</section>'
   });
-  return '<section class="sf">'+heading+promo+tabs+blocks.join('')+'</section>'
+  return '<section class="sf">'+heading+promo+tabs+blocks.join('')+directoryLink+'</section>'
  }
  document.addEventListener('click',e=>{
   const el=e.target.closest('button[data-finder]');if(!el||!last||!kw)return;

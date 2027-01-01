@@ -31,7 +31,7 @@ function createNaviHistory(){
   return personal()?{id:cur,art,pane:activePane,look:art?.frame??look(),members:detailList,trail,top:modal.scrollTop,expanded:details(modal)}:null
  }
  function read(){
-  return {kind,page,brand,unit,series,sort,kw,calendar:NaviCalendar?.snapshot(),library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
+  return {kind,page,brand,unit,starlitPart,series,sort,kw,calendar:NaviCalendar?.snapshot(),library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
    directory:Directory.snapshot(),finder:page==='search'&&kw?window.imasSiteFinder?.snapshot():null,
    guide:Guide.snapshot?.(),live:isWork()||personal()?Live.snapshot?.():null,
    relations:page==='relations'?Relations.snapshot?.():null,scores:[...scoreTabs],expanded:details($('#list')),sheet:sheet()}
@@ -41,6 +41,7 @@ function createNaviHistory(){
   const values=new URLSearchParams();
   const d=Directory.snapshot();
   if(page==='favs'&&NaviLibrary.tab!=='idol')values.set('shelf',NaviLibrary.tab);
+  if(page==='idols'&&brand==='st'&&starlitPart!=='initial'&&unit<0)values.set('cast',starlitPart);
   if(page==='idols'&&d.statusFilter)values.set('status',d.statusFilter);
   if(page==='people'){if(d.job)values.set('job',d.job);if(d.key)values.set('q',d.key)}
   if(page==='groups'&&series)values.set('series',series);
@@ -115,6 +116,7 @@ function createNaviHistory(){
    document.querySelector('dialog.v21-extra[open]')?.close();if(modal.open)hide();
    if(Live.active)Live.reset();
    kind=s.kind||'';trail=[];detailList=[];
+   starlitPart=Object.hasOwn(starlitRosters,s.starlitPart)?s.starlitPart:'initial';
    ({page,brand,sort,unit,series,kw}=s);search.value=kw;
    document.body.classList.toggle('search-open',!!s.open);
    NaviLibrary.restore(s.library,s.libraryLimit);

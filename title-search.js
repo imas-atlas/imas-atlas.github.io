@@ -60,7 +60,7 @@ window.NaviTitles=(()=>{
    }
   }
   for(const [k,ids] of suffixes)if(!peopleNames.has(k)&&uniq(ids).length===1)add(peopleNames,k,ids[0]);
-  for(const g of units)for(const n of [g.name,g.cn,tag(g),...groupAliases(g),...(g.cn==='花组'?['アルストロメリア','アルスト']:[])]){
+  for(const g of units)for(const n of [g.name,g.cn,tag(g),...groupAliases(g)]){
    const k=fold(n);if(k.length>=2)add(teams,k,g)
   }
   const ids={as:'本家|765AS|765|765PRO ALLSTARS',cg:'灰姑娘|灰姑娘女孩|灰灰|シンデレラガールズ|デレマス|デレステ|Cinderella Girls|346',ml:'百万|百万现场|ミリシタ|ミリオンライブ|MLTD|Million Live',sc:'闪彩|闪耀色彩|シャニマス|Shiny Colors|283|シャイニーカラーズ',sm:'SideM|315|男团',gk:'学偶|学园|学园偶像大师|学マス|学園アイドルマスター|Gakumas|初星学园',ds:'876|Dearly Stars',va:'vα-liv|valiv|ヴイアラ',rival:'961',st:'星耀季节|Starlit Season|スタマス',mix:'跨企划'};
@@ -70,8 +70,9 @@ window.NaviTitles=(()=>{
   }
  }
  const alternateTeams=new Map(Object.entries({
-  'L’Antica':['暗组','安提卡'],'illumination STARS':['灯组','星组'],'Houkago Climax Girls':['放课后高潮女孩'],
-  Straylight:['迷光组'],SHHis:['嘘组'],'#UNICUS':['ユニクス','组合名募集中'],'灼熱少女':['burning girl']
+  'L’Antica':['暗组','安提卡','アンティーカ'],'illumination STARS':['灯组','星组','イルミネーションスターズ','イルミネ'],'Houkago Climax Girls':['放课后高潮女孩','放課後クライマックスガールズ','放クラ'],
+  'ALSTROEMERIA':['アルストロメリア','アルスト'],'noctchill':['ノクチル'],
+  Straylight:['迷光组','ストレイライト','ストレイ'],SHHis:['嘘组','シーズ'],CoMETIK:['コメティック'],'#UNICUS':['ユニクス','组合名募集中'],'灼熱少女':['burning girl']
  }));
  function groupAliases(g){
   return alternateTeams.get(g.name)||(g.cn==='TSV'?['tri star vision']:g.cn==='百万信号灯'?['strawberry pop moon']:[])
@@ -238,6 +239,6 @@ window.NaviTitles=(()=>{
    return '<div><dt>'+labels[f.type]+'</dt><dd>'+safe(f.text)+link+'</dd></div>'
   }).join('')+'</dl><p>中文通称、罗马音和外来语写法仅用于查找。实际版本以发行页和演出资料为准。</p></details>'
  }
- return {search,byCredits,reason,details,fold,build,labels,context,pair,
+ return {search,byCredits,reason,details,fold,build,labels,context,pair,groupAliases,
   entries:()=>{build();return fields},qualifier}
 })();

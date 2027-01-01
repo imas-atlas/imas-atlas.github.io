@@ -309,3 +309,14 @@ dialog .ng-direct{font-size:13px;color:#1666ba;font-weight:650;margin:0 0 10px;p
 .rn-ranking>.rn-tags+.rn-hint{margin:0 0 8px}
 .rn-ranking .rn-rank>span{min-width:0;overflow-wrap:anywhere}
 .rn-ranking .rn-rank small{line-height:1.6}
+
+/* Project casts and unit lists on the map and newcomer routes. */
+.ng-cast-grid{display:grid;gap:7px;min-width:0}
+.ng-cast-grid>strong,.ng-choice-note{font-size:13px;line-height:1.6;color:#456286}
+.ng-cast-grid .ng-chip,.ng-def h3,.ng-def p,.ng-info .ng-chip{overflow-wrap:anywhere;min-width:0}
+.ng-cast-grid .ng-chip svg{flex:none}
+.ng-answer .ng-cast-grid{margin-block:10px}
+.ng-work-count{display:grid;place-items:center;flex:0 0 51px;height:51px;border-radius:50%;font-size:13px;background:#e6f3ff;color:#145fa7;font-weight:650}
+.ng-line button:disabled{cursor:default;opacity:.62}
+.ng-choice-note{font-weight:600;text-align:right}
+.ng .jr-large summary{overflow-wrap:anywhere}

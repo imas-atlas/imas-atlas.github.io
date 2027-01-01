@@ -107,6 +107,24 @@ def calendar_profiles(profiles,extra):
     return {str(k):v for k,v in actual.items()},counts
 
 
+def directory_links():
+    payload=load('links/data.js')
+    date.fromisoformat(payload['checked'])
+    sites=payload['sites']
+    ids={}
+    require(len({d['id'] for d in sites})==len(sites),'站点目录重复')
+    for d in sites:
+        require(0<=d['cat']<len(payload['categories']) and d['links'] and d['name'],d['id'])
+        require(sum(bool(l.get('home') and not l.get('group')) for l in d['links'])<=1,d['id'])
+        for l in d['links']:
+            key=hashlib.sha256(l['url'].encode()).hexdigest()[:16]
+            require(l['id']==key and key not in ids and l['url'].startswith('https://'),l['url'])
+            require(all(l.get(k) for k in ('label','name','description','languages','origin')),l['name'])
+            require(not l.get('source_url') or l['source_url'].startswith('https://'),key)
+            require(isinstance(l['projects'],list) and set(l['projects'])<=set('as cg ml sm sc gk ds va rival st kr all'.split()),key)
+            ids[key]=l['url']
+    return sites,ids
+
 def collect():
     db=load('catalog.js')
     profiles=db['idols']
@@ -142,6 +160,12 @@ def collect():
         require(all(u.startswith('https://') for _,u in e.get('extra',[])),e['title'])
     images=marks(ids,groups)
     albums,tracks=discs()
+    for title,label,lineup,url,*fields in db['tracks']:
+        if len(fields)<2: continue
+        guests,row=fields
+        track=tracks[row]
+        require(track[0]==title and track[5] in ('cd','digital') and track[6]==lineup and
+                track[7]==guests and url in albums[track[2]][3:] and not any(track[9:]),'人物录音指向有误 '+label)
     authors,signatures,urls,stats=load('creators-data.js')
     # Numeric positions in the compact music archive are durable identifiers.
     # Keep labels here only as a check against reordering and ID reuse.
@@ -168,11 +192,14 @@ def collect():
         gallery=sum(not f.get('previewOnly') for a in art.values() for f in a),
         releases=sum(t[5] not in ('game','gamecast') for t in tracks),
         credits=stats['mapped'],creditedPeople=stats['people'],versions=stats['versions'])
+    sites,links=directory_links()
+    counts.update(siteDirectories=len(sites),siteLinks=len(links),recordingNotes=len(load('archive.js')['recordings']),
+                  stageNotes=sum(len(show.get('trackNotes',{})) for show in live))
     sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for glob in
         ('catalog.js','people-data.js','guide-data.js','calendar-data.js','dayindex.js','calendar.js','gallery-data.js','bounds.js','archive.js','discs*.js',
          'origins.js','ui-index.js','library.js','shows.js','stories.js','titles[0-9][0-9].js','title-search.js','creators-data.js','credits.js','marks.js','signs*.js','art-sources.json')
         for f in sorted(ROOT.glob(glob))}
-    for pattern in ['assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
+    for pattern in ['links/*.js','site-pins.js','assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
         for f in sorted(ROOT.glob(pattern)):
             sources[f.relative_to(ROOT).as_posix()]=hashlib.sha256(f.read_bytes()).hexdigest()
     summaries=json.loads(read('tools/titles/summary.json'))
@@ -203,11 +230,20 @@ def release(action='check',until=None,since=None,allow=(),version=None):
         html=read('index.html')
         (ROOT/'index.html').write_text(re.sub(r'(?<=\?v=)[\d.]+',version,
             re.sub(r'(?<=data-version=")[\d.]+',version,html)),encoding='utf-8')
+        links=ROOT/'links/index.html'
+        links.write_text(re.sub(r'(?<=\?v=)[\d.]+',version,read(links)),encoding='utf-8')
         info['version']=version
         save(META,info,2)
         (ROOT/'release.js').write_text(public_metadata(info),encoding='utf-8')
         return
     old=json.loads(read(LEDGER)) if LEDGER.exists() else {}
+    _,site_ids=directory_links()
+    pins=ROOT/'site-pins.js'
+    expected=' const known=new Set('+json.dumps(sorted(site_ids),separators=(',',':'))+');'
+    if action=='record':
+        pins.write_text(re.sub(r'(?m)^ const known=new Set.*$',expected,read(pins)),encoding='utf-8')
+    elif action=='check':
+        require(expected in read(pins),'请同步收藏编号')
     now,status,recent=collect()
     errors=list(inspect(old,now))
     prior=info.get('snapshot',{})
@@ -229,6 +265,7 @@ def release(action='check',until=None,since=None,allow=(),version=None):
     v=info['version']
     html=read('index.html')
     require(set(re.findall(r'(?:\?v=|data-version=")([\d.]+)',html))=={v},'缓存版本不统一')
+    require(set(re.findall(r'\?v=([\d.]+)',read('links/index.html')))=={v},'站点目录缓存版本不统一')
     if action=='record':
         require(all(date.fromisoformat(day)>until for day,_,_ in recent['preview']) if until else False,'预告已到期，核查实际出演或延期后再发布')
         require(old or not prior,'缺少旧版 registry.json，先从上个版本恢复')

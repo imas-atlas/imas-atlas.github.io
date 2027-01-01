@@ -2,7 +2,13 @@
 
 正式网址为 [https://imas-atlas.github.io/](https://imas-atlas.github.io/)。只在组织仓库 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io) 维护和发布。GitHub Pages 使用 `Deploy from a branch`，来源为 `main` 分支的 `/ (root)`。保留根目录的 `.nojekyll`，站内链接使用根网址加 `#` 路由。不要更新个人仓库或其 Pages 设置。
 
-先读[上次发布快照](UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](CHANGELOG.md)。V2.4.1 于 2026-12-31 迁移，资料核查仍截至 2026-12-30。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，自动检查不会直接更新线上网站。
+先读[上次发布快照](UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](CHANGELOG.md)。V2.5.0 于 2027-01-01 补录，主资料核查截至 2026-12-30。站点与社群的整理日期单列在目录数据中。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，自动检查不会直接更新线上网站。
+
+### 站点与社群及公共展示
+
+同站点、同平台保留一个主目录。账号须有可核实的资讯、翻译、协作、公共交流或活动用途。按具体入口核对企划、语言、运营主体、有效范围及内容提醒，不按关注数排序。优先保留可复查的原始网址。改动目录后同步收藏编号，复验备份兼容性。根页面和目录页面一起更新缓存版本，单文件离线包将外部目录入口指向在线页面。
+
+全站示例按检索目的选择。企划、关系和作品展示沿用有依据的名单及顺序，人物卡不按手记篇数确定亲疏。增加旧作品资料后复核代表曲和同阵容录音的版本、跨企划搜索和返回路径。新增确认的收录可扩充测试基准，保留旧链接的回归用例。
 
 ## 1. 从上次截止日继续
 
@@ -61,7 +67,7 @@ python3 tools/compare_idols.py "$review/people"
 
 ## 3. 检查差异与版本
 
-将示例中的 `2.4.2` 换为下一发布版本。运行 `record` 前确认 `end` 与实际核查范围一致。不要用发布日期代替 `checkedThrough`。
+将示例中的 `2.5.1` 换为下一发布版本。运行 `record` 前确认 `end` 与实际核查范围一致。不要用发布日期代替 `checkedThrough`。
 
 ```sh
 python3 tools/maintain.py diff --since "$start" --through "$end"
@@ -70,7 +76,7 @@ python3 tools/audit_versions.py
 node tools/shows/check.cjs
 node tools/calendar/check.cjs
 node tools/site_media.cjs
-python3 tools/maintain.py bump --version 2.4.2
+python3 tools/maintain.py bump --version 2.5.1
 python3 tools/maintain.py record --through "$end"
 python3 tools/maintain.py check
 python3 build.py "$review/offline.html"
@@ -84,6 +90,9 @@ python3 build.py "$review/offline.html"
 
 ```sh
 node tools/check_atlas.cjs
+node tools/directory_links.cjs
+node tools/fair_guide.cjs
+node tools/fair_profiles.cjs
 node tools/calendar/flows.cjs 320 390 844 1440
 node tools/smoke.cjs 320 390 844 1440
 node tools/navigation.cjs 390 1440

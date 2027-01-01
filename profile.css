@@ -184,3 +184,17 @@
  .pr-choice summary.sn-track{gap:6px}
  .sn-life .sn-track{gap:8px}
 }
+
+/* Keep the complete roster visible even when the profile has room for just three cards. */
+.pr-rosters{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
+.pr-rosters button{display:inline-flex;align-items:center;gap:3px;max-width:100%;font-size:13px;color:#1766b7;line-height:1.65;text-align:left;overflow-wrap:anywhere}
+.pr-rosters button:hover{text-decoration:underline}
+.rn-head,.rn-head>div{flex-wrap:wrap}
+.rn-head .rn-actions{gap:7px}
+.rn-head .rn-actions button{white-space:nowrap}
+@media(max-width:640px){
+ .rel .rn-head .rn-actions{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .rel .rn-head .rn-actions button{padding:9px 4px;font-size:13px}
+ .rel .rn-head .rn-actions button svg{width:14px;height:14px}
+}
+@media(max-width:380px){.rel .rn-head .rn-actions button svg{display:none}}
