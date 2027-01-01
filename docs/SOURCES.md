@@ -1,0 +1,32 @@
+# 审校来源与收录口径
+
+本轮跨专题资料、原始出处与未决边界见 [V2.5.2 复核记录](audits/README.md)。
+
+## V2.3 按版本追溯
+
+[原唱证据表](../data/origins.js)逐条保存可查的发行资料。实际页面的「原唱依据」链接对应本版曲序与演唱者。例见[本田未央的ステップ！](https://columbia.jp/idolmaster/COCC-17142.html)、[灰姑娘的メッセージ](https://columbia.jp/idolmaster/cinderella/COCC-16908.html)、[闪耀色彩的メッセージ](https://shinycolors.lantis.jp/releaseinfo/lacm-24364/)。不同发行、翻唱、重混、游戏候选和演唱会记录独立保留。原唱标签只针对已核对的作品录音，不能据此推断首次登台或全系列最早公开时间。
+
+演出标题和会场原文以具体场次为准。冠名、简称和中文写法见[公演与会场索引](../tools/shows/README.md)。保留职员、嘉宾、跨系列及器乐署名。预录名单与演唱人员分开核对。对于多人共用的署名，保留联合条目，避免分别计入个人记录。
+
+条目旁的出处对应具体结论。下表是后续补录的起点。官方资料可能更新或下线，需保留原始发布日、出处标题、核对日期、适用作品和版本。优先采用角色、制作方及唱片厂牌直接发布的材料。媒体报道用于补充现场记录。第三方数据库只作检索线索或明确标注的补充证据。
+
+| 板块 | 优先查阅 |
+| --- | --- |
+| 系列与跨企划 | [官方新闻](https://idolmaster-official.jp/news/) · [官方名鉴](https://idollist.idolmaster-official.jp/search) · [系列 Live](https://idolmaster-official.jp/live_event/) |
+| 765 本家 | [765PRO ALLSTARS](https://idolmaster-official.jp/765) · [日本哥伦比亚](https://columbia.jp/idolmaster/) |
+| 灰姑娘女孩 | [角色页](https://cinderellagirls.idolmaster-official.jp/idol/) · [历史资料馆](https://cinderella-library.idolmaster-official.jp/) · [动画官网](https://imas-cinderella.com/) |
+| 百万现场 | [剧场时光](https://millionlive-theaterdays.idolmaster-official.jp/idol/) · [Lantis](https://www.lantis.jp/imas/) |
+| SideM | [315 角色页](https://idolmaster-official.jp/sidem/idol/) · [Lantis](https://www.lantis.jp/sidem/) |
+| 闪耀色彩 | [角色页](https://shinycolors.idolmaster-official.jp/idol/) · [Lantis](https://shinycolors.lantis.jp/) |
+| 学园偶像大师 | [学园官网](https://gakuen.idolmaster-official.jp/) · [音乐厂牌](https://gakuen-label.idolmaster-official.jp/) · [N.I.A 发布资料](https://www.famitsu.com/article/202412/27398) |
+| 其他作品与机构 | [vα-liv](https://idolmaster-official.jp/va-liv/) · [961](https://961pro.jp/) · [星耀季节](https://starlit-season.idolmaster.jp/idol/) · [DS 名鉴示例](https://idollist.idolmaster-official.jp/detail/210001) |
+
+## 这次怎样核对
+
+2026 年 12 月 30 日的 346 份独立档案中，统一名鉴可对照 339 份。比对日文名、假名、CV、年龄、生日和身高，字段缺失时不作相等推论。第一轮有 5 页暂不可读，重试取回。335 份在比较的字段中一致，另 4 份单独看原文。安部菜菜、都筑圭和皮埃尔保留便于中文读者理解的特殊年龄或生日写法，玲音的未公开项改标不明。另 7 份按 vα-liv 的 3 个个人页、N.I.A 的 4 张官方介绍卡单独核对。名鉴自动对照不覆盖剧情、粉丝称呼和所有履历。
+
+[异次元歌合战](https://www.ijigen-fes.jp/utagassen/)按官网阵容和[首日](https://www.famitsu.com/news/202312/10327324.html)、[次日](https://www.vanitymix.jp/music/ijigen-fes-day2/)演出记录分开核查。示例中歌曲关联能检索到 765 本家，不据此增加 765PRO ALLSTARS 的登台记录。联合演出还需区分声优作为其他作品角色或个人名义登台的情况。
+
+## 歌曲别名
+
+[日本哥伦比亚原版曲目表](https://columbia.jp/prod-info/COCC-17142/)和 [Apple Music 美区同曲游戏版](https://music.apple.com/us/song/1670044136)可用于核对《ステップ！》和 Step! 的关系。国际对应依据地区发行元数据，中文与英语社区写法分别核对萌娘百科的曲目导航、重定向和 Project iM@S 的原题与别称。假名主要对照ふじわらはじめ和アイマスDB，疑难读法逐条记录。可查阅[中文](../tools/zh_titles/README.md)、[国际发行与英文别名](../tools/intl_titles/README.md)、[读音](../tools/readings/README.md)和[排除记录](../tools/titles/omit.json)。仅使用曲名及必要的索引资料，不收录录音或歌词。

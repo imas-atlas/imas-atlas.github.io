@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp');
 const root=path.resolve(__dirname,'../..');
-const sky=fs.readFileSync(path.join(root,'sky.js'),'utf8');
+const sky=fs.readFileSync(path.join(root,'js/sky.js'),'utf8');
 const original=sky.match(/const logo=.*?(<svg .*?<\/svg>)/)[1].replace('width="47" height="44" ','xmlns="http://www.w3.org/2000/svg" ');
 const svg=(s,b='0 0 64 64')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b}">${s}</svg>`;
 const A=(n,dark)=>{

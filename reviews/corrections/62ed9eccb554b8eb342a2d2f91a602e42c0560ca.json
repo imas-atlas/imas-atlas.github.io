@@ -1,0 +1,146 @@
+[
+  {
+    "id": "b2db96b0e9817ce7a4d6c8f438e50a15c03e35e1e68b17cdec863e6b61216bf2",
+    "source": "https://idolmaster-official.jp/live_event/re/kyoto/ogp.png?v2",
+    "reason": "京都三场使用京都站官方海报，原图保留在大阪等对应场次。",
+    "path": "/live/shows/961production_reflame~00/art"
+  },
+  {
+    "id": "97a6d46ac11ca8309b3045b6bc133632b1c4f9d1eee231a1f9e6952d4c2d5646",
+    "source": "https://idolmaster-official.jp/live_event/re/kyoto/ogp.png?v2",
+    "reason": "京都三场使用京都站官方海报，原图保留在大阪等对应场次。",
+    "path": "/live/shows/961production_reflame~01/art"
+  },
+  {
+    "id": "59b4a323c0d75c0c4b6f6f0b3529d2475eceae38afa11c7126f14a44ffc47180",
+    "source": "https://idolmaster-official.jp/live_event/re/kyoto/ogp.png?v2",
+    "reason": "京都三场使用京都站官方海报，原图保留在大阪等对应场次。",
+    "path": "/live/shows/961production_reflame~02/art"
+  },
+  {
+    "id": "88e93e5b0248a4d75f80875c627ed85d5df8d8f9910d10fef984356b1d862aa7",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_aichi_day1~00/art"
+  },
+  {
+    "id": "704059ca5882962cf323de7ee4d0c890f6288560eb184bf3676aaec8784d4140",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_aichi_day2~00/art"
+  },
+  {
+    "id": "7b61dbeacf959aaefb6276ac643a25f586870fd32d62daab1fee582c5d637246",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_chiba_day1~00/art"
+  },
+  {
+    "id": "bc802cb12eee8224ea0de734ad2a8a99faa9138ea97017e5b753672a74c5cc70",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_chiba_day2~00/art"
+  },
+  {
+    "id": "ea8e7bbbb268ecd8648da211cd429cb54a84573b3bea307c386a133164ef6f6a",
+    "source": "https://www.famitsu.com/news/202204/03257071.html",
+    "reason": "第 32 曲为角色 3D 影像展示。原来的 20048、20088、20094 连同其余 16 人均列入影像出演。官方未确认这三人的单独演唱或实际到场。",
+    "path": "/live/shows/cinderella10th_final_day1~00/cast"
+  },
+  {
+    "id": "731a8e996df076d9296ea850fc778ca35a2e8327c482166e90a056b34f250907",
+    "source": "https://www.famitsu.com/news/202204/03257071.html",
+    "reason": "第 32 曲为角色 3D 影像展示。原来的 20048、20088、20094 连同其余 16 人均列入影像出演。官方未确认这三人的单独演唱或实际到场。",
+    "path": "/live/shows/cinderella10th_final_day1~00/tracks/32#1/singers"
+  },
+  {
+    "id": "37d9eb0075f2558f59ca692e66be4c6c5eee99ee26bfa1605d9439dc10a1692f",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_fukuoka_day1~00/art"
+  },
+  {
+    "id": "c7a51cf4c0ec4a81261884205be9a636b8f3e5ccbd63d343aecac6b1f06ce4ad",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_fukuoka_day2~00/art"
+  },
+  {
+    "id": "884864707ae3804e19a3660cb4112fe017cdd1dedf0394ce5f139e0c3c8cf5d7",
+    "source": "https://idolmaster-official.jp/news/01_2551.html",
+    "reason": "官方确认木村珠莉未出演福冈第二天。相叶夕美从第二天到场名单及 4 首全员曲中移出，保留第一天记录。",
+    "path": "/live/shows/cinderella10th_fukuoka_day2~00/cast"
+  },
+  {
+    "id": "1d2fb1b8997e958850bc8dc8688aefbe5b85090cc166481113700d3e50e80035",
+    "source": "https://idolmaster-official.jp/news/01_2551.html",
+    "reason": "官方确认木村珠莉未出演福冈第二天。相叶夕美从第二天到场名单及 4 首全员曲中移出，保留第一天记录。",
+    "path": "/live/shows/cinderella10th_fukuoka_day2~00/tracks/1#1/singers"
+  },
+  {
+    "id": "e12274776d6e8fe67091a58c63302079c46298df75f9590ca8e96764340211c7",
+    "source": "https://idolmaster-official.jp/news/01_2551.html",
+    "reason": "官方确认木村珠莉未出演福冈第二天。相叶夕美从第二天到场名单及 4 首全员曲中移出，保留第一天记录。",
+    "path": "/live/shows/cinderella10th_fukuoka_day2~00/tracks/23#1/singers"
+  },
+  {
+    "id": "b1699de6dd802aed4bc19417c7c61f60c4f55e23beba95627ed1ecac267242cc",
+    "source": "https://idolmaster-official.jp/news/01_2551.html",
+    "reason": "官方确认木村珠莉未出演福冈第二天。相叶夕美从第二天到场名单及 4 首全员曲中移出，保留第一天记录。",
+    "path": "/live/shows/cinderella10th_fukuoka_day2~00/tracks/24#1/singers"
+  },
+  {
+    "id": "60959290f1a2fb84ddf38412d32bc0334e15e650292ec2edc246aa04635f6e1a",
+    "source": "https://idolmaster-official.jp/news/01_2551.html",
+    "reason": "官方确认木村珠莉未出演福冈第二天。相叶夕美从第二天到场名单及 4 首全员曲中移出，保留第一天记录。",
+    "path": "/live/shows/cinderella10th_fukuoka_day2~00/tracks/25#1/singers"
+  },
+  {
+    "id": "25e239234fffe1406f3bd3d89fa49a8413b3796ffe3181c2862d77bb8b4ab92d",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_okinawa_day1~00/art"
+  },
+  {
+    "id": "51d52c71f4f0fe4f7eb7d11da298bbbda22765414c61cc648a49bb471624701b",
+    "source": "https://idolmaster-official.jp/live_event/cinderella10th/ogp.jpg",
+    "reason": "福冈、千叶、爱知、Tropical Land 使用十周年巡演主图。终场专图保留给实际终场。",
+    "path": "/live/shows/cinderella10th_okinawa_day2~00/art"
+  },
+  {
+    "id": "509dbeef89bedc89de9446da3a433617f09af642ca01718a67ef682d49139c54",
+    "source": "https://www.ijigen-fes.jp/utagassen/img/logo.png",
+    "reason": "使用异次元歌合战的无日期公演标识，旧图日期为影碟发售日，原图与出处保留。",
+    "path": "/live/shows/ijigenfes_utagassen_day1~00/art"
+  },
+  {
+    "id": "b674d8c5acfcc04f3d5a0fe3cd3cc42da358352720eda09417127965010e08fc",
+    "source": "https://www.ijigen-fes.jp/utagassen/img/logo.png",
+    "reason": "使用异次元歌合战的无日期公演标识，旧图日期为影碟发售日，原图与出处保留。",
+    "path": "/live/shows/ijigenfes_utagassen_day2~00/art"
+  },
+  {
+    "id": "8509fb9382f15f936c24c1bf546f5577f13d68ca24bf47f3381eb9766c6d106f",
+    "source": "https://www.ijigen-fes.jp/utagassen/img/logo.png",
+    "reason": "使用异次元歌合战的无日期公演标识，旧图日期为影碟发售日，原图与出处保留。",
+    "path": "/live/shows/ijigenfes_utagassen_eve~00/art"
+  },
+  {
+    "id": "4d2e78ce152bf31915826b230551e7cd9ba7b625adede9d0340dea0793c3810e",
+    "source": "https://idolmaster-official.jp/live_event/sidem6th/images/top/logo.png",
+    "reason": "北海道站使用 SideM 6th 共通标志，原来延期前日期的海报与来源留档。",
+    "path": "/live/shows/sidem_6th_hokkaido_day1~00/art"
+  },
+  {
+    "id": "af21dfd079a72318b31b190d4881d63129a71dab8d194383650baee4db85bfad",
+    "source": "https://idolmaster-official.jp/live_event/sidem6th/images/top/logo.png",
+    "reason": "北海道站使用 SideM 6th 共通标志，原来延期前日期的海报与来源留档。",
+    "path": "/live/shows/sidem_6th_hokkaido_day2~00/art"
+  },
+  {
+    "id": "c86723722a4d6bda1906c4ab49570cf31d9b1a36701cd1257f7aa2f529bf9050",
+    "source": "https://idolmaster-official.jp/live_event/sidem_fclive_bp/images/common/logo.png?v1",
+    "reason": "第二场 BRAINPOWER!! 使用共通标志。第一场原海报保留。",
+    "path": "/live/shows/sidem_fclive_bp2~00/art"
+  }
+]

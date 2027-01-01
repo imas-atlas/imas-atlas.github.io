@@ -3,6 +3,8 @@
 复制下方全文，填写日期和发布范围。日期采用日本当地日期。单独做历史勘误时不推进整站截止日。
 
 ```text
+按维护规范 V1.1 或仓库中更新的规范操作。先从 HANDOFF.md 找到当前规范、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站使用 js/、css/、data/，离线构建入口为 tools/build.py。根据本次授权验收。网站发布前先完成本地整体验收、字体与视觉比对，人工查看电脑、手机、平板和禁网离线版。确认允许发布后，先将候选提交推送至 release-verify/ 下的新分支，核实该提交的 Actions 成功且主分支未变，才可快进同一提交。只读演练禁止远端写入。
+
 请为 iM@S Atlas 完成一次资料增量核查和历史纠错，保护已确认的资料、网站体验、深链接和收藏。唯一正式仓库 https://github.com/imas-atlas/imas-atlas.github.io ，正式站 https://imas-atlas.github.io/ 。
 
 核查目标日【YYYY-MM-DD，日本当地日期。留空时只盘点，不自行推进截止日】
@@ -10,9 +12,9 @@
 网站目标版本【填写已决定的版本。未确定时先完成资料审查和本地验证】
 发布授权【填写本地审阅、提交 PR 或验收通过后发布至组织主分支。留空仅作本地审阅】
 
-一、确认起点。读取当前 main 的 AGENTS.md、HANDOFF.md、PROJECT-PRINCIPLES.md、MAINTENANCE.md、CONTRIBUTING.md、SOURCES.md、DATA-SCHEMA.md、UPDATE-STATUS.json、PENDING.md、reviews/README.md 和 CHANGELOG.md。核对工作树、远端主分支、Pages 部署、线上 release.js 与快照，记录 base、旧版本、主资料 checkedThrough 和站点目录独立日期。核查截止日与发布日期分别记录。不得从旧报告的数量推断本轮结论。
+一、确认起点。读取当前 main 的 AGENTS.md、HANDOFF.md、docs/PROJECT-PRINCIPLES.md、docs/MAINTENANCE.md、.github/CONTRIBUTING.md、docs/SOURCES.md、docs/DATA-SCHEMA.md、UPDATE-STATUS.json、docs/PENDING.md、reviews/README.md 和 CHANGELOG.md。核对工作树、远端主分支、Pages 部署、线上 release.js 与快照，记录 base、旧版本、主资料 checkedThrough 和站点目录独立日期。核查截止日与发布日期分别记录。不得从旧报告的数量推断本轮结论。
 
-二、分工收集。建议让不同人员或 Agent 分别核对人物与关系、组合和唱片、Live 与时间线、站点链接和双端体验。先分清写入边界，由一人整合。按手册在仓库外用新目录执行 diff、watch_sources.py 和 compare_idols.py。从上次截止日含首尾日查到目标日，回查旧资料更正、延期、取消、补发与跨年公告。对失败来源使用可交叉核对的公开替代依据，无法查证的逐项登记，不能把访问失败写成没有新内容。
+二、分工收集。建议让不同人员或 Agent 分别核对人物与关系、组合和唱片、Live 与时间线、站点链接和电脑、手机、平板及离线体验。先分清写入边界，由一人整合。按手册在仓库外用新目录执行 diff、watch_sources.py 和 compare_idols.py。从上次截止日含首尾日查到目标日，回查旧资料更正、延期、取消、补发与跨年公告。对失败来源使用可交叉核对的公开替代依据，无法查证的逐项登记，不能把访问失败写成没有新内容。
 
 三、逐条审校。优先官方名鉴、作品页、发行方、唱片说明、主办方公告和演出记录。记录来源、日期、编号、版本和实际支持的结论。检查新增人物、所属与状态、声优与改名、组合及别名、立绘出处、生日、曲目与创作分工、发行版本、舞台、场馆别名、历史事件及社群入口。六大企划、其他企划与跨企划作品均按同一证据标准处理。不得凭外观、声优、游戏可选阵容、共同出演或团体全员名单推断个人演唱。
 
@@ -20,7 +22,7 @@
 
 五、按授权落库。保持旧 ID、链接、曲库键、异名、原署名、收藏和离线兼容。目录迁址保留原 original_url，并用旧备份测试。不得删减正确资料或以个人喜好决定推荐。立绘、标识及签名仅用有依据的官方素材，禁止生成式加工。按专题规则更新源表、索引、审核基准和测试。对比新增、改动与删除，纠错按 docs/preservation.md 提供逐项依据。禁止无差别重建旧基准。
 
-六、记录和验收。按真实完成范围更新 PENDING.md、reviews、CHANGELOG.md 和必要的字段文档。只在版本明确、核查范围完成且获准更新网站时按手册执行 bump、record。局部核对或历史勘误不推进全站 checkedThrough。再运行 python3 tools/project_docs.py --write，并在干净候选上执行 bash tools/verify.sh site "$base" "$verification"，其中 verification 是在仓库外的本轮采集目录内另建的全新空子目录。检查电脑、手机横竖屏、触屏、简繁、输入法、返回、原图、搜索、旧收藏、逐曲阵容和离线包。人工复查截图差异，修正后重新验收。可请未继承聊天记录的独立 Agent 在临时副本盲测，禁止它推送。
+六、记录和验收。按真实完成范围更新 docs/PENDING.md、reviews、CHANGELOG.md 和必要的字段文档。只在版本明确、核查范围完成且获准更新网站时按手册执行 bump、record。局部核对或历史勘误不推进全站 checkedThrough。再运行 python3 tools/project_docs.py --write，并在干净候选上执行 bash tools/verify.sh site "$base" "$verification"，其中 verification 是在仓库外的本轮采集目录内另建的全新空子目录。检查电脑、手机横竖屏、触屏、简繁、输入法、返回、原图、搜索、旧收藏、逐曲阵容和离线包。人工复查截图差异，修正后重新验收。可请未继承聊天记录的独立 Agent 在临时副本盲测，禁止它推送。
 
 七、只在本轮明确授权且验收通过时发布。再次确认组织仓库、远端基准、已测候选与文件树。远端变化先整合重验，禁止强推。发布后核实主分支及 Pages 成功提交、真实网页版本、缓存、移动与桌面深链接、社群目录及关键交互。失败需说明原因，必要时按手册用反向提交回退。未获发布授权时保留本地成果并说明状态。
 

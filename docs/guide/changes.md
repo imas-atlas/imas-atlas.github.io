@@ -1,6 +1,6 @@
 # 搜索、站点与社群、收藏迁移 · 历史版使用说明
 
-以下为 [V2.5.1 原说明](https://github.com/imas-atlas/imas-atlas.github.io/blob/cf8d7167758f472abe591e3efb7a6ff495de311f/README.md) 按主题整理的历史记录。保留历次变更、示例及当时的统计。当前收录以[发布快照](../../UPDATE-STATUS.json)为准，维护时使用[模块索引](../architecture/README.md)和[更新手册](../../MAINTENANCE.md)。
+以下为 [V2.5.1 原说明](https://github.com/imas-atlas/imas-atlas.github.io/blob/cf8d7167758f472abe591e3efb7a6ff495de311f/README.md) 按主题整理的历史记录。保留历次变更、示例及当时的统计。当前收录以[发布快照](../../UPDATE-STATUS.json)为准，维护时使用[模块索引](../architecture/README.md)和[更新手册](../MAINTENANCE.md)。
 
 ## 2.5.1 搜索、阅读与演出资料
 

@@ -11,9 +11,9 @@ function save(k,b){
  else if(!fs.readFileSync(dest).equals(Buffer.from(b)))throw Error('Outdated media '+k)
 }
 if(write)fs.mkdirSync(path.join(root,base),{recursive:true});
-const marks=JSON.parse(read('marks.js').split(/=(.*)/s)[1].slice(0,-1));
-for(const f of fs.readdirSync(root).filter(x=>/^signs\d+\.js$/.test(x)).sort())
- Object.assign(marks.signs,JSON.parse(read(f).split('signs,')[1].slice(0,-2)));
+const marks=JSON.parse(read('data/marks.js').split(/=(.*)/s)[1].slice(0,-1));
+for(const f of fs.readdirSync(path.join(root,'data')).filter(x=>/^signs\d+\.js$/.test(x)).sort())
+ Object.assign(marks.signs,JSON.parse(read('data/'+f).split('signs,')[1].slice(0,-2)));
 const files=new Set();
 for(const group of Object.values(marks))for(const m of Object.values(group).flat()){
  if(!m.src.startsWith('data:image/webp;base64,'))throw Error(m.label);
@@ -33,5 +33,5 @@ for(const k of keys){
  thumbs[k]={source,preview};files.add(file)
 }
 save('tools/home-previews.json',JSON.stringify(thumbs,null,2)+'\n');
-save('ui-index.js','window.NAVI_MARKS='+JSON.stringify(marks)+';\n');
+save('data/ui-index.js','window.NAVI_MARKS='+JSON.stringify(marks)+';\n');
 console.log(files.size,'validated files,',Object.keys(marks.signs).length,'signatures');

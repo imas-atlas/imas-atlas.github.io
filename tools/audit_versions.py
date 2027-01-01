@@ -82,10 +82,10 @@ def check_contexts(archive, catalog, albums, tracks):
 
 def collect():
     albums, tracks = discs()
-    archive = load('archive.js')
-    catalog = load('catalog.js')
+    archive = load('data/archive.js')
+    catalog = load('data/catalog.js')
     ids = {p['i'] for p in catalog['idols']} | set(map(int,archive['guests']))
-    origins = load('origins.js')
+    origins = load('data/origins.js')
     approved, discs_by_id, checks = {}, defaultdict(list), {}
     by_brand = Counter()
     for row in origins:

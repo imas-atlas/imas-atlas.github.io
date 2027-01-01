@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate the original gallery images and their transparent margins (Pillow).
 
-Run after importing illustrations. Only --write changes bounds.js. Never writes
+Run after importing illustrations. Only --write changes data/bounds.js. Never writes
 image files. One small static lookup also works offline and with file:// URLs.
 """
 import argparse
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / 'bounds.js'
+TARGET = ROOT / 'data/bounds.js'
 
 
 def load(name):
@@ -39,9 +39,9 @@ def measure(frame):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write', action='store_true', help='regenerate bounds.js')
+    parser.add_argument('--write', action='store_true', help='regenerate data/bounds.js')
     args = parser.parse_args()
-    records = [*load('gallery-data.js').values(), *load('people-data.js')['images'].values()]
+    records = [*load('data/gallery-data.js').values(), *load('data/people-data.js')['images'].values()]
     frames = {}
     count = 0
     for group in records:
@@ -63,7 +63,7 @@ def main():
     if args.write:
         TARGET.write_text(content, encoding='utf-8')
     elif not TARGET.exists() or TARGET.read_text(encoding='utf-8') != content:
-        raise SystemExit('Outdated bounds.js. Please run python3 tools/check_gallery.py --write')
+        raise SystemExit('Outdated data/bounds.js. Please run python3 tools/check_gallery.py --write')
     print(f'{count} frames, {len(frames)} unique assets, {len(result)} with transparent margins')
 
 

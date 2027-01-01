@@ -34,8 +34,8 @@ def fingerprint(record):
     return hashlib.sha256(raw).hexdigest()[:16]
 
 def marks(ids, groups):
-    data = load('marks.js')
-    for path in sorted(ROOT.glob('signs*.js')):
+    data = load('data/marks.js')
+    for path in sorted(ROOT.glob('data/signs*.js')):
         content = read(path)
         head = 'Object.assign(window.NAVI_MARKS.signs,'
         require(content.startswith(head) and content.strip().endswith(');'),path.name)
@@ -59,7 +59,7 @@ def marks(ids, groups):
 
 def discs():
     albums,tracks=[],[]
-    for i,p in enumerate(sorted(ROOT.glob('discs*.js')),1):
+    for i,p in enumerate(sorted(ROOT.glob('data/discs*.js')),1):
         raw=read(p)
         if i==1:
             a,raw=raw.split(',tracks:[]};\n',1)
@@ -71,7 +71,7 @@ def calendar_profiles(profiles,extra):
     """Check every character against a separate reviewed month-day or pending ID."""
     index=json.loads(read('tools/calendar/baseline.json'))
     lookup={}
-    for r in load('calendar-data.js')['birthdays']:
+    for r in load('data/calendar-data.js')['birthdays']:
         require(r['id'] not in lookup and r['note'] and r['source'].startswith('https://'),'生日补充来源或重复 '+str(r['id']))
         lookup[r['id']]=r['md']
     expected={}
@@ -131,7 +131,7 @@ def directory_links():
     return sites,ids
 
 def collect():
-    db=load('catalog.js')
+    db=load('data/catalog.js')
     profiles=db['idols']
     groups=sorted(db['groups'], key=lambda g:g['uid'])
     require([g['uid'] for g in groups]==list(range(len(groups))),'组合永久编号不连续或重复')
@@ -145,12 +145,12 @@ def collect():
         if p.get('playableFrom'):
             date.fromisoformat(p['playableFrom'])
             require(p.get('state','play')=='play','实装日与状态不符 '+p['cn'])
-    extra=load('people-data.js')
-    guide=load('guide-data.js')
+    extra=load('data/people-data.js')
+    guide=load('data/guide-data.js')
     events=guide['events']
-    art=load('gallery-data.js')
+    art=load('data/gallery-data.js')
     require(set(art)==ids and all(any(not f.get('previewOnly') for f in a) for a in art.values()),'缺少全图')
-    live=load('archive.js')['shows']
+    live=load('data/archive.js')['shows']
     shows={s['id']:s for s in live}
     require(len(shows)==len(live),'公演 ID 重复')
     for s in live:
@@ -171,7 +171,7 @@ def collect():
         track=tracks[row]
         require(track[0]==title and track[5] in ('cd','digital') and track[6]==lineup and
                 track[7]==guests and url in albums[track[2]][3:] and not any(track[9:]),'人物录音指向有误 '+label)
-    authors,signatures,urls,stats=load('creators-data.js')
+    authors,signatures,urls,stats=load('data/creators-data.js')
     # Numeric positions in the compact music archive are durable identifiers.
     # Keep labels here only as a check against reordering and ID reuse.
     birthdays,calendar_counts=calendar_profiles(profiles,extra)
@@ -192,23 +192,20 @@ def collect():
     counts.update(calendar_counts)
     counts.update({k:len(extra[k]) for k in ('staff','other','real','org')})
     counts.update({k:len(v) for k,v in images.items() if k!='groups'})
-    counts.update(groupLogos=len(images['groups']),stories=len(load('stories.js')),nodes=len(guide['nodes']),
+    counts.update(groupLogos=len(images['groups']),stories=len(load('data/stories.js')),nodes=len(guide['nodes']),
         glossary=len(guide['terms']),stageSongs=sum(len(s['tracks']) for s in live),
         gallery=sum(not f.get('previewOnly') for a in art.values() for f in a),
         releases=sum(t[5] not in ('game','gamecast') for t in tracks),
         credits=stats['mapped'],creditedPeople=stats['people'],versions=stats['versions'])
     sites,links=directory_links()
-    counts.update(siteDirectories=len(sites),siteLinks=len(links),recordingNotes=len(load('archive.js')['recordings']),
+    counts.update(siteDirectories=len(sites),siteLinks=len(links),recordingNotes=len(load('data/archive.js')['recordings']),
                   stageNotes=sum(len(show.get('trackNotes',{})) for show in live))
-    sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for glob in
-        ('genders.js','variants.js','locale.js','suggest.js','interface.css','catalog.js','people-data.js','guide-data.js','calendar-data.js','dayindex.js','calendar.js','gallery-data.js','bounds.js','archive.js','discs*.js',
-         'origins.js','ui-index.js','library.js','shows.js','stories.js','titles[0-9][0-9].js','title-search.js','creators-data.js','credits.js','marks.js','signs*.js','art-sources.json')
-        for f in sorted(ROOT.glob(glob))}
-    for pattern in ['tools/profile-genders.tsv','tools/build_locale.py','links/*.js','site-pins.js','assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
+    sources={}
+    for pattern in ['data/*.js','data/art-sources.json','js/*.js','css/*.css','links/*.css','index.html','links/index.html','tools/profile-genders.tsv','tools/build_locale.py','links/*.js','assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
         for f in sorted(ROOT.glob(pattern)):
             sources[f.relative_to(ROOT).as_posix()]=hashlib.sha256(f.read_bytes()).hexdigest()
     summaries=json.loads(read('tools/titles/summary.json'))
-    counts.update(verifiedOriginals=len(load('origins.js')),songKeys=summaries['works'],titleAliases=summaries['aliases'])
+    counts.update(verifiedOriginals=len(load('data/origins.js')),songKeys=summaries['works'],titleAliases=summaries['aliases'])
     snapshot={'counts':counts,'byProject':dict(sorted(Counter(p['b'] for p in profiles).items())),
               'lastIncluded':{'show':max(s['d'] for s in live),'release':max(a[1] for a in albums),
               'event':max(e['date'] for e in events)},'dataFiles':sources}
@@ -243,7 +240,7 @@ def release(action='check',until=None,since=None,allow=(),version=None):
         return
     old=json.loads(read(LEDGER)) if LEDGER.exists() else {}
     _,site_ids=directory_links()
-    pins=ROOT/'site-pins.js'
+    pins=ROOT/'js/site-pins.js'
     expected=' const known=new Set('+json.dumps(sorted(site_ids),separators=(',',':'))+');'
     if action=='record':
         pins.write_text(re.sub(r'(?m)^ const known=new Set.*$',expected,read(pins)),encoding='utf-8')

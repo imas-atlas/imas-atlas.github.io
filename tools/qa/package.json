@@ -1,7 +1,7 @@
 {
   "name": "imas-atlas-checks",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Development and verification only. The static site has no npm build step.",
   "engines": { "node": "24.x" },
   "dependencies": {

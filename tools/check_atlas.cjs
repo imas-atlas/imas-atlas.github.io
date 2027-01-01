@@ -16,7 +16,7 @@ function serve(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
   // Only expose the static site. Never serve the source tree or Git metadata.
-  if (!/^(?:index\.html|UPDATE-STATUS\.json|[\w-]+\.(?:css|js)|assets\/[\w-]+\/[\w.-]+\.(?:webp|png|jpg|jpeg|svg|woff2))$/.test(file))
+  if (!/^(?:index\.html|UPDATE-STATUS\.json|release\.js|(?:js|data)\/[\w-]+\.js|css\/[\w-]+\.css|assets\/[\w-]+\/[\w.-]+\.(?:webp|png|jpg|jpeg|svg|woff2))$/.test(file))
     return res.writeHead(404).end();
   const type = {js:'text/javascript',css:'text/css',html:'text/html',json:'application/json',
     svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2'};
@@ -127,7 +127,26 @@ async function check(browser, site, width) {
     }
     assert.equal(new URL(site).pathname,'/');
     browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--disable-dev-shm-usage']});
-    for (const w of [390,1440,320,844]) await check(browser,site,w);
+    if(server){
+      const p=await browser.newPage({viewport:{width:768,height:1024},hasTouch:true});
+      let interrupted=false;
+      await p.route('**/data/discs2.js*',route=>{
+        if(interrupted)return route.continue();
+        interrupted=true;
+        return route.abort('failed');
+      });
+      await p.goto(site+'#songs/song/crystloud');
+      await p.locator('[data-retry]').tap({timeout:40000});
+      await p.locator('.mu-primary').waitFor();
+      const after=await p.evaluate(()=>[DISCS.tracks.length,Live.network.docs.length]);
+      await p.reload();
+      await p.locator('.mu-primary').waitFor();
+      assert.deepEqual(after,await p.evaluate(()=>[DISCS.tracks.length,Live.network.docs.length]));
+      assert.equal(after[1],release.snapshot.counts.songKeys);
+      await p.close();
+      console.log('768 interrupted disc bundle and clean reload match',after);
+    }
+    for (const w of [390,1440,320,844,768]) await check(browser,site,w);
   } finally {
     if (browser) await browser.close();
     if (server) server.close();

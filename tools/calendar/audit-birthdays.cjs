@@ -6,7 +6,7 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'..','..'));
 const baseline=JSON.parse(fs.readFileSync(process.argv[3]||path.join(__dirname,'baseline.json'),'utf8'));
 const window={LIVE_DB:{shows:[]},NAVI:{events:[]},DISCS:{tracks:[],albums:[]}};
 const ctx=vm.createContext({window});
-for(const file of ['catalog.js','people-data.js','calendar-data.js','dayindex.js']){
+for(const file of ['data/catalog.js','data/people-data.js','data/calendar-data.js','js/dayindex.js']){
   vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx,{filename:file});
 }
 const index=vm.runInContext('createDayIndex()',ctx);

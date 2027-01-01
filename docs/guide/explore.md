@@ -1,6 +1,6 @@
 # 从企划到人物 · 历史版使用说明
 
-以下为 [V2.5.1 原说明](https://github.com/imas-atlas/imas-atlas.github.io/blob/cf8d7167758f472abe591e3efb7a6ff495de311f/README.md) 按主题整理的历史记录。保留历次变更、示例及当时的统计。当前收录以[发布快照](../../UPDATE-STATUS.json)为准，维护时使用[模块索引](../architecture/README.md)和[更新手册](../../MAINTENANCE.md)。
+以下为 [V2.5.1 原说明](https://github.com/imas-atlas/imas-atlas.github.io/blob/cf8d7167758f472abe591e3efb7a6ff495de311f/README.md) 按主题整理的历史记录。保留历次变更、示例及当时的统计。当前收录以[发布快照](../../UPDATE-STATUS.json)为准，维护时使用[模块索引](../architecture/README.md)和[更新手册](../MAINTENANCE.md)。
 
 ## 2.4 生日、Live 与那年今天
 
@@ -27,8 +27,8 @@
 
 首页从六大企划和全站检索出发。人物详情按个人档案、人物关系、组合、歌曲、Live、历程浏览。历史总览与详细年表分开呈现，支持查看跨企划活动的参与方式、日期和出处。点页脚「版本与更新」查看当期覆盖范围。
 
-- 本版资料核对截止 2026 年 12 月 30 日。[完整变更](../../CHANGELOG.md) · [公开来源](../../SOURCES.md) · [待核查](../../PENDING.md)
-- 后续更新请先读[维护手册](../../MAINTENANCE.md)和[发布快照](../../UPDATE-STATUS.json)。另见[数据结构](../../DATA-SCHEMA.md)、[标志与签名](../../MARKS.md)、[公告候选工具](../../tools/WATCH.md)。
+- 本版资料核对截止 2026 年 12 月 30 日。[完整变更](../../CHANGELOG.md) · [公开来源](../SOURCES.md) · [待核查](../PENDING.md)
+- 后续更新请先读[维护手册](../MAINTENANCE.md)和[发布快照](../../UPDATE-STATUS.json)。另见[数据结构](../DATA-SCHEMA.md)、[标志与签名](../MARKS.md)、[公告候选工具](../../tools/WATCH.md)。
 - 下文按功能引入的版本保留开发沿革，早期版本的范围只作历史对照。
 
 

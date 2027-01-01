@@ -88,6 +88,23 @@ async function capture(browser, out, [device, width, height], [key, target, sele
     });
     const readyForCapture = page.evaluate(async () => {
       await document.fonts.ready;
+      const main = getComputedStyle(document.documentElement).fontFamily;
+      if (!main.startsWith('Poppins') || !main.includes('Noto Sans CJK SC')) throw Error('Unexpected font stack '+main);
+      const faces = [...document.fonts];
+      if (faces.some(f=>f.status==='error')) throw Error('Font load error');
+      for (const s of ['#sky-search input','.sn-stats b','.sn-stats span','.sn-nav button','.script-choice button']) {
+        const rows=[...document.querySelectorAll(s)].filter(n=>n.getClientRects().length);
+        const styles=rows.map(n=>getComputedStyle(n));
+        if(styles.some(t=>t.fontFamily!==main))throw Error('Unexpected font on '+s);
+        if(s.startsWith('.sn-stats') && new Set(styles.map(t=>t.fontSize+' '+t.fontWeight)).size>1)
+          throw Error('Uneven profile fields '+s);
+      }
+      if(document.querySelector('.s-brands')){
+        const tiles=[...document.querySelectorAll('.s-brands .s-tile')];
+        if(tiles.length!==6 || new Set(tiles.map(t=>t.dataset.guide)).size!==6 ||
+           new Set(tiles.map(t=>Math.round(t.getBoundingClientRect().height))).size!==1 ||
+           document.querySelectorAll('.s-cast img').length!==6)throw Error('Unbalanced home layout');
+      }
       const candidates = [...document.images].filter(img => {
         const box = img.getBoundingClientRect();
         return box.width && box.height && box.bottom > 0 && box.right > 0 &&
@@ -150,7 +167,9 @@ async function main() {
     const names = devices.slice(0,2).flatMap(([device]) => primary.map(([key]) => key + '-' + device + '.png'));
     assert.deepEqual(refs.captures.map(row => row.filename).sort(), names.sort(), 'Public reference set differs from primary routes');
   }
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args:['--disable-dev-shm-usage'] });
+  // PNG references use grayscale antialiasing. Host RGB subpixel order is a
+  // property of a physical display and must not change our screenshot pixels.
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args:['--disable-dev-shm-usage','--disable-lcd-text'] });
   const manifest = {
     site: require('../UPDATE-STATUS.json').version,
     browser: browser.version(), playwright: require('playwright/package.json').version,

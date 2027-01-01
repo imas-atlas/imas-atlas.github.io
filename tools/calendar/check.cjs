@@ -4,9 +4,9 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 require('./audit-birthdays.cjs');
 process.chdir(require('node:path').resolve(__dirname,'..','..'));
 const ctx=vm.createContext({window:{}});
-const discs=fs.readdirSync('.').filter(f=>/^discs[0-9]+[.]js$/.test(f)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(f=>f.slice(0,-3));
+const discs=fs.readdirSync('data').filter(f=>/^discs[0-9]+[.]js$/.test(f)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(f=>f.slice(0,-3));
 for(const file of ['catalog','people-data','archive','guide-data',...discs,'calendar-data','dayindex']){
-  vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx,{filename:file+'.js'});
+  vm.runInContext(fs.readFileSync((file==='dayindex'?'js/':'data/')+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const cal=ctx.createDayIndex(), L=ctx.window.LIVE_DB.shows;
 const ids=new Set(),dates=new Set(),groups=new Set();

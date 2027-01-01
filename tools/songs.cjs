@@ -24,7 +24,10 @@ async function check(browser,w){
   assert.match(await text(tanaka),/16/);await click(tanaka);
   assert.match(await text('.cr-heading'),/16/);assert.equal(await p.locator('.cr-work:has-text("Go Just Go!")').count(),0);
   assert.equal(await p.locator('[data-l=cr-role][aria-pressed=true]').getAttribute('data-val'),'a');await inspect('author role');
-  await click('.cr-all');assert.match(await text('.cr-heading'),/17/);
+  const compositionOnly=['Go Just Go!','アイドル活動！オンパレード！ver.'];
+  for(const title of compositionOnly)assert.equal(await p.locator('.cr-work').filter({hasText:title}).count(),0,title);
+  await click('.cr-all');assert.match(await text('.cr-heading strong'),/18$/);
+  for(const title of compositionOnly)assert.equal(await p.locator('.cr-work').filter({hasText:title}).count(),1,title);
   await click('[data-l=up]');await p.waitForSelector('.cr-all');assert.match(await text('.cr-heading'),/16/);
   await click('[data-l=up]');await p.waitForSelector(tanaka);assert.equal(await p.inputValue('#cr-query'),'田中');
   await click(tanaka);await p.selectOption('[data-cr=brand]','cg');const count=await text('.cr-heading');

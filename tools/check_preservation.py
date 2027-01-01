@@ -271,8 +271,21 @@ def compare(base):
         if line:
             info, name = line.split("\t", 1)
             tree[name] = info.split()[2]
-    old = snapshot(lambda p: git("cat-file", "blob", base + ":" + p), tree)
-    new = snapshot(lambda p: (ROOT / p).read_text(encoding="utf-8"), [p.name for p in ROOT.glob("*.js")])
+    def canonical(read, names):
+        # Match logical names across the flat and split layouts. Preserve links/ paths.
+        files = {}
+        for name in names:
+            path = Path(name)
+            key = path.name if path.parent.as_posix() in ("data", "js") else name
+            if key in files:
+                raise ValueError("重复资料路径 " + key)
+            files[key] = name
+        return snapshot(lambda key: read(files[key]), files)
+    old = canonical(lambda p: git("cat-file", "blob", base + ":" + p), tree)
+    new = canonical(lambda p: (ROOT / p).read_text(encoding="utf-8"),
+                    (p.relative_to(ROOT).as_posix() for pattern in
+                     ("*.js","data/*.js","js/*.js","data/art-sources.json","art-sources.json","links/data.js","tools/profile-genders.tsv","tools/shows/catalog.json")
+                     for p in ROOT.glob(pattern)))
     old["assets"] = {k: oid for k, oid in tree.items() if k.startswith("assets/")}
     new["assets"] = {}
     for key, oid in old["assets"].items():

@@ -13,7 +13,7 @@ const site=process.env.SITE||require('node:url').pathToFileURL(path.resolve(__di
   page.setDefaultTimeout(90000);
   await page.goto(site+'#idols/as',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.NAVI_ART&&window.NAVI_MARKS&&typeof ready!=='undefined'&&ready);
   const profiles=await page.evaluate(()=>{
-   if(!window.NAVI_BOUNDS?.['gk-kotone'])throw Error('missing bounds.js');
+   if(!window.NAVI_BOUNDS?.['gk-kotone'])throw Error('missing data/bounds.js');
    const ids=[...IMAS.idols.map(p=>p.i).sort((a,b)=>a-b),...Object.keys(Directory.images)];
    return ids.map(id=>{
     const p=people.get(id)||Directory.lookup(id);

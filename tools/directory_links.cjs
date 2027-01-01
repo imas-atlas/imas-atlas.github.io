@@ -14,7 +14,7 @@ function serve(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const file = url.pathname === '/' ? 'index.html' : url.pathname==='/links/' ? 'links/index.html' : url.pathname.slice(1);
   // Only expose the static site. Never serve the source tree or Git metadata.
-  if (!/^(?:links\/(?:index\.html|links\.css|(?:data|links)\.js)|index\.html|UPDATE-STATUS\.json|[\w-]+\.(?:css|js)|assets\/[\w-]+\/[\w.-]+\.(?:webp|png|jpg|jpeg|svg|woff2))$/.test(file))
+  if (!/^(?:links\/(?:index\.html|links\.css|(?:data|links)\.js)|index\.html|UPDATE-STATUS\.json|release\.js|(?:js|data)\/[\w-]+\.js|css\/[\w-]+\.css|assets\/[\w-]+\/[\w.-]+\.(?:webp|png|jpg|jpeg|svg|woff2))$/.test(file))
     return res.writeHead(404).end();
   const type = {js:'text/javascript',css:'text/css',html:'text/html',json:'application/json',
     svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2'};

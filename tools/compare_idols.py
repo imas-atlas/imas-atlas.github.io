@@ -3,7 +3,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import subprocess,json,re,html,sys,unicodedata as ud
 BASE=Path(__file__).resolve().parents[1]
-db=json.loads((BASE/'catalog.js').read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))
+db=json.loads((BASE/'data/catalog.js').read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))
 def text(s):
  return re.sub(r'\s','',ud.normalize('NFKC',html.unescape(re.sub('<[^>]*>','',s))))
 def one(p):

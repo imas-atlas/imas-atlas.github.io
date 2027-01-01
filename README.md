@@ -4,18 +4,20 @@
 
 [**在线图鉴**](https://imas-atlas.github.io/) · [入坑路线](https://imas-atlas.github.io/#guide/start) · [社群](https://imas-atlas.github.io/links/) · [更新](CHANGELOG.md) · [反馈](https://github.com/imas-atlas/imas-atlas.github.io/issues/new/choose)
 
-从一个名字、一首歌或一场 Live 出发，了解《偶像大师》各企划之间的联系。iM@S Atlas 是一份粉丝维护的非官方中文图鉴。支持简体和繁体中文，可在电脑和手机上使用。
+从一个名字、一首歌或一场 Live 出发，了解《偶像大师》各企划之间的联系。iM@S Atlas 是一份粉丝维护的非官方中文图鉴。支持简体和繁体中文，可在电脑、平板和手机上使用。
 
 [![图鉴首页，可以搜索偶像、歌曲、声优和创作者](docs/visual-baseline/home-desktop.png)](https://imas-atlas.github.io/)
 
 <!-- atlas:begin -->
-**网站 V2.5.1** · 主资料核查至 2026-12-30<br>
+**网站 V2.5.2** · 主资料核查至 2026-12-30<br>
 站点与社群整理于 2027-01-01
 
 346 位偶像 · 322 个分组 · 2,569 首歌曲 · 494 场 Live
 
 共收录 2,555 张唱片、568 篇手记、107 个站点目录与 348 个入口。歌曲按曲目键统计，录音版本与舞台场次分开记录。[查看统计口径](UPDATE-STATUS.json)
 <!-- atlas:end -->
+
+[本次资料核查](docs/audits/README.md) · [已知问题](docs/KNOWN-ISSUES.md) · [后续维护](docs/ROADMAP.md) · [接手项目](HANDOFF.md)
 
 ## 你想从哪里开始？
 
@@ -76,19 +78,19 @@
 
 点心形图标即可收藏。换浏览器、换手机或清理站点数据前，请先打开[我的收藏](https://imas-atlas.github.io/#favs)，在「导入与导出」中保存 JSON 文件。在新设备选择该文件，已有收藏会保留，重复项目会跳过。浏览记录和偏好设置留在原浏览器里。
 
-离线浏览可[下载完整仓库](https://github.com/imas-atlas/imas-atlas.github.io/archive/refs/heads/main.zip)，解压后保留目录结构并打开 `index.html`。外部链接仍需联网。制作单文件版的方法见[本地运行说明](CONTRIBUTING.md)。
+离线浏览可[下载完整仓库](https://github.com/imas-atlas/imas-atlas.github.io/archive/refs/heads/main.zip)，解压后保留目录结构并打开 `index.html`。外部链接仍需联网。制作单文件版的方法见[本地运行说明](.github/CONTRIBUTING.md)。
 
 过去版本的详细用法可按主题查阅　[企划与人物](docs/guide/explore.md) · [歌曲与 Live](docs/guide/music.md) · [检索、社群与旧站收藏迁移](docs/guide/changes.md)
 
 ## 一起完善图鉴
 
-发现错漏时，请[提交反馈](https://github.com/imas-atlas/imas-atlas.github.io/issues/new/choose)，附上条目链接、具体差异和可核对的来源。演唱人员有出入时，请注明发行版本、品番或公演日期、场次与曲序。欢迎补充目前[仍待核实的资料](PENDING.md)。请勿上传私人聊天记录、收藏备份或带账号信息的截图。
+发现错漏时，请[提交反馈](https://github.com/imas-atlas/imas-atlas.github.io/issues/new/choose)，附上条目链接、具体差异和可核对的来源。演唱人员有出入时，请注明发行版本、品番或公演日期、场次与曲序。欢迎补充目前[仍待核实的资料](docs/PENDING.md)。请勿上传私人聊天记录、收藏备份或带账号信息的截图。
 
-- **参与编辑**　[贡献指南](CONTRIBUTING.md) · [收录与展示原则](PROJECT-PRINCIPLES.md) · [资料来源](SOURCES.md) · [逐条核查清单](reviews/README.md)
-- **维护项目**　[接手指南](HANDOFF.md) · [模块与测试](docs/architecture/README.md) · [设计规范](DESIGN-SYSTEM.md) · [更新手册](MAINTENANCE.md) · [协作提示词](docs/prompts/README.md)
+- **参与编辑**　[贡献指南](.github/CONTRIBUTING.md) · [收录与展示原则](docs/PROJECT-PRINCIPLES.md) · [资料来源](docs/SOURCES.md) · [逐条核查清单](reviews/README.md)
+- **维护项目**　[维护规范 V1.1](docs/releases/maintenance-v1.1.md) · [模块与测试](docs/architecture/README.md) · [设计规范](docs/DESIGN-SYSTEM.md) · [更新手册](docs/MAINTENANCE.md) · [协作提示词](docs/prompts/README.md)
 
 ## 关于项目
 
-本项目与官方及各企划没有隶属关系。角色、图片和商标归各自权利人所有。可查阅[图片出处](art-sources.json)、[标识与签名说明](MARKS.md)、[字体许可](FONT-LICENSES.txt)及[简繁转换组件许可](tools/OpenCC-LICENSE.md)。第三方组件的许可各有适用范围。需要更正或移除内容时，可通过 [Issues](https://github.com/imas-atlas/imas-atlas.github.io/issues) 或 [管理员](https://x.com/shanghai821) 联系维护者。
+本项目与官方及各企划没有隶属关系。角色、图片和商标归各自权利人所有。可查阅[图片出处](data/art-sources.json)、[标识与签名说明](docs/MARKS.md)、[字体许可](docs/FONT-LICENSES.txt)及[简繁转换组件许可](tools/OpenCC-LICENSE.md)。第三方组件的许可各有适用范围。需要更正或移除内容时，可通过 [Issues](https://github.com/imas-atlas/imas-atlas.github.io/issues) 或 [管理员](https://x.com/shanghai821) 联系维护者。
 
 © THE IDOLM@STER™ & © Bandai Namco Entertainment Inc.

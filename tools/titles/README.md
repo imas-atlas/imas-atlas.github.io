@@ -1,6 +1,6 @@
 # 歌曲别名的核查与更新
 
-维护者从[全站更新手册](../../MAINTENANCE.md)进入。本站以曲库键区分作品，检索用的译名、读音与转写可以重复。原题、CD、游戏版、翻唱与现场记录保留原有链接和署名。
+维护者从[全站更新手册](../../docs/MAINTENANCE.md)进入。本站以曲库键区分作品，检索用的译名、读音与转写可以重复。原题、CD、游戏版、翻唱与现场记录保留原有链接和署名。
 
 ## V2.2 首次核查
 
@@ -47,7 +47,7 @@ python3 tools/maintain_titles.py "$review"
 2. 如需从中文社区发现新条目，可执行 `python3 tools/zh_titles/scan.py --catalog "$review/catalog.json" --review "$review" --refresh`。此步需联网，结果作为候选。其余重建步骤可以离线完成。
 3. 修改各语言的源表，再执行第一条检查命令。查看 `changed.json` 的写法增删，结合 `evidence.json` 的来源核查。`unmapped.json` 列出缺项，并非每首歌都需要译名。
 4. 对照 `collisions.json` 复核 `new-risks.json` 的每组变动。检查原题被其他曲目译名占用、短词、标点差异、翻唱与跨企划同名。默认检查遇到变更会中止，避免悄悄发布。仅当同名变化已核准，才在下面的写入命令末尾加 `--reviewed`。
-5. 写入后再运行只读检查，确认生成文件一致、`reverse-check.json` 无失败。保留人工核对过的典型正例和反例。最后执行[全站验收与发布](../../MAINTENANCE.md)，更新发布快照。不要手改网页上的 `titlesNN.js` 分卷。
+5. 写入后再运行只读检查，确认生成文件一致、`reverse-check.json` 无失败。保留人工核对过的典型正例和反例。最后执行[全站验收与发布](../../docs/MAINTENANCE.md)，更新发布快照。不要手改网页上的 `titlesNN.js` 分卷。
 
 ```sh
 python3 tools/maintain_titles.py "$review" --write

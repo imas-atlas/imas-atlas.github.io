@@ -5,13 +5,13 @@
 ## 本轮范围
 
 - 重排 GitHub 项目首页，保留[原始说明](https://github.com/imas-atlas/imas-atlas.github.io/blob/cf8d7167758f472abe591e3efb7a6ff495de311f/README.md)，按主题整理历次用法。新增反馈模板、贡献说明与仓库维护验证。
-- 统一人和不同 AI 工具的入口，建立[长期原则](../../PROJECT-PRINCIPLES.md)、[决策与理由](../decisions/README.md)、[改动与回归对应表](../architecture/README.md)、[视觉规范](../../DESIGN-SYSTEM.md)、[交接模板](handoff-template.md)和[三份完整提示词](../prompts/README.md)。
+- 统一人和不同 AI 工具的入口，建立[长期原则](../PROJECT-PRINCIPLES.md)、[决策与理由](../decisions/README.md)、[改动与回归对应表](../architecture/README.md)、[视觉规范](../DESIGN-SYSTEM.md)、[交接模板](handoff-template.md)和[三份完整提示词](../prompts/README.md)。
 - 以现有文件建立[逐条核查清单](../../reviews/README.md)、[差异检查](../preservation.md)、[双端视觉基准](../visual-baseline/README.md)与可重跑的验证入口。条目以 V2.5.1 已有证据为限，本轮不改变资料结论。
 - 禁止改动原有页面、脚本、样式、图像、目录、源表、关联、旧收藏、缓存版本与发布快照。继续使用组织仓库主分支根目录发布。网站版本历史留在 [CHANGELOG.md](../../CHANGELOG.md)。
 
 ## 怎样验证本轮
 
-在本轮对应的维护提交上完成[环境准备](../../CONTRIBUTING.md)，运行以下命令。后续版本以各自工作开始前的基准为准。
+在本轮对应的维护提交上完成[环境准备](../../.github/CONTRIBUTING.md)，运行以下命令。后续版本以各自工作开始前的基准为准。
 
 ```bash
 base=cf8d7167758f472abe591e3efb7a6ff495de311f

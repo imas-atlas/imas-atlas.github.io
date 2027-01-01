@@ -2,7 +2,7 @@
 // Check from the site root without downloading external content.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const assert=require('node:assert/strict'),vm=require('node:vm');
-const root=path.resolve(__dirname,'../..'),src=path.join(root,'shows.js');
+const root=path.resolve(__dirname,'../..'),src=path.join(root,'js/shows.js');
 const read=file=>fs.readFileSync(file,'utf8');
 const flags=process.argv.slice(2),write=flags.includes('--write'),approved=flags.includes('--reviewed');
 assert(flags.every(s=>['--write','--reviewed'].includes(s)), 'Unknown option');
@@ -13,7 +13,7 @@ const original=read(src);assert(marker.test(original),'Missing generated data ma
 const text=JSON.stringify(table);assert(!/<\/?script|[\x00-\x1f]/i.test(text),'Unsafe alias');
 const next=original.replace(marker,()=> ' const data='+text+'; // GENERATED SHOW ALIASES');
 const ctx={window:{}};vm.createContext(ctx);
-for(const file of ['archive.js','titles00.js'])vm.runInContext(read(path.join(root,file)),ctx);
+for(const file of ['data/archive.js','data/titles00.js'])vm.runInContext(read(path.join(root,file)),ctx);
 vm.runInContext(next,ctx);
 const {LIVE_DB:{shows},NaviShows:{fold,lookup,columns}}=ctx.window;
 const names=keys=>[...new Set(keys)].sort();

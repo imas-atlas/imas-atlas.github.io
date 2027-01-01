@@ -21,7 +21,7 @@ async function main() {
   fs.writeFileSync(file,doc);
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM||undefined});
   try {
-    for (const [width,height] of [[1440,900],[390,844],[320,720]]) {
+    for (const [width,height] of [[1440,900],[768,1024],[390,844],[320,720]]) {
       const page = await browser.newPage({viewport:{width,height}, isMobile:width<600,hasTouch:width<600});
       await page.route(/^https?:/,route=>route.abort());
       await page.goto(pathToFileURL(file).href);

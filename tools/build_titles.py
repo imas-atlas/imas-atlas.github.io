@@ -85,7 +85,7 @@ def make(catalog, path, write=False, audit=None, review=False):
     risk_delta={q:[prior.get(q),conflicts.get(q)] for q in sorted(prior.keys()|conflicts.keys()) if prior.get(q)!=conflicts.get(q)}
     if audit:
         previous={}
-        for js in sorted(ROOT.glob('titles[0-9][0-9].js')):
+        for js in sorted(ROOT.glob('data/titles[0-9][0-9].js')):
             payload=json.loads(js.read_text().splitlines()[1].split('=',1)[1].rstrip(';'))
             if isinstance(payload,list):previous.update(payload)
         current=dict(rows)
@@ -110,12 +110,12 @@ def make(catalog, path, write=False, audit=None, review=False):
     pieces=[{'count':len(rows),'han':chars}]+[{'sources':s} for s in split(list(sources))]+split(rows)
     files={'tools/titles/reviewed.json':json.dumps(conflicts,ensure_ascii=False,indent=1)+'\n'}
     for n,part in enumerate(pieces):
-        fn='titles%02d.js'%n
+        fn='data/titles%02d.js'%n
         files[fn]='window.NAVI_TITLES??=[];\nwindow.NAVI_TITLES[%d]='%n+dump(part)+';\n'
     changed=[];manifest=ROOT/'index.html'
     old=manifest.read_text()
-    html=re.sub(r'(?<=relations\.js )(?:(?:titles\d+|title-search)\.js )*(?=search\.js)',lambda m:' '.join(k for k in files if k.endswith('.js'))+' title-search.js ',old)
-    require('title-search.js search.js' in html,'Missing manifest')
+    html=re.sub(r'(?<=js/relations\.js )(?:(?:data/titles\d+|js/title-search)\.js )*(?=js/search\.js)',lambda m:' '.join(k for k in files if k.endswith('.js'))+' js/title-search.js ',old)
+    require('js/title-search.js js/search.js' in html,'Missing manifest')
     files['index.html']=html
     files['tools/titles/summary.json']=json.dumps(summary,ensure_ascii=False,indent=2)+'\n'
     prev=BASE/'summary.json'
@@ -126,9 +126,9 @@ def make(catalog, path, write=False, audit=None, review=False):
         if not f.exists() or f.read_text()!=body:
             changed.append(name)
             if write:f.write_text(body)
-    for f in ROOT.glob('titles[0-9][0-9].js'):
-        if f.name not in files and f.read_text().startswith('window.NAVI_TITLES??=[];'):
-            changed.append(f.name)
+    for f in ROOT.glob('data/titles[0-9][0-9].js'):
+        if f.relative_to(ROOT).as_posix() not in files and f.read_text().startswith('window.NAVI_TITLES??=[];'):
+            changed.append(f.relative_to(ROOT).as_posix())
             if write:f.unlink()
     print('Catalog:',dump(summary));print('Changed:',changed)
     if not write:require(not changed,'Regenerate title tables with --write after review.')

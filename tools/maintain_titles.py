@@ -28,7 +28,7 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     catalog=out/'catalog.json'
     run('node','tools/song_catalog.cjs',catalog)
-    old={row[0] for f in sorted(SITE.glob('titles[0-9][0-9].js'))
+    old={row[0] for f in sorted(SITE.glob('data/titles[0-9][0-9].js'))
          for chunk in [json.loads(f.read_text().splitlines()[1].split('=',1)[1].rstrip(';'))]
          if isinstance(chunk,list) for row in chunk}
     rows=json.loads(catalog.read_text())

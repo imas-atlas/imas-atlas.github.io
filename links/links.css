@@ -10,7 +10,7 @@
 #site-search{width:min(48%,512px);flex:none;display:flex;align-items:center;padding:5px 17px 5px 21px;gap:10px;min-height:56px;background:white;box-shadow:0 10px 28px #226eca22,0 0 0 1px #acdafa;border-radius:40px;color:#277cde}
 #site-search:focus-within{box-shadow:0 0 0 3px #218af3}
 #site-search input{height:40px;min-width:0;flex:1;font-size:16px;color:var(--ink)}
-#cancel{font:26px/1 sans-serif;width:32px;height:32px;background:#eef5fc;border-radius:50%}
+#cancel{font:26px/1 var(--atlas-font);width:32px;height:32px;background:#eef5fc;border-radius:50%}
 .ld-body{display:grid;grid-template-columns:226px minmax(0,1fr);align-items:start;gap:34px;padding-top:32px;scroll-margin-top:10px}
 .ld-body aside{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:18px 10px;border-radius:20px;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}
 .ld-body aside h2{font-size:14px;padding:2px 12px 14px;color:#6b7c93}

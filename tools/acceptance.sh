@@ -17,27 +17,30 @@ python3 tools/maintain.py check
 python3 tools/audit_versions.py
 node tools/site_media.cjs
 node tools/shows/check.cjs
+node tools/songs252.cjs
+node tools/live252.cjs
 node tools/calendar/check.cjs
 python3 tools/maintain_titles.py "$review/titles"
 python3 tools/check_gallery.py
-python3 build.py "$review/offline.html"
+python3 tools/build.py "$review/offline.html"
 SHOTS="$review/atlas" node tools/check_atlas.cjs
 SHOTS="$review/directory" node tools/directory_links.cjs
 SHOTS="$review/guide" node tools/fair_guide.cjs
-node tools/directory251.cjs 320 390 760 761 1440
-node tools/music251.cjs 320 390 1440
-SHOTS="$review/interface" node tools/interface251.cjs 320 390 844 1440
-node tools/fair_profiles.cjs 320 390 1440
-SHOTS="$review/calendar" node tools/calendar/flows.cjs 320 390 844 1440
+node tools/directory251.cjs 320 390 760 761 768 1024 1440
+node tools/music251.cjs 320 390 768 1440
+SHOTS="$review/interface" node tools/interface251.cjs 320 390 760 761 768 844 1024 1440
+node tools/fair_profiles.cjs 320 390 768 1440
+SHOTS="$review/calendar" node tools/calendar/flows.cjs 320 390 768 844 1440
 node tools/version_links.cjs
 node tools/navigation.cjs 390 1440
 node tools/songs.cjs 390 1440
-WIDTHS=320,390,844,1440 node tools/guide.cjs
+WIDTHS=320,390,768,844,1440 node tools/guide.cjs
 for suite in smoke title_flows profile23 search23 shows collection; do
-  SHOTS="$review/$suite" node "tools/$suite.cjs" 320 390 844 1440
+  SHOTS="$review/$suite" node "tools/$suite.cjs" 320 390 768 844 1440
 done
 node tools/check_gallery_touch.cjs
 REPORT="$review/art" WIDTHS=390,1440 node tools/profiles.cjs
 SITE="file://$review/offline.html" node tools/title_flows.cjs 390
 SITE="file://$review/offline.html" node tools/calendar/flows.cjs 390
+node tools/offline.cjs "$review/offline.html"
 echo "本地验收通过。上线前核对变更和分支，上线后复验实际地址。"

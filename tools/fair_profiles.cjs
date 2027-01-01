@@ -5,12 +5,12 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs');
 const root=process.env.SITE||require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href;
-const script=fs.readFileSync(path.resolve(__dirname,'../relations.js'),'utf8');
+const script=fs.readFileSync(path.resolve(__dirname,'../js/relations.js'),'utf8');
 // Build an isolated instance with read access to the scoring and quiz routines.
 // Do not replace the live Relations instance or expose test hooks in the deployed app.
 async function audit(p){
  const src=script.replace(/function createRelations\(/,'function inspectRelations(')
-   .replace(/return \{draw,init,restore,/, 'return {bank,questions,creditedRows,evidence,shared,partners,draw,init,restore,');
+   .replace(/return \{draw,init,restore,/, 'return {bank,questions,quizOptions,creditedRows,evidence,shared,partners,draw,init,restore,');
  assert.ok(src.includes('return {bank,questions,'),'Update the relation factory probe');
  await p.addScriptTag({content:src});
  return p.evaluate(()=>{
@@ -57,6 +57,13 @@ async function audit(p){
   const counts={};
   for(const t of check.bank)counts[t.b]=(counts[t.b]||0)+1;
   verify(Directory.primary.every(b=>counts[b]>=3),'Too few quiz questions per brand');
+  for(const brand of Directory.primary){
+   const pool=check.quizOptions(brand,new Set());
+   const entries=check.bank.filter(v=>v.b===brand);
+   const expected=new Set(entries.flatMap(v=>v.g?.members||[v.i]));
+   verify(pool.size===expected.size&&[...expected].every(i=>pool.has(i)),'Missing quiz lead '+brand);
+   for(const [i,rows] of pool)verify(rows.length===entries.filter(t=>t.i===i||t.g?.members.includes(i)).length,'Lost question '+i)
+  }
   for(let n=0;n<1000;n++){
    const q=check.questions(),used=new Set();
    verify(q.length===5&&new Set(q.map(z=>people.get(z.i).b)).size===5,'Quiz scope');

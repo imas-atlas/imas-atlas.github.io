@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, 'release-verify/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,10 +32,19 @@ jobs:
           npm ci --prefix tools/qa --ignore-scripts --no-audit --no-fund
           tools/qa/node_modules/.bin/playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-cjk
-      - name: Compare with the target branch and exercise both layouts
+      - name: Compare with the target branch and exercise phone, tablet and desktop layouts
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          if [[ "$GITHUB_REF" == refs/heads/release-verify/* ]]; then BASE=$(git merge-base HEAD origin/main); fi
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then BASE=$(git rev-parse HEAD^); fi
           bash tools/verify.sh ci "$BASE" "$RUNNER_TEMP/atlas"
           git diff --exit-code
+      - name: Keep comparison images on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atlas-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/atlas/visual/
+          retention-days: 5
+          if-no-files-found: ignore

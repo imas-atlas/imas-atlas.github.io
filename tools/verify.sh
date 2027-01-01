@@ -26,6 +26,8 @@ flags=()
 if [[ "$mode" == docs ]]; then flags=(--docs-base "$base"); fi
 python3 tools/project_docs.py --check "${flags[@]}"
 python3 tools/maintain.py check
+python3 tools/check_fonts.py
+python3 tools/check_layout.py
 python3 tools/test_preservation.py
 changes=()
 if [[ -n "${4:-}" ]]; then
@@ -42,14 +44,16 @@ fi
 node tools/check_readme.cjs "$out/readme"
 if [[ "$mode" == site ]]; then
   bash tools/acceptance.sh "$out/release"
-  node tools/visual_baseline.cjs --output "$out/visual"
+  node tools/visual_baseline.cjs --output "$out/visual" --check
 else
   python3 tools/audit_versions.py
   node tools/shows/check.cjs
+  node tools/songs252.cjs
+  node tools/live252.cjs
   node tools/calendar/check.cjs
   node tools/site_media.cjs
   node tools/check_atlas.cjs
-  node tools/interface251.cjs 390 1440
-  node tools/visual_baseline.cjs --output "$out/visual" --quick
+  node tools/interface251.cjs 390 768 1440
+  node tools/visual_baseline.cjs --output "$out/visual" --check --quick
 fi
-echo "已完成 $mode 自动检查。继续人工查看 $out 的双端截图，并核实变更范围。"
+echo "已完成 $mode 自动检查。继续人工查看 $out 的截图，并核实变更范围。"

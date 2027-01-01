@@ -3,13 +3,15 @@
 复制下方全文。最后一行可补充本次任务。
 
 ```text
+按维护规范 V1.1 或仓库中更新的规范操作。先从 HANDOFF.md 找到当前规范、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站使用 js/、css/、data/，离线构建入口为 tools/build.py。根据本次授权验收。网站发布前先完成本地整体验收、字体与视觉比对，人工查看电脑、手机、平板和禁网离线版。确认允许发布后，先将候选提交推送至 release-verify/ 下的新分支，核实该提交的 Actions 成功且主分支未变，才可快进同一提交。只读演练禁止远端写入。
+
 请从当前 GitHub 仓库接手 iM@S Atlas（偶像大师入坑指南与全企划图鉴）。把自己当作第一次参与的维护者。不要假定你读过旧会话，也不要依据个人记忆或早期备份恢复站点。
 
 唯一正式仓库是 https://github.com/imas-atlas/imas-atlas.github.io
 正式网站是 https://imas-atlas.github.io/
 只在该组织仓库范围内工作，不涉及其他仓库、博客或个人设置。
 
-第一步，实际读取远程 main 的最新提交、AGENTS.md 与 HANDOFF.md。再看 PROJECT-PRINCIPLES.md、UPDATE-STATUS.json、CHANGELOG.md、PENDING.md 和 reviews/README.md。按任务查 docs/decisions/README.md、docs/architecture/README.md、DESIGN-SYSTEM.md、DATA-SCHEMA.md、SOURCES.md、CONTRIBUTING.md 和 MAINTENANCE.md。没有访问能力时，明确区分自己真正读到的信息和未核实项，不编造版本、数据、测试和发布状态。
+第一步，实际读取远程 main 的最新提交、AGENTS.md 与 HANDOFF.md。再看 docs/PROJECT-PRINCIPLES.md、UPDATE-STATUS.json、CHANGELOG.md、docs/PENDING.md 和 reviews/README.md。按任务查 docs/decisions/README.md、docs/architecture/README.md、docs/DESIGN-SYSTEM.md、docs/DATA-SCHEMA.md、docs/SOURCES.md、.github/CONTRIBUTING.md 和 docs/MAINTENANCE.md。没有访问能力时，明确区分自己真正读到的信息和未核实项，不编造版本、数据、测试和发布状态。
 
 第二步，核对工作副本、远程主分支、最近成功的 Pages 部署、线上 release.js 和 UPDATE-STATUS.json。分别报告网站版本、维护规范版本、主资料核查截至日、外链目录整理日。说明哪些属于历史数据，哪些是当前待核项。纯维护提交也可能触发 Pages。发现差异先查原因，不覆盖更新。
 
@@ -17,7 +19,7 @@
 
 执行中面向全体制作人，检查默认展示、搜索、问答、横幅与入坑路线的选择依据。不要根据任何维护者的个人喜好挑例子，不为表面平均删减已核实资料。区分作品、角色、声优、真实工作人员、版本、组合名义、同阵容录音与现场分工。保持原题、原署名、旧编号、路由、收藏、简繁转换和离线能力。只用有来源的官方立绘、标识和签名，禁止 AI 作画、补绘或修复这些资产。未确定的信息留在待核清单，公开仓库不写私人信息、聊天、密钥或个人偏好。
 
-如果需要分工，给每位协作者明确不同的文件范围和验收职责，由一人统一整合。按贡献指南比较本轮基准，执行与任务相符的自动检查，再实际看电脑和手机。纯维护不动网站文件和记录。网站更新按手册复核来源、执行全量回归、同步交接文件。只有明确授权发布且验收完成后才能推送，随后核对部署和线上页面。
+如果需要分工，给每位协作者明确不同的文件范围和验收职责，由一人统一整合。按贡献指南比较本轮基准，执行与任务相符的自动检查，再实际看电脑、手机和平板并验证离线单文件。纯维护不动网站文件和记录。网站更新按手册复核来源、执行全量回归、同步交接文件。只有明确授权发布且验收完成后才能推送，随后核对部署和线上页面。
 
 最终说明修改了什么、保留了什么、验证结果和遗留事项，区分本地完成、GitHub 提交和线上确认。给出可核实的提交或文件链接。把长期有效的约定留在仓库，下一位接手者应当无需本段聊天。
 

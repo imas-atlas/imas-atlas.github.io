@@ -10,8 +10,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 START, END = '<!-- atlas:begin -->', '<!-- atlas:end -->'
 PAGES = ['README.md', 'HANDOFF.md']
-CORE = ['AGENTS.md','PROJECT-PRINCIPLES.md','DESIGN-SYSTEM.md','CONTRIBUTING.md',
-        'MAINTENANCE.md','CLAUDE.md','GEMINI.md','reviews/README.md']
+CORE = ['AGENTS.md','docs/PROJECT-PRINCIPLES.md','docs/DESIGN-SYSTEM.md','.github/CONTRIBUTING.md',
+        'docs/MAINTENANCE.md','CLAUDE.md','GEMINI.md','reviews/README.md']
 TOOLS = {'tools/'+name for name in ('check_preservation.py','test_preservation.py',
          'project_docs.py','review_queue.cjs','verify.sh','visual_baseline.cjs',
          'compare_visual.py','check_readme.cjs')}
@@ -36,7 +36,9 @@ def generated():
 
 def verify_links():
     errors = []
-    pages = [ROOT/f for f in PAGES+CORE]+sorted((ROOT/'docs').rglob('*.md'))
+    pages = sorted({ROOT/f for f in PAGES+CORE+['CHANGELOG.md','.github/PULL_REQUEST_TEMPLATE.md']}
+                   | set((ROOT/'docs').rglob('*.md')) | set((ROOT/'tools').glob('*.md'))
+                   | set((ROOT/'tools').glob('*/*.md')))
     for p in pages:
         if not p.is_file():
             errors.append('缺少 '+str(p.relative_to(ROOT)))
@@ -61,6 +63,9 @@ def docs_only(base):
              ('ls-files','-oz','--exclude-standard')] for p in git(*args).split(b'\0') if p}
     def allowed(p):
         return (p in PAGES+CORE or p in TOOLS|QA or
+                (p.startswith('tools/') and p.endswith(('.md','.cjs','.sh','.py'))
+                 and p not in {'tools/build.py','tools/build_locale.py','tools/build_titles.py'}
+                 and not p.startswith('tools/alias_')) or
                 (p.startswith('docs/') and p.endswith(('.md','.png','.json','.jpg'))) or
                 (p.startswith('reviews/') and p.endswith(('.json','.md'))) or
                 (p.startswith('.github/') and p.endswith(('.yml','.yaml','.md'))))
