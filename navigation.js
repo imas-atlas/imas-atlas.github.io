@@ -87,7 +87,12 @@ function createNaviHistory(){
    history.replaceState({imas21:value},'',path)
   }catch(e){console.warn('无法保存本页浏览位置',e)}
  }
- function queue(){clearTimeout(dirty);if(!restoring&&!going)dirty=setTimeout(save,110)}
+ function queue(){
+  clearTimeout(dirty);
+  if(restoring||going)return;
+  const entry=location.href;
+  dirty=setTimeout(()=>{if(location.href===entry)save()},110)
+ }
  function capture(e){
   if(!ready||going||restoring||e.target.closest?.('.art-pop'))return;
   const token=action={pushed:false};
@@ -170,7 +175,9 @@ function createNaviHistory(){
  if('scrollRestoration' in history)history.scrollRestoration='manual';
  addEventListener('popstate',e=>{
   const s=e.state?.imas21;
-  if(!s){kind='';going=false;return}
+  // A new deep link fires popstate before hashchange. Do not let a pending
+  // scroll or click from the previous page rewrite the incoming address.
+  if(!s){clearTimeout(dirty);action=null;skipHash='';kind='';going=false;return}
   skipHash=location.href;setTimeout(()=>skipHash='',250);
   e.stopImmediatePropagation();
   // Back from the viewer leaves the existing profile, its scroll position

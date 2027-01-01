@@ -63,6 +63,22 @@ async function test(browser,width){
   await click('.sn-crumb [data-act=return]');await wait('.pd-top');assert.match(await p.innerText('.pd-top'),/765/);
   await click('#dialog .close');await expectClosed();await click('[data-dir=real]');await p.fill('#pd-filter','高山佑介');await click('.pd-card');await click('#dialog .close');await expectClosed();
   assert.equal(await p.inputValue('#pd-filter'),'高山佑介');await inspect('directory, office and creator');
+  await go('groups/sc');await wait('.group-card');
+  // Reproduce the browser's event order with a delayed hashchange. A
+  // queued write from the group list must never overwrite the map URL.
+  const route=await p.evaluate(async()=>{
+   const oldURL=location.href;
+   NaviHistory.queue();
+   history.pushState(null,'','#guide/map/sc');
+   const newURL=location.href;
+   window.dispatchEvent(new PopStateEvent('popstate',{state:null}));
+   await new Promise(resolve=>setTimeout(resolve,175));
+   const hash=location.hash;
+   window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL}));
+   return hash
+  });
+  assert.equal(route,'#guide/map/sc');
+  await wait('#ng-info .ng-cast-grid');await inspect('pending history save versus incoming map link');
  }catch(e){console.error(width,p.url().slice(-160),errors,e.message.slice(0,440));throw e}
  finally{await p.close()}
 }
