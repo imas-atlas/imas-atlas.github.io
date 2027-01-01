@@ -1,16 +1,16 @@
 # iM@S Atlas 更新手册
 
-[维护规范 V1.3](releases/maintenance-v1.3.md) · [接手指南](../HANDOFF.md) · [交接单](releases/handoff-template.md)
+[维护规范 V1.4](releases/maintenance-v1.4.md) · [接手指南](../HANDOFF.md) · [交接单](releases/handoff-template.md)
 
 正式网址为 [https://imas-atlas.github.io/](https://imas-atlas.github.io/)。只在组织仓库 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io) 维护和发布。GitHub Pages 使用 `Deploy from a branch`，来源为 `main` 分支的 `/ (root)`。保留根目录的 `.nojekyll`，站内链接使用根网址加 `#` 路由。不要更新个人仓库或其 Pages 设置。
 
-**先选任务类型。** 仅维护文档、仓库首页和验证工具时，按[贡献指南](../.github/CONTRIBUTING.md)执行 `docs` 检查，工具或工作流变更还须在同一提交完成 `site`。验收体系变更执行[新旧对照](releases/maintenance-v1.3.md)。纯维护跳过网站采集、`bump` 和 `record`，不得改动快照或站点文件。第 1 至 4 节用于网站更新。纯维护获准合入时也执行第 5 节的候选检查、主分支与部署复核和临时分支清理，跳过网站版本发布。
+**先选任务类型。** 仅维护文档、仓库首页和验证工具时，按[贡献指南](../.github/CONTRIBUTING.md)执行 `docs` 检查，工具或工作流变更还须在同一提交完成 `site`。验收体系变更执行[新旧对照](releases/maintenance-v1.4.md)。纯维护跳过网站采集、`bump` 和 `record`，不得改动快照或站点文件。第 1 至 4 节用于网站更新。纯维护获准合入时也执行第 5 节的候选检查、主分支与部署复核和临时分支清理，跳过网站版本发布。
 
-先读[上次发布快照](../UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](../CHANGELOG.md)。网站版本和主资料截止日以快照为准。站点与社群的整理日期单列在目录数据中。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，常规验证不会发布网站。正式版发布后，离线工作流会向对应的 Release 补齐附件。
+先读[上次发布快照](../UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](../CHANGELOG.md)。网站版本和主资料截止日以快照为准。站点与社群的整理日期单列在目录数据中。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，常规验证不会发布网站。在获准快进 main 后，Atlas release 核对实际部署，先构建并测试离线包，再连同校验文件一起发布。
 
 ### 站点与社群及公共展示
 
-维护规范 V1.3 的目录细则见[五类用途与实例](audits/links-2.6.2.md)和[字段说明](DATA-SCHEMA.md)。按具体链接的主要用途选一个主类，有独立内容才加兼属。官方身份用绿色文字标识和来源筛选，媒体、发行商和活动方单独核实。混合平台按入口分开展示，检索平台名仍能找到全部子项。
+维护规范 V1.4 的目录细则见[五类用途与实例](audits/links-2.6.2.md)和[字段说明](DATA-SCHEMA.md)。按具体链接的主要用途选一个主类，有独立内容才加兼属。官方身份用绿色文字标识和来源筛选，媒体、发行商和活动方单独核实。混合平台按入口分开展示，检索平台名仍能找到全部子项。
 
 每个分类保留一句简短提示，每个链接另写一句介绍，说明能查什么或能做什么。保留作品、年代、地区、停更和必要的使用限制。原名、旧称、简称放入合适字段。避免制作过程用语、主观推荐和随意指定代表人物。原站受限时对照站方公告、公开索引或人工记录，不能据一次失败删项。逐条记录证据和限制，核对公告日期与所属场次。
 
@@ -144,9 +144,11 @@ node tools/check_gallery_touch.cjs
 SHOTS="$review/screens" node tools/profiles.cjs
 ```
 
-Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK`、`GALLERY_ONLY` 或 `FAST`。开发定位可单跑 profiles.cjs 的分项。正式验收用 ATLAS_JOBS=1 降低并行度，两个宽度都保留全项。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
+Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK`、`GALLERY_ONLY` 或 `FAST`。开发定位可单跑 profiles.cjs 的分项。正式验收默认 ATLAS_JOBS=3，内存紧张时用 ATLAS_JOBS=1 降低并行度，两个宽度都保留全项。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
 
 检查「我的收藏」的导出文件名和数据格式。用旧站 JSON 备份测试合并、重复项处理和刷新后保留。浏览器按来源隔离数据，跨域迁移步骤见[使用说明](../README.md)。
+
+验收体系变化时依照[同站对照步骤](releases/maintenance-v1.4.md)执行。地址回归核实每次历史写入与人物、标签、立绘，等待确切条件并检查失败日志。网站和离线版三个视口各 30 轮，不得用固定延时或重复运行掩盖错误。
 
 ### 4.1 离线 ZIP 预验收
 
@@ -167,16 +169,19 @@ ZIP、校验文件及验证产生的目录不进 Git。离线包随正式版作�
 
 ### 5.1 验收候选与快进主分支
 
-先按[发布前核验](releases/maintenance-v1.3.md)填妥站外人工记录、完成本地 release-check。确认本轮有发布授权，再在组织仓库创建新候选分支。以下步骤使用前文的 `repo`、`tested`、`base`，只在有发布授权的任务中执行。每次创建候选时在交接单登记远程分支全名、创建时的完整提交号和检查链接。重试时若创建新分支，另记一行。
+升版时准备 [中文发布说明](releases/v2.6.3.md)，另存为对应版本名，使用 `{commit}` 固定本版更新和核查链接。用 `python3 tools/test_ship.py` 离线验证发布规则。工作流改动须有对应仓库写入权限。确认 [Atlas release](../.github/workflows/ship.yml) 的运行条件、单次快进范围和本次发布授权，不得用候选或 PR 运行带写权限的发布脚本。
+
+先按[发布前核验](releases/maintenance-v1.4.md)填妥站外人工记录、完成本地 release-check。确认本轮有发布授权，再在组织仓库创建新候选分支。以下步骤使用前文的 `repo`、`tested`、`base`，只在有发布授权的任务中执行。每次创建候选时在交接单登记远程分支全名、创建时的完整提交号和检查链接。重试时若创建新分支，另记一行。
 
 ```sh
-candidate="release-verify/$tested"
-git push "$repo" "$tested:refs/heads/$candidate"
+candidate="$tested"
+branch="release-verify/$candidate"
+git push "$repo" "$candidate:refs/heads/$branch"
 ```
 
 核对 [Atlas verification](https://github.com/imas-atlas/imas-atlas.github.io/actions/workflows/verify.yml) 的分支、事件、提交和结果。只有本次候选的 `push` 运行成功且文件树一致才进入下一步。用 GitHub 连接器时可直接在已核对父提交和树的远端候选提交上创建分支，以远端完整 SHA 验证与快进。不得在检查后再重建提交。
 
-候选检查成功后按[发布前核验](releases/maintenance-v1.3.md)执行远端 release-check。上述和下方的 Git 命令适用于本地与远端提交号一致的情形。若托管工具重建提交，须保证文件树和唯一父提交相同，以通过核验的远端完整提交号创建候选、快进和复验，不能推送原本地提交。
+变量 `candidate` 只存远端完整提交号，`branch` 才带前缀。托管工具重建提交时，按实际远端提交号重新设置这两个变量。候选检查成功后按[发布前核验](releases/maintenance-v1.4.md)执行远端 release-check。上述和下方的 Git 命令适用于本地与远端提交号一致的情形。若托管工具重建提交，须保证文件树和唯一父提交相同，以通过核验的远端完整提交号创建候选、快进和复验，不能推送原本地提交。
 
 重新读取远程 `main`。若它已前进，从新基准重新整理本轮改动，生成仅以新 `base` 为父提交的单一候选，重新审阅和完整验收。以下命令仅在基准未变、工作区干净、当前提交就是已测提交且可快进时发布。推送被拒绝时核对仓库状态，禁止强制推送。
 
@@ -195,16 +200,16 @@ git fetch --no-tags "$repo" refs/heads/main &&
 
 ### 5.2 发布 GitHub Release
 
-**网站新版本**通过线上复核后，按本轮授权在[组织仓库的 Releases](https://github.com/imas-atlas/imas-atlas.github.io/releases) 发布正式版。**纯维护提交**即使触发 Pages，也不新发网站版本、不移动原标签。补发缺失的 Release 时，从该版本的成功部署记录、发布快照和变更记录确定当时的完整提交号。
+主线快进触发 [Atlas release](https://github.com/imas-atlas/imas-atlas.github.io/actions/workflows/ship.yml)。[发布脚本](../tools/ship.py) 使用本次动作的短期令牌，在同一工作流内完成发布和附件上传。候选及主线的 Atlas verification 与 Pages 必须在同一 SHA 成功。另核对实际站点和版本文件。**纯维护**按基准逐字节校验，保持版本、标签和附件。
 
-1. 对照目标提交的 `UPDATE-STATUS.json`、`release.js` 与 `CHANGELOG.md`，使用小写 `v` 加版本号作为标签。先查远端标签和已有 Release，包含草稿及预发布。附注标签须解析到实际提交。标签指向其他提交时停止并记录冲突，禁止覆盖或重打。已有正确正式版则复用。若有同名草稿或预发布，先核对其用途和授权，避免重复发布或误转正式版。只有标签时从该标签发布，缺标签时明确选择已核实的网站提交。
-2. 标题含站名、版本和更新重点。用中文说明用户可见变化、资料截止日，附在线站点和固定到本版提交的更新及核查链接。写明离线 ZIP、同名 `.sha256` 文件和解压方式。核对发布目标后公开发布。当前正式版设为 Latest，补发历史版本时保留较新正式版的 Latest 标记。
-3. 打开公开的 Release 页，确认非草稿、非预发布。核对版本、说明链接、标签实际指向的完整 SHA 及 Latest。记录 Release 地址。若失败，先保留本轮分支和检查记录，排查后从缺失步骤继续。
+1. 网站升版先查版本快照、变更记录、发布说明、标签和草稿。只有本次 SHA 可创建对应小写 v 标签的正式版本。核实附件后公开并设为 Latest。回读公开说明、标签实际提交号和版本。需要补发历史版本时另核对原上线 SHA，保留较新的 Latest。
+2. 运行中断时先核实失败步骤、远端引用、当前 main 和草稿。确认同一提交仍适用后可重跑失败任务，或在 main 手动运行 Atlas release 并输入完整 `sha`。仅同一自动草稿可补缺，已有合格正式版仅复验。不要覆盖文件、重打标签、改写不同草稿或另建重试分支。
+3. 发布失败保留候选和证据，分别报告 Pages、Release、附件和清理状态。任何步骤失败都要查明原因，禁止直接标为完成。
 
 ### 5.3 发布并复验离线附件
 
-1. 查看 [Offline ZIP 工作流](../.github/workflows/offline.yml)及[运行记录](https://github.com/imas-atlas/imas-atlas.github.io/actions/workflows/offline.yml)。正式 Release 发布后，工作流从对应标签构建、解压、禁网测试，只上传缺少的文件，重新下载两项文件并逐字节比较和校验。它只向对应 Release 写入附件。
-2. 如果没有触发或上传中断，先确认标签仍指向已上线的提交。可从 `main` 手动运行该工作流，填入完整标签名。已存在的同名文件若与复建结果不符，保留并排查，禁止直接覆盖。补发 V2.5.2 附件时，工作流只接受 `6759275c55ccd4f0cf5d1152434ab88bdbde21af`，仅从主分支借用打包脚本。
+1. 正常发布检查 Atlas release 运行摘要中草稿附件、公开入口、标签复建及多端离线记录。不要等待另一个工作流启动。历史版补件保留 [Offline ZIP 工作流](../.github/workflows/offline.yml)和[运行记录](https://github.com/imas-atlas/imas-atlas.github.io/actions/workflows/offline.yml)。
+2. 仅在获准修复既有正式版缺失的附件时，先确认标签仍指向已上线的提交。可从 `main` 手动运行该工作流，填入完整标签名。已存在的同名文件若与复建结果不符，保留并排查，禁止直接覆盖。补发 V2.5.2 附件时，工作流只接受 `6759275c55ccd4f0cf5d1152434ab88bdbde21af`，仅从主分支借用打包脚本。
 3. 访问公开 Release 和网页的下载入口，核对 URL、版本及文件名。从该标签的干净副本重新下载附件并复验。以下示例用于 V2.6.0 起的标签，沿用第 4.1 节的 `version` 和已设置的 `review`。两项下载都要成功，下载目录初始为空，每次复验都改用新目录。
 
 ```bash
@@ -226,6 +231,8 @@ git fetch --no-tags "$repo" refs/heads/main &&
 
 ### 5.4 清理本轮临时分支
 
+Atlas release 自动处理本轮 `release-verify/<main 完整 SHA>`。候选必须与 main 相同、未保护、无未完成检查或关联开放 PR。删除只使用精确引用和预期 SHA，比较操作前后的全部分支与标签。其余分支按下列规则单独复核，禁止通配删除。
+
 网站更新须先复核正式站、Release 和离线附件。纯维护须先确认主分支检查、Pages 和实站复核都通过。两类任务都要清理本轮临时分支。未获授权的操作列入交接单。
 
 1. 仅处理本轮登记的 `release-verify/` 分支，包括已被正式版本取代的失败候选和重试分支。确认检查已结束、没有打开的关联 PR、没有独有的待保留工作，且提交可恢复。若检查仍在进行、分支受保护或归属不明，先保留并写明原因。
@@ -242,4 +249,4 @@ git fetch --no-tags "$repo" refs/heads/main &&
 
 ### 5.6 回退
 
-需要回退时，从最新远程 `main` 开修复分支，核对 `$base..$tested` 与后续改动。用 `git revert` 逐个撤销本轮有问题的提交，保留其他人的更新。按上述流程重测、快进发布并复验实际网站。不要重写历史，也不要将原站作为回退目标。
+需要回退时，从最新远程 `main` 开修复分支，核对 `$base..$tested` 与后续改动。用 `git revert --no-commit` 逐项反向应用所需变更，复核差异，保留其他人的更新、已核资料和仍有效的发布工作流。网站回退作为更高的补丁版本发布，补全发布说明和快照，不能降低版本、移动旧标签或替换历史附件。纯维护回退保留网站版本。按上述流程重测、快进发布并复验实际网站。不要重写历史，也不要将原站作为回退目标。

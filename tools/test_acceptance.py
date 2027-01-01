@@ -53,6 +53,22 @@ class TestAcceptance(unittest.TestCase):
         for name in ('offline_reading','offline_title_flows','offline_calendar_flows'):
             self.assertEqual(self.by_id[name]['env']['SITE'], (self.out/qa.HTML).as_uri())
 
+    def test_navigation_rounds(self):
+        for mode, key in [('offline','offline_route_stability'), ('site','route_stability')]:
+            task = self.by_id[key]
+            self.assertEqual(task['widths'], [390,768,1440])
+            self.assertEqual(task['rows'],30)
+            self.assertEqual(task['argv'], ['node','tools/route_stability.cjs','390','768','1440'])
+            self.assertEqual(task['env'].get('SITE'), (self.out/qa.HTML).as_uri() if mode=='offline' else None)
+            log = self.out/task['log']
+            lines = [f'{w} {mode} round {i} OK\n' for w in task['widths'] for i in range(1,31)]
+            log.write_text(''.join(lines))
+            self.assertEqual(qa.observations(task,self.out), 90)
+            for extra in ['',lines[2],lines[0].replace(mode,'other'),lines[-1].replace('OK','FAIL')]:
+                log.write_text(''.join(lines[:-1])+extra)
+                with self.assertRaises(ValueError):
+                    qa.observations(task,self.out)
+
     def test_dirty_env(self):
         dirty = dict(WIDTHS='390', GALLERY_ONLY='1', QUICK='1', FAST='1', SITE='wrong',
                      FULL_READING='0', REPORT='wrong', SHOTS='wrong', PYTHONOPTIMIZE='1')

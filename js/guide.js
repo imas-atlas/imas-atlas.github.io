@@ -99,12 +99,11 @@ function createGuide(data,api){
  function init(){
   readHash();
   if(typeof window.addEventListener!=='function')return;
-  window.addEventListener('hashchange',()=>{
-   if(/^#(songs|live|relations)(\/|$)/.test(canonical()))return;
-   const rawHash=location.hash;
-   readHash();window.NaviHistory?.prepare(rawHash);all();
-   locate(route==='map'||page!=='guide');
-   window.NaviHistory?.initialProfile(rawHash)
+  window.addEventListener('hashchange',e=>{
+   // Live may already have resolved a legacy address to a profile URL.
+   if(/^#(songs|live|relations)(\/|$)/.test(e.newURL?new URL(e.newURL).hash:canonical()))return;
+   readHash();
+   NaviHistory.renderHash(location.hash,()=>locate(route==='map'||page!=='guide'))
   });
   wordEvents();
   document.addEventListener('input',e=>{
@@ -156,12 +155,11 @@ function createGuide(data,api){
    $('#ch-results').scrollIntoView({block:'start',behavior:'instant'})
   }else locate(top)
  }
- function depart(target){
+ function depart(){
   previousView={...nestedView(),y:window.scrollY,calendar:route==='map'&&NaviCalendar?.recent};via=route;
-  if(!modal.open||target)replace(target?'#'+target+'/'+brand:'#explore');
  }
  function exit(){
-  via='';previousView=null;replace('#browse')
+  via='';previousView=null
  }
  function sync(){
   if(page==='guide'&&!kw&&/^#(live|songs|relations)(?:$|\/)/.test(canonical())){
@@ -170,11 +168,6 @@ function createGuide(data,api){
   const n=$('#ng-return');
   n.hidden=!via||page==='guide'||!!kw;
   n.innerHTML=n.hidden?'':btn(via,icon('back',16)+'返回'+(previousView?.calendar?'日历':labels[via.split('/')[0]]),'ng-text');
-  if(page==='people'&&!kw&&!modal.open)replace(Directory.path());
-  if(['idols','groups','favs'].includes(page)&&!kw&&!modal.open){
-   const h='#'+page+(page==='favs'?'':'/'+brand+(page==='idols'&&unit>=0?'/'+unit:''));
-   replace(h)
-  }
  }
  function heroArt(){return '<div class="ng-hero">'+resumeText()+'</div>'}
  function render(){
@@ -886,7 +879,7 @@ function createGuide(data,api){
    return go('terms/'+v)
   }
   if(k==='!idols'||k==='!groups'||k==='!favs'){
-   window.NaviHistory?.push('guide');depart(k.slice(1));reset();page=k.slice(1);if(projects.includes(v))brand=v;all();pageTop();return
+   window.NaviHistory?.push('guide');depart();reset();page=k.slice(1);if(projects.includes(v))brand=v;all();pageTop();return
   }
   if(k.startsWith('!'))return;
   go(d.guide)

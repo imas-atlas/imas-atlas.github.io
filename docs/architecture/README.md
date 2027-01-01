@@ -31,10 +31,15 @@
 | 综合搜索、联想、简繁 | `js/search.js`、`js/suggest.js`、`js/locale.js`、`js/title-search.js`、`data/titles*.js` | 原题与别名不得合并实体。`maintain_titles.py`、`title_flows.cjs`、`search23.cjs`、`interface251.cjs` |
 | `/links/`、`#favs`、分享与返回 | `links/data.js`、`js/site-pins.js`、`js/library.js`、`js/navigation.js` | 旧编号、导出、合并、刷新。`directory_links.cjs`、`directory251.cjs`、`collection.cjs`、`navigation.cjs` |
 
+## 检查分享地址和浏览历史
+
+- [导航](../../js/navigation.js)统一保存人物、立绘、标签和历史记录。另查 [图鉴和全景图](../../js/guide.js)、[歌曲与 Live](../../js/live.js) 和 [主入口](../../js/app.js) 的加载顺序。
+- [就绪检查](../../tools/profile_ready.cjs)同时核对页面和历史记录。[地址回归](../../tools/route_stability.cjs)还会捕捉切换途中错误的历史写入，正式检查见 [V1.4](../releases/maintenance-v1.4.md)。
+
 ## 从网站版本找到离线包
 
 - [页脚与版本窗口](../../js/sky.js)按 `release.js` 中的网站版本链接到对应 Release 的 ZIP。保留版本号、大小写和扩展名，防止旧页面下载错版。
-- [候选验证](../../.github/workflows/verify.yml)只读检查。正式 Release 由 [Offline ZIP](../../.github/workflows/offline.yml)按标签构建并补齐 ZIP 和 SHA-256 文件。公开下载与复验见[更新手册第 5.3 节](../MAINTENANCE.md)。
+- [候选验证](../../.github/workflows/verify.yml)只读检查。获准快进 main 后，[Atlas release](../../.github/workflows/ship.yml) 按本次提交构建 ZIP，发布带校验文件的正式版，按标签复建并复验后清理本轮候选。历史附件补缺见 [Offline ZIP](../../.github/workflows/offline.yml)。公开下载与复验见[更新手册第 5.3 节](../MAINTENANCE.md)。
 
 ## 一条资料从哪里来
 

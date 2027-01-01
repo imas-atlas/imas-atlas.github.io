@@ -3,7 +3,7 @@
 复制下方全文，填写日期和发布范围。日期采用日本当地日期。单独做历史勘误时不推进整站截止日。
 
 ```text
-先读 docs/releases/maintenance-v1.3.md 及更新的规范。由 HANDOFF.md 找到当前规则、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站代码在 js/、css/、data/。只长期维护 main，日常不建备份分支。重大版本可按授权将完整 Git 镜像、发布说明和附件另存到仓库外。只读演练禁止远端写入。
+先读 docs/releases/maintenance-v1.4.md 及更新的规范。由 HANDOFF.md 找到当前规则、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站代码在 js/、css/、data/。只长期维护 main，日常不建备份分支。重大版本可按授权将完整 Git 镜像、发布说明和附件另存到仓库外。只读演练禁止远端写入。
 
 请为 iM@S Atlas 完成一次资料增量核查和历史纠错，保护已确认的资料、网站体验、深链接和收藏。唯一正式仓库 https://github.com/imas-atlas/imas-atlas.github.io ，正式站 https://imas-atlas.github.io/ 。
 
@@ -28,11 +28,11 @@
 
 涉及人物延伸阅读时，按人物 ID 和站点核查。区分官方资料、民间百科和人物专题。读取重定向后的正文，结合姓名、作品、声优或职务确认身份。遇到访问限制，换用同站公开接口、索引或浏览器复查。未确认项留待核，不凭一次失败推断不存在。按 reviews/reading.json 维护证据，核查日期独立记录。已发布的链接变更要保留 previous 和 reason。仅在获准更新人物链接时用 python3 tools/reading.py --write 生成 data/reading.js。运行 python3 tools/reading.py --check 和 node tools/reading.cjs 320 390 768 1440，检查新标签页、原档案和离线提示。
 
-仅在获准发布时按 docs/MAINTENANCE.md 第 4、5 节收尾。先完成本地验收、字体和视觉差异核对。网站正式版在完整验收中只构建一次本地 ZIP，直接测试解压文件。登记本轮 release-verify/ 候选和重试分支全名、完整 SHA 和检查链接。核实该候选的 Actions 通过且远端基准未变，再快进同一提交。网站新版本经线上复验后发布正式 Release，核对标签、部署提交和 Latest。下载本版 ZIP 和 SHA-256 文件，按手册用 tools/package_offline.py 的 --verify 复验。补发依据原上线提交。纯维护不改网站、不发新版本或附件。验收后按登记逐条清理本轮临时分支并回读远端。历史备份另核授权、原 SHA 与主分支祖先关系，不能按前缀清理。
+仅在本轮明确获准发布时按 docs/MAINTENANCE.md 第 4、5 节执行。升版同步 docs/releases/v版本号.md。完成本地全量验收和双重核验，登记 release-verify/<远端完整 SHA>。快进 main 后核对 Atlas release 的 Pages、线上页面、正式 Release、标签、Latest 与 ZIP 和 .sha256 公开下载、解压及禁网检查。纯维护不升版。自动清理只允许本次同 SHA 的候选，回读所有分支与标签，另行核对其他重试分支或历史备份。失败保留证据，核实同一 SHA 后恢复。不要依赖本地浏览器或另发重复 Release。
 
 请用中文交付变更摘要、按类别的增减及证据、仍待核项目、检查环境与结果、远程提交和部署状态。明确区分未验证、确认无变化与来源确证，下一轮从实际核查截止日接续。
 
 用 python3 tools/atlas.py doctor 检查环境。按 docs/evidence.md 分配来源，每条记录核对身份、版本和准确位置，跨会话只能复用经校验的进度。歌曲通称核查覆盖各企划、译名和已有别名，须有明确对应、使用依据及同名回归。不要因网站不可访问删减已知事实。
 
-按 docs/releases/maintenance-v1.3.md 记录实际视口、命令、失败和待核。工具或工作流更改另跑 site，验收体系调整要在同一份网站上做新旧对照。独立接手者只看干净副本。按实际证据填写站外 review.json，执行 release-check。本轮确有发布授权才可上传候选。获得同一远端提交的成功记录后再带 --remote 和 --workflow 复核，主分支未变才允许快进。任何快捷检查或历史报告均不能替代本轮验收。
+按 docs/releases/maintenance-v1.4.md 记录实际视口、命令、失败和待核。工具或工作流更改另跑 site，验收体系调整要在同一份网站上做新旧对照。独立接手者只看干净副本。按实际证据填写站外 review.json，执行 release-check。本轮确有发布授权才可上传候选。获得同一远端提交的成功记录后再带 --remote 和 --workflow 复核，主分支未变才允许快进。任何快捷检查或历史报告均不能替代本轮验收。
 ```

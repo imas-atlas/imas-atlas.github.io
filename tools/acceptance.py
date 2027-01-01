@@ -98,11 +98,13 @@ def plan(out):
     add('music251', 'music251.cjs', FOUR)
     add('check_gallery_touch', 'check_gallery_touch.cjs', [390,730,844,320,360,430,768,390], via='internal')
     add('version_links', 'version_links.cjs')
+    add('route_stability', 'route_stability.cjs', OFFLINE, rows=30)
     site = (out/HTML).as_uri()
     add('offline_title_flows', 'title_flows.cjs', [390], rows=7, SITE=site)
     add('offline_alias_flows', 'alias_flows.cjs', OFFLINE, rows=4, shots='offline_alias_flows', images=4, SITE=site)
     add('offline_calendar_flows', 'calendar/flows.cjs', [390], rows=3, SITE=site)
     add('offline_reading', 'reading.cjs', OFFLINE, SITE=site)
+    add('offline_route_stability', 'route_stability.cjs', OFFLINE, rows=30, SITE=site)
     add('offline', 'offline.cjs', OFFLINE, via='internal', args=[out/HTML])
     require(len({t['id'] for t in tasks}) == len(tasks), '任务编号重复')
     return tasks
@@ -179,6 +181,12 @@ def observations(t, out):
                    'calendar_check': f"{c['event']} 条历史事件"}
         require(markers[key] in body, f'{key} 无完成证据')
         return 1
+    if key in ('route_stability','offline_route_stability'):
+        mode = 'offline' if key.startswith('offline') else 'site'
+        actual = [line for line in body.splitlines() if re.match(r'^\d+ \S+ round ', line)]
+        expected = [f'{w} {mode} round {i} OK' for w in widths for i in range(1,31)]
+        require(sorted(actual) == sorted(expected), f'{key} 地址切换轮次、环境或宽度不符')
+        return len(expected)
     if key == 'profile23':
         require(f'Profile and group audit {{"totals":{{"persons":{c["person"]},' in body, '缺少人物和组合核查')
     if key == 'fair_profiles':

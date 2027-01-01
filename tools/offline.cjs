@@ -6,9 +6,11 @@ const fs = require('node:fs/promises');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const { version, checkedThrough } = require('../UPDATE-STATUS.json');
+const { waitProfile, checkProfile } = require('./profile_ready.cjs');
 const url = pathToFileURL(path.resolve(process.argv[2])).href;
 
 async function checkReading(page) {
+  const href = url + '#idols/gk/view/60003?look=2';
   const panel = page.locator('#dialog[open] .atlas-reading');
   const notice = panel.locator('.read-note');
   await notice.waitFor({state:'visible'});
@@ -18,6 +20,7 @@ async function checkReading(page) {
   assert.equal(await link.getAttribute('href'), target);
   assert.equal(await link.getAttribute('target'), '_blank');
   assert.ok(await link.evaluate(a=>['noopener','noreferrer'].every(x=>a.relList.contains(x))));
+  await waitProfile(page, href);
   const before = page.url(), context = page.context();
   // A synthetic document checks the click without an Internet connection.
   await context.route(target, r=>r.fulfill({contentType:'text/html', body:'<title>offline probe</title>'}));
@@ -31,6 +34,7 @@ async function checkReading(page) {
     } finally { await tab.close(); }
   } finally { await context.unroute(target); }
   assert.equal(page.url(), before);
+  await checkProfile(page, href);
   assert.ok(await panel.isVisible());
   await page.locator('.sn-top [data-script=hans]').first().click();
   assert.equal(await page.getAttribute('html','lang'),'zh-Hans');
@@ -38,6 +42,7 @@ async function checkReading(page) {
   assert.equal(await link.getAttribute('href'), target);
   await page.locator('.sn-top [data-script=hant]').first().click();
   assert.match(await notice.innerText(), /需要聯網.*新標籤頁/);
+  await checkProfile(page, href);
 }
 
 async function checkCollection(page) {

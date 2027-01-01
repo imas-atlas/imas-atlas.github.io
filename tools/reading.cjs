@@ -3,6 +3,7 @@
 // never contacts a third party and checks isolation from the original tab.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
+const {waitProfile,checkProfile}=require('./profile_ready.cjs');
 const root=path.resolve(__dirname,'..');
 const home=process.env.SITE||pathToFileURL(path.join(root,'index.html')).href;
 const version=require('../UPDATE-STATUS.json').version;
@@ -14,7 +15,8 @@ async function check(browser,width){
  const page=await ctx.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  try {
-  await page.goto(home+'#idols/sm/view/40042',{waitUntil:'domcontentloaded',timeout:120000});
+  const href=new URL('#idols/sm/view/40042',home).href;
+  await page.goto(href,{waitUntil:'domcontentloaded',timeout:120000});
   await page.waitForFunction(()=>typeof ready!=='undefined'&&ready,null,{timeout:90000});
   assert.equal(await page.getAttribute('footer .atlas-zip','href'),download);
   assert.deepEqual(await page.evaluate(()=>ATLAS_READING),expected);
@@ -88,7 +90,9 @@ async function check(browser,width){
     await panel.screenshot({path:path.join(process.env.SHOTS,'reading-'+width+'-'+k+'.png')});
    }
    if(k===40042){
+    await waitProfile(page,href);
     const first=panel.locator('a').first(),target=await first.evaluate(a=>a.href),before=page.url();
+    assert.equal(target,expected.entries[k].official);
     await ctx.route(target,r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>OK</title>'}));
     const [tab]=await Promise.all([ctx.waitForEvent('page'),first.click()]);
     await tab.waitForLoadState();
@@ -96,6 +100,7 @@ async function check(browser,width){
     assert.deepEqual(await tab.evaluate(()=>[document.title,!!window.opener,document.referrer]),['OK',false,'']);
     await tab.close();
     assert.equal(page.url(),before);
+    await checkProfile(page,href);
     assert.ok(await panel.isVisible());
    }
   }
@@ -105,6 +110,10 @@ async function check(browser,width){
   assert.equal(await news.getAttribute('data-news-version'),version,'请同步更新 js/sky.js 的版本摘要');
   assert.ok((await news.innerText()).trim());
   assert.equal(await page.locator('#dialog[open] a[href$=".zip"]').getAttribute('href'),download);
+  const latest=page.locator('#dialog[open] a[href="https://github.com/imas-atlas/imas-atlas.github.io/releases/latest"]');
+  assert.ok(await latest.isVisible());
+  assert.equal(await latest.getAttribute('target'),'_blank');
+  assert.ok(await latest.evaluate(a=>a.relList.contains('noopener')&&a.relList.contains('noreferrer')));
   await page.locator('dialog[open] [data-act=close]').first().click();
   await page.locator('.sn-header [data-script=hant]').first().click();
   await page.evaluate(()=>profile(40042,false));

@@ -650,14 +650,11 @@ function createLive(data){
  }
  function address(){
   if(window.NaviHistory?.restoring||modal.open&&['detail','person'].includes(dmode))return;
-  // A reload can happen before the debounced input listener runs. Keep the
-  // snapshot in the same task as the new URL, never restore an older filter.
+  // Save the route and its matching snapshot with one replaceState.
+  if(window.NaviHistory)return window.NaviHistory.save();
   try{
    const url=path();
-   if(url!==location.hash){
-    history.replaceState(history.state,'',location.pathname+location.search+url);
-    window.NaviHistory?.save()
-   }
+   if(url!==location.hash)history.replaceState(history.state,'',location.pathname+location.search+url)
   }catch{}
  }
  function restore(){
@@ -669,9 +666,6 @@ function createLive(data){
   let k;try{k=decodeURIComponent(parts[2]||'')}catch{return}
   if(page==='songs'&&parts[1]==='creators'){
    route='creators';selected=Credits.pack(Credits.unpack(location.hash.split('/').slice(2).join('/')));return
-  }
-  if(parts[1]==='idol'&&people.has(+k)){
-   requestAnimationFrame(()=>{if(page==='live')profile(+k,true,'live')})
   }
   if(parts[1]==='joint'&&page==='live'){
    pairYear=valid('year',pairYears);pairBrand=valid('brand',Object.keys(meta));pairOnly=params.get('only')==='1';
@@ -724,7 +718,7 @@ function createLive(data){
   stagePick=-1;sourceStage='';versionType='';expandedRows=[];backToVersions=false
  }
  function reset(){pairReset();clearRoute();genre='';order='';year='';category='';scope='all';peoplePick=[];joint='both'}
- function leave(){Relations.leave();reset();active=false;try{if(page!=='guide'&&/^#(live|songs|relations)(?:$|\/)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch{}}
+ function leave(){Relations.leave();reset();active=false}
  function run(to,k='',j='',replace=false,record=-1,stageRef=''){
   if(!replace)window.NaviHistory?.push('live');
   document.body.classList.remove('search-open');
@@ -1325,7 +1319,13 @@ function createLive(data){
    if(t.dataset.lsel==='track')move(+v);
    if(t.dataset.lsel==='py'){const p=personal[cur]??={yr:'',m:'all',n:8};p.yr=v;p.n=8;drawPersonal()}
   });
-  if(typeof window.addEventListener==='function')window.addEventListener('hashchange',()=>{if(/^#(live|songs|relations)(?:$|\/)/.test(location.hash)){if(modal.open)hide();reset();document.body.classList.remove('search-open');kw=search.value='';restore();all();pageTop();if(route==='show'&&focusRow!=='')scrollTrack()}});
+  if(typeof window.addEventListener==='function')window.addEventListener('hashchange',()=>{
+   if(!/^#(live|songs|relations)(?:$|\/)/.test(location.hash))return;
+   if(modal.open)hide();
+   reset();document.body.classList.remove('search-open');kw=search.value='';restore();
+   NaviHistory.renderHash(location.hash,pageTop);
+   if(route==='show'&&focusRow!=='')scrollTrack()
+  });
   if(route==='show'&&focusRow!=='')scrollTrack()
  }
  function key(e){
@@ -1335,5 +1335,5 @@ function createLive(data){
   if(route!=='stage'||!['ArrowLeft','ArrowRight'].includes(e.key))return false;
   e.preventDefault();move(spotlight+(e.key==='ArrowRight'?1:-1));return true
  }
- return {render,handle,leave,twinLink,snapshot,restoreSnapshot,isRoot,network:{docs,songKey,music,rowToken,discKeys,vocalKeys,trackMeta,roleName,cover,filterIds,isFull,fullName,name,songButton,trigger,run,address,goUp,hasReturn},reset,key,init,clearRoute,count,link,moreSongs,profileHTML,searchHints,isFavorites:()=>scope==='fav',get active(){return active}}
+ return {render,handle,leave,twinLink,snapshot,restoreSnapshot,isRoot,path,network:{docs,songKey,music,rowToken,discKeys,vocalKeys,trackMeta,roleName,cover,filterIds,isFull,fullName,name,songButton,trigger,run,address,goUp,hasReturn},reset,key,init,clearRoute,count,link,moreSongs,profileHTML,searchHints,isFavorites:()=>scope==='fav',get active(){return active}}
 }

@@ -2,17 +2,19 @@
 // Each history entry owns a list, its filters and its open sheet. Keep personal
 // data in the tab. Only public content / filters go into a shareable URL.
 function createNaviHistory(){
- const saved=history.state?.imas21;
- const loading=saved?.hash===location.hash?saved:null;
- let kind=loading?.kind||'', restoring=false, going=false, dirty=0, action=null, skipHash='';
+ function current(){
+  const saved=history.state?.imas21;
+  return saved?.hash===location.hash?saved:null
+ }
+ let kind='', restoring=false, going=false, dirty=0, action=null, pending=false;
  const panes=['facts','relations','groups','songs','live','history'];
  const isAtlas=()=>['idols','groups','favs','people'].includes(page);
  const isWork=()=>['live','songs','relations'].includes(page);
  const details=root=>[...root.querySelectorAll('details')].flatMap((el,i)=>el.open?[i]:[]);
  const expand=(root,indices)=>{if(indices)root.querySelectorAll('details').forEach((el,i)=>{el.open=indices.includes(i)})};
  const personal=()=>modal.open&&['person','detail'].includes(dmode);
- const look=()=>Number(modal.querySelector('.sn-stage')?.dataset.frame||0);
  let gallery=null;
+ const look=()=>Number((gallery?.open?gallery:modal.querySelector('.sn-stage'))?.dataset.frame||0);
  function openArt(id,type='art',frame=0){
   const panel=viewArt(id,type,frame);
   if(!panel||!personal())return;
@@ -28,7 +30,7 @@ function createNaviHistory(){
  }
  function sheet(){
   const art=gallery?.open?{type:gallery.dataset.kind,frame:Number(gallery.dataset.frame||0)}:null;
-  return personal()?{id:cur,art,pane:activePane,look:art?.frame??look(),members:detailList,trail,top:modal.scrollTop,expanded:details(modal)}:null
+  return personal()?{id:cur,art,pane:activePane,look:look(),members:detailList,trail,top:modal.scrollTop,expanded:details(modal)}:null
  }
  function read(){
   return {kind,page,brand,unit,starlitPart,series,sort,kw,calendar:NaviCalendar?.snapshot(),library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
@@ -68,6 +70,7 @@ function createNaviHistory(){
  function url(){
   if(isAtlas())return atlasURL();
   if(personal())return dmode==='detail'?personURL():'#people/'+Directory.lookup(cur).cat+'/view/'+cur;
+  if(isWork())return Live.path();
   if(page==='search'){
    const s=kw&&window.imasSiteFinder?.snapshot(),p=new URLSearchParams();
    if(s?.focus)p.set('cat',s.focus);
@@ -78,7 +81,7 @@ function createNaviHistory(){
  }
  function save(){
   clearTimeout(dirty);
-  if(!ready||restoring||going||modal.open&&!personal()||kind==='art'&&!gallery?.open)return;
+  if(!ready||pending||restoring||going||modal.open&&!personal()||kind==='art'&&!gallery?.open)return;
   try{
    const value=read(),hash=url();
    const path=location.pathname+location.search+hash;
@@ -89,19 +92,27 @@ function createNaviHistory(){
  }
  function queue(){
   clearTimeout(dirty);
-  if(restoring||going)return;
+  if(pending||restoring||going)return;
   const entry=location.href;
   dirty=setTimeout(()=>{if(location.href===entry)save()},110)
  }
- function capture(e){
-  if(!ready||going||restoring||e.target.closest?.('.art-pop'))return;
+ function startAction(){
   const token=action={pushed:false};
+  const entry=location.href;
   save();
-  setTimeout(()=>{if(action===token){action=null;save()}},0)
+  setTimeout(()=>{
+   if(action!==token)return;
+   action=null;
+   if(location.href===entry)save()
+  },0)
+ }
+ function capture(e){
+  if(!ready||pending||going||restoring||e.target.closest?.('.art-pop'))return;
+  startAction()
  }
  function push(type){
-  if(!ready||restoring||going||action?.pushed)return;
-  if(!action){save();const token=action={pushed:false};setTimeout(()=>{if(action===token){action=null;save()}},0)}
+  if(!ready||pending||restoring||going||action?.pushed)return;
+  if(!action)startAction();
   try{
    history.pushState({},'',location.href);
    if(type!=='search')document.body.classList.remove('search-open');
@@ -111,7 +122,7 @@ function createNaviHistory(){
  function has(type){return kind===type}
  function back(type){
   if(!has(type)||restoring)return false;
-  if(!going){going=true;clearTimeout(dirty);history.back();setTimeout(()=>going=false,450)}
+  if(!going){going=true;clearTimeout(dirty);history.back()}
   return true
  }
  function restore(s){
@@ -145,6 +156,7 @@ function createNaviHistory(){
   }finally{restoring=false;save()}
  }
  function prepare(h){
+  trail=[];detailList=[];
   const q=new URLSearchParams(h.split('?')[1]||'');
   if(h.startsWith('#find/')){
    page='search';try{kw=search.value=decodeURIComponent(h.slice(6).split('?')[0])}catch{kw=search.value=''}
@@ -159,45 +171,65 @@ function createNaviHistory(){
  }
  function initialProfile(h){
   if(h==='#guide/calendar'&&page==='guide'){NaviCalendar.jump();return}
-  const k=h.split('?')[0].split('/view/')[1];
-  if(!k||!isAtlas())return;
+  // Legacy Live links open the profile in this same render, never on a
+  // later frame which could already belong to a different concert.
+  const legacy=page==='live'&&h.startsWith('#live/idol/');
+  if(!legacy&&!isAtlas())return;
+  const path=h.split('?')[0];
+  let k=path.split('/view/')[1];
+  if(legacy){try{k=decodeURIComponent(path.split('/')[2])}catch{return}}
+  if(!k)return;
   const q=new URLSearchParams(h.split('?')[1]||'');
   if(people.has(+k)){
-   const tab=panes.includes(q.get('tab'))?q.get('tab'):'facts';
+   const tab=legacy?'live':panes.includes(q.get('tab'))?q.get('tab'):'facts';
+   if(tab==='songs')scoreTabs.delete(+k);
    if(tab==='songs'&&['picks','release','stage'].includes(q.get('songs')))scoreTabs.set(+k,q.get('songs'));
    if(tab==='live')Live.profileHTML.fromParams(+k,q);
    detailList=page==='idols'||page==='favs'?list().map(p=>p.i):[+k];
    if(!detailList.includes(+k))detailList=[+k];
    profile(+k,false,tab);
    if(q.has('look')&&Number.isInteger(+q.get('look')))swapLook(+q.get('look'))
-  }else if(Directory.lookup(k))Directory.open(k,false)
+  }else if(!legacy&&Directory.lookup(k))Directory.open(k,false)
+ }
+ // A public link has no tab snapshot. Build both layers before committing
+ // the entry so a reload or Back can never capture just the underlying list.
+ function renderHash(h,locate){
+  restoring=true;
+  try{
+   prepare(h);all();locate?.();initialProfile(h)
+  }finally{restoring=false}
+  save()
  }
  if('scrollRestoration' in history)history.scrollRestoration='manual';
  addEventListener('popstate',e=>{
-  const s=e.state?.imas21;
+  const s=current();
   // A new deep link fires popstate before hashchange. Do not let a pending
   // scroll or click from the previous page rewrite the incoming address.
-  if(!s){clearTimeout(dirty);action=null;skipHash='';kind='';going=false;return}
-  skipHash=location.href;setTimeout(()=>skipHash='',250);
+  clearTimeout(dirty);action=null;going=false;
+  if(!ready)cancelLoadingAction();
+  pending=ready&&!s;
+  if(!s){kind='';return}
   e.stopImmediatePropagation();
   // Back from the viewer leaves the existing profile, its scroll position
   // and the last viewed frame intact. Forward can reopen the same image.
   if(ready&&kind==='art'&&s.sheet?.id===cur&&personal()&&!s.sheet.art){
-   clearTimeout(dirty);action=null;going=false;kind=s.kind||'';
+   kind=s.kind||'';
    const viewer=gallery;gallery=null;
    if(viewer?.open)viewer.close();
    save();return
   }
-  if(ready)restore(s);else needFull(()=>restore(s))
+  if(ready)restore(s);else needFull()
  },true);
  addEventListener('hashchange',e=>{
-  if(skipHash&&e.newURL===skipHash){skipHash='';e.stopImmediatePropagation();return}
+  // Ignore superseded fragments and the hashchange paired with a restored
+  // popstate, regardless of how long painting the page took.
+  if((e.newURL&&e.newURL!==location.href)||current()){e.stopImmediatePropagation();return}
   if(!ready)return;
-  kind='';
+  clearTimeout(dirty);action=null;pending=false;kind='';gallery=null;
+  document.querySelector('dialog.v21-extra[open]')?.close();
   if(/^#find\//.test(location.hash)){
-   e.stopImmediatePropagation();if(modal.open)hide();reset();prepare(location.hash);all();pageTop()
+   e.stopImmediatePropagation();if(modal.open)hide();reset();renderHash(location.hash,pageTop)
   }
-  queue()
  },true);
  document.addEventListener('click',capture,true);
  document.addEventListener('submit',capture,true);
@@ -211,5 +243,5 @@ function createNaviHistory(){
  document.addEventListener('keydown',queue,true);
  window.addEventListener('scroll',queue,{passive:true});modal.addEventListener('scroll',queue,{passive:true});
  window.addEventListener('pagehide',()=>save());
- return {save,queue,push,back,has,openArt,prepare,initialProfile,personURL,look,loading,restore,get restoring(){return restoring}}
+ return {save,queue,push,back,has,openArt,renderHash,personURL,look,get loading(){return current()},restore,get restoring(){return restoring}}
 }

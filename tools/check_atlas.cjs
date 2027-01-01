@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const {chromium} = require('playwright');
+const {waitProfile, checkProfile} = require('./profile_ready.cjs');
 const root = path.resolve(__dirname, '..');
 const release = require('../UPDATE-STATUS.json');
 const home = 'https://imas-atlas.github.io/';
@@ -98,7 +99,10 @@ async function check(browser, site, width) {
     assert.match(await page.locator('.mu-song h1').innerText(),/ステップ/);
     await capture('song');
     await go('#live/show/cinderella10th_okinawa_day2~0/23','.lv-set [data-track="23"][open]');
-    await go('#idols/gk/view/60003?look=2','#dialog[open] .sn-stage');
+    const profileHash = '#idols/gk/view/60003?look=2';
+    const profileURL = new URL(profileHash,site).href;
+    await go(profileHash,'#dialog[open] .sn-stage');
+    await waitProfile(page,profileURL);
     await page.locator('.sn-stage img').first().evaluate(img=>img.decode());
     await capture('profile');
     // Exercise the actual share control without writing into a user's clipboard.
@@ -109,14 +113,17 @@ async function check(browser, site, width) {
     assert.equal(copied.pathname,'/');
     assert.match(copied.hash,/^#idols\/gk\/view\/60003\?/);
     assert.equal(new URLSearchParams(copied.hash.split('?')[1]).get('look'),'2');
+    await checkProfile(page,profileURL);
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForSelector('#dialog[open] .sn-stage[data-frame="2"]');
+    await waitProfile(page,profileURL);
     assert.deepEqual(failures,[]);
     console.log(width,brand,release.version,'root, metadata, release, icons, calendar, history, song, Live, profile share OK');
   } finally { await ctx.close(); }
 }
 
-(async()=>{
+module.exports = {serve};
+if(require.main===module)(async()=>{
   let server,browser;
   try {
     let site = process.env.SITE;

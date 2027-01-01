@@ -1,6 +1,7 @@
 'use strict';
 // Functional checks for search, script choice, neutral entry points and modal links.
 const assert=require('node:assert/strict'), {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
+const {waitProfile,checkProfile}=require('./profile_ready.cjs');
 const widths=process.argv.slice(2).map(Number);
 assert.ok(widths.length && widths.every(x=>Number.isSafeInteger(x) && x>0),
   '请指定一个或多个有效视口宽度，如 node tools/interface251.cjs 390 768 1440');
@@ -51,10 +52,14 @@ async function check(browser,width){
   const fields=page.locator('#dialog .sn-stats b');
   assert.deepEqual((await fields.allTextContents()).map(x=>x.replaceAll(' ','')),['男','18岁','8月19日','160cm','千叶县']);
   assert.equal(await fields.evaluateAll(a=>new Set(a.map(e=>getComputedStyle(e).fontSize)).size),1);
+  const href=new URL('#idols/sm/view/40042',site).href;
+  await waitProfile(page,href);
   const address=page.url();await hit('.sn-top [data-script=hant]');
   assert.equal(page.url(),address);assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');
+  await checkProfile(page,href);
   assert.match(await fields.last().innerText(),/千葉縣/);await screen('profile');
   await page.reload({waitUntil:'domcontentloaded'});await page.waitForSelector('#dialog .sn-stats',{timeout:95000});
+  await waitProfile(page,href);
   assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hant');assert.match(await fields.last().innerText(),/千葉縣/);
   await go('guide/map/offices','.pd-map-org');await page.waitForSelector('#dialog[open]',{state:'detached'});
   await page.waitForFunction(()=>[...document.querySelectorAll('.atlas-insignia img')].filter(i=>i.naturalWidth>0).length===6);

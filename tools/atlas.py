@@ -78,10 +78,12 @@ def commands(mode, base, out, exceptions=None):
     flags = ['--docs-base', base] if mode == 'docs' else []
     yield 'documents', ['python3','tools/project_docs.py','--check',*flags]
     yield 'snapshot', ['python3','tools/maintain.py','check']
+    if mode not in DEV and load(ROOT/'UPDATE-STATUS.json')['version'] != json.loads(git('show',base+':UPDATE-STATUS.json'))['version']:
+        yield 'release-notes', ['python3','tools/ship.py','--check-notes',base]
     yield 'fonts', ['python3','tools/check_fonts.py']
     yield 'layout', ['python3','tools/check_layout.py']
     yield 'reading-data', ['python3','tools/reading.py','--check','--base',base]
-    for name in ('preservation','acceptance','evidence','scope','atlas'):
+    for name in ('preservation','acceptance','evidence','scope','atlas','ship'):
         yield 'test-'+name, ['python3','tools/test_'+name+'.py']
     default = ROOT/'reviews/corrections'/(base+'.json')
     options = ['--exceptions',str(exceptions or default)] if exceptions or default.exists() else []
@@ -159,6 +161,10 @@ def report(out, data):
         lines.append('|{id}|{status}|{count}|{seconds}|{log}|'.format(**t))
     if data['mode']=='site' and (out/'release/results.json').exists():
         lines.extend(['','[逐项命令、宽度、检查数与 ZIP 校验值](release/results.json)'])
+        tasks=load(out/'release/results.json')['tasks']
+        lines.extend(['','耗时最长的五项可能并行执行，耗时不能直接相加。',''])
+        for t in sorted(tasks,key=lambda t:t['seconds'] or 0,reverse=True)[:5]:
+            lines.append(f"- [{t['id']}](release/{t['log']}) · {t['status']} · {t['seconds']} 秒")
     if data.get('error'):
         lines.extend(['', data['error']])
     (out/'report.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
@@ -181,6 +187,8 @@ def verify(mode, base, out, exceptions=None):
     try:
         for t in rows:
             then = time.monotonic()
+            t['status']='RUNNING'
+            report(out,data)
             print('START', t['id'],flush=True)
             path = out/t['log']
             with path.open('x') as log:
@@ -199,8 +207,12 @@ def verify(mode, base, out, exceptions=None):
     except BaseException as exc:
         data['status']='BLOCKED' if isinstance(exc,(OSError,KeyboardInterrupt)) else 'FAIL'
         data['error']=str(exc) or type(exc).__name__
-        if t['status']=='PENDING':
+        if t['status']=='RUNNING':
             t['status']=data['status']
+            t['seconds']=round(time.monotonic()-then,3)
+        for row in rows:
+            if row['status']=='PENDING':
+                row['status']='BLOCKED'
         raise
     finally:
         data['seconds']=round(time.monotonic()-start,2)

@@ -1,0 +1,49 @@
+name: Atlas release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: '恢复当前 main 的发布或清理，填写已通过候选验收的完整提交号'
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: atlas-release-main
+  cancel-in-progress: false
+jobs:
+  ship:
+    if: github.repository == 'imas-atlas/imas-atlas.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Check the ledger and install browser tools
+        run: |
+          python3 tools/test_ship.py
+          python3 tools/maintain.py check
+          npm ci --prefix tools/qa --ignore-scripts --no-audit --no-fund
+          tools/qa/node_modules/.bin/playwright install --with-deps --only-shell chromium
+          sudo apt-get install -y fonts-noto-cjk
+      # Releases created by GITHUB_TOKEN need their own upload and public checks.
+      - name: Confirm deployment, publish version changes, verify and clean the candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_PATH: ${{ github.workspace }}/tools/qa/node_modules
+        run: python3 -u tools/ship.py

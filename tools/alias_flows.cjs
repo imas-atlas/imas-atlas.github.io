@@ -34,6 +34,17 @@ function checkKeys(where,actual,[query,...expected]){
  if(query==='灰姑娘 TKMK')assert(!actual.includes('tokimekirunners'),message);
  if(query==='本家 GmW')assert(!actual.includes('girlmeetswonder'),message);
 }
+// Suggestions open the song with its selected stage. Its title and proof can
+// already be visible while an older address is still in the browser history.
+function songReady({site,key,title}){
+ const state=history.state?.imas21,live=state?.live;
+ if(live?.route!=='song'||live.selected!==key)return false;
+ const stage=Live.network.music.get(key).live[live.stagePick];
+ if(!stage)return false;
+ const hash='#songs/song/'+encodeURIComponent(key)+'?'+new URLSearchParams({stage:Live.network.rowToken(stage)});
+ return state.hash===hash&&location.href===new URL(hash,site).href&&
+  document.querySelector('.lv-song-head h1')?.innerText===title&&!!document.querySelector('.mt-names[open]');
+}
 async function test(browser,width){
  const touch=width<1000;
  const ctx=await browser.newContext({viewport:{width,height:width===320?568:touch?844:910},
@@ -100,11 +111,14 @@ async function test(browser,width){
 
   await hit(button);
   const names=page.locator('.mt-names');
+  await page.waitForURL(url=>decodeURIComponent(url.hash.split('?')[0])==='#songs/song/'+key);
   assert.equal(await page.innerText('.lv-song-head h1'),source.title);
   assert.equal(decodeURIComponent(new URL(page.url()).hash.split('?')[0]),'#songs/song/'+key);
   await hit(names.locator('summary'));
   const row=names.locator('dl > div').filter({hasText:alias});
   assert.equal(await row.locator('dt').innerText(),translation?'社区译名':'社区通称');
+  const song={site,key,title:source.title};
+  await page.waitForFunction(songReady,song);
   const proof=row.locator('a.mt-proof'),before=page.url();
   assert.equal(await proof.getAttribute('href'),source.url);
   assert.equal(await proof.getAttribute('target'),'_blank');
@@ -117,6 +131,7 @@ async function test(browser,width){
   assert.deepEqual(await tab.evaluate(()=>[document.title,!!window.opener,document.referrer]),['Source',false,'']);
   await tab.close();target='';
   assert.equal(page.url(),before);
+  assert.ok(await page.evaluate(songReady,song));
   assert.ok(await proof.isVisible());
   await finish('source');
   await page.goBack();await home.waitFor();

@@ -287,7 +287,7 @@ function show(html,mode){
 }
 function closeLayer(){
  if(['detail','person'].includes(dmode)&&NaviHistory.back('person'))return;
- hide();NaviHistory.queue()
+ hide();NaviHistory.save()
 }
 modal.addEventListener('cancel',e=>{e.preventDefault();closeLayer()});
 modal.addEventListener('scroll',()=>{modal.classList.toggle('v21-scrolled',modal.scrollTop>135)},{passive:true});
@@ -539,7 +539,7 @@ function applyAction(btn){
  if(d.page){if(modal.open)hide();Guide.exit()}
  else if(page==='guide'&&(d.l!==undefined||d.unit!==undefined||d.rel!==undefined)){
   if(d.unit===undefined)NaviHistory.push('live');
-  Guide.depart(d.unit!==undefined?'idols':'')
+  Guide.depart()
  }
  if(d.rel!==undefined)return Relations.act(d,btn);
  if(d.l!==undefined)return Live.handle(d,btn);
@@ -554,8 +554,14 @@ function applyAction(btn){
  if(d.brand){reset();brand=d.brand;all();pageTop()}
 }
 document.addEventListener('keydown',ev=>{
- if(ev.target.closest?.('.art-pop,.v21-extra'))return;
- if(modal.open){if(ev.target.closest('input,select,textarea,[data-cut],.profile-tabs,[data-score]'))return;if(dmode==='detail'&&ev.key==='ArrowRight')step(1);if(dmode==='detail'&&ev.key==='ArrowLeft')step(-1);return}
+ if(ev.altKey||ev.metaKey||ev.ctrlKey||ev.target.closest?.('.art-pop,.v21-extra'))return;
+ if(modal.open){
+  if(ev.target.closest('input,select,textarea,[data-cut],.profile-tabs,[data-score]'))return;
+  if(dmode==='detail'&&['ArrowRight','ArrowLeft'].includes(ev.key)){
+   step(ev.key==='ArrowRight'?1:-1);NaviHistory.save()
+  }
+  return
+ }
  if(ready&&!modal.open&&Live.key(ev))return;
  if(ev.key==='/'&&!ev.target.closest('input,select,textarea')){ev.preventDefault();skyAction('search')}
  if(ev.key==='Escape'&&ev.target===search){if(ready)actions.clear();else search.value='';search.blur()}
@@ -645,7 +651,12 @@ function memories(p){
 // Keep the six-branch map usable before the concert and record indexes are needed.
 // Offline builds insert the same dependencies inline in their original order.
 let Live,Relations,Guide,Credits,NaviCalendar;
-let ready=false,loadingTask=null,observer,waitingAction=null;
+let ready=false,loadingTask=null,observer,waitingAction=null,waitingAddress='';
+// A click or query queued during loading belongs only to that history entry.
+function cancelLoadingAction(){
+ if(waitingAction===runQuery)search.value='';
+ waitingAction=null;waitingAddress=''
+}
 const openWithMap=()=>/^#?(guide(\/map)?)?$/.test(location.hash);
 const NaviHistory=window.NaviHistory=createNaviHistory();
 function cancelSearch(){
@@ -656,7 +667,7 @@ function cancelSearch(){
  else all()
 }
 function startFull(){
- setTimeout(()=>NaviHistory.save(),0);
+ if(waitingAction&&location.href!==waitingAddress)cancelLoadingAction();
  window.ONBOARDING_LIGHT=false;
  NaviCalendar=createCalendar();
  Live=createLive(window.LIVE_DB);
@@ -668,14 +679,14 @@ function startFull(){
  ready=true;
  window.AtlasSuggest?.loaded();
  $('#loading')?.remove();
- if(NaviHistory.loading&&NaviHistory.loading.page){NaviHistory.restore(NaviHistory.loading);return}
- NaviHistory.prepare(address);
+ const saved=NaviHistory.loading;
+ if(saved?.page){NaviHistory.restore(saved);return}
  if(waitingAction===runQuery){search.value=input;return}
  if(!input&&document.querySelector('.s-hero')&&page==='guide'&&typeof location!=='undefined'&&openWithMap()){
-  Guide.dailyUpdate()
+  Guide.dailyUpdate();NaviHistory.save()
  }else{
   if(input){kw=input.trim();search.value=input}
-  all();NaviHistory.initialProfile(address)
+  NaviHistory.renderHash(address)
  }
 }
 const loadedScripts=new Set();
@@ -709,7 +720,7 @@ function needFull(action){
  if(ready){if(action)action();return}
  const badge=$('#load-state');
  if(action){
-  waitingAction=action;
+  waitingAction=action;waitingAddress=location.href;
   badge.hidden=false;
   badge.textContent='正在加载歌曲、演出与关系资料…'
  }
@@ -718,8 +729,8 @@ function needFull(action){
  loadingTask=loadBundle().then(()=>{
   badge.hidden=true;
   const next=waitingAction;
-  waitingAction=null;
-  if(next)next()
+  waitingAction=null;waitingAddress='';
+  if(next){next();NaviHistory.save()}
  },()=>{
   loadingTask=null;badge.hidden=false;
   badge.innerHTML='资料加载未完成 <button data-retry>重新加载</button>'
@@ -748,7 +759,7 @@ function boot(){
     observer.observe(daily)
    }
   }
-  window.addEventListener('hashchange',()=>{if(!ready)needFull(()=>{if(!openWithMap())pageTop()})})
+  window.addEventListener('hashchange',()=>{if(!ready&&!waitingAction)needFull(()=>{if(!openWithMap())pageTop()})})
  }else{
   $('#loading').textContent='正在打开 iM@S Atlas…';
   needFull()
