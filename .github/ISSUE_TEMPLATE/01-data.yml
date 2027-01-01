@@ -1,0 +1,34 @@
+name: 资料纠错或补充
+description: 报告人物、组合、歌曲、Live、时间线等条目的错误或遗漏。
+title: "【资料】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请把同一条资料的相关问题放在一起。这里公开可见，请用公开链接或书目信息说明依据，避免上传整本册页、歌词、音视频或私人聊天记录。
+  - type: input
+    id: entry
+    attributes:
+      label: 对应条目
+      description: "贴出站内完整链接，保留 # 后的内容。还未收录时写出作品与条目原名即可。"
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 目前的内容和建议修改
+      description: 写明哪里有误或缺漏、建议如何补正。若不同版本都成立，请分别说明适用范围。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 核查依据
+      description: 优先提供官网、唱片公司、活动页等链接，或给出可查的出版物、品番和页码。尚未找到来源时请写明待核实的线索。
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: 版本、场次与署名
+      description: 涉及歌曲时，请尽量写清录音版本、碟号和曲序，或演出日期、场次与曲序。区分组合署名、实际演唱、舞蹈支援、影像出演和整场出演。

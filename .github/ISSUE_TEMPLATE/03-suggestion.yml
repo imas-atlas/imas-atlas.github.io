@@ -1,0 +1,27 @@
+name: 使用体验或功能建议
+description: 提议改善新人引导、展示公平性、无障碍体验或其他功能。
+title: "【建议】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        一条建议聚焦一个使用场景。这里公开可见，描述需求时请省略个人资料和私人对话。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 在什么场景下遇到了困难
+      description: 你从哪个页面进入，想完成什么，在哪一步遇到了困难？可附站内链接。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望获得怎样的体验
+      description: 可以直接描述理想结果。若已有想法，也欢迎写出操作步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: 影响范围与验收方法
+      description: 如果涉及人物或企划排序，请说明可普遍适用的规则。也可补充电脑、手机、简繁切换或键盘操作下如何验证改进。

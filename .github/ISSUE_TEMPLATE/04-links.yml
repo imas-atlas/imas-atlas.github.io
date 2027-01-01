@@ -1,0 +1,38 @@
+name: 站点与社群推荐
+description: 推荐公开资源，或反馈已有入口迁址、失效及内容提醒问题。
+title: "【站点与社群】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可先在[站点与社群](https://imas-atlas.github.io/links/)查找现有条目。这里只收集公开信息，请勿提交私人群号、限时邀请、入群口令、个人联系方式或群聊截图。
+  - type: dropdown
+    id: request
+    attributes:
+      label: 希望如何处理
+      options:
+        - 推荐新站点或分区
+        - 补充或修正现有介绍
+        - 反馈迁址或失效
+        - 复核官方标识或内容提醒
+    validations:
+      required: true
+  - type: input
+    id: destination
+    attributes:
+      label: 站点名称和公开入口
+      description: 请尽量提供具体分区的长期 HTTPS 链接。反馈失效时可直接写出站内目录和条目名。
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 用途或需要修正的情况
+      description: 推荐时请说明主要语言、面向的企划及能找到的内容。迁址或失效时请说明原入口、发现日期和已知的新网址，便于保留旧收藏。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 运营主体、访问条件与核查依据
+      description: 可附官方互链、主办方公告或公开版规。请区分登录限制与失效。涉及内容提醒时，说明具体分区是否明确允许广泛讨论争议内容，避免仅按平台判断。

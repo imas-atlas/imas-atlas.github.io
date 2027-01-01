@@ -1,0 +1,47 @@
+name: 功能或显示问题
+description: 反馈检索、跳转、收藏、简繁切换、手机排版等异常。
+title: "【问题】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只需描述你实际遇到问题的设备。这里公开可见，请勿上传收藏备份、完整浏览记录、Cookie、令牌或含个人信息的截图。无需清空浏览器数据。
+  - type: input
+    id: page
+    attributes:
+      label: 出问题的页面
+      description: 提供站内完整链接或从首页进入的路径。使用离线版时请说明版本。
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: 遇到问题的设备
+      multiple: true
+      options:
+        - 手机
+        - 电脑
+        - 平板
+        - 其他或不确定
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统和浏览器
+      description: 知道版本、屏幕宽度、横竖屏、简体或繁体设置时也可补充。
+      placeholder: 例如 iOS、Safari、竖屏、繁体
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样能重现问题
+      description: 按顺序写出操作。搜索异常时请给出可公开的示例关键词。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际结果和预期结果
+      description: 说明看到的现象和希望发生的行为。可附已遮挡个人信息的局部截图。
+    validations:
+      required: true

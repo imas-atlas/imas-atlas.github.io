@@ -1,0 +1,49 @@
+# V2.5.1 双端视觉基线
+
+[设计规范](../../DESIGN-SYSTEM.md) · [截图清单和校验值](index.json) · [拍摄脚本](../../tools/visual_baseline.cjs) · [对比脚本](../../tools/compare_visual.py)
+
+这组截图记录[网站 V2.5.1](https://github.com/imas-atlas/imas-atlas.github.io/commit/cf8d7167758f472abe591e3efb7a6ff495de311f)在固定条件下的浏览器视口。每张 PNG 直接取自页面，没有拼接、补绘或清除界面元素。固定人物、曲目与场次用于重现布局。借用这些图做说明时请保留原有署名、作品名称和身份。
+
+| 页面和操作 | 1440 × 900 | 390 × 844 | 复核重点 |
+| --- | --- | --- | --- |
+| 首页，首次访问 | [桌面](home-desktop.png) | [手机](home-mobile.png) | 六企划卡、语言切换、导航和搜索框 |
+| 首页输入 `MOIW` | [桌面](search-desktop.png) | [手机](search-mobile.png) | 候选类型、日期、查看全部结果 |
+| 企划全景图 | [桌面](map-desktop.png) | [手机](map-mobile.png) | 六个节点、缩放控件、介绍和问答 |
+| 星耀季节初始阵容 | [桌面](starlit-desktop.png) | [手机](starlit-mobile.png) | 三席轮换、阵容切换和计数 |
+| SideM 人物档案 | [桌面](profile-desktop.png) | [手机](profile-mobile.png) | 构图、读音、声优、五项档案字号 |
+| 765 本家人物关系 | [桌面](relations-desktop.png) | [手机](relations-mobile.png) | 关系图、图例、关系手记入口 |
+| 联合曲 CRYST@LOUD | [桌面](song-desktop.png) | [手机](song-mobile.png) | 录音与舞台记录、演唱阵容、创作者 |
+| 灰姑娘女孩 Live | [桌面](live-desktop.png) | [手机](live-mobile.png) | 长标题、DAY2、演出歌单和场次切换 |
+| 首页点「iM@S 日历」 | [桌面](calendar-desktop.png) | [手机](calendar-mobile.png) | 日本日期、筛选、生日及关联条目 |
+| 站点与社群 | [桌面](links-desktop.png) | [手机](links-mobile.png) | 分类、筛选、收藏与子目录入口 |
+
+## 重新拍摄
+
+先按[贡献指南](../../CONTRIBUTING.md)安装测试依赖。从仓库根目录执行下面的命令。Playwright 默认使用配套 Chromium，也可将 `CHROMIUM` 环境变量设为现有浏览器的路径。每轮使用仓库外的新空目录，禁止把输出路径设在站内或直接指向参考图。
+
+```sh
+export NODE_PATH="$PWD/tools/qa/node_modules"
+review=$(mktemp -d ../atlas-visual-XXXXXX)
+node tools/visual_baseline.cjs --output "$review/quick" --quick --check
+```
+
+- **快速模式**　重拍上表 20 张。每次访问独立、空白的浏览器存储，从本地文件进入。等待目标界面、字体和视口内图片就绪，检查脚本错误、文档和打开弹窗的宽度。
+- **完整模式**　去掉 `--quick` 后加拍 1920 × 1080、768 × 1024、844 × 390、320 × 720 四种视口的同一组页面。另在桌面和手机各加拍 12 个状态，包括机构两页、入坑路线、时间线、辞典、四类人物目录、创作者、切换立绘和作者声明。总计 84 张，均附在本轮输出目录的 `index.json` 中。
+- **比较范围**　`--check` 自动比对仓库中保存的 20 张。另 64 张须人工复核或用两次完整输出比对。省略 `--check` 仅采集，保留实际结果供排查。
+
+要核查改动前后的全部页面，在两个版本上分开拍摄。下面的命令在同一终端运行，前后两次使用相同的 `review` 目录。先在改动前执行第一行，改动完成后执行后两行。
+
+```sh
+node tools/visual_baseline.cjs --output "$review/before"
+node tools/visual_baseline.cjs --output "$review/after"
+python3 tools/compare_visual.py "$review/before" "$review/after"
+```
+
+## 环境和结果解释
+
+本次采集使用 Debian 13、Node 24.24.0、Playwright 1.62.1、Chromium 131.0.6778.0、Pillow 13.0.0 和 Noto Sans CJK SC。站内英文使用内嵌字体。浏览器设为 `zh-CN`，简体、浅色、降低动态效果、设备像素比 1。时钟固定在日本时间 2027-01-01 12:00，保证日历和轮换顺序可比。手机、横屏及平板使用浏览器的触屏与移动视口模拟，真机软键盘、系统字号和浏览器栏需另行验证。
+
+- 对比会校验清单、图片尺寸、SHA-256、入口及拍摄条件。文件缺失、损坏、重复或场景不一致时先处理采集问题。不同浏览器版本会输出提示。
+- 单个像素任一 RGB 通道相差超过 24 计为变化。变化达到整图的 0.5%，或任一抽查的 96 × 96 区域达到 15%，工具列出需复核的文件并返回非零退出码。输出中的 `bounds` 是发生变化的外接矩形，顺序为左、上、右、下。微小差异也可能影响文字与焦点，请逐张查看。
+- 若多页同时出现细微文字偏移，先核实字体、浏览器和缩放。在同一环境分别拍摄旧版和新版，区分环境差异、预期内容更新与界面回归。避免通过放宽阈值或隐藏元素消除差异。
+- 只有在预期变化已获确认、页面和交互都已复核时，才以快速模式的原图更新受影响文件，逐项同步清单、环境记录和版本依据。提交前重跑 `--quick --check`，检查 README 中的引用，并记录差异原因。其他原图和日志保存在仓库外，避免附带本地路径、个人信息或浏览器存储。

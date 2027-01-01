@@ -1,0 +1,173 @@
+{
+  "site": "2.5.1",
+  "browser": "131.0.6778.0",
+  "playwright": "1.62.1",
+  "fixed": "2027-01-01T03:00:00Z",
+  "locale": "zh-CN",
+  "timezoneId": "Asia/Tokyo",
+  "scale": 1,
+  "mode": "quick",
+  "captures": [
+    {
+      "filename": "calendar-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "/",
+      "selector": "#navi-cal .nc-day[aria-current=date]",
+      "sha256": "0c00ef0e84d32da6d59919e58e84d72824a4d582896c348ab8797ce20408bbd7"
+    },
+    {
+      "filename": "calendar-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "/",
+      "selector": "#navi-cal .nc-day[aria-current=date]",
+      "sha256": "c1134c294a40a88191a9cb298553c66468ce6fb1038b5877e5befcf513a1dc08"
+    },
+    {
+      "filename": "home-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "/",
+      "selector": "#sky-search input",
+      "sha256": "359e820a1a92c953b98a83101c5d680948c71ca33fe07f020a0391e668fa8098"
+    },
+    {
+      "filename": "home-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "/",
+      "selector": "#sky-search input",
+      "sha256": "0582ff020e0904227973bd082737b0f6e7addc4784a73ac7a197c3b80e55712e"
+    },
+    {
+      "filename": "links-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "links/index.html",
+      "selector": "#cards .ld-card",
+      "sha256": "0ea46b4b3adf8cbb4e5e962c107e941730bda51b0bec878b2794f77880d9cc48"
+    },
+    {
+      "filename": "links-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "links/index.html",
+      "selector": "#cards .ld-card",
+      "sha256": "ad4b5653dfca2273df1a160dd8193406e05d29240e9eabafc686034d3b5d2b76"
+    },
+    {
+      "filename": "live-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#live/show/cinderella10th_okinawa_day2~0",
+      "selector": ".lv-set",
+      "sha256": "65d7862d671bfd5fdb562db83321894a05b70bcdc664aab2aea6ded03a4bea73"
+    },
+    {
+      "filename": "live-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#live/show/cinderella10th_okinawa_day2~0",
+      "selector": ".lv-set",
+      "sha256": "f7fb61655eae583a5a67d32f546931de8854043cceed5a5a50784de5bf129432"
+    },
+    {
+      "filename": "map-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#guide/map/main",
+      "selector": ".ng-ask",
+      "sha256": "233a810b2d33a2f04b17032d6e4f836a8613eea55563d6bc5fe62745e26fb12c"
+    },
+    {
+      "filename": "map-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#guide/map/main",
+      "selector": ".ng-ask",
+      "sha256": "1cf80c12a9063a081ff9f107336b2f9f658d4fa30e2cfb6d1e3b6a5c903337f3"
+    },
+    {
+      "filename": "profile-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#idols/sm/view/40042",
+      "selector": "#dialog[open] .sn-stage img",
+      "sha256": "7af4ca548e26ab1a9d48e4324921e33ea3c95fd923af05132e8c792fba83fee3"
+    },
+    {
+      "filename": "profile-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#idols/sm/view/40042",
+      "selector": "#dialog[open] .sn-stage img",
+      "sha256": "4e81879b7ae675a218f901ace45ab42a00dda76ad986630cf0f1a0826df44819"
+    },
+    {
+      "filename": "relations-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#relations/10002",
+      "selector": ".rn-ranking",
+      "sha256": "9916f8c96124d4cd230798e3ddd5c2167825fbf3734455d2e0ebb9485acf56df"
+    },
+    {
+      "filename": "relations-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#relations/10002",
+      "selector": ".rn-ranking",
+      "sha256": "02cb6e5bce26f15226c38223bae690172082d84a82805307fe47166f7a9447ad"
+    },
+    {
+      "filename": "search-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "/",
+      "selector": "#suggestions:not([hidden]) .suggest-rows button",
+      "sha256": "08f9b2cb0de9424cfa39f6e36ebb952a329a664bac11fbd5e530b334bfa8d0b9"
+    },
+    {
+      "filename": "search-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "/",
+      "selector": "#suggestions:not([hidden]) .suggest-rows button",
+      "sha256": "c9be645d66f5fbeefdf4f72588a65341ee28dc8d69b2be8e1524fa22ff1bd6ee"
+    },
+    {
+      "filename": "song-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#songs/song/crystloud",
+      "selector": ".mu-primary",
+      "sha256": "1d3f536d8223ba7d6c863554c12c0e977506d80a1724c05d32982622be4b18e1"
+    },
+    {
+      "filename": "song-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#songs/song/crystloud",
+      "selector": ".mu-primary",
+      "sha256": "62c21de235f214dc75530f37f4c98d72c826f118c8064b0ce3a47adb1f25234d"
+    },
+    {
+      "filename": "starlit-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#idols/st",
+      "selector": ".st-roles",
+      "sha256": "98b02c34040b360f53815dfee7e1c37ea674ef0c77646a81c4001391535e15ac"
+    },
+    {
+      "filename": "starlit-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#idols/st",
+      "selector": ".st-roles",
+      "sha256": "7309f68f5819bb0e56cede7a4729ac5ca516b8bd3aac313db5770a39aa286e3b"
+    }
+  ],
+  "failures": []
+}
