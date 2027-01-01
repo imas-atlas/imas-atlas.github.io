@@ -78,12 +78,40 @@ async function capture(browser, out, [device, width, height], [key, target, sele
       await page.locator('#navi-cal').evaluate(el => el.scrollIntoView({behavior:'instant'}));
     }
     await page.waitForTimeout(350);
-    await page.evaluate(async () => {
+    // Element rectangles alone include images clipped by a scroll container.
+    // Chromium may never load those lazy images, even after an explicit decode().
+    // IntersectionObserver takes ancestor clipping into account. Bound the entire
+    // operation outside the page, including font loading and animation frames.
+    let deadline;
+    const timeout = new Promise((_, reject) => {
+      deadline = setTimeout(() => reject(new Error('visible assets did not settle within 20s')), 20000);
+    });
+    const readyForCapture = page.evaluate(async () => {
       await document.fonts.ready;
-      const visible = [...document.images].filter(img => {
+      const candidates = [...document.images].filter(img => {
         const box = img.getBoundingClientRect();
         return box.width && box.height && box.bottom > 0 && box.right > 0 &&
           box.top < innerHeight && box.left < innerWidth && getComputedStyle(img).visibility === 'visible';
+      });
+      const visible = await new Promise(resolve => {
+        if (!candidates.length) return resolve([]);
+        const pending = new Set(candidates);
+        const images = new Set();
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            pending.delete(entry.target);
+            if (entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0) {
+              images.add(entry.target);
+            } else {
+              images.delete(entry.target);
+            }
+          }
+          if (!pending.size) {
+            observer.disconnect();
+            resolve([...images]);
+          }
+        });
+        candidates.forEach(image => observer.observe(image));
       });
       await Promise.all(visible.map(img => img.decode().catch(() => {
         throw Error('image did not decode ' + img.getAttribute('src'));
@@ -95,6 +123,11 @@ async function capture(browser, out, [device, width, height], [key, target, sele
         }
       }
     });
+    try {
+      await Promise.race([readyForCapture, timeout]);
+    } finally {
+      clearTimeout(deadline);
+    }
     const png = await page.screenshot({ path: path.join(out,filename), animations:'disabled', caret:'hide' });
     if (errors.length) throw Error(errors.join(', '));
     return { filename, width, height, target: target || '/', selector, sha256: createHash('sha256').update(png).digest('hex') };
@@ -131,6 +164,7 @@ async function main() {
       while (queue.length) {
         const [d,test] = queue.shift();
         const id = test[0]+'-'+d[0];
+        console.log('START', id);
         try {
           manifest.captures.push(await capture(browser,out,d,test));
           console.log('OK',id);
