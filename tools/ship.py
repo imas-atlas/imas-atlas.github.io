@@ -214,7 +214,7 @@ def snapshot(sha, tag=None, *, published=False):
     return current
 
 
-def release(spec, expected=None):
+def release(spec, expected=None, *, propagating=False):
     """List drafts too. Never adopt somebody else's draft or promote a prerelease."""
     tag = spec['tag_name']
     releases, page = [], 1
@@ -227,10 +227,12 @@ def release(spec, expected=None):
     matches = [r for r in releases if r['tag_name'] == tag]
     require(len(matches) <= 1, '同一版本有多个 Release')
     for row in releases:
+        if expected is not None and row['id'] == expected:
+            require(row['tag_name'] == tag, 'Release 标签已改变')
         if not row['draft'] and not row['prerelease'] and re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', row['tag_name']):
             require(version(row['tag_name'][1:]) <= version(tag[1:]), '已有较新正式版，保留 Latest')
     if not matches:
-        require(expected is None, 'Release 已消失')
+        require(expected is None or propagating, 'Release 已消失')
         return None
     item, = matches
     require(expected is None or item['id'] == expected, 'Release ID 改变')
@@ -259,24 +261,40 @@ def writable(spec):
     require('refs/heads/'+candidate(sha) in snapshot(sha, spec['tag_name']), '候选已不存在，停止写入')
 
 
+def acknowledged(spec, rid, files, verified, uploaded):
+    # POST can be visible on the writer before the paginated list is up to date.
+    # Never replay a mutation, never wait for changed identities or lost evidence.
+    for attempt in range(19):
+        item = release(spec, rid, propagating=True)
+        if item:
+            require(item['draft'], '草稿已被其他操作发布')
+            present = assets(item, files)
+            require(verified.items() <= present.items(), '草稿附件发生变化')
+            for name, asset_id in uploaded.items():
+                require(name not in present or present[name] == asset_id, '同名附件 ID 已改变')
+            if uploaded.items() <= present.items():
+                return present
+        if attempt == 18:
+            raise ValueError(f'Release {rid} 或上传结果尚未同步，请核实后恢复')
+        if not attempt:
+            report(f'等待 GitHub 返回草稿 {rid} 及对应附件，仅重查读取结果。')
+        time.sleep(5)
+
+
 def publish(spec, files, temp):
     """Only add missing draft assets. Compare every upload with an authenticated download."""
     item = release(spec)
     if item and not item['draft']:
-        return item['id']
+        return item['id'], assets(item, files)
     if not item:
         writable(spec)
         require(release(spec) is None, '创建前出现同版 Release，请重新核实')
         item = api('releases', 'POST', dict(**spec, draft=True, prerelease=False))
         report(f"已创建 {spec['tag_name']} 草稿，Release ID {item['id']}。")
     rid = item['id']
-    verified, uploaded = {}, {}
+    verified, uploaded = {}, assets(item, files)
     while True:
-        item = release(spec, rid)
-        require(item['draft'], '草稿已被其他操作发布')
-        present = assets(item, files)
-        require(uploaded.items() <= present.items(), '上传结果尚未同步或已被替换，请核实后恢复')
-        require(verified.items() <= present.items(), '草稿附件发生变化')
+        present = acknowledged(spec, rid, files, verified, uploaded)
         for name, asset_id in present.items():
             if name not in verified:
                 destination = temp/name
@@ -290,22 +308,27 @@ def publish(spec, files, temp):
         if not missing:
             api(f'releases/{rid}', 'PATCH', dict(draft=False, prerelease=False, make_latest='true'))
             report('草稿双附件逐字节回读通过，已提交正式发布与 Latest 请求。')
-            return rid
+            return rid, verified
         name = missing[0]
         upload = api(f'releases/{rid}/assets?name={name}', 'POST', upload=files[name])
         require(upload['name'] == name and upload['state'] == 'uploaded', '上传未完成 '+name)
         uploaded[name] = upload['id']
 
 
-def public(spec, rid, files, wait=False):
+def public(spec, rid, files, pinned, wait=False):
     """Only propagation delays are retried. A conflicting tag, release or asset stops the run."""
     tag, sha = spec['tag_name'], spec['target_commitish']
     deadline = time.monotonic() + 90
     while True:
         remote = snapshot(sha, tag)
-        item = release(spec, rid)
+        item = release(spec, rid, propagating=wait)
+        if item is None:
+            require(time.monotonic() < deadline, '已确认的 Release 未在时限内同步')
+            time.sleep(5)
+            continue
         present = assets(item, files)
         require(present.keys() == files.keys(), '正式版附件缺失')
+        require(present == pinned, '公开附件 ID 已改变')
         if 'refs/tags/'+tag in remote and not item['draft']:
             latest = api('releases/latest')
             if latest['id'] == rid:
@@ -345,8 +368,8 @@ def deliver(spec, temp):
     archive = f'iMAS-Atlas-V{v}-offline.zip'
     files = {name: build/name for name in (archive, archive+'.sha256')}
     with stage('Release 与附件核对'):
-        rid = publish(spec, files, temp)
-        checked = public(spec, rid, files, wait=True)
+        rid, pinned = publish(spec, files, temp)
+        public(spec, rid, files, pinned, wait=True)
     landing = WEB+'/releases/tag/'+tag
     download(WEB+'/releases/latest', os.devnull, landing)
     git('fetch', '--no-tags', WEB+'.git', 'refs/tags/'+tag)
@@ -363,7 +386,7 @@ def deliver(spec, temp):
     report(f'[{tag}]({landing}) · Latest · SHA-256 `{(fetched/(archive+".sha256")).read_text().split()[0]}`')
 
     def recheck():
-        require(public(spec, rid, files) == checked, '公开附件已变化')
+        public(spec, rid, files, pinned)
     return recheck
 
 

@@ -201,7 +201,87 @@ class Shipping(unittest.TestCase):
         self.ship()
         self.assertEqual(self.writes, ['draft', ZIP, ZIP+'.sha256', 'publish', 'delete'])
 
-    def test_stale_asset_list_cannot_repeat_an_upload(self):
+    @patch('ship.time.sleep')
+    def test_transient_release_and_asset_visibility(self, sleep):
+        pending = set()
+        def lag(path, *args, **kwargs):
+            result = self.api(path, *args, **kwargs)
+            if path.startswith('releases?') and self.writes and len(self.writes) not in pending:
+                count = len(self.writes)
+                pending.add(count)
+                if count in (1,4):
+                    return []
+                if count in (2,3):
+                    return [dict(result[0], assets=result[0]['assets'][:-1])]
+            return result
+        ship.api.side_effect = lag
+        self.ship()
+        self.assertEqual(sleep.call_count, 4)
+        self.assertEqual(self.writes, ['draft', ZIP, ZIP+'.sha256', 'publish', 'delete'])
+
+    @patch('ship.time.sleep')
+    def test_draft_never_visible(self, sleep):
+        def missing(path, *args, **kwargs):
+            result = self.api(path, *args, **kwargs)
+            return [] if path.startswith('releases?') else result
+        ship.api.side_effect = missing
+        with self.assertRaisesRegex(ValueError, '尚未同步'):
+            self.ship()
+        self.assertEqual(sleep.call_count, 18)
+        self.assertEqual(self.writes, ['draft'])
+
+    @patch('ship.time.sleep')
+    def test_identity_changes_do_not_wait(self, sleep):
+        def conflict(path, *args, **kwargs):
+            rows = self.api(path, *args, **kwargs)
+            if path.startswith('releases?') and self.content:
+                return [dict(rows[0], assets=[dict(rows[0]['assets'][0], id=999)])]
+            return rows
+        ship.api.side_effect = conflict
+        with self.assertRaisesRegex(ValueError, '同名附件'):
+            self.ship()
+        self.assertEqual(self.writes, ['draft', ZIP])
+        with patch.dict(self.releases[0], tag_name='other'), self.assertRaisesRegex(ValueError, '标签已改变'):
+            ship.release(dict(tag_name='v2.6.3'), 7, propagating=True)
+        sleep.assert_not_called()
+
+    @patch('ship.time.sleep')
+    def test_resume_pins_assets_from_first_read(self, sleep):
+        self.fail_upload = ZIP+'.sha256'
+        with self.assertRaises(OSError):
+            self.ship()
+        self.fail_upload = None
+        count = 0
+        def lag(path, *args, **kwargs):
+            nonlocal count
+            rows = self.api(path, *args, **kwargs)
+            if path.startswith('releases?'):
+                count += 1
+                if count in (2,3):
+                    return [dict(rows[0], assets=[])]
+            return rows
+        ship.api.side_effect = lag
+        self.ship()
+        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual(self.writes, ['draft', ZIP, ZIP+'.sha256', 'publish', 'delete'])
+
+    @patch('ship.time.sleep')
+    def test_first_public_reply_must_keep_draft_asset_ids(self, sleep):
+        def changed(path, *args, **kwargs):
+            rows = self.api(path, *args, **kwargs)
+            if path.startswith('releases?') and 'publish' in self.writes:
+                files = rows[0]['assets']
+                return [dict(rows[0], assets=[dict(files[0], id=88), files[1]])]
+            return rows
+        ship.api.side_effect = changed
+        with self.assertRaisesRegex(ValueError, '公开附件 ID 已改变'):
+            self.ship()
+        self.assertEqual(self.writes, ['draft', ZIP, ZIP+'.sha256', 'publish'])
+        self.assertIn(REF, self.refs)
+        sleep.assert_not_called()
+
+    @patch('ship.time.sleep')
+    def test_stale_asset_list_cannot_repeat_an_upload(self, sleep):
         def stale(path, *args, **kwargs):
             result = self.api(path, *args, **kwargs)
             if path.startswith('releases?') and self.content:

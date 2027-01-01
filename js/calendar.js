@@ -236,9 +236,15 @@ function createCalendar(){
    const returning=recent&&!document.getElementById('navi-cal');
    if(!document.getElementById('navi-cal'))Guide.go('map',true);
    if(returning&&returnY>0){
-     window.scrollTo({top:returnY,behavior:'instant'});NaviHistory.queue();return
+     window.scrollTo({top:returnY,behavior:'instant'});NaviHistory.save();return
    }
-   requestAnimationFrame(()=>{scrollCal();NaviHistory.queue()})
+   const target=document.getElementById('navi-cal'),address=location.href;
+   requestAnimationFrame(()=>{
+     if(location.href!==address||!target?.isConnected)return;
+     scrollCal();
+     // A refresh may capture the entry before the throttled scroll handler.
+     NaviHistory.save()
+   })
  }
  function restore(s){
    if(!filters.some(([key])=>key===s.filter)||!/^\d{4}-\d{2}-\d{2}$/.test(s.picked)||

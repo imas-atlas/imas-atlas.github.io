@@ -213,6 +213,37 @@ async function exercise(browser,site,width) {
       assert.deepEqual(errors,[]);
       console.log(width,mode,'round',round,'OK');
     }
+    // Capture the very first frame that shows the calendar, even if the test
+    // process is busy. A debounced history save will be too late on refresh.
+    const calendar = '#guide/calendar';
+    await page.evaluate(hash=>{
+      window.firstCalendarView = null;
+      {
+        const sample = () => {
+          const top = document.querySelector('#navi-cal')?.getBoundingClientRect().top;
+          if(location.hash===hash && top>=0 && top<innerHeight && scrollY>0 &&
+              (top<40 || scrollY+innerHeight>=document.documentElement.scrollHeight-1)){
+            const entry=history.state?.imas21;
+            window.firstCalendarView={saved:entry?.y,hash:entry?.hash,scroll:scrollY};
+          } else requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+      }
+      location.hash=hash;
+    },calendar);
+    const view=await (await page.waitForFunction(()=>window.firstCalendarView)).jsonValue();
+    assert.equal(view.hash,calendar);
+    assert.equal(view.saved,view.scroll,'first visible calendar frame must already be saved');
+    await page.reload(load);
+    await page.waitForFunction(hash=>{
+      const top=document.querySelector('#navi-cal')?.getBoundingClientRect().top;
+      const entry=history.state?.imas21;
+      return location.hash===hash && entry?.hash===hash && scrollY===entry.y &&
+        scrollY>0 && top>=0 && top<innerHeight &&
+        (top<40 || scrollY+innerHeight>=document.documentElement.scrollHeight-1);
+    },calendar);
+    assert.deepEqual(errors,[]);
+    console.log(width,mode,'immediate calendar refresh OK');
   } catch (error) {
     console.error(width,'round',round,page.url(),errors,await page.evaluate(()=>window.routeTrace).catch(()=>null));
     throw error;
