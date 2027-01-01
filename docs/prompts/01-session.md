@@ -5,6 +5,8 @@
 ```text
 按维护规范 V1.1 或仓库中更新的规范操作。先从 HANDOFF.md 找到当前规范、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站使用 js/、css/、data/，离线构建入口为 tools/build.py。根据本次授权验收。网站发布前先完成本地整体验收、字体与视觉比对，人工查看电脑、手机、平板和禁网离线版。确认允许发布后，先将候选提交推送至 release-verify/ 下的新分支，核实该提交的 Actions 成功且主分支未变，才可快进同一提交。只读演练禁止远端写入。
 
+按 docs/MAINTENANCE.md 第 5 节完成授权范围内的发布收尾。逐条登记本轮候选和重试分支全名、完整 SHA 与检查链接。网站新版本上线复核后发布 GitHub Release，核实标签、实际网站提交和 Latest。纯维护不发新版本，补发用原网站提交。验收通过后按记录逐条核对并清理本轮临时分支，保留有变动或仍在使用的分支。回读远端，按交接单报告结果与遗留项。
+
 请从当前 GitHub 仓库接手 iM@S Atlas（偶像大师入坑指南与全企划图鉴）。把自己当作第一次参与的维护者。不要假定你读过旧会话，也不要依据个人记忆或早期备份恢复站点。
 
 唯一正式仓库是 https://github.com/imas-atlas/imas-atlas.github.io

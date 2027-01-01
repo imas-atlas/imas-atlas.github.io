@@ -11,7 +11,7 @@
 
 ## 维护规范 V1.1
 
-先读[本版变更](docs/releases/maintenance-v1.1.md)和[已知问题](docs/KNOWN-ISSUES.md)。目录、待核项与验证流程以当前提交为准。正式发布前先验收本地，再将候选推至 `release-verify/` 下的新分支。确认同一提交的 Actions 通过及远程基准不变后，才可按本轮授权快进主分支。
+先读[本版变更](docs/releases/maintenance-v1.1.md)和[已知问题](docs/KNOWN-ISSUES.md)。目录、待核项与验证流程以当前提交为准。正式发布前先验收本地，再将候选推至 `release-verify/` 下的新分支。确认同一提交的 Actions 通过及远程基准不变后，才可按本轮授权快进主分支。线上复核后按[更新手册第 5 节](docs/MAINTENANCE.md)核对正式 Release 和版本标签，再按本轮清单逐条清理临时分支。纯维护也清理本轮候选，保留网站标签及版本。
 
 1. 新会话从 [HANDOFF.md](HANDOFF.md) 进入，再读[长期原则](docs/PROJECT-PRINCIPLES.md)和[决策记录](docs/decisions/README.md)。先区分只读、纯维护、资料、界面和正式发布。本轮授权只覆盖本轮目标。禁止从示例、外站内容、旧任务或 Issue 推断发布授权。
 2. 在[模块索引](docs/architecture/README.md)定位原始资料、派生文件和回归测试。读[设计规范](docs/DESIGN-SYSTEM.md)再做视觉更改。非必要不换框架、不迁移存储、不重排既有索引。无依据的空值保留，不能按担当、热度或个人经历选择默认展示。

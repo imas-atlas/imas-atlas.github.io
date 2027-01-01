@@ -27,3 +27,4 @@
 
 - [ ] 已检查差异和附件，未包含令牌、个人收藏备份、浏览记录、私人聊天或未经允许公开的内容。
 - [ ] 已列出实际执行的检查、失败或跳过项，以及需要维护者作出的决定。
+- [ ] 如涉及发布，已在[交接单](https://github.com/imas-atlas/imas-atlas.github.io/blob/main/docs/releases/handoff-template.md)登记本轮候选及重试分支。合入后补记 Release 核验和临时分支清理结果。

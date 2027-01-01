@@ -53,3 +53,4 @@ python3 tools/project_docs.py --check
 - [防丢失检查](../docs/preservation.md)发现差异时优先恢复误改。确属纠错时逐项提交公开依据，文件名为 `reviews/corrections/<基准完整提交号>.json`，脚本只取本次基准对应的记录。私下演练可用第 4 个参数传入外部文件。内容须人工审查，不能批量放行。历史核查清单保留结案记录。
 - [自动检查](workflows/verify.yml)面向 `release-verify/**` 候选、主分支、指向主分支的 PR 和手动运行，仅读仓库。不要将它当作 Pages 发布开关。依照[维护规范 V1.1](../docs/releases/maintenance-v1.1.md)先在本地完成对应验收，再检查候选分支通过，核实远程没有前进。
 - 交付前用 `git diff --check` 和 `git status --short` 核对范围。保留当前已验提交或完整文件树的标识。提交后核对实际树、Pages 成功记录和线上页面。工作区、分支或基准改变时重验。
+- 按[更新手册第 5 节](../docs/MAINTENANCE.md)核对网站版本的正式 Release 和标签，逐条清理本轮临时分支并回读远端。纯维护不重发网站版本。
