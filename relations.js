@@ -59,14 +59,7 @@ function createRelations(api,stories){
  }
  const fresh=()=>({ids:[],filter:'all',small:false,cross:false,metric:'mix',offset:0,limit:6});
  let state=fresh(),past=[],qz=null,observer;
- const seedPerson={as:10002,cg:20084,ml:30004,sm:40034,sc:50011,gk:60001,ds:70001,va:70003,rival:70007,st:70009};
  const twins=[10009,10010];
- const starts=[
-  ['亲属 · 双海姐妹',twins],['同组 · FRAME',units.find(g=>g.uid===55).members],
-  ['跨组 · Fumage',units.find(g=>g.uid===67).members],
-  ['跨企划 · ハーモニクス',[30013,30034,20050,20103]],
-  ['昔日队友 · SyngUp!',units.find(g=>g.uid===126).members]
- ];
  const topics=Object.keys(labels);
  const matchesKind=(e,k)=>k==='all'||(k==='notes'?!!e.v:k===e.kind);
  const tagColor=k=>`style="--rtype:${hues[k]}"`;
@@ -227,19 +220,19 @@ function createRelations(api,stories){
   const selected=ids.map(i=>`<div class="rn-pick">${portrait(i)}${btn('remove',icon('x',14),i,'','aria-label="移除'+esc(name(i))+'"')}</div>`).join('');
   return `<section class="rn-box rn-pickbox">
    <div class="rn-line">${selected}${ids.length<6?`<div class="rn-input">${icon('search',18)}<input id="rn-search" aria-label="添加人物" type="search" autocomplete="off" placeholder="${ids.length?'再加一位，查共同关系':'搜人物名、别称或声优'}"><div id="rn-options" hidden></div></div>`:hint('已选 6 人')}${ids.length>1?btn('only','只看第一位',ids[0],'rn-link'):''}</div>
-   <div class="rn-short"><small>试试看</small>${starts.map(([s,a])=>btn('select',s,a)).join('')}</div>
+   <div class="rn-short"><small>选择一位查看伙伴，添加多位可对照共同录音、同台和人物手记。</small></div>
   </section>`
  }
  function header(){
   return `<div class="rn-head"><div>${past.length||api.hasReturn()?btn('back',icon('back',15)+' 返回','','rn-link'):''}<h1>关系探索</h1>${btn('help','？','','rn-help','aria-label="关系探索使用说明"')}</div><div class="rn-actions">${btn('person',icon('shuffle',16)+' 随机认人','','rn-light')}${btn('random',icon('book',16)+' 随机读手记','','rn-light')}${btn('quiz',icon('cards',16)+' 猜关系','','rn-main')}</div></div>`
  }
  function lookup(q){
-  const term=norm(q);
+  const term=searchNorm(q);
   const found=filterIds(term),hits=found.filter(known);
   // ARMooo has a translated name containing the family name. Don't add
   // Ritsuko to a query specifically asking for the Futami sisters.
-  const candidates=found.includes(-1)?twins:term?uniq([...hits,...idols.filter(p=>norm(aliases[p.i]).includes(term)||belongs(p).some(g=>groupMatch(g,term))).map(p=>p.i)]):uniq([...favs,...Object.values(seedPerson)]);
-  const entries=term?stories.filter(v=>norm([v.title,v.spoiler?'':v.body,v.ids.map(name)].join(' ')).includes(term)):[];
+  const candidates=found.includes(-1)?twins:term?uniq([...hits,...idols.filter(p=>searchNorm(aliases[p.i]).includes(term)||belongs(p).some(g=>groupMatch(g,term))).map(p=>p.i)]):[...favs].filter(known);
+  const entries=term?stories.filter(v=>searchNorm([v.title,v.spoiler?'':v.body,v.ids.map(name)].join(' ')).includes(term)):[];
   return [candidates,entries]
  }
  function results(q){
@@ -250,8 +243,11 @@ function createRelations(api,stories){
   const box=$('#rn-options');
   if(!box)return;
   const [a,v]=lookup(input.value);
+  const family=Object.entries(window.imasSiteFinder?.families||{}).find(([n])=>searchNorm(n)===searchNorm(input.value))?.[1];
+  const together=family?btn('select','一起查看 · '+esc(family.map(name).join('、')),family):'';
   const found=a.filter(i=>!state.ids.includes(i)).slice(0,10);
-  box.innerHTML=`${input.value?'':hint('我的收藏与推荐人物')}${found.map(i=>btn('add',face(i)+`<span>${esc(name(i))}<small>${brands[people.get(i).b][0]} · ${esc(people.get(i).jp)}</small></span>＋`,i)).join('')}${v.slice(0,4).map(z=>btn('select',stamp(z.kind)+esc(z.spoiler?z.ids.map(name).join(' × '):z.title),z.ids)).join('')}${!found.length&&!v.length?hint('找不到其他人物，请换个名字试试。'):''}`;
+  if(!input.value&&!found.length){box.hidden=true;box.innerHTML='';return}
+  box.innerHTML=`${together}${input.value?'':hint('我的收藏')}${found.map(i=>btn('add',face(i)+`<span>${esc(name(i))}<small>${brands[people.get(i).b][0]} · ${esc(people.get(i).jp)}</small></span>＋`,i)).join('')}${v.slice(0,4).map(z=>btn('select',stamp(z.kind)+esc(z.spoiler?z.ids.map(name).join(' × '):z.title),z.ids)).join('')}${!together&&!found.length&&!v.length?hint('找不到其他人物，请换个名字试试。'):''}`;
   box.hidden=false
  }
  function atlas(ids,rows,rank){
@@ -399,10 +395,11 @@ function createRelations(api,stories){
  let rankSize=0;
  function draw(){
   observer?.disconnect();index();
-  if(!state.ids.length&&!state.empty)state.ids=[[...favs].find(known)||seedPerson[brand]||10002];
+  if(!state.ids.length)state.empty=true;
   if(kw){$('#list').innerHTML=header()+results(kw);return}
   if(state.empty){
-   $('#list').innerHTML=header()+picker()+`<section class="rn-box rn-found"><h2>想从谁开始？</h2>${hint('从任意企划选一位，也可以直接搜索。')}<div class="rn-results">${[...Object.values(seedPerson)].map(i=>btn('only',face(i)+`<span>${esc(name(i))}<small>${brands[people.get(i).b][0]}</small></span>`,i,'rn-person')).join('')}</div></section>`;
+   const saved=[...favs].filter(known);
+   $('#list').innerHTML=header()+picker()+`<section class="rn-box rn-found"><h2>${saved.length?'从我的收藏开始':'想从谁开始？'}</h2>${hint('可以搜索偶像姓名、别称或声优，也可以从图鉴中选择人物。')}<div class="rn-results">${saved.map(i=>btn('only',face(i)+'<span>'+esc(name(i))+'</span>',i,'rn-person')).join('')}</div><div class="rn-short">${[...Directory.primary,...Directory.more].map(b=>'<button data-atlas-brand="'+b+'">'+esc(brands[b][0])+'</button>').join('')}</div></section>`;
    return
   }
   const {filter,small,cross,ids}=state,events=shared(ids),rows=events.filter(e=>matchesKind(e,filter)),single=ids.length===1;

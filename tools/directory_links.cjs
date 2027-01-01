@@ -52,6 +52,24 @@ async function check(browser,site,width){
   assert.ok(await p.evaluate(()=>Array.from(document.querySelectorAll('main a')).every(a=>a.protocol==='https:'&&a.target==='_blank'&&a.relList.contains('noopener')&&a.relList.contains('noreferrer'))));
   assert.ok(await p.evaluate(()=>ATLAS_SITES.sites.every(d=>d.links.every(l=>AtlasPins.valid(l.id)&&document.querySelector('[data-entry="'+l.id+'"] .ld-title a').getAttribute('href')===l.url))));
   assert.equal(await p.locator('.ld-warn').count(),await p.evaluate(()=>ATLAS_SITES.sites.flatMap(d=>d.links).filter(l=>l.notice).length));
+  assert.ok(await p.evaluate(()=>ATLAS_SITES.sites.find(d=>d.id==='tieba').links.every(l=>{
+   const u=new URL(l.url);return u.pathname==='/f'&&l.name===l.label&&l.label===u.searchParams.get('kw')+'吧'
+  })));
+  // Favorites saved before the Tieba links moved to the forum home pages.
+  for(const id of ['c978cf76044cad67','04be3d23467b029e','95d3d3dd41989b29'])
+   assert.equal(await p.locator('[data-dir=tieba] [data-pin="'+id+'"]').count(),1);
+  assert.ok(await p.evaluate(()=>Array.from(document.querySelectorAll('.ld-warn')).every(w=>w.textContent==='⚠ 内容提醒'&&w.closest('[data-entry]'))));
+  assert.ok(await p.evaluate(()=>ATLAS_SITES.sites.flatMap(d=>d.links).every(l=>
+   !l.referenceOnly||!document.querySelector('[data-entry="'+l.id+'"] .ld-source'))));
+  assert.doesNotMatch(await p.locator('#cards').textContent(),/精品区|运营者身份|第 393 串|未实测|可核实/);
+  assert.equal(await one('.ld-badge.official').evaluate(b=>getComputedStyle(b).color),'rgb(8, 112, 82)');
+  await click('[data-script=hant]');
+  assert.equal(await one('h1').innerText(),'站點與社群');
+  assert.ok(await p.evaluate(()=>ATLAS_SITES.sites.flatMap(d=>d.links).filter(l=>l.labelLang==='ja').every(l=>
+   document.querySelector('[data-entry="'+l.id+'"] .ld-title a').textContent.includes(l.label))));
+  await checkState('traditional');
+  await click('[data-script=hans]');
+  assert.equal(await one('h1').innerText(),'站点与社群');
   assert.equal(await p.locator('[data-dir=youtube] a.ld-main').count(),0);
   await click('[data-dir=tieba] .ld-toggle');
   await checkState('details');
@@ -64,6 +82,10 @@ async function check(browser,site,width){
   await click('[data-clear]');
   await p.fill('#query','閃耀色彩');const matches=await totals();assert.ok(matches[1]>0);
   await p.fill('#query','闪耀色彩');assert.deepEqual(await totals(),matches);
+  for(const [plain,trad] of [['游戏','遊戲'],['声优','聲優'],['讨论','討論']]){
+   await p.fill('#query',plain);const rows=await totals();assert.ok(rows[1]>0);
+   await p.fill('#query',trad);assert.deepEqual(await totals(),rows);
+  }
   for(const [query,project] of [['GKMS','gk'],['346','cg'],['SideM','sm'],['765','as'],['876','ds'],['百万','ml'],['283','sc']]){
    await p.fill('#query',query);
    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('[data-entry]')].map(n=>n.dataset.entry).sort()),
@@ -90,13 +112,21 @@ async function check(browser,site,width){
   await p.setInputFiles('#nx-file',{name:'copy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))});
   await p.waitForFunction(()=>document.querySelector('#nx-report')?.textContent.includes('已合并 1 项'));
   assert.deepEqual(await p.evaluate(()=>[...AtlasPins.read()]),[id]);
+  const ids=a.map(([key])=>key).sort();
+  await p.setInputFiles('#nx-file',{name:'all.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...file,sites:ids}))});
+  await p.waitForFunction(n=>AtlasPins.read().size===n,ids.length);
+  const full=p.waitForEvent('download');await click('[data-nx=export]');
+  assert.deepEqual(JSON.parse(fs.readFileSync(await (await full).path(),'utf8')).sites.sort(),ids);
+  await p.evaluate(id=>AtlasPins.write([id]),id);
   await click('.nx-backup [data-act=close]');await click('.atlas-sites-shortcut');
   await one('[data-pin]').waitFor();await click('[data-pin]');assert.deepEqual(await totals(),[0,0]);
   await click('#logo');await one('.sunrise').waitFor();
   await click('footer .atlas-sites');await one('#site-search').waitFor();
   assert.equal(new URL(p.url()).pathname,'/links/');
   await p.goto(site+'#find/'+encodeURIComponent('巴哈姆特'),{waitUntil:'domcontentloaded'});
-  await click('.sf-external-index');await one('#query').waitFor();
+  await click('.sf-external-index');
+  await p.waitForURL(url=>url.pathname==='/links/'&&url.searchParams.get('q')==='巴哈姆特',{waitUntil:'domcontentloaded'});
+  await one('#cards [data-entry]').waitFor();
   assert.equal(await one('#query').inputValue(),'巴哈姆特');assert.ok((await totals())[1]>0);
   await checkState('from-search');
   console.log(width,'directory, scoped filters, warnings, search, backup and return OK');

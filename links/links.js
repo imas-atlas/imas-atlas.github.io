@@ -22,7 +22,7 @@ const page='links',kw='',search=document.getElementById('query');
   if(open){opener=source;$('#shortcuts a').focus({preventScroll:true})}
  }
  const translit={'學':'学','園':'园','萬':'万','閃':'闪','現':'现','場':'场','劇':'剧','團':'团','論':'论','區':'区','資':'资','庫':'库','臺':'台','灣':'湾','動':'动','畫':'画','廣':'广','樂':'乐','會':'会','師':'师','維':'维','頻':'频','帳':'帐','號':'号','聲':'声','門':'门','專':'专','網':'网','綜':'综','應':'应','漢':'汉','譯':'译','組':'组','書':'书','頁':'页','語':'语','視':'视','圖':'图','綫':'线','線':'线','報':'报','轉':'转','戰':'战','護':'护','為':'为','歷':'历','舊':'旧','節':'节','韓':'韩','務':'务'};
- const norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/./gu,c=>translit[c]||c).replace(/@/g,'a').replace(/[\s._·/＋\-!！():（）&]/g,'');
+ const norm=x=>AtlasLocale.fold(x).normalize('NFKC').toLowerCase().replace(/./gu,c=>translit[c]||c).replace(/@/g,'a').replace(/[\s._·/＋\-!！():（）&]/g,'');
  // Match the scope of a single destination, never inherit a sibling's project.
  const projects=[
   ['as','765 本家','765 765pro 765as 本家 allstars'],
@@ -59,14 +59,17 @@ const page='links',kw='',search=document.getElementById('query');
  let cat=categories.findIndex((c,i)=>String(i+1)===params.get('cat')),saved=params.get('saved')==='1',pins=AtlasPins.read(),timer;
  const icons=['compass','relation','screen','book','star','home','mic'];
  $('#categories').innerHTML=['全部站点',...categories].map((n,i)=>'<button data-cat="'+(i-1)+'">'+icon(i?icons[i-1]:'more',18)+html(n)+'<small></small></button>').join('');
- const out=(url,label,cls='')=>'<a class="'+cls+'" href="'+html(url)+'" target="_blank" rel="noopener noreferrer">'+html(label)+icon('ext',15)+'</a>';
+ // Preserve the published spelling of Japanese titles alongside translated labels.
+ const japaneseLabels=new Set(links.filter(l=>l.labelLang==='ja').map(l=>l.label));
+ const titleText=label=>label.split(' · ').map(t=>japaneseLabels.has(t)||/[ぁ-ヿ]/u.test(t)?'<span lang="ja">'+html(t)+'</span>':html(t)).join(' · ');
+ const out=(url,label,cls='')=>'<a class="'+cls+'" href="'+html(url)+'" target="_blank" rel="noopener noreferrer"><span>'+titleText(label)+'</span>'+icon('ext',15)+'</a>';
  const flag=l=>['官方','民间'].includes(l.origin)?'<span class="ld-badge'+(l.origin==='官方'?' official':'')+'">'+l.origin+'</span>':'<span>'+html(l.origin)+'</span>';
  const pin=l=>'<button class="ld-pin" data-pin="'+l.id+'" aria-pressed="'+pins.has(l.id)+'" aria-label="收藏 '+html(l.name)+'">'+icon('heart',20)+'</button>';
- const notice=l=>l.notice?'<p class="ld-warn"><b>⚠ 内容提醒</b> '+html(l.notice)+'</p>':'';
+ const notice=l=>l.notice===true?'<span class="ld-badge ld-warn">⚠ 内容提醒</span>':'';
  function entry(l,standalone=false,d){
   const label=standalone&&d.name!==l.label&&!l.label.includes(d.name)?d.name+' · '+l.label:l.label;
-  const source=l.source_url?out(l.source_url,l.source_label||'出处','ld-source'):'';
-  return '<div class="ld-item" data-entry="'+l.id+'"><div class="ld-info"><div class="ld-title">'+out(l.url,label)+flag(l)+'</div><p>'+html(l.description)+'</p>'+notice(l)+
+  const source=l.source_url&&!l.referenceOnly?out(l.source_url,l.source_label||'出处','ld-source'):'';
+  return '<div class="ld-item" data-entry="'+l.id+'"><div class="ld-info"><div class="ld-title">'+out(l.url,label)+flag(l)+notice(l)+'</div><p>'+html(l.description)+'</p>'+
    '<div class="ld-meta">'+html(l.languages.join(' · '))+(l.home&&!standalone?(l.group?'　分区首页':'　站点首页'):'')+source+'</div></div>'+pin(l)+'</div>'
  }
  function card(d,rows,expand){
@@ -77,12 +80,11 @@ const page='links',kw='',search=document.getElementById('query');
   const count=rows.length+(rows.length===d.links.length?'':' / '+d.links.length);
   const preview=[...groups.keys()].filter(Boolean);
   const hint=(preview.length>1?preview:rows.map(l=>l.label)).slice(0,3).join(' · ');
-  const title=home?out(home.url,d.name,'ld-main'):'<button data-fold class="ld-main">'+html(d.name)+'</button>';
-  const info=d.notice&&rows.length===d.links.length&&!rows.some(l=>l.notice===d.notice)?'<p class="ld-advice">'+html(d.notice)+'</p>':'';
+  const title=home?out(home.url,d.name,'ld-main'):'<button data-fold class="ld-main">'+titleText(d.name)+'</button>';
   return '<article class="ld-card" data-dir="'+html(d.id)+'"><div class="ld-head"><div class="ld-info">'+title+
    '<div class="ld-meta">'+html(subtitle)+'</div></div><button class="ld-toggle" aria-controls="part-'+html(d.id)+'" aria-label="展开或收起 '+html(d.name)+'" data-fold aria-expanded="'+expand+'">'+count+' 个链接 '+icon('next',17)+'</button></div>'+
-   '<button data-fold class="ld-preview"'+(expand?' hidden':'')+'>'+html(hint)+'</button>'+
-   '<div class="ld-children" id="part-'+html(d.id)+'"'+(expand?'':' hidden')+'>'+info+[...groups].map(([g,ls])=>(g?'<h4>'+html(g)+'</h4>':'')+ls.map(l=>entry(l)).join('')).join('')+'</div></article>'
+   '<button data-fold class="ld-preview"'+(expand?' hidden':'')+'>'+titleText(hint)+'</button>'+
+   '<div class="ld-children" id="part-'+html(d.id)+'"'+(expand?'':' hidden')+'>'+[...groups].map(([g,ls])=>(g?'<h4>'+titleText(g)+'</h4>':'')+ls.map(l=>entry(l)).join('')).join('')+'</div></article>'
  }
  function draw(update=true){
   const q=search.value.trim(),query=byName.has(norm(q))?[norm(q)]:q.split(/\s+/u).map(norm).filter(Boolean);

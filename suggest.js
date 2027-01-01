@@ -1,0 +1,151 @@
+'use strict';
+// Lightweight identity index is usable before the optional music bundle arrives.
+// Use the regular action buttons, so back navigation and deep links stay consistent.
+window.AtlasSuggest=(()=>{
+ const types={'偶像':['idols','#146cdc'],'歌曲':['song','#ac4178'],'Live':['mic','#7451c9'],'组合':['relation','#057b70'],'机构':['home','#7755be'],'企划':['star','#ab5b00'],'创作者':['book','#365abd'],'职员':['idols','#357190'],'角色':['idols','#357190'],'幕后':['mic','#357190'],'关系':['relation','#14776b']};
+ const order=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});
+ const fold=s=>AtlasLocale.fold(s).normalize('NFKC').toLowerCase().replace(/@/g,'a').replace(/[ァ-ヶ]/gu,k=>String.fromCodePoint(k.codePointAt(0)-96)).normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC').replace(/[\s\p{P}\p{S}]/gu,'');
+ let index=[],extended=false,controller,panel,refresh;
+ function build(){
+  if(index.length&&extended===ready)return;
+  index=[];extended=ready;
+  const brand=b=>brands[b]?.[0]||({mix:'跨企划',ot:'其他企划'}[b]||'');
+  function row(cat,name,sub,action,aliases=[],cv=''){
+   const labels=[name,cv||''].concat([...new Set(aliases.filter(t=>typeof t==='string'&&t.trim()&&t!==name))]);
+   index.push({cat,name,sub,action,labels,keys:labels.map(fold)})
+  }
+  for(const p of idols)row('偶像',p.cn,brand(p.b),{id:p.i},[p.jp,p.yomi,p.en,p.roman,p.roman.split(' ').reverse().join(' '),...p.nickJ,...p.nickC],p.cv);
+  for(const n of NAVI.nodes)if(!Directory.org.some(o=>o.cn===n.name))row('企划',n.name,n.kind,{guide:'map/'+n.id},[n.jp,...(window.imasSiteFinder?.nodes[n.id]||[]),n.id]);
+  for(const p of Directory.all)row(({staff:'职员',other:'角色',org:'机构',real:'幕后'})[p.cat],p.cn,p.job||brand(p.b),{person:p.id},[p.jp,p.roman,p.yomi,p.code,...p.aliases||[],p.cat==='org'?p.id:''],p.cv);
+  for(const g of units)row('组合',tag(g),[brand(g.brand),g.series].filter(Boolean).join(' · '),{unit:g.id},[g.name,g.cn,...(ready?NaviTitles.groupAliases(g):[])]);
+  if(!ready)return;
+  const rel=new Map();
+  for(const [n,ids] of Object.entries(imasSiteFinder.families)){
+   const k=ids.join(',');if(!rel.has(k))rel.set(k,[]);rel.get(k).push(n)
+  }
+  for(const [k,terms] of rel){
+   const sub=k.split(',').map(i=>people.get(+i)?.cn).filter(Boolean);
+   if(sub.length>1)row('关系',terms.find(t=>t.endsWith('姐妹'))||terms[0],sub.join('、'),{rel:'select',v:k},terms)
+  }
+  const names=NaviTitles.entries();
+  for(const doc of Live.network.docs){
+   const labels=[...new Set([...doc.brands].map(brand).filter(Boolean))];
+   row('歌曲',doc.name,labels.length>2?'跨企划':labels.join(' / '),{l:'song',key:doc.key},(names.get(doc)||[]).map(f=>f.text))
+  }
+  for(const s of LIVE_DB.shows){
+   row('Live',Live.network.fullName(s),[s.d,s.day,s.v].filter(Boolean).join(' · '),{l:'show',show:s.id},[s.n,s.alias,s.v,s.d,s.id.startsWith('shinycolors_refrac')?'PJ7':'',s.g.startsWith('moiw')?'MOIW'+s.d.slice(0,4):''])
+  }
+  for(const [name,other,search,kana,roman] of IMAS_CREATORS[0])row('创作者',name,roman||kana||'音乐制作',{l:'creator',q:name},[...other,...search,kana,roman])
+ }
+ function lookup(q){
+  const key=fold(q);if(!key)return [];
+  build();const found=[];
+  for(const item of index){
+   let score=99,hit=0;
+   for(let i=0;i<item.keys.length;i++){
+    const name=item.keys[i],at=name.indexOf(key);
+    if(at<0)continue;
+    const value=(name===key?0:at===0?3:6)+(i===0?0:i===1?1:2);
+    if(value<score){score=value;hit=i}
+    if(!score)break
+   }
+   if(score<99)found.push({item,score,hit})
+  }
+  return found.sort((a,b)=>a.score-b.score||(a.item.cat==='Live'&&b.item.cat==='Live'?b.item.sub.slice(0,10).localeCompare(a.item.sub.slice(0,10)):0)||order.compare(a.item.name,b.item.name)||order.compare(a.item.sub,b.item.sub))
+ }
+ function highlight(value,q){
+  const k=fold(q),start=fold(value).indexOf(k);if(start<0||!k)return safe(value);
+  const points=[];
+  for(let i=0;i<value.length;){
+   const c=String.fromCodePoint(value.codePointAt(i));
+   for(let j=0;j<fold(c).length;j++)points.push([i,i+c.length]);
+   i+=c.length
+  }
+  const left=points[start]?.[0],right=points[start+k.length-1]?.[1];
+  if(left===undefined||right===undefined)return safe(value);
+  return safe(value.slice(0,left))+'<mark>'+safe(value.slice(left,right))+'</mark>'+safe(value.slice(right))
+ }
+ function wire(form){
+  controller?.abort();panel?.remove();
+  controller=new AbortController();
+  const signal=controller.signal,on=(el,ev,fn)=>el?.addEventListener(ev,fn,{signal});
+  const input=form.elements.q,small=matchMedia('(max-width:760px)');
+  const pop=panel=document.createElement('div');
+  pop.id='suggestions';pop.hidden=true;pop.setAttribute('role','listbox');pop.setAttribute('aria-label','搜索建议');
+  document.body.append(pop);
+  for(const [attr,v] of Object.entries({role:'combobox','aria-expanded':'false','aria-controls':pop.id,'aria-autocomplete':'list',enterkeyhint:'search',maxlength:'180',spellcheck:'false'}))input.setAttribute(attr,v);
+  let selected=-1,composing=false,items=[],timer;
+  function clear(){
+   clearTimeout(timer);selected=-1;pop.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')
+  }
+  function position(){
+   if(pop.hidden)return;
+   if(!form.isConnected||document.activeElement!==input){clear();return}
+   const r=form.getBoundingClientRect(),v=window.visualViewport,edge=v?v.offsetTop+v.height:innerHeight;
+   pop.style.left=scrollX+r.left+'px';pop.style.top=scrollY+r.bottom+8+'px';pop.style.width=r.width+'px';
+   pop.style.maxHeight=Math.max(108,edge-r.bottom-15)+'px'
+  }
+  function makeRoom(){
+   if(document.activeElement!==input)return;
+   const r=form.getBoundingClientRect(),v=window.visualViewport,h=v?.height||innerHeight,top=v?.offsetTop||0;
+   if(h+top-r.bottom<Math.min(h-85,small.matches?278:330)||r.top<top)window.scrollBy({top:r.top-top-14,behavior:'instant'});
+   position()
+  }
+  function suggest(){
+   clearTimeout(timer);
+   const q=input.value.trim();
+   if(!q||composing||!form.isConnected||document.activeElement!==input)return clear();
+   const matches=lookup(q).slice(0,small.matches?4:6);
+   selected=-1;input.removeAttribute('aria-activedescendant');
+   const box=document.createElement('div');box.className='suggest-rows';box.setAttribute('role','presentation');
+   if(!matches.length)box.innerHTML='<div class="suggest-empty">'+(ready?'暂无直接匹配，可以试试全站搜索。':'正在加载更多资料…')+'</div>';
+   for(const {item,hit} of matches){
+    const {cat,name,sub,labels,action}=item,[icon,color]=types[cat];
+    const a=document.createElement('button');
+    Object.assign(a.dataset,action);a.style.setProperty('--cat',color);
+    const alias=hit&&!(cat==='Live'&&/^moiw/i.test(labels[hit]))&&!fold(name).includes(fold(q))&&fold(labels[hit])!==fold(sub)?(hit===1?'声优 · ':'')+labels[hit]:'';
+    const info=[alias,sub].filter(Boolean).join(' · ');
+    const fixed=['歌曲','Live','创作者','组合'].includes(cat)?' translate="no"':'';
+    a.innerHTML='<i>'+Sky.ic(icon,19)+'</i><span class="suggest-copy"><b'+fixed+'>'+highlight(name,q)+'</b>'+(info?'<small'+(cat==='Live'?' translate="no"':'')+'>'+highlight(info,q)+'</small>':'')+'</span><span class="suggest-type">'+cat+'</span>'+Sky.ic('next',16);
+    a.title=name+'  '+info;box.append(a)
+   }
+   const more=document.createElement('button');more.className='suggest-all';more.dataset.query=q;
+   more.innerHTML=Sky.ic('search',18)+'<span>查看全部结果「<span translate="no">'+safe(q)+'</span>」</span>'+Sky.ic('arrow',18);
+   pop.replaceChildren(box,more);
+   items=[...pop.querySelectorAll('button')];
+   items.forEach((a,i)=>{a.type='button';a.id='suggest-'+i;a.tabIndex=-1;a.setAttribute('role','option');a.setAttribute('aria-selected','false')});
+   pop.hidden=false;input.setAttribute('aria-expanded','true');makeRoom()
+  }
+  function choose(i){
+   selected=i;
+   items.forEach((a,k)=>a.setAttribute('aria-selected',String(k===i)));
+   const a=items[i],box=pop.firstChild;input.setAttribute('aria-activedescendant',a.id);
+   if(a.parentElement===box){const r=a.getBoundingClientRect(),b=box.getBoundingClientRect();if(r.bottom>b.bottom)box.scrollTop+=r.bottom-b.bottom;else if(r.top<b.top)box.scrollTop+=r.top-b.top}
+  }
+  refresh=()=>{if(!pop.hidden)suggest()};
+  on(input,'compositionstart',()=>{composing=true;clear()});
+  on(input,'compositionend',()=>{composing=false;suggest()});
+  on(input,'input',e=>{if(composing||e.isComposing)return;clearTimeout(timer);if(!input.value.trim())return clear();if(pop.hidden)timer=setTimeout(suggest,65);else suggest()});
+  on(input,'focus',()=>{document.body.classList.add('typing-atlas');if(!ready)needFull();if(input.value.trim())suggest();requestAnimationFrame(makeRoom)});
+  on(input,'click',()=>{if(pop.hidden&&input.value.trim())suggest()});
+  on(input,'blur',()=>{document.body.classList.remove('typing-atlas');setTimeout(()=>{if(document.activeElement!==input)clear()},150)});
+  on(input,'keydown',e=>{
+   if(composing||e.isComposing||e.keyCode===229)return;
+   if(e.key==='Escape'&&!pop.hidden){e.preventDefault();clear();return}
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(!input.value.trim())return;
+    e.preventDefault();if(pop.hidden)suggest();
+    choose(selected===-1?(e.key==='ArrowUp'?items.length-1:0):(selected+(e.key==='ArrowUp'?-1:1)+items.length)%items.length)
+   }else if(e.key==='Enter'&&!pop.hidden&&selected>=0){e.preventDefault();items[selected].click()}
+   else if(e.key==='Tab')clear()
+  });
+  on(form,'submit',e=>{if(composing)e.preventDefault();else clear()});
+  on(pop,'mousedown',e=>e.preventDefault());
+  on(pop,'click',e=>{if(e.target.closest('button')){clear();input.blur()}});
+  on(document,'pointerdown',e=>{if(!form.contains(e.target)&&!pop.contains(e.target))clear()});
+  on(window,'resize',position);on(window.visualViewport,'resize',makeRoom);on(window.visualViewport,'scroll',position);
+  on(window,'hashchange',clear);on(window,'popstate',clear);
+  on(signal,'abort',()=>{clear();document.body.classList.remove('typing-atlas')})
+ }
+ return {wire,lookup,loaded:()=>refresh?.()}
+})();

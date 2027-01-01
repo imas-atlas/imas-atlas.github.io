@@ -40,6 +40,7 @@ function createDirectory(db){
  const lookup=k=>peopleById.get(k);
  const tint=p=>p.color||mark(p.b||'as');
  const personImage=(p,big=false)=>{
+  if(p.cat==='org'&&window.AtlasLocale?.insignia)return window.AtlasLocale.insignia(p.id);
   const logo=p.cat==='org'&&window.NAVI_MARKS?.logos[p.id==='hatsu'?'school':p.id];
   if(logo)return '<span class="pd-stamp sn-mark"><img src="'+logo.src+'" alt="'+escape(logo.label)+'"></span>';
   if(!p.art)return '<span class="pd-stamp">'+(p.cat==='org'?escape(p.code):p.cat==='real'?'<b>'+escape((p.aliases||[]).find(n=>/^[^ ]{1,5}P$/i.test(n))||p.roman?.split(' ').map(s=>s[0]).join('').slice(0,3).toUpperCase()||p.cn[0])+'</b>':p.cat==='other'?'<b>'+escape(p.cn[0])+'</b>':icon(icons[p.cat],big?46:23))+'</span>';
@@ -75,8 +76,8 @@ function createDirectory(db){
  const status=p=>p.state||(known.includes(p.b)?'play':p.b==='va'?'stream':'guest');
  const stateNames={play:'已实装',wait:'尚未实装',announced:'已官宣待实装',stream:'直播偶像',guest:'作品对手'};
  const stateTitle=p=>p.b==='va'?'直播与舞台活动':p.b==='rival'?'星耀季节 · 对手阵容':p.b==='ds'?'DS · 主角视角':p.b==='gk'?'学偶 · '+(p.playableFrom?p.playableFrom.replaceAll('-','.')+' 开放培育':status(p)==='wait'?'尚未开放培育':status(p)==='announced'?'已官宣待开放培育':'可培育'):p.b==='st'?'星耀季节 · 可培育':p.b==='sm'?'SideM · 历代游戏收录':p.b==='cg'?'灰姑娘 · 历代游戏收录':bname(p.b)+' · 已实装';
- let section='idols',statusFilter='',scope='',job='',key='',requested='';
- function clear(){section='idols';scope=job=statusFilter=key=requested=''}
+ let section='idols',statusFilter='',scope='',job='',key='',requested='',sheetTab='about';
+ function clear(){section='idols';sheetTab='about';scope=job=statusFilter=key=requested=''}
  function fromPath(parts){
   section=titles[parts[1]]?parts[1]:'staff';
   const p=lookup(parts[2]);if(p){section=p.cat;requested=p.id}
@@ -103,8 +104,8 @@ function createDirectory(db){
   const items=more.map(k=>'<button data-brand="'+k+'" style="--pc:'+mark(k)+'" aria-pressed="'+(brand===k)+'">'+icon(k,14)+escape(bname(k))+'</button>').join('');
   return '<div class="pd-extra"><span>其他企划与作品</span>'+items+'</div>'
  }
- function snapshot(){return {section,statusFilter,scope,job,key}}
- function restoreSnapshot(s){if(s){({section,statusFilter,scope,job,key}=s);requested=''}}
+ function snapshot(){return {section,statusFilter,scope,job,key,sheetTab}}
+ function restoreSnapshot(s){if(s){({section,statusFilter,scope,job,key,sheetTab='about'}=s);requested=''}}
  function readParams(v){
   const statusKey=v.get('status');
   if(page==='idols'&&brand==='st'&&unit<0&&Object.hasOwn(starlitRosters,v.get('cast')))starlitPart=v.get('cast');
@@ -133,22 +134,30 @@ function createDirectory(db){
   return '<div class="empty"><h3>'+text+'</h3><div class="pd-pills">'+tag('显示全部','data-state=""')+unique(other.map(p=>p.b)).slice(0,3).map(b=>tag(bname(b)+' · '+stateNames[statusFilter],'data-state="'+statusFilter+'" data-switch="'+b+'"')).join('')+'</div></div>'
  }
  function banner(){
-  const b=brands[brand],pic=b[4].map(i=>'<button data-id="'+i+'" aria-label="查看'+name(i)+'">'+picture(people.get(i),'crop')+'</button>').join('');
-  return '<section class="pd-banner" style="--pc:'+b[3]+'"><div><small>'+escape(b[2])+'</small><h1>'+escape(b[0])+'</h1><button data-guide="map/'+guideID(brand)+'">查看作品介绍 '+icon('next',14)+'</button></div><div>'+pic+(brand==='st'?'<span class="st-lead">奥空心白</span>':'')+'</div></section>'
+  const b=brands[brand],ids=brand==='st'?starlitRosters[starlitPart]:b[4];
+  // Rotate each position independently. Project LUMINOUS is ordered by
+  // project, so spacing the seats across the roster also mixes projects.
+  const day=Math.floor((Date.now()+9*3600000)/86400000);
+  const visible=brand==='st'?[0,1,2].map(slot=>ids[(day+slot*Math.ceil(ids.length/3))%ids.length]):ids;
+  const pic=visible.map(i=>'<button data-id="'+i+'" aria-label="查看'+name(i)+'">'+picture(people.get(i),'crop')+'</button>').join('');
+  return '<section class="pd-banner" style="--pc:'+b[3]+'"><div><small>'+escape(b[2])+'</small><h1>'+escape(b[0])+'</h1><button data-guide="map/'+guideID(brand)+'">查看作品介绍 '+icon('next',14)+'</button></div><div>'+pic+'</div></section>'
  }
  const fields=p=>[p.cn,p.jp,p.yomi,p.roman,p.roman?.split(' ').reverse().join(' '),p.cv,p.cvAlt,p.job,p.work,p.code,...(p.aliases||[]),...(p.org||[]).flatMap(k=>[orgLabel(k),orgName(k)]),...(p.cat==='org'?[p.id+'pro',p.id+'事务所',p.id+'プロ']:[])].filter(Boolean);
  const terms=p=>[...fields(p),...p.brands.map(bname),p.bio];
- const textMatch=(p,q)=>q.trim().split(/\s+/).every(word=>terms(p).some(t=>norm(t).includes(norm(word))));
+ const textMatch=(p,q)=>q.trim().split(/\s+/).every(word=>terms(p).some(t=>searchNorm(t).includes(searchNorm(word))));
  function tile(p,cls=''){
   const item=org.find(t=>p.org?.includes(t.id));
   const line=p.cat==='org'?p.roman:p.cat==='real'?p.job:[item?.code,p.job].filter(Boolean).join(' · ');
   const summary=p.cat==='org'?p.bio:p.work||p.jp;
   return '<button class="pd-card '+cls+'" data-person="'+p.id+'" style="--pc:'+tint(p)+'"><span class="pd-image">'+personImage(p)+'</span><span class="pd-caption"><small>'+escape(line)+'</small><strong>'+escape(p.cn)+'</strong><span>'+escape(summary)+'</span></span>'+icon('next',16)+'</button>'
  }
+ function filtered(){
+  return db[section].filter(p=>(!scope||p.brands.includes(scope))&&(!job||p.job===job)&&(!key||textMatch(p,key)))
+ }
  function results(){
-  const list=db[section].filter(p=>(!scope||p.brands.includes(scope))&&(!job||p.job===job)&&(!key||textMatch(p,key)));
+  const list=filtered();
   const count=$('#pd-count');if(count)count.textContent=list.length;
-  return list.length?'<div class="pd-grid pd-'+section+'">'+list.map(p=>tile(p)).join('')+'</div>':'<div class="empty"><h3>没有符合这些条件的人物</h3>'+tag('清空筛选','data-dir="'+section+'"')+'</div>'
+  return list.length?'<div class="grid pd-grid pd-'+section+'">'+list.map(p=>tile(p)).join('')+'</div>':'<div class="empty"><h3>没有符合这些条件的人物</h3>'+tag('清空筛选','data-dir="'+section+'"')+'</div>'
  }
  function sideCast(){
   const rows=other.filter(p=>p.idol&&p.brands.includes(brand));
@@ -158,7 +167,8 @@ function createDirectory(db){
  function render(){
   const choices=unique(db[section].map(p=>p.job).filter(Boolean)),valid=[...primary,...more].filter(k=>db[section].some(p=>p.brands.includes(k)));
   const select=(id,label,opts,val)=>'<label class="pd-select"><select id="pd-'+id+'" aria-label="'+label+'"><option value="">'+label+'</option>'+opts.map(([k,v])=>'<option value="'+escape(k)+'" '+(val===k?'selected':'')+'>'+escape(v)+'</option>').join('')+'</select></label>';
-  $('#list').innerHTML='<section class="pd-collection"><div class="pd-intro"><div><h2>'+icon(icons[section],23)+titles[section]+' <span class="number" id="pd-count"></span></h2><p>'+lead[section]+'</p></div><div class="pd-fields"><label>'+icon('search',17)+'<input type="search" id="pd-filter" placeholder="在此分类内搜索" aria-label="在此分类内搜索" value="'+escape(key)+'"></label>'+select('scope','全部企划',valid.map(b=>[b,bname(b)]),scope)+(section==='org'||!choices.length?'':select('job','全部身份',choices.map(j=>[j,j]),job))+'</div></div><div id="pd-results"></div></section>';
+  const hero='<header class="pd-banner pd-category" style="--pc:#1475dc"><div><small>人物图鉴</small><h1>'+titles[section]+'</h1><p>'+lead[section]+'</p></div>'+icon(icons[section],92)+'</header>';
+  $('#list').innerHTML='<section class="pd-collection">'+hero+'<div class="pd-intro"><h2>'+icon('star',27)+(section==='org'?'机构一览':'人物一览')+' <span class="number" id="pd-count"></span></h2><div class="pd-fields"><label>'+icon('search',17)+'<input type="search" id="pd-filter" placeholder="在此分类内搜索" aria-label="在此分类内搜索" value="'+escape(key)+'"></label>'+select('scope','全部企划',valid.map(b=>[b,bname(b)]),scope)+(section==='org'||!choices.length?'':select('job','全部身份',choices.map(j=>[j,j]),job))+'</div></div><div id="pd-results"></div></section>';
   $('#pd-results').innerHTML=results();
   if(requested){const id=requested;requested='';open(id)}
  }
@@ -200,21 +210,45 @@ function createDirectory(db){
  function open(id,update=true){
   const p=lookup(id);if(!p)return;
   if(update){NaviHistory.push('person');savePrevious()}
-  cur=id;activePane='about';
+  cur=id;activePane='about';if(update)sheetTab='about';
   const tags=[...p.brands.map(brandTag),...(p.org||[]).map(jumpOrg)];
   const detail=p.cat==='org'?officeContent(p):
    '<p class="pd-hint">'+escape(p.bio)+'</p>'+
-   (p.notes||[]).map(([h,text])=>/剧透|核心剧情/.test(h)?'<details class="pd-note"><summary>'+escape(h)+'</summary><p>'+escape(text)+'</p></details>':'<article>'+heading(h)+'<p>'+escape(text)+'</p></article>').join('')+related(id)+archive(p);
+   (p.notes||[]).map(([h,text])=>/剧透|核心剧情/.test(h)?'<details class="pd-note"><summary>'+escape(h)+'</summary><p>'+escape(text)+'</p></details>':'<article>'+heading(h)+'<p>'+escape(text)+'</p></article>').join('');
   const officialLogo=p.cat==='org'&&window.NAVI_MARKS?.logos[p.id==='hatsu'?'school':p.id];
   if(officialLogo)tags.push(linkOut([officialLogo.label+' · 标志来源',officialLogo.page||officialLogo.url]));
-  const image=p.art?'<button class="pd-portrait" data-illustration="'+id+'" aria-label="查看'+escape(p.cn)+'大图">'+personImage(p,true)+'<span>'+icon('expand',15)+' 看大图</span></button>':'<div class="pd-portrait pd-noart">'+personImage(p,true)+'</div>';
+  const art=personImage(p,true);
+  const image=p.art?'<button class="pd-portrait" data-illustration="'+id+'" aria-label="查看'+escape(p.cn)+'大图">'+art+'<span class="sn-expand">'+Sky.ic('expand',24)+'</span></button>':'<div class="pd-portrait pd-noart">'+art+'</div>';
   const sub=[p.jp===p.cn?'':p.jp,p.yomi,p.roman].filter(Boolean).map(escape).join(' · ');
   const names=(p.aliases||[]).filter(x=>x!==p.cn&&x!==p.jp&&x!=='高山佑介'&&x!=='高山佑介P').slice(0,4).map(escape);
   const birth=window.NAVI_CALENDAR.birthdays.find(x=>x.id===p.id);
   const bd=birth?'<p>生日　'+Number(birth.md.slice(0,2))+' 月 '+Number(birth.md.slice(3))+' 日　'+linkOut(['生日出处',birth.source])+'</p>':'';
-  const top='<div class="pd-top">'+image+'<div><small>'+escape(p.cat==='real'?'现实制作团队':p.cat==='org'?p.job:p.job+' · 作品角色')+'</small><h2>'+escape(p.cn)+'</h2><p>'+sub+'</p>'+bd+(p.work?'<p>'+escape(p.work)+'</p>':'')+(p.cv?'<p>CV　'+escape(p.cv)+'</p>':'')+'</div></div>';
-  show('<div class="pd-sheet" style="--pc:'+tint(p)+'">'+top+'<div class="pd-body">'+controls('关联入口',tags.join(''))+
-   (p.cat!=='org'&&names.length?'<p class="pd-alias">别称与检索名　'+names.join('、')+'</p>':'')+detail+heading('资料出处')+links(p)+'</div><div class="bottom">'+(trail.length?'<button data-act="return" class="previous-person">'+icon('back',16)+'返回'+escape(name(trail.at(-1)[0]))+'</button>':'')+'<button data-dir="'+p.cat+'">'+titles[p.cat]+icon('next',15)+'</button></div></div>','person')
+  const deck=page==='people'&&section===p.cat?filtered():db[p.cat],pos=deck.indexOf(p);
+  const adjacent=pos>=0&&deck.length>1?[[-1,'上一项'],[1,'下一项']].map(([step,label])=>{
+   const near=deck[(pos+deck.length+step)%deck.length];
+   return '<button data-pd-step="'+step+'" data-person="'+near.id+'" title="'+escape(near.cn)+'">'+(step<0?Sky.ic('back',16):'')+(p.cat==='org'?label:label.replace('项','位'))+(step>0?Sky.ic('next',16):'')+'</button>'
+  }).join(''):'';
+  const crumb=`<div class="sn-crumb"><button data-act="${trail.length?'return':'close'}">${Sky.ic('back',16)}返回</button><span>${Sky.ic('next',13)}<button data-dir="${p.cat}">${titles[p.cat]}</button></span>${Sky.ic('next',13)}<strong>${escape(p.cn)}</strong><aside>${adjacent}</aside></div>`;
+  const cv=p.cv?`<button class="sn-cv" data-query="${escape(p.cv)}"><b>CV</b>${escape(p.cv)} ${Sky.ic('next',16)}</button>`:'';
+  const top=`<div class="pd-top sn-name"><div class="sn-identity">
+   <div class="sn-brandname">${escape(p.cat==='real'?p.job+' · 幕后制作团队':p.cat==='org'?p.job:p.job+' · 作品角色')}</div>
+   <h1 style="--count:${Math.max(5,p.cn.length)}">${escape(p.cn)}</h1>
+   <div class="sn-reading">${sub}</div>${cv}</div>
+   <div class="sn-tools"><button data-sky="copy" aria-label="复制档案链接">${Sky.ic('share',21)}</button></div></div>`;
+  const info=controls('关联入口',tags.join(''))+bd+(p.work?'<p>'+escape(p.work)+'</p>':'')+
+   (p.cat!=='org'&&names.length?'<p class="pd-alias">别称与检索名　'+names.join('、')+'</p>':'')+detail;
+  const panels=[['about',p.cat==='org'?'机构档案':'个人档案',info],['related','人物关系',related(id)],['archive',p.cat==='real'?'音乐创作':'歌曲与 Live',archive(p)],['sources','资料出处',links(p)]].filter(row=>row[2]);
+  if(!panels.some(([k])=>k===sheetTab))sheetTab='about';
+  const tabs=panels.map(([k,label])=>`<button data-pd-tab="${k}" aria-pressed="${sheetTab===k}" aria-controls="pd-${k}">${label}</button>`).join('');
+  const body=panels.map(([k,label,html])=>`<section class="pd-body" id="pd-${k}" aria-label="${label}" ${sheetTab===k?'':'hidden'}>${html}</section>`).join('');
+  show(`${profileNav()}<div class="sn-width pd-sheet" style="--pc:${tint(p)};--accent:color-mix(in srgb,var(--pc) 72%,#102550)">
+   ${crumb}<div class="sn-layout"><div class="sn-card s-breezy">${Sky.sky}<i class="sn-ring"></i>${image}</div>
+   <div class="sn-main">${top}<div id="sections"><div class="profile-tabs" role="group" aria-label="档案内容"><button data-act="close" class="v21-floatback" aria-label="返回上一页">${icon('back',16)}</button>${tabs}</div>${body}</div>
+   <div class="pd-footer">${trail.length?'<button data-act="return" class="previous-person">'+icon('back',16)+'返回'+escape(name(trail.at(-1)[0]))+'</button>':''}<button data-dir="${p.cat}">${titles[p.cat]}${icon('next',15)}</button></div>
+   </div></div></div>`,'person');
+  modal.setAttribute('aria-label',p.cn+' · '+titles[p.cat]);
+  modal.querySelector('.sn-crumb aside').append(modal.querySelector(':scope>.close'));
+  modal.tabIndex=-1;modal.focus({preventScroll:true})
  }
  function fromMap(id){
   const orgId=org.find(o=>o.node===id)?.id||({as:'765',ml:'765',cg:'346',sm:'315',sc:'283',gk:'hatsu',va:'876',ds:'876',stella:'961'})[id];
@@ -225,7 +259,15 @@ function createDirectory(db){
   return items.length?'<div class="pd-kin">'+heading('相关角色')+controls('相关角色',items.map(p=>mini(p.id,p.job)).join(''))+'</div>':''
  }
  function handle(d){
-  if(d.person){open(d.person);return true}
+  if(d.pdTab){
+   sheetTab=d.pdTab;
+   const nav=modal.querySelector('.profile-tabs'),rect=nav.getBoundingClientRect();
+   nav.querySelectorAll('[data-pd-tab]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.pdTab===sheetTab));
+   modal.querySelectorAll('.pd-body').forEach(panel=>panel.hidden=panel.id!=='pd-'+sheetTab);
+   if(rect.top<=1)modal.scrollTop+=nav.parentElement.getBoundingClientRect().top;
+   NaviHistory.queue();return true
+  }
+  if(d.person){open(d.person,!d.pdStep);return true}
   if(d.illustration){NaviHistory.openArt(d.illustration);return true}
   if(d.dir){visit(d.dir,d.scope||'');return true}
   if(d.atlasBrand){visit('idols',d.atlasBrand);return true}
@@ -244,6 +286,11 @@ function createDirectory(db){
   else return;
   $('#pd-results').innerHTML=results()
  }
+ modal.addEventListener('keydown',e=>{
+  if(dmode!=='person'||!modal.open||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,select,textarea,.profile-tabs'))return;
+  const step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+  if(step)modal.querySelector('[data-pd-step="'+step+'"]')?.click()
+ });
  document.addEventListener('input',e=>{if(e.target.id==='pd-filter')change(e)});
  document.addEventListener('change',e=>{if(e.target.id==='pd-scope'||e.target.id==='pd-job')change(e)});
  return {personImage,snapshot,restoreSnapshot,readParams,primary,more,resetState:()=>{statusFilter=''},sideCast,sync,render,handle,fromPath,path,clear,open,extra,related,relatedList,name,lookup,guest,fields,terms,fromMap,tile,shelf,banner,guideID,filters,empty,resultsFor,all:[...peopleById.values()],isMatch:p=>!statusFilter||status(p)===statusFilter,images:db.images,offices,staff,org,other,real}

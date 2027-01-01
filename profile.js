@@ -9,11 +9,14 @@ function markFor(p){
  const k=({as:'765',ml:'765',sm:'315',sc:'283',gk:p.campus!=='goku'?'school':'',va:'876',ds:'876',rival:'961'})[p.b];
  return window.NAVI_MARKS?.logos[k]||window.NAVI_MARKS?.brands[p.b]
 }
+function profileNav(){
+ return `<div class="sn-top"><div class="sn-width"><button data-page="guide" aria-label="首页">${Sky.logo}</button><div class="sn-nav">${skyTabs('idols')}</div><div class="sn-actions"><button data-sky="search" aria-label="搜索">${Sky.ic('search',22)}</button><button data-page="favs" aria-label="收藏">${Sky.ic('heart',21)}<span>我的收藏</span></button></div>${window.AtlasLocale?.toggle()||''}<button data-act="options" aria-label="更多">${Sky.ic('more')}</button></div></div>`
+}
 function skyProfile(p,pane,idx){
  const b=brands[p.b],id=p.i,logo=markFor(p),a=NAVI_ART[id],sign=window.NAVI_MARKS?.signs[id]?.[0],prev=trail.length;
  const cv=p.cv&&p.cv!=='—'?`<button class=sn-cv data-query="${safe(p.cv)}"><b>CV</b>${safe(p.cv)} ${Sky.ic('next',16)}</button>`:'';
  const names=p.cn.length;
- return `<div class="sn-top"><div class="sn-width"><button data-page="guide" aria-label="首页">${Sky.logo}</button><div class="sn-nav">${skyTabs('idols')}</div><div class="sn-actions"><button data-sky="search" aria-label="搜索">${Sky.ic('search',22)}</button><button data-page="favs" aria-label="收藏">${Sky.ic('heart',21)}<span>我的收藏</span></button></div><button data-act="options" aria-label="更多">${Sky.ic('more')}</button></div></div>
+ return `${profileNav()}
  <div class="sn-width">
  <div class="sn-crumb"><button data-act="${prev?'return':'close'}">${Sky.ic('back',16)}${prev||kw||page!=='idols'||NaviHistory.has('person')?'返回':'人物图鉴'}</button><span>${Sky.ic('next',13)}<button data-atlas-brand="${p.b}">${b[0]}</button></span>${Sky.ic('next',13)}<strong>${safe(p.cn)}</strong>
  <aside>${idx>=0&&detailList.length>1?`<button data-act="prev">${Sky.ic('back',16)}上一位</button><button data-act="next">下一位${Sky.ic('next',16)}</button>`:''}<button data-act="close" class=sn-exit aria-label="关闭">${icon('x',19)}</button></aside></div>
@@ -120,8 +123,8 @@ function skyFacts(p,groups){
  const id=p.i,scope=ProfileLinks.scope(id);
  const songs=songIndex.get(id).filter((s,i,all)=>all.findIndex(t=>norm(t.name)===norm(s.name))===i).slice(0,3);
  const logo=markFor(p),sign=NAVI_MARKS.signs[id]?.[0];
- const stats=[['年龄',/^\d+$/.test(p.age)?p.age+' 岁':p.age],['生日',p.bd?.replace('月',' 月 ').replace('日',' 日')],['身高',p.height?.replace(/\s*cm/,' cm')],['出身地',p.place]];
- return `<div class=sn-stats>${stats.map(([k,v])=>`<div><span>${k}</span><b class="${v?.length>7?'sn-long':''}">${safe(v||'—')}</b></div>`).join('')}</div>
+ const stats=[['性别',window.NAVI_GENDERS?.[p.i]],['年龄',/^\d+$/.test(p.age)?p.age+' 岁':p.age],['生日',p.bd],['身高',p.height?.replace(/\s*cm/,' cm')],['出身地',p.place]];
+ return `<div class=sn-stats>${stats.map(([k,v])=>`<div><span>${k}</span><b>${safe(v||'—')}</b></div>`).join('')}</div>
  <p class="sn-bio">${Guide.annotate(p.bio)}</p>
  ${profileFriends(id,groups)}
  ${!scope.songs&&!scope.history?'<p class="pr-availability">暂未收录可核实的演唱曲目或演出记录。可从人物关系'+(scope.groups?'和组合':'')+'了解这位角色。'+(p.upcoming?.length?'<button data-pane="live">已公布的演出 '+icon('next',13)+'</button>':'')+'</p>':''}
@@ -149,7 +152,7 @@ function skyLife(p){
  if(solo&&solo!==records[0])milestone(solo,'最早发行的个人演唱版');
  if(shows.length){
   const s=shows[0];
-  links.push([s.d,api.trigger(s,`<b>${safe(s.d)}</b><span>最早出演记录<strong>${safe(api.fullName(s)+' '+(s.day||''))}</strong></span>${Sky.ic('next',16)}`,'','sn-track')])
+  links.push([s.d,api.trigger(s,`<b>${safe(s.d)}</b><span>最早出演记录${api.roleName(s,p.i)?' · '+safe(api.roleName(s,p.i)):''}<strong>${safe(api.fullName(s)+' '+(s.day||''))}</strong></span>${Sky.ic('next',16)}`,'','sn-track')])
  }
  const years=new Map();
  for(const s of shows){const year=s.d.slice(0,4);if(!years.has(year))years.set(year,[]);years.get(year).push(s)}
@@ -158,7 +161,7 @@ function skyLife(p){
  ${mentions.length?'<h3>相关历史节点</h3>'+mentions.map(e=>`<button data-guide="history/${e.date.slice(0,4)}/any/any/${e.id}" class=sn-track><b>${safe(e.date)}</b><span>${safe(e.title)}</span>${Sky.ic('next',16)}</button>`).join(''):''}
  ${shows.length?'<h3>舞台足迹</h3><p>按已收录的出演日期排列。场次与角色关联，演出形式见场次详情。</p>':''}
  <div class=chips><button data-guide=history>系列发展时间线 ${Sky.ic('next',14)}</button>${shows.length?'<button data-pane=live>Live 档案 '+Sky.ic('next',14)+'</button>':''}</div>
- ${[...years].map(([year,arr])=>`<h4>${year}</h4>${arr.map(s=>api.trigger(s,`<b>${safe(s.d.slice(5))}</b><span>${safe(s.n)} ${safe(s.day||'')}</span>${Sky.ic('next',16)}`,'','sn-track')).join('')}`).join('')}</div>`
+ ${[...years].map(([year,arr])=>`<h4>${year}</h4>${arr.map(s=>api.trigger(s,`<b>${safe(s.d.slice(5))}</b><span>${safe(s.n)} ${safe(s.day||'')}${api.roleName(s,p.i)?' · '+safe(api.roleName(s,p.i)):''}</span>${Sky.ic('next',16)}`,'','sn-track')).join('')}`).join('')}</div>`
 }
 
 // A song title can point to several recordings. Keep the exact ensemble
@@ -239,10 +242,10 @@ const ProfileLinks=(()=>{
   if(!availability.has(id)){
    const api=Live.network,p=people.get(id);
    const disc=api.discKeys(id),stage=api.vocalKeys(id);
-   const shows=LIVE_DB.shows.filter(s=>s.cast.includes(id)).sort((a,b)=>a.d.localeCompare(b.d));
+   const shows=LIVE_DB.shows.filter(s=>s.cast.includes(id)||s.visual?.[id]).sort((a,b)=>a.d.localeCompare(b.d));
    const mentions=NAVI.events.filter(e=>e.people?.includes(id));
    const songs=!!(songIndex.get(id).length||disc.length||stage.length);
-   const live=!!(shows.length||p.upcoming?.length||LIVE_DB.shows.some(s=>s.visual?.[id]));
+   const live=!!(shows.length||p.upcoming?.length);
    const history=!!(shows.length||mentions.length||disc.length);
    availability.set(id,{disc,stage,shows,mentions,songs,live,history,groups:!!belongs(p).length})
   }

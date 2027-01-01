@@ -85,7 +85,8 @@ async function inspect(b,w){
   assert.equal(await p.locator('[data-rel=cross]').getAttribute('aria-pressed'),'true');
   await click('[data-rel=pair].rn-rank');await back();
   await p.waitForSelector('.rn-rank');assert.equal(await p.locator('.rn-rank').first().getAttribute('data-v'),actor);
-  await click('[data-rel=select][data-v="10009,10010"]');await check('twins');
+  await p.fill('#rn-search','双海姐妹');
+  await click('#rn-options [data-rel=select][data-v="10009,10010"]');await check('twins');
   assert.equal(await p.locator('.rn-pick').count(),2);
   assert.equal(await p.locator('.rn-atlas [data-l=twins]').count(),1);
   console.log(w,'relations and twins passed',actor,n);

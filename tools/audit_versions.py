@@ -13,7 +13,7 @@ else:
 
 REVIEW = ROOT/'tools'/'version-review.json'
 LABELS = {'columbia.jp','idolmaster-official.jp','www.lantis.jp','shinycolors.lantis.jp',
-          'gakuen-label.idolmaster-official.jp','asobinotes.bn-ent.net'}
+          'gakuen-label.idolmaster-official.jp','asobinotes.bn-ent.net','imas-cinderella.com'}
 
 
 def check_contexts(archive, catalog, albums, tracks):
@@ -46,11 +46,34 @@ def check_contexts(archive, catalog, albums, tracks):
             require(any(s['id']==credit['show'] and any(r[1]==title for r in s['tracks'])
                         for s in archive['shows']), '演出对照 '+title)
     total = 0
+    shows = {s['id']:s for s in archive['shows']}
+    for group in catalog['groups']:
+        links = group.get('musicLinks')
+        if not links:
+            continue
+        require(nonempty(links['note']), '组合版本说明 '+group['name'])
+        for row in links.get('versions', []):
+            require(0 <= row < len(tracks) and tracks[row][5] in ('cd','digital')
+                    and set(tracks[row][6]).intersection(group['members']), '组合录音版本 '+group['name'])
+        for show_id,number in links.get('stages', []):
+            live = shows[show_id]
+            selected = [r for r in live['tracks'] if r[0] == number]
+            require(len(selected)==1 and set(selected[0][2]).intersection(group['members']), '组合演出版本 '+group['name'])
     for show in archive['shows']:
+        numbers = Counter(str(row[0]) for row in show['tracks'])
+        cast = set(show['cast'])
+        for role,people in show.get('roles', {}).items():
+            require(nonempty(role) and people and set(people)<=cast, '公演分工 '+show['id'])
+        for number,parts in show.get('parts', {}).items():
+            require(numbers[number]==1 and parts, '支援曲序不唯一 '+show['id'])
+            row = next(r for r in show['tracks'] if r[0]==number)
+            ids = [i for role,people in parts.items() for i in people]
+            require(all(nonempty(role) and people for role,people in parts.items())
+                    and len(ids)==len(set(ids)) and set(ids)<=cast and not set(ids).intersection(row[2]),
+                    '支援署名与本曲演唱或公演名单冲突 '+show['id']+'/'+number)
         notes = show.get('trackNotes', {})
         require(isinstance(notes, dict), '曲目注记格式 '+show['id'])
         if notes:
-            numbers = Counter(str(row[0]) for row in show['tracks'])
             for number, text in notes.items():
                 require(numbers[number]==1 and nonempty(text), f"曲目注记缺失或曲序不唯一 {show['id']}/{number}")
             total += len(notes)

@@ -1,5 +1,5 @@
 /* 人物详情 · 天空卡片只负责预览。原画查看器有独立的画布。 */
-#dialog.detail[open]{display:block;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;--pad:0px;overflow:auto;overscroll-behavior:contain;color:#142e55;background:#fff;animation:none}
+#dialog:is(.detail,.person)[open]{display:block;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;--pad:0px;overflow:auto;overscroll-behavior:contain;color:#142e55;background:#fff;animation:none}
 #dialog.detail>.close{display:none}
 .sn-crumb,.sn-crumb :is(button,span,aside),.sn-heading,.sn-track,.sn-name,.sn-tools,.sn-cv,.sn-friends button,.sn-brandname{display:flex;align-items:center}
 .sn-crumb{height:77px;gap:10px;color:#6580a3;font-size:15px}
@@ -46,13 +46,26 @@
 #sections .profile-tabs{z-index:6;gap:4px;justify-content:space-between;width:100%;padding:0;margin:0 0 22px;border-bottom:1px solid #e1ecfc;overflow:visible}
 #sections .profile-tabs button{font-size:clamp(14px,1.31vw,18px);padding:0;min-height:60px;color:#7287a6;font-weight:650;white-space:nowrap}
 #sections .profile-tabs button:is([aria-pressed=true],:hover),.sn-heading button:hover,.sn-friends button:hover,.sn-track:hover{color:var(--blue)}
-.sn-stats,.sn-friends{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.sn-stats{padding:15px 0;text-align:center;border-radius:17px;background:#f3f8ff}
-.sn-stats div{display:grid;align-items:center;padding:0 3px;gap:4px}
-.sn-stats div+div{border-left:1px solid #dbe8f6}
-.sn-stats span{font-size:14px;color:#6181a4}
-.sn-stats b{font-size:19px;line-height:1.45}
-.sn-stats b.sn-long{font-size:14px}
+.sn-friends{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sn-stats{text-align:center;background:#f3f8ff;container-type:inline-size;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding:14px 0;border-radius:17px;row-gap:0;position:relative}
+.sn-stats>div{display:flex;flex-direction:column;gap:4px;justify-content:flex-start;align-items:center;padding:0 6px;min-width:0;grid-column:span 2;position:relative}
+.sn-stats>div:nth-child(3),.sn-stats>div:nth-child(5){grid-column:span 3}
+.sn-stats>div>span{font-size:14px;font-weight:500;line-height:1.5;color:#526f8e}
+.sn-stats>div>b{display:block;max-width:100%;text-wrap:balance;overflow-wrap:anywhere;word-break:normal;line-height:1.45;font-size:19px;letter-spacing:0;font-weight:700;font-variant-numeric:tabular-nums}
+@container (max-width:610px){.sn-stats>div>b{font-size:17px}.sn-stats>div>span{font-size:13px}}
+@container (max-width:500px){
+ .sn-stats>div:nth-child(n){grid-column:span 4;padding-inline:4px;gap:2px}
+ .sn-stats>div:nth-child(n+4){grid-column:span 6;padding-top:15px}
+ .sn-stats>div:nth-child(4),.sn-stats>div:nth-child(5){border-left:none}
+ .sn-stats>div:nth-child(n+4):after{content:'';position:absolute;left:9%;right:0;height:1px;background:#dbe8f6;top:7px}
+ .sn-stats>div:nth-child(5):after{left:0;right:9%}
+ .sn-stats>div:nth-child(5):before{content:'';position:absolute;top:15px;bottom:0;left:0;width:1px;background:#dbe8f6}
+ .sn-stats>div>span{font-size:12px}
+ .sn-stats>div>b{font-size:16px}
+}
+@media(max-width:760px){.sn-stats{padding:10px 0;border-radius:13px}}
+
+.sn-stats>div+div{border-left:1px solid #dbe8f6}
 .sn-bio{margin:17px 0;font-size:16px;line-height:1.9;color:#405f87}
 .sn-heading{gap:6px;margin:24px 0 13px}
 .sn-heading h3{font-size:20px;line-height:1.6}
@@ -75,12 +88,12 @@
  .sn-layout{gap:3%;grid-template-columns:38% minmax(0,1fr)}
  .sn-crumb{height:60px}.sn-card{top:10px}
  .sn-cuts button{border-radius:12px}.sn-cuts{gap:8px}
- .sn-friends button{gap:5px}.sn-friends button b,.sn-stats b{font-size:14px}
+ .sn-friends button{gap:5px}.sn-friends button b{font-size:14px}
  .sn-friends button .picture{width:39px;height:39px}
  .sn-reading,.sn-roman{font-size:14px}
 }
 @media(max-width:760px){
- #dialog.detail{--card-height:clamp(220px,61.6vw,335px)}
+ #dialog:is(.detail,.person){--card-height:clamp(220px,61.6vw,335px)}
  .sn-crumb{height:43px;gap:5px;font-size:12px}
  .sn-crumb :is(button,aside,span){gap:3px}
  .sn-crumb aside{gap:6px}
@@ -112,10 +125,6 @@
  .sn-cv b{background:white;font-size:.89em;padding:0 5px}
  #sections .profile-tabs{margin:0 0 14px}
  #sections .profile-tabs button{font-size:clamp(12px,3.42vw,16px);min-height:50px}
- .sn-stats{border-radius:12px;padding:11px 0}
- .sn-stats span{font-size:12px}
- .sn-stats b{font-size:clamp(13px,3.66vw,17px)}
- .sn-stats b.sn-long{font-size:12px}
  .sn-bio{font-size:14px;line-height:1.75;margin:12px 0}
  .sn-heading{margin:16px 0 7px;gap:3px}
  .sn-heading h3{font-size:16px}.sn-heading button{font-size:12px}

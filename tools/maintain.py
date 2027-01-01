@@ -117,8 +117,13 @@ def directory_links():
         require(0<=d['cat']<len(payload['categories']) and d['links'] and d['name'],d['id'])
         require(sum(bool(l.get('home') and not l.get('group')) for l in d['links'])<=1,d['id'])
         for l in d['links']:
-            key=hashlib.sha256(l['url'].encode()).hexdigest()[:16]
-            require(l['id']==key and key not in ids and l['url'].startswith('https://'),l['url'])
+            # Keep existing bookmarks when a destination moves (e.g. a forum's old filtered view).
+            original=l.get('original_url',l['url'])
+            key=hashlib.sha256(original.encode()).hexdigest()[:16]
+            require(l['id']==key and key not in ids and original.startswith('https://'),original)
+            require(l['url'].startswith('https://') and l['url'] not in ids.values(),l['url'])
+            require(isinstance(l.get('notice',False),bool),l['name'])
+            require(not l.get('referenceOnly') or l.get('source_url'),l['name'])
             require(all(l.get(k) for k in ('label','name','description','languages','origin')),l['name'])
             require(not l.get('source_url') or l['source_url'].startswith('https://'),key)
             require(isinstance(l['projects'],list) and set(l['projects'])<=set('as cg ml sm sc gk ds va rival st kr all'.split()),key)
@@ -196,10 +201,10 @@ def collect():
     counts.update(siteDirectories=len(sites),siteLinks=len(links),recordingNotes=len(load('archive.js')['recordings']),
                   stageNotes=sum(len(show.get('trackNotes',{})) for show in live))
     sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for glob in
-        ('catalog.js','people-data.js','guide-data.js','calendar-data.js','dayindex.js','calendar.js','gallery-data.js','bounds.js','archive.js','discs*.js',
+        ('genders.js','variants.js','locale.js','suggest.js','interface.css','catalog.js','people-data.js','guide-data.js','calendar-data.js','dayindex.js','calendar.js','gallery-data.js','bounds.js','archive.js','discs*.js',
          'origins.js','ui-index.js','library.js','shows.js','stories.js','titles[0-9][0-9].js','title-search.js','creators-data.js','credits.js','marks.js','signs*.js','art-sources.json')
         for f in sorted(ROOT.glob(glob))}
-    for pattern in ['links/*.js','site-pins.js','assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
+    for pattern in ['tools/profile-genders.tsv','tools/build_locale.py','links/*.js','site-pins.js','assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
         for f in sorted(ROOT.glob(pattern)):
             sources[f.relative_to(ROOT).as_posix()]=hashlib.sha256(f.read_bytes()).hexdigest()
     summaries=json.loads(read('tools/titles/summary.json'))

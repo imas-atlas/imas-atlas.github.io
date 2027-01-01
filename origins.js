@@ -75,5 +75,10 @@ window.NAVI_ORIGINS=[
 [7935,"Breaker","","1",[70005],"https://idolmaster-official.jp/news/01_14899","レトラ首张个人单曲第三轨。"],
 [7936,"Scarlet Rose","","1",[70004],"https://idolmaster-official.jp/news/01_14899","上水流宇宙首张个人单曲第三轨。"],
 [7937,"虹の王国の物語~エトワールを目指して~","","1",[70003],"https://idolmaster-official.jp/news/01_14899","灯里爱夏首张个人单曲第三轨。"],
-[9608,"ソライロ!","SACX-1137","1",[40004,70001,70002,70004,70003,70005],"https://columbia.jp/idolmaster/imasnews/260123.html","发行公告明确标注为 876PRO ALLSTARS 六人新曲，与三人版和个人混音分列。"]
+[9608,"ソライロ!","SACX-1137","1",[40004,70001,70002,70004,70003,70005],"https://columbia.jp/idolmaster/imasnews/260123.html","发行公告明确标注为 876PRO ALLSTARS 六人新曲，与三人版和个人混音分列。"],
+[2151,"Nocturne","ANZX-11901","1",[20098,20043],"https://columbia.jp/idolmaster/imasnews/151211.html","动画特典 CD《346Pro IDOL selection vol.1》第 1 曲，由高垣枫、川岛瑞树二人首唱。"],
+[2280,"shabon song","ANZX-11905","1",[20086,20065],"https://columbia.jp/idolmaster/imasnews/151211.html","动画特典 CD《346Pro IDOL selection vol.2》第 1 曲，由城崎美嘉、小日向美穗二人首唱。"],
+[2322,"あいくるしい","ANZX-11909","1",[20074,20064],"https://columbia.jp/idolmaster/imasnews/151211.html","动画特典 CD《346Pro IDOL selection vol.3》第 1 曲，由佐久间麻由、小早川纱枝二人首唱。"],
+[11089,"Lunatic Show","ANZX-11913","1",[20144,20089],"https://columbia.jp/idolmaster/imasnews/151211.html","动画特典 CD《346Pro IDOL selection vol.4》第 1 曲，由星辉子、白坂小梅二人首唱。"],
+[11093,"Flip Flop","ANZX-11917","1",[20133,20102],"https://imas-cinderella.com/package/09.html","动画特典 CD《346Pro IDOL selection vol.5》第 1 曲，由日野茜、高森蓝子二人首唱。"]
 ];

@@ -7,13 +7,13 @@
 <meta name="application-name" content="iM@S Atlas">
 <meta name="apple-mobile-web-app-title" content="iM@S Atlas">
 <link rel="canonical" href="https://imas-atlas.github.io/">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/star-512.png?v=2.5.0">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/star-192.png?v=2.5.0">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/icons/star-180.png?v=2.5.0">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/star-32.png?v=2.5.0">
-<link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="assets/icons/star-dark-32.png?v=2.5.0">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/star-16.png?v=2.5.0">
-<link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)" href="assets/icons/star-dark-16.png?v=2.5.0">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/star-512.png?v=2.5.1">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/star-192.png?v=2.5.1">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/icons/star-180.png?v=2.5.1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/star-32.png?v=2.5.1">
+<link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="assets/icons/star-dark-32.png?v=2.5.1">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/star-16.png?v=2.5.1">
+<link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)" href="assets/icons/star-dark-16.png?v=2.5.1">
 <title>iM@S Atlas · 偶像大师入坑指南与全企划图鉴</title>
 <meta name="description" content="iM@S Atlas 是非官方中文偶像大师入坑指南与全企划图鉴。从一位偶像、一首歌或一场 Live 出发，了解各企划、人物关系、幕后团队和系列历史，查询生日、唱片与公演记录。">
 <meta property="og:type" content="website">
@@ -29,22 +29,23 @@
 <meta name="twitter:description" content="从一位偶像、一首歌或一场 Live 出发，了解各企划、人物关系、幕后团队和系列历史，查询生日、唱片与公演记录。非官方中文图鉴。">
 <meta name="twitter:image" content="https://imas-atlas.github.io/assets/icons/star-512.png">
 <style id="base">body{margin:0;background:#f6f9fe}button{cursor:pointer}#loading{margin-top:18vh;text-align:center;color:#3063af;font:600 18px system-ui}</style>
-<link rel="stylesheet" href="style.css?v=2.5.0">
-<link rel="stylesheet" href="guide.css?v=2.5.0">
-<link rel="stylesheet" href="stage.css?v=2.5.0">
-<link rel="stylesheet" href="journey.css?v=2.5.0">
-<link rel="stylesheet" href="search.css?v=2.5.0">
-<link rel="stylesheet" href="polish.css?v=2.5.0">
-<link rel="stylesheet" href="creators.css?v=2.5.0">
-<link rel="stylesheet" href="gallery.css?v=2.5.0">
-<link rel="stylesheet" href="directory.css?v=2.5.0">
-<link rel="stylesheet" href="fonts.css?v=2.5.0">
-<link rel="stylesheet" href="sky.css?v=2.5.0">
-<link rel="stylesheet" href="profile.css?v=2.5.0">
-<link rel="stylesheet" href="chronicle.css?v=2.5.0">
-<link rel="stylesheet" href="shows.css?v=2.5.0">
-<link rel="stylesheet" href="explore.css?v=2.5.0">
-<link rel="stylesheet" href="calendar.css?v=2.5.0">
+<link rel="stylesheet" href="style.css?v=2.5.1">
+<link rel="stylesheet" href="guide.css?v=2.5.1">
+<link rel="stylesheet" href="stage.css?v=2.5.1">
+<link rel="stylesheet" href="journey.css?v=2.5.1">
+<link rel="stylesheet" href="search.css?v=2.5.1">
+<link rel="stylesheet" href="polish.css?v=2.5.1">
+<link rel="stylesheet" href="creators.css?v=2.5.1">
+<link rel="stylesheet" href="gallery.css?v=2.5.1">
+<link rel="stylesheet" href="directory.css?v=2.5.1">
+<link rel="stylesheet" href="fonts.css?v=2.5.1">
+<link rel="stylesheet" href="sky.css?v=2.5.1">
+<link rel="stylesheet" href="profile.css?v=2.5.1">
+<link rel="stylesheet" href="chronicle.css?v=2.5.1">
+<link rel="stylesheet" href="shows.css?v=2.5.1">
+<link rel="stylesheet" href="explore.css?v=2.5.1">
+<link rel="stylesheet" href="calendar.css?v=2.5.1">
+<link rel="stylesheet" href="interface.css?v=2.5.1">
 </head>
 <body>
 <header class="sn-header"><div class="wrap mast">
@@ -72,24 +73,28 @@
 <button id="local-find" data-sky="local" hidden></button>
 <section id="list" aria-live="polite"></section>
 </main>
-<footer class="wrap"><a class="atlas-sites" href="links/">站点与社群 <span aria-hidden="true">›</span></a><button data-sky="news">版本与更新</button><div>iM@S Atlas　·　非官方中文图鉴</div><button data-act="about">关于与资料来源</button></footer>
+<footer class="wrap"><a class="atlas-sites" href="links/">站点与社群 <span aria-hidden="true">›</span></a><button data-sky="news">版本与更新</button><div>iM@S Atlas　·　非官方中文图鉴</div><button data-act="about">关于与资料来源</button><button type="button" data-author>作者声明</button></footer>
 <dialog id="dialog" aria-label="详情"></dialog><div id="toast" role="status"></div>
-<script src="release.js?v=2.5.0"></script>
-<script src="ui-index.js?v=2.5.0"></script>
-<script src="catalog.js?v=2.5.0"></script>
-<template id="extra-bundles" data-version="2.5.0" data-files="archive.js discs1.js discs2.js discs3.js origins.js live.js shows.js creators-data.js credits.js creators.js stories.js relations.js titles00.js titles01.js titles02.js titles03.js titles04.js titles05.js titles06.js titles07.js titles08.js title-search.js search.js gallery-data.js bounds.js gallery.js"></template>
-<script src="guide-data.js?v=2.5.0"></script>
-<script src="guide.js?v=2.5.0"></script>
-<script src="people-data.js?v=2.5.0"></script>
-<script src="directory.js?v=2.5.0"></script>
-<script src="sky.js?v=2.5.0"></script>
-<script src="profile.js?v=2.5.0"></script>
-<script src="navigation.js?v=2.5.0&r=1"></script>
-<script src="site-pins.js?v=2.5.0"></script>
-<script src="library.js?v=2.5.0"></script>
-<script src="calendar-data.js?v=2.5.0"></script>
-<script src="dayindex.js?v=2.5.0"></script>
-<script src="calendar.js?v=2.5.0"></script>
-<script src="app.js?v=2.5.0"></script>
+<script src="release.js?v=2.5.1"></script>
+<script src="ui-index.js?v=2.5.1"></script>
+<script src="catalog.js?v=2.5.1"></script>
+<template id="extra-bundles" data-version="2.5.1" data-files="archive.js discs1.js discs2.js discs3.js origins.js live.js shows.js creators-data.js credits.js creators.js stories.js relations.js titles00.js titles01.js titles02.js titles03.js titles04.js titles05.js titles06.js titles07.js titles08.js title-search.js search.js gallery-data.js bounds.js gallery.js"></template>
+<script src="guide-data.js?v=2.5.1"></script>
+<script src="guide.js?v=2.5.1"></script>
+<script src="people-data.js?v=2.5.1"></script>
+<script src="directory.js?v=2.5.1"></script>
+<script src="variants.js?v=2.5.1"></script>
+<script src="locale.js?v=2.5.1"></script>
+<script src="sky.js?v=2.5.1"></script>
+<script src="suggest.js?v=2.5.1"></script>
+<script src="genders.js?v=2.5.1"></script>
+<script src="profile.js?v=2.5.1"></script>
+<script src="navigation.js?v=2.5.1&r=1"></script>
+<script src="site-pins.js?v=2.5.1"></script>
+<script src="library.js?v=2.5.1"></script>
+<script src="calendar-data.js?v=2.5.1"></script>
+<script src="dayindex.js?v=2.5.1"></script>
+<script src="calendar.js?v=2.5.1"></script>
+<script src="app.js?v=2.5.1"></script>
 </body>
 </html>

@@ -170,11 +170,25 @@ function matchingRecordings(g,exclude){
  const api=Live.network,more=[];
  for(const d of api.docs){
   if(exclude.has(d.key))continue;
-  const t=d.records.find(t=>['cd','digital'].includes(t.type)&&!t.partial&&!t.guests.length&&t.ids.length===g.members.length&&t.ids.every(i=>g.members.includes(i)));
+  const t=d.records.find(t=>['cd','digital'].includes(t.type)&&!t.partial&&!t.guests.length&&t.ids.length===g.members.length&&t.ids.every(i=>g.members.includes(i))&&!g.musicLinks?.versions?.includes(t.row));
   if(t)more.push(api.songButton(d.key,safe(t.title)+' '+icon('next',14),'v21-track',t))
  }
  if(!more.length)return '';
  return '<details class="v21-sub same-cast"><summary>同阵容录音 · '+more.length+' 首</summary><p>这些版本的演唱者与本组成员一致，具体署名请看唱片资料。</p>'+more.join('')+'</details>'
+}
+function groupMusicLinks(g){
+ const m=g.musicLinks,api=Live.network;
+ if(!m)return g.songs.length?'':'<p class="lv-muted">暂未收录以本组名义演唱的代表曲。</p>';
+ const versions=(m.versions||[]).map(row=>{
+  const t=DISCS.tracks[row],doc=api.music.get(api.songKey(t[0],t[4])),rec=doc?.records.find(x=>x.row===row);
+  return rec?api.songButton(doc.key,safe(rec.title)+' · '+rec.ids.length+' 人录音 '+icon('next',14),'v21-track',rec):''
+ });
+ const stages=(m.stages||[]).map(([id,num])=>{
+  const s=LIVE_DB.shows.find(x=>x.id===id),j=s?.tracks.findIndex(r=>r[0]===num);
+  return j>=0?api.trigger(s,safe(s.d+' · '+s.day+' · '+s.tracks[j][1]),j,'v21-track v21-stage'):''
+ });
+ return '<div class="group-music"><p class="lv-muted">'+safe(m.note)+'</p>'+
+  (versions.length||stages.length?'<details class="v21-sub"><summary>相关录音与舞台 · '+(versions.length+stages.length)+' 条</summary>'+versions.join('')+stages.join('')+'</details>':'')+'</div>'
 }
 function groupInfo(g){
  NaviLibrary.visit(['group',g.uid]);
@@ -193,7 +207,7 @@ function groupInfo(g){
  const back='<button class=v21-unit-back data-unit-back>'+icon('back',16)+(NaviHistory.has('unit')?' 返回上一页':' 组合一览')+'</button>';
  return back+NaviLibrary.pin(['group',g.uid])+(links.length?'<div class=v21-chips><strong>代表曲</strong>'+links.join('')+'</div>':'')+
   (live.length?'<details class=v21-sub><summary>代表曲的同阵容舞台 · '+live.length+' 条</summary>'+live.map(({s,r,j})=>api.trigger(s,safe(s.d+' · '+r[1]+' · '+api.fullName(s)+' '+(s.day||'')),j,'v21-track v21-stage')).join('')+'</details>':'')+
-  matchingRecordings(g,names)+
+  groupMusicLinks(g)+matchingRecordings(g,names)+
   (others.length?'<details class=v21-sub><summary>成员参与的其他系列阵容</summary>'+others.map(t=>'<button class=v21-track data-unit="'+t.id+'">'+safe(tag(t))+' · '+safe(t.series)+'</button>').join('')+'</details>':'')
 }
 function all(){
@@ -211,7 +225,7 @@ function all(){
  if(page==='search'&&!kw){
   if(Live.active)Live.leave();
   $('#projects').hidden=$('#banner').hidden=true;$('#list').className='';
-  $('#list').innerHTML='<section class="v21-intro"><h2>全站搜索</h2><p>试试日文、中文、英文或罗马音。用空格把歌名和人物、企划、创作者一起搜。</p><div class=v21-chips>'+['未央 step','315PRO','双海姐妹','中村彼方 作词','初星学园','异次元歌合战'].map(q=>'<button class=v21-track data-query="'+q+'">'+q+'</button>').join('')+'</div><a class="atlas-sites-shortcut" href="links/">查找站点与社群 '+icon('next',15)+'</a></section>';return
+  $('#list').innerHTML='<section class="v21-intro"><h2>全站搜索</h2><p>试试日文、中文、英文或罗马音。用空格把歌名和人物、企划、创作者一起搜。</p><a class="atlas-sites-shortcut" href="links/">查找站点与社群 '+icon('next',15)+'</a></section>';return
  }
  if(page==='people'&&!kw){
   if(Live.active)Live.leave();
@@ -239,7 +253,10 @@ function all(){
  $('#projects').innerHTML=Directory.primary.map(k=>`<button data-brand="${k}" style="--co:${mark(k)}" aria-pressed="${brand===k}">${icon(k,22)}${brands[k][0]}</button>`).join('');
  $('#banner').hidden=!!kw||fav;
  let hh=(!kw&&!fav)?brand:'';
- if($('#banner').dataset.brand!==hh){$('#banner').innerHTML=hh?hero():'';$('#banner').dataset.brand=hh}
+ const banner=$('#banner'),cast=hh==='st'?starlitPart:'';
+ if(banner.dataset.brand!==hh||banner.dataset.cast!==cast){
+  banner.innerHTML=hh?hero():'';banner.dataset.brand=hh;banner.dataset.cast=cast
+ }
  const g=kw||fav||justGroups?null:units[unit],arr=list(),gs=justGroups?getUnits(brand):kw?units.filter(g=>groupMatch(g,norm(kw))):[];
  let title=kw?'搜索结果':fav?'我的收藏':justGroups?'组合一览':'偶像一览';
  $('#list').innerHTML=`${page==='idols'&&!kw?Directory.filters():''}<div class="list-head"><h2>${icon('star',27)}${title}<span class="number">${justGroups&&series?gs.filter(x=>bandLabel(x)===series).length+' / '+gs.length:justGroups?gs.length:arr.length}</span></h2>${justGroups?`<button class="text-link" data-page="idols">查看全部偶像 ${icon('arr',17)}</button>`:choices()}</div>
@@ -281,6 +298,7 @@ function hide(){
 }
 const noteClasses={'官方设定':'fact','剧情表现':'plot','社区梗':'fun','玩家解读':'view','游戏传闻':'plot'};
 const norm=t=>clean(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/∑/g,'σ').replace(/[♡♪＊*△‼×#！・]/g,'');
+const searchNorm=t=>norm(window.AtlasLocale?.fold(t)??t);
 const byPerson=new Map(idols.map(p=>[p.i,[]])), byGroup=new Map(idols.map(p=>[p.i,[]]));
 for(const g of units) for(const id of g.members) byGroup.get(id).push(g);
 for(const t of db.tracks) for(const id of t[2]) byPerson.get(id).push(t);
@@ -325,7 +343,7 @@ function headerData(p) {
  const jp=p.nickJ||[],cn=p.nickC||[];
  return `<span class="read"><span lang="ja">${safe(p.jp)}</span> <span class="kana" lang="ja">${safe(p.yomi)}</span></span>
  <span class="roman" lang="en">${safe(p.roman)}</span>
- ${cn.length||jp.length?`<div class="nicknames">${[["中",cn],["日",jp]].filter(x=>x[1].length).map(([k,x])=>`<span><b>${k}</b>${x.map(safe).join('、')}</span>`).join('')}</div>`:''}`;
+ ${cn.length||jp.length?`<div class="nicknames">${[["中",cn],["日",jp]].filter(x=>x[1].length).map(([k,x])=>`<span${k==='日'?' lang="ja"':''}><b>${k}</b>${x.map(safe).join('、')}</span>`).join('')}</div>`:''}`;
 }
 function bandLabel(g){
  if(g.series)return g.series;
@@ -578,7 +596,7 @@ function switchView(value){
  let saved=true;
  try{localStorage.setItem(viewKey,advanced?'producer':'new')}catch{saved=false}
  const inProfile=modal.open&&dmode==='detail';
- if(!inProfile&&modal.open)hide();
+ if(!inProfile&&modal.open&&dmode!=='person')hide();
  navigation();
  if(inProfile){const y=modal.scrollTop,f=NaviHistory.look();scoreTabs.delete(cur);profile(cur,false,activePane);swapLook(f);modal.scrollTop=y}
  const toast=$('#toast');
@@ -648,6 +666,7 @@ function startFull(){
  const input=search.value,address=location.hash;
  Live.init();Relations.init();Guide.init();NaviCalendar.wire();
  ready=true;
+ window.AtlasSuggest?.loaded();
  $('#loading')?.remove();
  if(NaviHistory.loading&&NaviHistory.loading.page){NaviHistory.restore(NaviHistory.loading);return}
  NaviHistory.prepare(address);

@@ -1,5 +1,5 @@
 {
-  "catalog": "8888eef3d899ad81ce56eb96f4b63146f1deff79e3f1dcfcfe84f3d40e0b7caf",
+  "catalog": "20159b06c0ead2b5a93e8a9a67aa04e11b196732331a3a0e1dd0b0ef6ec4b3fc",
   "works": 2569,
   "extra": 2564,
   "aliases": 9184,
@@ -14,24 +14,24 @@
   },
   "byBrand": {
     "as": {
-      "total": 465,
-      "extra": 465,
-      "intl": 59,
-      "roman": 312,
-      "kana": 465,
-      "zh": 247,
-      "western": 306,
-      "reading": 465
+      "total": 461,
+      "extra": 461,
+      "intl": 58,
+      "roman": 310,
+      "kana": 461,
+      "zh": 245,
+      "western": 303,
+      "reading": 461
     },
     "cg": {
-      "total": 619,
-      "extra": 619,
-      "roman": 401,
-      "kana": 619,
-      "zh": 279,
-      "western": 365,
-      "reading": 619,
-      "intl": 195
+      "total": 623,
+      "extra": 623,
+      "roman": 403,
+      "kana": 623,
+      "zh": 281,
+      "western": 368,
+      "reading": 623,
+      "intl": 196
     },
     "gk": {
       "total": 115,

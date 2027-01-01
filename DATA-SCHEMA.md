@@ -1,5 +1,13 @@
 # iM@S Atlas 数据字段与引用
 
+## V2.5.1 展示、人物档案与署名
+
+- `imasAtlas.script.v1` 的值为 `hans` 或 `hant`。默认简体，转换仅在本地显示。以原编号、歌曲键和原始字段建立关联，简繁检索不改变资料、网址和收藏。
+- `genders.js` 以人物 ID 查找角色性别，字段来源在 [profile-genders.tsv](tools/profile-genders.tsv)。没有依据时显示「—」。禁止根据声优、服装或所属企划推断。
+- 分组的 `musicLinks.note` 解释关联依据，`versions` 引用录音行号，`stages` 由场次编号和本场唯一曲序组成。相关录音不自动转为代表曲。
+- 场次 `roles` 列场内分工，`parts` 以原曲序列每种非演唱身份对应的角色编号，`visual` 从角色编号指向影像出演曲序。逐曲演唱者仍取原演唱数组，其他分工不计入合唱。见[核查清单](tools/MUSIC-251.md)。
+- 目录条目迁址时用 `original_url` 保留生成旧收藏 ID 的原始网址。`notice` 为布尔值，`referenceOnly` 的资料网址仅供维护核对，`labelLang` 可标明日文原名。
+
 ## V2.5.0 外部链接与录音依据
 
 - `links/data.js` 以 `checked` 记录目录整理日。每个平台有唯一主目录，站点与子分区可分别带首页。链接的 `group` 表示分区路径，`projects` 按该链接实际涵盖的企划确认，`origin` 保留主办方、媒体等身份，`notice` 仅针对当前入口。无专属企划的链接可以留空数组。

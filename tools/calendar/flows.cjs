@@ -56,8 +56,8 @@ async function run(browser,w){
   await wait('[data-cal=filter][aria-pressed=true][data-k=as]');
   await cal('filter','all');await jump(9);await date('2026-09-09');
   await click('.nc-face[data-person=kotori]');await wait('#dialog[open] .pd-top');
-  assert.match(await one('#dialog .pd-top').innerText(),/生日出处/);
-  await click('#dialog .close');await one('#dialog[open]').waitFor({state:'hidden'});await chosen('2026-09-09');
+  assert.match(await one('#dialog #pd-about').innerText(),/生日出处/);
+  await click('#dialog .sn-crumb [data-act=close]');await one('#dialog[open]').waitFor({state:'hidden'});await chosen('2026-09-09');
   console.log(w,'twins, favorite, staff, profile return OK');
   await jump(12);await date('2026-12-10');await expand();
   const day2='.nc-event [data-show="ijigenfes_utagassen_day2~0"]';

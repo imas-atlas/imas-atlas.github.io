@@ -1,0 +1,84 @@
+/* Shared page bar, language and credits */
+.script-choice{display:inline-flex;align-items:center;flex:none;background:#f1f6fd;border:1px solid #dae7f7;border-radius:12px;padding:3px;gap:1px}
+.script-choice button{display:grid;place-items:center;width:32px;height:32px;line-height:1;font-size:14px;font-weight:650;border-radius:9px;color:#516b8a;touch-action:manipulation}
+.script-choice button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #16468526;color:#0562c6}
+.script-choice button:hover{color:#045ac1}
+.sn-header .mast,.sn-top>.sn-width{gap:12px}
+.sn-header .sn-actions,.sn-top .sn-actions{gap:12px}
+:is(.sn-header,.sn-top) .sn-actions button+button{padding-left:12px}
+footer.wrap{flex-wrap:wrap;gap:12px}
+.atlas-author p{line-height:1.85}.atlas-contact{display:flex;flex-wrap:wrap;gap:10px}
+.atlas-contact a{padding:9px 13px;color:#095fb5;font-weight:600;font-size:14px;border-radius:11px;background:#eef6ff}
+dialog.atlas-declaration{max-height:85dvh;border:1px solid #ddeafb;background:white;position:fixed;padding:0;border-radius:20px;color:#173761;overflow:auto}
+.atlas-declaration .close{position:absolute;right:15px;top:14px;font-size:25px;line-height:1}
+.atlas-insignia{display:flex;justify-content:center;align-items:center;height:42px;width:100%}
+.atlas-insignia img{height:100%;width:84%;object-fit:contain;filter:brightness(0) saturate(100%) invert(29%) sepia(76%) saturate(1647%) hue-rotate(178deg)}
+.atlas-short{font-size:18px;font-weight:750;color:var(--pc,#255b91);white-space:nowrap}
+.ng-node.pd-map-org{gap:5px}
+.ng-node.pd-map-org b{color:#254769;font-size:14px;font-weight:650;line-height:1.4}
+.ng-ask .ng-answer{margin:0}
+.ng-ask .ng-answer summary{padding:10px 12px;background:#eff7ff}
+.ng-ask .ng-answer p{padding:0 8px}
+.ng-lane .route-symbol{position:absolute;right:5%;color:var(--ac);opacity:.16;transform:rotate(-9deg)}
+.ng-lane .route-symbol svg{height:auto;width:clamp(55px,6vw,83px)}
+.ng-stage .intro-pick{display:block;width:100%}
+.ng-stage .intro-pick .ng-search{width:100%;max-width:500px;background:white;margin-top:0}
+.ng-stage #ng-route-results:empty{display:none}
+.ng-stage #ng-route-results .ng-options{max-height:265px;overflow-y:auto}
+@media(min-width:1151px) and (max-width:1390px){
+ .sn-header #nav,.sn-top .sn-nav{gap:14px}
+ .sn-header .mast,.sn-top>.sn-width{gap:8px}
+ :is(.sn-header,.sn-top) .s-logo i{font-size:27px}
+ :is(.sn-header,.sn-top) .sn-actions button span{display:none}
+}
+@media(max-width:1150px){
+ :is(.sn-header,.sn-top) .sn-actions button+button{padding:0;border:none}
+ .sn-header .mast,.sn-top>.sn-width{gap:8px}
+ .sn-header .sn-actions,.sn-top .sn-actions{gap:9px}
+}
+@media(min-width:761px) and (max-width:929px){
+ .sn-header #nav,.sn-top .sn-nav{gap:9px}
+ .sn-header #nav button,.sn-top .sn-nav button{font-size:13px}
+ .sn-header .mast,.sn-top>.sn-width{gap:4px}
+ :is(.sn-header,.sn-top) .s-logo i{font-size:20px}
+ :is(.sn-header,.sn-top) .s-logo svg{width:27px}
+ .sn-header .sn-actions,.sn-top .sn-actions{gap:6px}
+}
+@media(max-width:760px){
+ .sn-header .sn-actions,.sn-top .sn-actions{gap:12px}
+ .sn-header .mast,.sn-top>.sn-width{gap:10px}
+ .script-choice button{width:29px}
+ .ng-node.pd-map-org b{font-size:12px}
+ .ng-node .atlas-insignia{height:34px}
+ .ng-node .atlas-short{font-size:15px}
+ body:is(.search-open,[data-view="search"]) .sn-header .script-choice{display:none}
+}
+@media(max-width:390px){
+ .sn-header .mast,.sn-top>.sn-width{gap:7px}
+ .sn-header .sn-actions,.sn-top .sn-actions{gap:9px}
+ :is(.sn-header,.sn-top) .s-logo i{font-size:21px}
+ :is(.sn-header,.sn-top) .s-logo svg{width:30px}
+ .ng-node.pd-map-org b{font-size:11px}
+}
+@media(max-width:355px){
+ :is(.sn-header,.sn-top) .s-logo i{font-size:18px}
+ :is(.sn-header,.sn-top) .s-logo svg{width:26px}
+ .sn-header .mast,.sn-top>.sn-width{gap:5px}
+ .script-choice button{width:26px}
+ .ng-node.pd-map-org b{font-size:10px}
+ .ng-node .atlas-insignia{height:29px}
+}
+
+#suggestions{position:absolute;box-shadow:0 14px 37px #16488423,0 2px 8px #1648840d;border:1px solid #cce1fb;border-radius:19px;z-index:80;padding:6px;background:white;overflow:hidden;display:flex;flex-direction:column}
+.suggest-rows{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bdd6ef transparent}
+#suggestions button{display:flex;gap:12px;align-items:center;min-height:58px;padding:7px 11px;color:#173760;border-radius:12px;cursor:pointer}
+#suggestions [aria-selected=true],#suggestions button:hover{background:#eef6ff}
+#suggestions .suggest-copy{min-width:0;flex:1;display:grid;gap:1px}#suggestions b,#suggestions small,.suggest-all>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#suggestions b{font-size:15px;font-weight:600}#suggestions small{font-size:12px;color:#647994}#suggestions mark{background:none;color:#086fe6;font-weight:700}
+#suggestions .suggest-type{color:var(--cat);font-size:12px;white-space:nowrap;font-weight:600}#suggestions i{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;color:var(--cat);background:color-mix(in srgb,var(--cat) 9%,white)}
+#suggestions i svg{width:19px;height:19px}#suggestions button>svg:last-child{color:#8ba7c9;display:grid;place-items:center}
+#suggestions .suggest-all{margin-top:4px;min-height:46px;flex:none;padding:0 16px;color:#0768d9;background:#f1f7ff;font-weight:600;font-size:14px}
+#suggestions .suggest-all:hover{background:#e2f0ff}#suggestions .suggest-all svg:last-child{margin-left:auto}#suggestions .suggest-all svg{width:18px}#suggestions .suggest-all[aria-selected=true]{box-shadow:inset 0 0 0 2px #80bdff}
+.suggest-empty{font-size:14px;padding:14px 10px;color:#617995}
+#suggestions button{width:100%;text-align:left}#suggestions .suggest-all>span{min-width:0}#suggestions .suggest-all>svg:last-child{display:block;color:inherit}
+@media(max-width:760px){#suggestions{border-radius:17px;padding:4px}#suggestions button{min-height:52px;gap:8px;padding:6px 9px}#suggestions .suggest-all{min-height:42px}#suggestions i{height:32px;width:32px;border-radius:10px}#suggestions b{font-size:14px}#suggestions button>svg:last-child{display:none}body.typing-atlas #nav{display:none}.s-search input{font-size:16px}.s-search input::placeholder{font-size:13px}}

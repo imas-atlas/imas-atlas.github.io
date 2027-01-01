@@ -112,9 +112,14 @@ async function exercise(browser,w,full){
   assert.equal(await p.locator('.grid [data-id="20165"]').count(),1);
   await click('.chosen [data-record="4940"]');await lead(4940,/栋方爱海|棟方愛海/);
   await go('idols/gk/125','.chosen');
-  await click('.same-cast summary');await check('same roster only');
-  await click('.same-cast [data-record]');await p.waitForSelector('.mu-primary');
+  await click('.chosen [data-record="9539"]');await lead(9539,/SEARCH RIGHT/);
   assert.match(await p.innerText('.mu-song h1'),/SEARCH RIGHT/);
+  await go('idols/cg/137','.chosen');
+  await click('.chosen [data-record="1643"]');await lead(1643,/城崎莉嘉/);
+  await go('idols/cg/218','.chosen');
+  await click('.same-cast summary');await check('same roster only');
+  await click('.same-cast [data-record="2151"]');await lead(2151,/高垣枫/);
+  assert.match(await p.innerText('.mu-song h1'),/Nocturne/);
   await go('idols/cg/view/20044?tab=songs');
   const track='.track:has(.track-info strong:text-is("Memories"))';
   await click(track+' > summary');await click(track+' .pr-choice > summary');

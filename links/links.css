@@ -51,13 +51,11 @@
 .ld-item{align-items:start}
 .ld-title{flex-wrap:wrap;color:#193b69}
 .ld-title>span{color:#5f708b;font-size:12px}
-.ld-badge{border-radius:6px;padding:2px 7px;white-space:nowrap;background:#eef2f6}
-.ld-badge.official{color:#0563c7;background:#e3f3ff}
-.ld-item p,.ld-advice{font-size:14px;line-height:1.7;margin-top:6px;color:#4d617d}
+.ld-badge{border-radius:6px;padding:2px 7px;white-space:nowrap;background:#eef2f6;font-weight:600}
+.ld-badge.official{color:#087052;background:#e0f6ec}
+.ld-badge.ld-warn{color:#964009;background:#fff2db}
+.ld-item p{font-size:14px;line-height:1.7;margin-top:6px;color:#4d617d}
 .ld-source{margin-left:5px;gap:3px}
-.ld-warn,.ld-advice{padding:9px 12px;border-radius:9px;background:#f4f8fc}
-.ld-item .ld-warn{color:#964009;background:#fff5e7;font-size:13px}
-.ld-warn b{white-space:nowrap}
 .ld-pin{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;color:#6584a8}
 .ld-pin:hover{background:#ffeaf1;color:#df326e}
 .ld-empty{padding:55px 20px;text-align:center}

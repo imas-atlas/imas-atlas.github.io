@@ -69,7 +69,10 @@ async function inspect(browser,width) {
       assert.deepEqual(await p.locator('#ng-info .ng-cast-grid').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('.ng-person').length)),[3,3,3,3,3]);
       assert.deepEqual(numeric(await ids('#ng-info .ng-person')),numeric(expected));
     } else {
-      assert.deepEqual(await ids('#ng-info .ng-person'),[70009]);
+      assert.deepEqual(numeric(await ids('#ng-info .ng-person')),numeric(allCast));
+      assert.deepEqual(await p.locator('#ng-info .jr-large details').evaluateAll(a=>a.map(e=>e.querySelectorAll('.ng-person').length)),[13,6,6,6,1,3]);
+      for(const id of casts.extra)assert.match(await p.locator('#ng-info [data-id="'+id+'"]').textContent(),/DLC/);
+      for(const id of casts.rival)assert.match(await p.locator('#ng-info [data-id="'+id+'"]').textContent(),/对手/);
       assert.equal(await p.locator('#ng-info [data-starlit]').count(),3);
     }
     await click('#ng-info [data-record]');
@@ -122,11 +125,42 @@ async function inspect(browser,width) {
     await click('#ng-info [data-guide="map/sc/u67"]');
     await p.waitForSelector('#ng-info [data-unit="67"]');
     assert.equal(await p.locator('#ng-info .ng-person').count(),2);
-    await open('guide/start/anime/1/0','.ng-stage');
-    assert.deepEqual(await p.locator('.ng-stage .ng-person').evaluateAll(a=>a.map(el=>+el.dataset.guide.split('/').at(-1))),[20084,20083,20146]);
-    await open('guide/start/game/2/0','.ng-stage details');
-    assert.equal(await p.locator('.ng-stage details').count(),8);
-    assert.equal(await p.locator('.ng-stage .ng-person').count(),28);
+    // Work rosters and playable cast are independent of the key visual.
+    const theater=[...span(10001,13),...span(30001,39)];
+    const routes=[
+      ['anime/0',span(10001,13),10002],
+      ['anime/1',[20084,20083,20146,20120,20009,20140,20161,20037,20044,20147,20103,20087,20005,20173],20084],
+      ['anime/2',[40034,40026,40015,40030,40038,40046,40036,40041,40044,40010,40005,40040,40025,40045,40002,40001,40008,40043,40009],40034],
+      ['anime/3',theater,30004],['anime/4',sc.slice(0,16),50011],
+      ['anime/5',[20104,20075,20005,20154,20180,20076,20187,20020,20061],20104],
+      ['game/0',span(60001,14),60001],['game/1',theater,30004],
+      ['game/2',sc,50011],['game/3',sc,50011],['game/4',casts.initial,70009]
+    ];
+    const routeCast=()=>p.locator('.ng-stage .ng-person[data-guide]').evaluateAll(a=>a.map(el=>+el.dataset.guide.split('/').at(-1)));
+    for(const [key,expected,previous] of routes){
+      await open('guide/start/'+key+'/0','.ng-journey [data-guide="start/'+key+'/0"]');
+      assert.deepEqual(numeric(await routeCast()),numeric(expected),key);
+      assert.equal(await p.locator('.ng-pager .primary').count(),0);
+      if(['game/2','game/3'].includes(key))assert.equal(await p.locator('.ng-stage details').count(),8);
+      await check(key);
+      await open('guide/start/'+key+'/1','.ng-stage .ng-profile [data-id="'+previous+'"]');
+    }
+    // No arbitrary lead for a multi-performer track or concert.
+    for(const key of ['song/'+encodeURIComponent('GR@TITUDE'),'live/idolmaster_idolworld2023_day1~0']){
+      await open('guide/start/'+key+'/0','.ng-stage');
+      await p.waitForSelector('.ng-stage .ng-person[data-guide]',{state:'attached'});
+      const roster=await routeCast();
+      assert.ok(roster.length>1,key);
+      assert.equal(await p.locator('.ng-pager .primary').count(),0);
+      const next=roster.at(-1);
+      const item=p.locator('.ng-stage .ng-person[data-guide$="/'+next+'"]').first();
+      await item.evaluate(el=>{const block=el.closest('details');if(block)block.open=true});
+      await item.click();
+      await p.waitForSelector('.ng-profile [data-id="'+next+'"]');
+      await p.reload({waitUntil:'domcontentloaded'});
+      await p.waitForSelector('.ng-profile [data-id="'+next+'"]');
+      await check(key);
+    }
     await verifyEdition('stella','COCC-17914',casts.initial);
     await verifyEdition('voy','COCC-17911',voyager);
     console.log(width,'map, guide, SC ordering and exact recording links passed');

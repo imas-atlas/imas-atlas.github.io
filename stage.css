@@ -49,3 +49,10 @@
 }
 @media(max-height:445px){.lv-transport h1{max-height:2.7em;overflow:auto}}
 @container (max-width:235px){.lv-duo>div{grid-template-columns:1fr}}
+
+/* Non-vocal participants have their own row and label below the singers. */
+.lv-part{min-width:0;margin-top:12px;padding-top:10px;border-top:1px solid #dfebf7}
+.lv-part>.lv-muted{margin:0 0 8px;color:#475f78;font-size:14px;font-weight:650}
+.lv-pshow>h4{margin:14px 0 6px;font-size:14px;color:#475f78}
+.mu-compare>span.lv-muted{display:block;margin:6px 0;overflow-wrap:anywhere}
+.group-music>p{margin:12px 0;line-height:1.75;overflow-wrap:anywhere}

@@ -24,6 +24,9 @@ python3 build.py "$review/offline.html"
 SHOTS="$review/atlas" node tools/check_atlas.cjs
 SHOTS="$review/directory" node tools/directory_links.cjs
 SHOTS="$review/guide" node tools/fair_guide.cjs
+node tools/directory251.cjs 320 390 760 761 1440
+node tools/music251.cjs 320 390 1440
+SHOTS="$review/interface" node tools/interface251.cjs 320 390 844 1440
 node tools/fair_profiles.cjs 320 390 1440
 SHOTS="$review/calendar" node tools/calendar/flows.cjs 320 390 844 1440
 node tools/version_links.cjs
