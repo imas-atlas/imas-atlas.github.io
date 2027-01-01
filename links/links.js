@@ -1,7 +1,7 @@
 'use strict';
 const page='links',kw='',search=document.getElementById('query');
 (()=>{
- const $=s=>document.querySelector(s), icon=Sky.ic, {sites,categories,checked}=window.ATLAS_SITES;
+ const $=s=>document.querySelector(s), icon=Sky.ic, {sites,categories:legacyNames,topics,checked}=window.ATLAS_SITES;
  const html=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const base=location.protocol==='file:'?'../index.html':'../';
  const route={guide:'',idols:'#idols/as',songs:'#songs',relations:'#relations',live:'#live',favs:'#favs'};
@@ -37,7 +37,7 @@ const page='links',kw='',search=document.getElementById('query');
  ];
  const byName=new Map(projects.flatMap(([id,n,alt])=>[id,n,...alt.split(' ')].map(k=>[norm(k),id])));
  const links=sites.flatMap(d=>d.links),langs=[...new Set(links.flatMap(l=>l.languages))];
- const alias=new Map([['X（推特）','twitter'],['哔哩哔哩（B站）','bilibili b站'],['百度贴吧','tieba'],['微博','weibo'],['YouTube','油管'],['小红书','rednote']]);
+ const alias=new Map([['X（推特）','twitter'],['哔哩哔哩（B站）','bilibili b站 哔哩哔哩'],['百度贴吧','tieba'],['微博','weibo'],['YouTube','油管'],['小红书','rednote']]);
  const exactSite=new Map();
  for(const d of sites){
   for(const label of [d.name,...(alias.get(d.name)||'').split(' '),...(d.id==='x'?['x','推特']:[])]){
@@ -46,8 +46,10 @@ const page='links',kw='',search=document.getElementById('query');
  }
  for(const d of sites)for(const l of d.links){
   l.site=d.id;
-  const t=[d.name,l.name,l.label,l.group,l.category,l.description,...(l.aliases||[]),...(l.tags||[])].join(' ');
-  l.blob=norm([t,l.origin,categories[d.cat],...l.languages,l.url,alias.get(d.name)||'',...projects.filter(p=>l.projects.includes(p[0])).flat()].join(' '));
+  l.titles=[l.label,l.name,d.name+' · '+l.label,...(l.aliases||[])].map(norm);
+  l.keywords=new Set((l.tags||[]).map(norm));
+  const t=[d.name,l.name,l.label,l.group,l.category,l.section,l.description,...(l.aliases||[]),...(l.tags||[])].join(' ');
+  l.blob=norm([t,l.origin,...l.languages,l.url,alias.get(d.name)||'',...projects.filter(p=>l.projects.includes(p[0])).flat()].join(' '));
  }
  const options=(all,rows)=>'<option value="">'+all+'</option>'+rows.map(([k,name])=>'<option value="'+html(k)+'">'+html(name)+'</option>').join('');
  $('#lang').innerHTML=options('全部语言',langs.map(t=>[t,t]));
@@ -56,9 +58,27 @@ const page='links',kw='',search=document.getElementById('query');
  const value=(k)=>{let el=$('#'+k);el.value=params.get(k)||'';if(el.selectedIndex<0)el.selectedIndex=0};
  for(const k of ['project','lang','origin'])value(k);
  search.value=(params.get('q')||'').slice(0,150);
- let cat=categories.findIndex((c,i)=>String(i+1)===params.get('cat')),saved=params.get('saved')==='1',pins=AtlasPins.read(),timer;
- const icons=['compass','relation','screen','book','star','home','mic'];
- $('#categories').innerHTML=['全部站点',...categories].map((n,i)=>'<button data-cat="'+(i-1)+'">'+icon(i?icons[i-1]:'more',18)+html(n)+'<small></small></button>').join('');
+ // Numeric bookmarks refer to the seven original platform groups.
+ const requested=params.get('cat');
+ let legacy=legacyNames.findIndex((_,i)=>String(i+1)===requested);
+ let cat=topics.some(t=>t.key===requested)?requested:'',saved=params.get('saved')==='1',pins=AtlasPins.read(),timer;
+ const choices=[{key:'',title:'全部站点',hint:'浏览所有收录内容',icon:'more'},...topics];
+ const compact={works:'官网、攻略与数据库',media:'B站、YouTube 与直播',news:'微博、X 与玩家专栏',community:'贴吧、Discord 与同好会',events:'Live、展会与影院直播'};
+ $('#categories').innerHTML=choices.map(t=>'<button data-cat="'+t.key+'"><span>'+icon(t.icon,17)+html(t.title)+'<small></small></span><em class="ld-wide">'+html(t.hint)+'</em><em class="ld-short">'+html(compact[t.key]||t.hint)+'</em></button>').join('');
+ const includes=(l,key)=>!key||l.topic===key||l.also.includes(key);
+ const terms=new Map();
+ for(const names of [
+  ['bwiki','B Wiki'],['百科','wiki','维基'],['梗','网络梗','meme'],['汉化','翻译'],['加群','交流群','找群','群聊'],
+  ['同人展','only'],['lv','live viewing','影院直播'],['应援','打call']
+ ]){
+  for(const name of names)terms.set(norm(name),norm(names[0]));
+ }
+ function matchesTerm(l,k){
+  if(exactSite.has(k))return l.site===exactSite.get(k);
+  if(byName.has(k))return l.projects.includes(byName.get(k));
+  if(terms.has(k))return l.keywords.has(terms.get(k));
+  return l.blob.includes(k);
+ }
  // Preserve the published spelling of Japanese titles alongside translated labels.
  const japaneseLabels=new Set(links.filter(l=>l.labelLang==='ja').map(l=>l.label));
  const titleText=label=>label.split(' · ').map(t=>japaneseLabels.has(t)||/[ぁ-ヿ]/u.test(t)?'<span lang="ja">'+html(t)+'</span>':html(t)).join(' · ');
@@ -72,47 +92,73 @@ const page='links',kw='',search=document.getElementById('query');
   return '<div class="ld-item" data-entry="'+l.id+'"><div class="ld-info"><div class="ld-title">'+out(l.url,label)+flag(l)+notice(l)+'</div><p>'+html(l.description)+'</p>'+
    '<div class="ld-meta">'+html(l.languages.join(' · '))+(l.home&&!standalone?(l.group?'　分区首页':'　站点首页'):'')+source+'</div></div>'+pin(l)+'</div>'
  }
- function card(d,rows,expand){
-  if(d.links.length===1)return '<article class="ld-card">'+entry(rows[0],true,d)+'</article>';
+ function card(d,rows,expand,key){
+  const id=html(d.id),part='part-'+id+'-'+key;
+  const wiki=d.id==='bilibili'&&key==='works';
+  const name=wiki?'哔哩哔哩 · BWIKI':d.name;
+  if(rows.length===1)return '<article class="ld-card" data-dir="'+id+'">'+entry(rows[0],true,d)+'</article>';
   const home=rows.find(l=>l.home&&!l.group),groups=new Map();
   for(const l of rows){if(!groups.has(l.group))groups.set(l.group,[]);groups.get(l.group).push(l)}
   const subtitle=[...new Set(rows.flatMap(l=>l.languages))].join(' / ');
-  const count=rows.length+(rows.length===d.links.length?'':' / '+d.links.length);
+  const count=rows.length;
   const preview=[...groups.keys()].filter(Boolean);
   const hint=(preview.length>1?preview:rows.map(l=>l.label)).slice(0,3).join(' · ');
-  const title=home?out(home.url,d.name,'ld-main'):'<button data-fold class="ld-main">'+titleText(d.name)+'</button>';
-  return '<article class="ld-card" data-dir="'+html(d.id)+'"><div class="ld-head"><div class="ld-info">'+title+
-   '<div class="ld-meta">'+html(subtitle)+'</div></div><button class="ld-toggle" aria-controls="part-'+html(d.id)+'" aria-label="展开或收起 '+html(d.name)+'" data-fold aria-expanded="'+expand+'">'+count+' 个链接 '+icon('next',17)+'</button></div>'+
+  const title=home?out(home.url,name,'ld-main'):'<button data-fold class="ld-main">'+titleText(name)+'</button>';
+  return '<article class="ld-card" data-dir="'+id+'"><div class="ld-head"><div class="ld-info">'+title+
+   '<div class="ld-meta">'+html(subtitle)+(rows.every(l=>l.origin==='官方')?flag(rows[0]):'')+'</div></div><button class="ld-toggle" aria-controls="'+part+'" aria-label="展开或收起 '+html(name)+'" data-fold aria-expanded="'+expand+'">'+count+' 个链接 '+icon('next',17)+'</button></div>'+
    '<button data-fold class="ld-preview"'+(expand?' hidden':'')+'>'+titleText(hint)+'</button>'+
-   '<div class="ld-children" id="part-'+html(d.id)+'"'+(expand?'':' hidden')+'>'+[...groups].map(([g,ls])=>(g?'<h4>'+titleText(g)+'</h4>':'')+ls.map(l=>entry(l)).join('')).join('')+'</div></article>'
+   '<div class="ld-children" id="'+part+'"'+(expand?'':' hidden')+'>'+[...groups].map(([g,ls])=>(g?'<h4>'+titleText(g)+'</h4>':'')+ls.map(l=>entry(l)).join('')).join('')+'</div></article>'
  }
  function draw(update=true){
-  const q=search.value.trim(),query=byName.has(norm(q))?[norm(q)]:q.split(/\s+/u).map(norm).filter(Boolean);
+  const q=search.value.trim(),phrase=norm(q);
+  const query=(byName.has(phrase)||terms.has(phrase)||exactSite.has(phrase))?[phrase]:q.split(/\s+/u).map(norm).filter(Boolean);
+  const oldGroup=legacyNames.findIndex(name=>norm(name)===phrase);
+  const use=topics.find(t=>norm(t.title)===phrase)?.key;
+  // Match whole titles even if a word also names a platform. Keep project queries scoped.
+  function relevant(l,d){
+   if(oldGroup>=0)return d.cat===oldGroup;
+   if(use)return includes(l,use);
+   return (!byName.has(phrase)&&l.titles.includes(phrase))||query.every(k=>matchesTerm(l,k));
+  }
   const project=$('#project').value,lang=$('#lang').value,origin=$('#origin').value;
   const active=!!(q||lang||project||origin||saved);
-  const matches=l=>(!saved||pins.has(l.id))&&(!lang||l.languages.includes(lang))&&
+  const matches=(l,d)=>(!saved||pins.has(l.id))&&(!lang||l.languages.includes(lang))&&
    (!project||l.projects.includes(project))&&(!origin||(origin==='other'?!['民间','官方'].includes(l.origin):l.origin===origin))&&
-   query.every(k=>exactSite.has(k)?l.site===exactSite.get(k):byName.has(k)?l.projects.includes(byName.get(k)):l.blob.includes(k));
-  const results=sites.map(d=>[d,d.links.filter(matches)]).filter(([,ls])=>ls.length);
-  const chosen=results.filter(([d])=>cat<0||d.cat===cat);
-  const n=chosen.reduce((a,[,ls])=>a+ls.length,0);
+   relevant(l,d);
+  const results=sites.map(d=>[d,d.links.filter(l=>matches(l,d))]).filter(([,ls])=>ls.length);
+  const available=results.flatMap(([,ls])=>ls);
   for(const b of document.querySelectorAll('[data-cat]')){
-   const i=Number(b.dataset.cat);
-   b.setAttribute('aria-pressed',i===cat);
-   b.querySelector('small').textContent=i<0?results.length:results.filter(([d])=>d.cat===i).length;
+   const key=b.dataset.cat;
+   b.setAttribute('aria-pressed',legacy<0&&key===cat);
+   b.querySelector('small').textContent=available.filter(l=>includes(l,key)).length;
+  }
+  // A destination appears once in the overview, even when a second use is documented.
+  const dirs=new Set();
+  let n=0;
+  const sections=[];
+  for(const topic of topics){
+   if(cat&&cat!==topic.key)continue;
+   const cards=[];
+   for(const [d,ls] of results){
+    if(legacy>=0&&legacy!==d.cat)continue;
+    const rows=ls.filter(l=>cat?includes(l,cat):l.topic===topic.key);
+    if(!rows.length)continue;
+    dirs.add(d.id);
+    n+=rows.length;
+    cards.push({priority:topic.key==='works'&&d.id==='idolmaster'?0:1,
+     markup:card(d,rows,saved||results.length===1||(active&&rows.length<=5),topic.key)});
+   }
+   if(cards.length)sections.push('<section><h2>'+Sky.spark('#36a3ff',20)+html(topic.title)+'</h2><div class="ld-grid">'+cards.sort((a,b)=>a.priority-b.priority).map(c=>c.markup).join('')+'</div></section>');
   }
   $('#cancel').hidden=!search.value;
   $('#saved').innerHTML=icon('heart',17)+'已收藏'+(pins.size?' '+pins.size:'');
   $('#saved').setAttribute('aria-pressed',saved);
-  $('[data-clear]').hidden=!active&&cat===-1;
-  $('#total').textContent=chosen.length+' 个目录　·　'+n+' 个链接';
-  $('#cards').innerHTML=n?categories.map((name,i)=>{
-   const rows=chosen.filter(([d])=>d.cat===i);
-   return rows.length?'<section><h2>'+Sky.spark('#36a3ff',20)+html(name)+'</h2><div class="ld-grid">'+rows.map(([d,ls])=>card(d,ls,saved||chosen.length===1||(active&&ls.length<=5))).join('')+'</div></section>':''
-  }).join(''):'<div class="ld-empty"><h2>'+(saved&&!pins.size?'还没收藏站点':'没有匹配的站点')+'</h2><p>'+(saved&&!pins.size?'点链接旁的心形按钮，就能在这里找到它。':'试试其他语言、企划或更短的关键词。')+'</p><button data-clear>查看全部站点</button></div>';
+  $('[data-clear]').hidden=!active&&!cat&&legacy<0;
+  $('#total').textContent=(legacy>=0?'原分类「'+legacyNames[legacy]+'」 · ':'')+dirs.size+' 个目录　·　'+n+' 个链接';
+  $('#cards').innerHTML=n?sections.join(''):'<div class="ld-empty"><h2>'+(saved&&!pins.size?'还没收藏站点':'没有匹配的站点')+'</h2><p>'+(saved&&!pins.size?'点链接旁的心形按钮，就能在这里找到它。':'试试其他语言、企划或更短的关键词。')+'</p><button data-clear>查看全部站点</button></div>';
   if(update){
    const next=new URLSearchParams();
-   for(const [k,v]of Object.entries({q,cat:cat+1,lang,project,origin,saved:saved?1:0}))if(v)next.set(k,v);
+   for(const [k,v]of Object.entries({q,cat:legacy>=0?legacy+1:cat,lang,project,origin,saved:saved?1:0}))if(v)next.set(k,v);
    history.replaceState(null,'',location.pathname+(next.size?'?'+next:''))
   }
  }
@@ -155,15 +201,13 @@ const page='links',kw='',search=document.getElementById('query');
    }
    notify(pins.has(v.pin)?'已加入我的收藏':'已取消收藏');return
   }
-  if('cat' in v)cat=Number(v.cat);
+  if('cat' in v){cat=v.cat;legacy=-1}
   else if(b.id==='cancel'){search.value='';search.focus()}
-  else if('clear' in v){search.value='';saved=false;cat=-1;for(const s of document.querySelectorAll('select'))s.selectedIndex=0}
+  else if('clear' in v){search.value='';saved=false;cat='';legacy=-1;for(const s of document.querySelectorAll('select'))s.selectedIndex=0}
   else if(b.id==='saved')saved=!saved;
   else return;
   draw();
   if($('.ld-body').getBoundingClientRect().top<0)$('.ld-body').scrollIntoView();
-  if('clear' in v)$('#categories').scrollLeft=0
  });
  draw(false);
- if(cat!==-1)$('#categories').scrollLeft=$('#categories [aria-pressed=true]').offsetLeft-16;
 })();

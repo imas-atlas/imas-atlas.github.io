@@ -1,5 +1,5 @@
 {
-  "site": "2.5.2",
+  "site": "2.6.2",
   "browser": "151.0.7922.34",
   "playwright": "1.62.1",
   "fixed": "2027-01-01T03:00:00Z",
@@ -48,7 +48,7 @@
       "height": 900,
       "target": "links/index.html",
       "selector": "#cards .ld-card",
-      "sha256": "6546b2dc92656706b9576d46e11bb2f418048cfd8ea7368934fc26b3b443a5e1"
+      "sha256": "087254450b19c8feb617a599599d8859c6467ab2cbc1e5ead1bdf37e6143d39d"
     },
     {
       "filename": "links-mobile.png",
@@ -56,7 +56,7 @@
       "height": 844,
       "target": "links/index.html",
       "selector": "#cards .ld-card",
-      "sha256": "6d3649f7e007662cfe8c7913621a6af56137b4f8830fef9065c55fab848bdc07"
+      "sha256": "e959496ed1c9c3642ab9f08cd220c9d53b6cfa808ff6b80caff1cca06644a98c"
     },
     {
       "filename": "live-desktop.png",

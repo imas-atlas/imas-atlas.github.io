@@ -110,6 +110,10 @@ def calendar_profiles(profiles,extra):
 def directory_links():
     payload=load('links/data.js')
     date.fromisoformat(payload['checked'])
+    topics=[t['key'] for t in payload['topics']]
+    require(topics==['works','media','news','community','events'],'站点用途与分享链接不一致')
+    require(all(t['hint'] and t['title'] and t['icon'] for t in payload['topics']),'用途缺说明')
+    require(len(payload['categories'])==7,'旧分类链接需要保留')
     sites=payload['sites']
     ids={}
     require(len({d['id'] for d in sites})==len(sites),'站点目录重复')
@@ -127,6 +131,9 @@ def directory_links():
             require(all(l.get(k) for k in ('label','name','description','languages','origin')),l['name'])
             require(not l.get('source_url') or l['source_url'].startswith('https://'),key)
             require(isinstance(l['projects'],list) and set(l['projects'])<=set('as cg ml sm sc gk ds va rival st kr all'.split()),key)
+            use=[l['topic'],*l['also']]
+            require(l['section'] and set(use)<=set(topics) and len(use)==len(set(use)),key+' 用途')
+            require(re.fullmatch(r'[^。；\n]+。',l['description']) is not None,key+' 简介须为一句')
             ids[key]=l['url']
     return sites,ids
 
@@ -268,6 +275,7 @@ def release(action='check',until=None,since=None,allow=(),version=None):
     html=read('index.html')
     require(set(re.findall(r'(?:\?v=|data-version=")([\d.]+)',html))=={v},'缓存版本不统一')
     require(set(re.findall(r'\?v=([\d.]+)',read('links/index.html')))=={v},'站点目录缓存版本不统一')
+    require(re.findall(r'data-news-version="([\d.]+)"',read('js/sky.js'))==[v],'请同步站内版本摘要 js/sky.js')
     if action=='record':
         require(all(date.fromisoformat(day)>until for day,_,_ in recent['preview']) if until else False,'预告已到期，核查实际出演或延期后再发布')
         require(old or not prior,'缺少旧版 registry.json，先从上个版本恢复')

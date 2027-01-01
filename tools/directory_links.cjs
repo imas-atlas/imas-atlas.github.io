@@ -31,7 +31,7 @@ async function check(browser,site,width){
  p.on('response',r=>{if(r.status()>=400)fail.push([r.status(),r.url()])});
  p.setDefaultTimeout(30000);
  const one=s=>p.locator(s).first(),click=async s=>mobile?one(s).tap():one(s).click();
- const totals=()=>p.evaluate(()=>[document.querySelectorAll('.ld-card').length,document.querySelectorAll('[data-entry]').length]);
+ const totals=()=>p.evaluate(()=>[new Set([...document.querySelectorAll('.ld-card')].map(e=>e.dataset.dir)).size,document.querySelectorAll('[data-entry]').length]);
  async function checkState(tag){
   assert.deepEqual(fail,[],tag+' '+JSON.stringify(fail));
   const overflow=await p.evaluate(()=>[...document.querySelectorAll('html,.ld-card,.sn-header,.ld-info,.ld-children')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth-e.clientWidth]));
@@ -46,6 +46,22 @@ async function check(browser,site,width){
   await checkState('directory');
   const counts=release.snapshot.counts;
   assert.deepEqual(await totals(),[counts.siteDirectories,counts.siteLinks]);
+  const idsOnPage=()=>p.evaluate(()=>[...document.querySelectorAll('[data-entry]')].map(e=>e.dataset.entry).sort());
+  const checkTopics=async()=>{
+   const layout=await p.evaluate(()=>[...document.querySelectorAll('#categories button')].map(b=>[
+    b.offsetTop,b.offsetWidth,b.scrollWidth,b.querySelector('span').offsetHeight,
+    [...b.querySelectorAll('em')].filter(e=>e.offsetHeight>0).length
+   ]));
+   assert.equal(layout.length,6);
+   assert.equal(new Set(layout.map(row=>row[0])).size,width<=700?3:width<1280?2:1);
+   assert(layout.every(([,w,scroll,h,examples])=>scroll<=w+1&&h<30&&examples===1),JSON.stringify(layout));
+  };
+  await checkTopics();
+  assert(await p.evaluate(()=>{
+   const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
+   return new Set(ids).size===ids.length&&[...document.querySelectorAll('.ld-toggle')].every(b=>
+    document.getElementById(b.getAttribute('aria-controls'))===b.closest('article').querySelector('.ld-children'));
+  }));
   const a=await p.evaluate(()=>[...document.querySelectorAll('[data-entry]')].map(e=>[e.dataset.entry,e.querySelector('.ld-title a').getAttribute('href')]));
   assert.equal(new Set(a.map(x=>x[0])).size,a.length);
   assert.equal(new Set(a.map(x=>x[1])).size,a.length);
@@ -67,15 +83,61 @@ async function check(browser,site,width){
   assert.equal(await one('h1').innerText(),'站點與社群');
   assert.ok(await p.evaluate(()=>ATLAS_SITES.sites.flatMap(d=>d.links).filter(l=>l.labelLang==='ja').every(l=>
    document.querySelector('[data-entry="'+l.id+'"] .ld-title a').textContent.includes(l.label))));
+  await checkTopics();
   await checkState('traditional');
   await click('[data-script=hans]');
   assert.equal(await one('h1').innerText(),'站点与社群');
   assert.equal(await p.locator('[data-dir=youtube] a.ld-main').count(),0);
+  const index=await p.evaluate(()=>ATLAS_SITES.sites.flatMap(d=>d.links.map(l=>({
+   id:l.id,legacy:d.cat+1,uses:[l.topic,...l.also],dir:d.id,origin:l.origin,description:l.description
+  }))));
+  assert.equal(await p.locator('[data-dir=bilibili] .ld-head:has-text("BWIKI")').count(),1);
+  for(const key of ['works','media','news','community','events']){
+   const selector='[data-cat="'+key+'"]',expect=index.filter(l=>l.uses.includes(key)).map(l=>l.id).sort();
+   assert.equal(Number(await one(selector+' small').innerText()),expect.length);
+   await click(selector);assert.deepEqual(await idsOnPage(),expect);
+   assert.equal(new URL(p.url()).searchParams.get('cat'),key);
+   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.ld-item p')].map(e=>e.textContent).sort()),
+    index.filter(l=>l.uses.includes(key)).map(l=>l.description).sort());
+  }
+  await click('[data-cat=""]');
+  for(const origin of ['官方','民间','other']){
+   await p.selectOption('#origin',origin);
+   assert.deepEqual(await idsOnPage(),index.filter(l=>origin==='other'?!['官方','民间'].includes(l.origin):l.origin===origin).map(l=>l.id).sort());
+  }
+  await click('[data-clear]');
+  for(const terms of [['B站','bilibili','哔哩哔哩'],['BWIKI','B Wiki'],['百科','維基','wiki'],['梗','網絡梗','meme'],['汉化','翻譯'],['加群','交流群'],['同人展','only'],['LV','Live Viewing','影院直播'],['打Call','應援']]){
+   await p.fill('#query',terms[0]);const expected=await idsOnPage();assert(expected.length>0,terms[0]);
+   for(const term of terms.slice(1)){await p.fill('#query',term);assert.deepEqual(await idsOnPage(),expected,term)}
+   if(terms[0]==='B站')assert.deepEqual(expected,index.filter(l=>l.dir==='bilibili').map(l=>l.id).sort());
+   if(terms[0]==='BWIKI')assert.equal(expected.length,2);
+  }
+  for(const [key,expected] of [
+    ['SideM Wiki',['c9f5c9996e9d3879','334686b630db7e61']],
+    ['GAKUM@S Localization',['ba4eeaee7293f0f5','cb44db6a43da193b']],
+    ['Facebook · ANIMONIUM',['501f1c4cdb6f5726']],['Instagram · KOE Official KR',['68be927597772bf1']],
+    ['KOE Official KR',['68be927597772bf1','efef1016561243b8']],
+    ['ONE FOR ALL',['54a247c4e8df3412']],['Lantis Channel',['2f4d411e76e75407']],
+    ['The iDOLM@STER España 招募帖',['208b110f6b79da7b']]
+  ]){
+   await p.fill('#query',key);const found=await idsOnPage();
+   for(const id of expected)assert(found.includes(id),key+' '+id);
+  }
+  for(const [i,name] of (await p.evaluate(()=>ATLAS_SITES.categories)).entries()){
+   await p.fill('#query',name);
+   assert.deepEqual(await idsOnPage(),index.filter(l=>l.legacy===i+1).map(l=>l.id).sort());
+  }
+  await click('#cancel');
+  for(let i=1;i<=7;i++){
+   await p.goto(site+'links/?cat='+i,{waitUntil:'load',timeout:90000});
+   assert.deepEqual(await idsOnPage(),index.filter(l=>l.legacy===i).map(l=>l.id).sort());
+  }
+  await click('[data-clear]');
   await click('[data-dir=tieba] .ld-toggle');
   await checkState('details');
   assert.equal(await p.locator('[data-dir=tieba] .ld-warn:visible').count(),1);
   await click('[data-dir=tieba] .ld-toggle');
-  await click('[data-cat="1"]');await p.selectOption('#project','sm');await p.selectOption('#lang','日文');await p.selectOption('#origin','官方');
+  await click('[data-cat="news"]');await p.selectOption('#project','sm');await p.selectOption('#lang','日文');await p.selectOption('#origin','官方');
   assert.ok((await totals())[1]>0);
   assert.ok(await p.evaluate(()=>Array.from(document.querySelectorAll('.ld-item')).every(e=>e.textContent.includes('日文')&&e.querySelector('.official'))));
   await checkState('filters');

@@ -1,6 +1,8 @@
-# V2.5.2 双端视觉基线
+# 双端视觉基线
 
 [设计规范](../DESIGN-SYSTEM.md) · [截图清单和校验值](index.json) · [拍摄脚本](../../tools/visual_baseline.cjs) · [对比脚本](../../tools/compare_visual.py)
+
+V2.6.2 只替换「站点与社群」两张原图，反映五类导航、辅助说明与筛选栏。其余 18 张参照保持不变。[旧版参照](https://github.com/imas-atlas/imas-atlas.github.io/tree/750f42beca3c5bfe33e98dc393de5c52c21e36b4/docs/visual-baseline)可用于追溯原布局。
 
 V2.5.2 复核了页面顶部的粗斜体站标以及公演图和窄屏余数。17 个场次中，基线所用 Tropical Land 第二天改用巡演主图。19 人的手机摘要显示 4 张头像和「+15」。在 84 张截图中检查页面布局和差异后，更新包含站标的 18 张参照。月历不受影响，保留[旧版原图](https://github.com/imas-atlas/imas-atlas.github.io/tree/62ed9eccb554b8eb342a2d2f91a602e42c0560ca/docs/visual-baseline)。每张 PNG 直接取自页面，没有拼接、补绘或清除界面元素。固定人物、曲目与场次用于重现布局。借用这些图做说明时请保留原有署名、作品名称和身份。
 

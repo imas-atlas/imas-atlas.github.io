@@ -1,5 +1,11 @@
 # iM@S Atlas 数据字段与引用
 
+## V2.6.2 站点与社群
+
+- `topics` 保存五类的稳定键、标题、图标与提示。每条链接有唯一 `topic`、去重的 `also` 数组和可检索的小类 `section`。初始列表按主类排列，筛选可包含兼属，显示条数按入口 ID 去重。来源看 `origin`，官方身份和主题独立。
+- 保留 `categories` 与目录 `cat` 的原顺序，仅供旧版 `?cat=1` 至 `?cat=7` 定位。新地址使用 `works`、`media`、`news`、`community`、`events`。同平台分区共用目录 ID，展开控件的目标须包含用途键。
+- `aliases` 保存旧称，`tags` 保存经核实的检索词。检索同义词见 [links.js](../links/links.js)。每条 `description` 以一个中文句号结束。迁址兼容规则见下文和[本轮记录](audits/links-2.6.2.md)。
+
 ## V2.6.1 歌曲社区检索名
 
 - [逐条记录](../tools/zh_titles/community.json)中的 `key`、`title`、`brand` 必须共同对应曲库键、原题和主企划。`alias` 保留实际写法。`kind` 为 `fan`（社区通称）或 `zhAlt`（社区译名）。`url` 是名称用例，`other` 为空串或佐证地址，`proof` 说明对应依据，`checked` 是逐条核查日。
