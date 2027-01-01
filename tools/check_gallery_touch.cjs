@@ -54,6 +54,7 @@ const site=process.env.SITE||require('node:url').pathToFileURL(require('node:pat
   await wait('7 / 7');
   assert.equal(await panel.locator('[data-view=canvas]').getAttribute('aria-pressed'),'true');
   await press('person');
+  const visited=[page.viewportSize().width];
   for(const [width,height] of [[730,320],[844,390],[320,568],[360,740],[430,930],[768,1024],[390,844]]){
    await page.setViewportSize({width,height});
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -62,7 +63,8 @@ const site=process.env.SITE||require('node:url').pathToFileURL(require('node:pat
     return d.scrollWidth<=d.clientWidth&&bar.scrollHeight<=bar.clientHeight&&bar.scrollWidth<=bar.clientWidth
    });
    assert.ok(valid,'toolbar overflow '+width);
-   assert.equal(await scale(),'100%')
+   assert.equal(await scale(),'100%');
+   visited.push(page.viewportSize().width)
   }
   await press('close');
   await preview(6);
@@ -91,6 +93,7 @@ const site=process.env.SITE||require('node:url').pathToFileURL(require('node:pat
   assert.equal(await panel.getAttribute('data-kind'),'sign');
   await page.goBack();await preview(4);
   assert.deepEqual(errors,[]);
+  console.log('Visited',JSON.stringify(visited));
   console.log('Gallery touch, orientation, signature, handoff and refresh verified')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

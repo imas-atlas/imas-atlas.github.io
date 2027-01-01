@@ -34,5 +34,5 @@
 - js/live.js 负责公演检索、阵容比对和认人时间轴。data/archive.js 保存 window.LIVE_DB，包含公演图片出处 art、人物卡之外的署名 guests 及逐场歌单 shows。assets/live/ 保存本地缩略图。
 - 每个场次有独立的 id 和公演组 g，d 使用 YYYY-MM-DD，day 表示场次，v 为场馆。cast 是本场出演编号，cv 保留当场的声优名义，pre 记录已知预录人员。format 区分已核实的现场、角色舞台与预录。visual 将只出现在影像中的人物关联到曲序，不并入演唱阵容。recordings 用歌名关联原曲背景和不同舞台。tracks 中每行依次为原曲序、歌名、演唱编号、可选署名、说明及差异提示。f 对应アイマスDB的场次文件名，其他来源使用 source，补充对照见 proof。页面会由同一份数据生成各人物的记录。更新时应保留场次 ID 和已有曲目顺序，避免影响用户分享的定位和本机标记。
 - assets/art/ 保存 WebP 图片。data/art-sources.json 按图片键保留原图网址。每位人物的官方资料可通过人物页底部的「官方名鉴」访问。图鉴入口为 [アイドル名鑑](https://idollist.idolmaster-official.jp/search)。
-- 在项目根目录运行 `python3 tools/build.py`，校验人物、分组和图片并在上一级目录生成 `iMAS-Atlas_偶像图鉴.html`。也可用 `python3 tools/build.py ../offline.html` 指定输出路径。完整维护流程使用 Python 3.10 以上版本。
+- 在项目根目录运行 `python3 tools/build.py`，校验人物、分组和图片并在上一级目录生成 `iMAS-Atlas_偶像图鉴.html`。也可用 `python3 tools/build.py ../offline.html` 指定输出路径。完整维护环境见[贡献指南](../../.github/CONTRIBUTING.md)。
 - 企划或收录量变动时请同步更新「关于与资料来源」及本说明。增加新企划时还需在 js/app.js 的 brands 和首页立绘设置中登记。

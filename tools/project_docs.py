@@ -12,10 +12,27 @@ START, END = '<!-- atlas:begin -->', '<!-- atlas:end -->'
 PAGES = ['README.md', 'HANDOFF.md']
 CORE = ['AGENTS.md','docs/PROJECT-PRINCIPLES.md','docs/DESIGN-SYSTEM.md','.github/CONTRIBUTING.md',
         'docs/MAINTENANCE.md','CLAUDE.md','GEMINI.md','reviews/README.md']
-TOOLS = {'tools/'+name for name in ('check_preservation.py','test_preservation.py',
-         'project_docs.py','review_queue.cjs','verify.sh','visual_baseline.cjs',
-         'compare_visual.py','check_readme.cjs')}
 QA = {'tools/qa/'+name for name in ('package.json','package-lock.json','requirements.txt')}
+# These also check data, but can write the site, its sources, or a release.
+# Changes to them follow the website review path even if no output changed.
+GENERATORS = {'tools/'+name for name in (
+    'build.py','build_locale.py','build_titles.py','package_offline.py',
+    'maintain.py','maintain_titles.py','reading.py','audit_versions.py',
+    'site_media.cjs','check_gallery.py','shows/check.cjs','calendar/icons.cjs')}
+
+
+def maintenance_file(p):
+    # Included verbatim in the offline archive, despite its extension.
+    if p == 'tools/OpenCC-LICENSE.md':
+        return False
+    if p in PAGES+CORE or p in QA:
+        return True
+    if p.startswith('tools/'):
+        return (p.endswith(('.md','.cjs','.sh','.py')) and p not in GENERATORS
+                and not p.startswith('tools/alias_'))
+    if p.startswith(('docs/','reviews/')):
+        return p.endswith('.md')
+    return p.startswith('.github/') and p.endswith(('.yml','.yaml','.md'))
 
 
 def git(*args):
@@ -56,25 +73,22 @@ def verify_links():
 
 def docs_only(base):
     base = git('rev-parse','--verify','--end-of-options',base+'^{commit}').strip().decode()
-    old = {item.split(b'\t',1)[1].decode() for item in git('ls-tree','-rz',base).split(b'\0') if item}
-    # HEAD and index can mask staged edits. Check both plus actual bytes on disk.
-    names = {p.decode() for args in [('diff','--name-only','--no-renames','-z',base),
-             ('diff','--cached','--name-only','--no-renames','-z',base),
-             ('ls-files','-oz','--exclude-standard')] for p in git(*args).split(b'\0') if p}
-    def allowed(p):
-        return (p in PAGES+CORE or p in TOOLS|QA or
-                (p.startswith('tools/') and p.endswith(('.md','.cjs','.sh','.py'))
-                 and p not in {'tools/build.py','tools/build_locale.py','tools/build_titles.py'}
-                 and not p.startswith('tools/alias_')) or
-                (p.startswith('docs/') and p.endswith(('.md','.png','.json','.jpg'))) or
-                (p.startswith('reviews/') and p.endswith(('.json','.md'))) or
-                (p.startswith('.github/') and p.endswith(('.yml','.yaml','.md'))))
-    errors = ['维护范围外的更改 '+p for p in sorted(names)
-              if not allowed(p) or not (ROOT/p).is_file() or (ROOT/p).is_symlink()]
-    protected = sorted(p for p in old if not allowed(p))
-    # Compare raw contents, even if a checkout/filter made Git report a clean tree.
     tree = {path.decode():header.split()[-1].decode() for header,path in
         (item.split(b'\t',1) for item in git('ls-tree','-rz',base).split(b'\0') if item)}
+    # HEAD and index can mask staged edits. Check both plus actual bytes on disk.
+    names = {p.decode() for p in git('ls-files','-oz','--exclude-standard').split(b'\0') if p}
+    invalid = set()
+    for args in [(base,), ('--cached',base), (base,'HEAD')]:
+        fields = git('diff','--name-status','--no-renames','-z',*args).split(b'\0')
+        for flag,raw in zip(fields[::2],fields[1::2]):
+            names.add(raw.decode())
+            # A recreated working copy must not hide a staged deletion or type change.
+            if flag not in (b'A',b'M'):
+                invalid.add(raw.decode())
+    errors = ['维护范围外的更改 '+p for p in sorted(names)
+              if p in invalid or not maintenance_file(p) or not (ROOT/p).is_file() or (ROOT/p).is_symlink()]
+    protected = sorted(p for p in tree if not maintenance_file(p))
+    # Compare raw contents, even if a checkout/filter made Git report a clean tree.
     import hashlib
     for name in protected:
         file = ROOT/name

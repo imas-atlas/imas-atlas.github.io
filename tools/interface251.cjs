@@ -1,6 +1,10 @@
 'use strict';
 // Functional checks for search, script choice, neutral entry points and modal links.
 const assert=require('node:assert/strict'), {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
+const widths=process.argv.slice(2).map(Number);
+assert.ok(widths.length && widths.every(x=>Number.isSafeInteger(x) && x>0),
+  '请指定一个或多个有效视口宽度，如 node tools/interface251.cjs 390 768 1440');
+assert.equal(new Set(widths).size,widths.length,'同一视口宽度不可重复');
 const site=process.env.SITE||require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href;
 const shots=process.env.SHOTS;if(shots)fs.mkdirSync(shots,{recursive:true});
 async function check(browser,width){
@@ -72,4 +76,4 @@ async function check(browser,width){
  }catch(e){console.error(width,page.url().split('#').pop(),errors.slice(0,3),e.stack.slice(0,720));process.exitCode=1}
  finally{await page.close()}
 }
-(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--disable-dev-shm-usage']});try{for(const w of process.argv.slice(2).map(Number))await check(b,w)}finally{await b.close()}})()
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--disable-dev-shm-usage']});try{for(const w of widths)await check(b,w)}finally{await b.close()}})()

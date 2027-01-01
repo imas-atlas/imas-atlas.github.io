@@ -1,10 +1,10 @@
 # iM@S Atlas 更新手册
 
-[维护规范 V1.2](releases/maintenance-v1.2.md) · [接手指南](../HANDOFF.md) · [交接单](releases/handoff-template.md)
+[维护规范 V1.3](releases/maintenance-v1.3.md) · [接手指南](../HANDOFF.md) · [交接单](releases/handoff-template.md)
 
 正式网址为 [https://imas-atlas.github.io/](https://imas-atlas.github.io/)。只在组织仓库 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io) 维护和发布。GitHub Pages 使用 `Deploy from a branch`，来源为 `main` 分支的 `/ (root)`。保留根目录的 `.nojekyll`，站内链接使用根网址加 `#` 路由。不要更新个人仓库或其 Pages 设置。
 
-**先选任务类型。** 仅维护文档、仓库首页和验证工具时，按[贡献指南](../.github/CONTRIBUTING.md)执行 `docs` 检查，跳过网站采集、`bump` 和 `record`，不得改动快照或站点文件。第 1 至 4 节用于网站更新。纯维护获准合入时也执行第 5 节的候选检查、主分支与部署复核和临时分支清理，跳过网站版本发布。
+**先选任务类型。** 仅维护文档、仓库首页和验证工具时，按[贡献指南](../.github/CONTRIBUTING.md)执行 `docs` 检查，工具或工作流变更还须在同一提交完成 `site`。验收体系变更执行[新旧对照](releases/maintenance-v1.3.md)。纯维护跳过网站采集、`bump` 和 `record`，不得改动快照或站点文件。第 1 至 4 节用于网站更新。纯维护获准合入时也执行第 5 节的候选检查、主分支与部署复核和临时分支清理，跳过网站版本发布。
 
 先读[上次发布快照](../UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](../CHANGELOG.md)。网站版本和主资料截止日以快照为准。站点与社群的整理日期单列在目录数据中。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，常规验证不会发布网站。正式版发布后，离线工作流会向对应的 Release 补齐附件。
 
@@ -32,7 +32,7 @@
 
 ## 1. 从上次截止日继续
 
-使用 Python 3.10 以上、curl、Git，浏览器测试另用 Node 和 Playwright，图像边界检查用 Python 的 Pillow。先检查 `git remote -v` 中的拉取与推送地址，确定指向上述组织仓库。确认工作区干净，读取远程 `main`，核对 Pages 最近成功的部署提交、线上 `release.js` 与本地版本。记录当前提交以备回退，从该提交开本地工作分支。只长期维护 `main`，日常不建 `backup/` 分支。重大版本另见第 5.5 节。
+按[贡献指南](../.github/CONTRIBUTING.md)准备 Python 3.12.16、curl、Git，浏览器测试另用 Node 和 Playwright，图像边界检查用 Python 的 Pillow。先检查 `git remote -v` 中的拉取与推送地址，确定指向上述组织仓库。确认工作区干净，读取远程 `main`，核对 Pages 最近成功的部署提交、线上 `release.js` 与本地版本。记录当前提交以备回退，从该提交开本地工作分支。只长期维护 `main`，日常不建 `backup/` 分支。重大版本另见第 5.5 节。
 
 以下示例使用仓库全址，需在同一终端执行。远端与线上不一致时先查明原因。资料更新时将 `end` 改为本次核对目标日，按日本当地日期记录游戏、唱片和公演。只改网站界面或品牌时保留 `end="$start"`，跳过来源采集。
 
@@ -57,8 +57,8 @@ python3 tools/compare_idols.py "$review/people"
 ```
 
 - `diff` 列出站内已收录记录和未确认的编号变动。首尾日都保留，避免遗漏当天晚些时候的公告。
-- `watch_sources.py` 收集目录里的候选，合并重复网址。返回码 2 表示仍有缺口，继续看报告中其他来源，并人工查看失败页。详见[公告工具说明](../tools/WATCH.md)。长间隔要检查旧目录、临时公告、撤回与更正。跨年不要只查首页。
-- `compare_idols.py` 在私有目录生成名鉴页面缓存和 `report.json`。新一轮使用新目录。逐项区分确实变化、原文特殊写法、未列入统一名鉴和网页不可读。查不到资料时保留原记录。
+- `watch_sources.py` 收集目录里的候选，合并重复网址。无论退出码如何都要检查报告中的 check_older_pages、时间跨度和内容完整性。返回码 2 表示仍有缺口，继续看报告中其他来源，并人工查看失败页。详见[公告工具说明](../tools/WATCH.md)。长间隔要检查旧目录、临时公告、撤回与更正。跨年不要只查首页。
+- `compare_idols.py` 在私有目录生成名鉴页面缓存和 `report.json`。新一轮使用新目录。缓存按编号命中不能证明时效，缺字段时不得按资料相同结案。逐项区分确实变化、原文特殊写法、未列入统一名鉴和网页不可读。查不到资料时保留原记录。
 - 结合[来源表](SOURCES.md)检查六大企划、其他作品和跨企划。按公告日、发售日、公演日分别归档。预定出演写进人物预告，演后核对才转入歌单。过期预告会阻止发布快照更新。
 
 ## 2. 审校并落库
@@ -74,6 +74,8 @@ python3 tools/compare_idols.py "$review/people"
 按[日历维护流程](../tools/calendar/README.md)对照名鉴、生日表、公演档案和年表。确认生日与待查 ID 各自存入基准，检查遗漏及重复。同日不同企划、连续两日、同日多场、谈话嘉宾与实际演唱者分别核对。同步更新依据与待查项。例行更新复用现有图标。
 
 ### 曲名与多语言别名
+
+按六大企划、跨企划与其他作品统一排查原名、信息框、重定向、社区简称及独立实际用例。有中文译名的歌曲仍可能缺简称。同一稿件的不同镜像只算一个来源。核对作品键、正式署名及版本，保留原官网和既有异名。个人玩梗、仅一次提及的歧义词、自动翻译或截取首字母都不能直接入库。按[证据流程](evidence.md)登记未确认项，核对简繁、大小写、全半角、首页联想、全站和歌曲页命中、原曲与改编、同名冲突及离线结果。
 
 歌曲、公演、游戏或署名有变化时，运行 [曲名维护流程](../tools/titles/README.md)。用 `python3 tools/maintain_titles.py "$review/titles"` 导出本次实际曲库，按新旧键检查别名变化，离线复建三套来源并执行全量反查。待核候选放在工作目录。只在证据核实后更新源表，`--write` 生成网页检索表。审阅碰撞增量后才可带 `--reviewed`。别名不参与歌曲归并。
 
@@ -108,13 +110,13 @@ python3 tools/build.py "$review/offline.html"
 
 ## 4. 提交与回归
 
-检查差异，在工作分支提交本轮文件，确认 `git status --short` 为空。记录 `tested=$(git rev-parse HEAD)`。在此提交的站点根目录运行 `verification=$(mktemp -d "$review/verification-XXXXXXXX")`，再运行 `bash tools/verify.sh site "$base" "$verification"`。每次复验都用新的空子目录，将采集、初步打包和最终验收结果分开。外层核对交接资料、既有数据、待核清单与仓库首页，调用 `tools/acceptance.sh` 后再实拍六种视口。内层依次执行静态校验、曲名重建检查、离线打包、本地 HTTP 根路径检查、各页回归和完整双端图像检查。报告目录需在站点外。脚本不会执行上线或写入基线。修改后须提交并重新验收。单独排查时使用以下命令。
+检查差异，在工作分支提交本轮文件，确认 `git status --short` 为空。记录 `tested=$(git rev-parse HEAD)`。在此提交的站点根目录运行 `verification=$(mktemp -d "$review/verification-XXXXXXXX")`，再运行 `bash tools/verify.sh site "$base" "$verification"`。每次复验都用新的空子目录，将采集、初步打包和最终验收结果分开。外层核对交接资料、既有数据、待核清单与仓库首页，调用 `tools/acceptance.sh` 后再实拍六种视口。内层按资源限制调度静态校验、曲名重建检查、离线打包、本地 HTTP 根路径检查、各页回归和完整双端图像检查。报告目录需在站点外。脚本不会执行上线或写入基线。修改后须提交并重新验收。单独排查时使用以下命令。
 
 ```sh
 python3 tools/check_fonts.py
 node tools/songs252.cjs
 node tools/live252.cjs
-node tools/offline.cjs "$review/offline.html"
+node tools/offline.cjs "$verification"/release/package/extracted/*.html
 node tools/check_atlas.cjs
 node tools/directory_links.cjs
 node tools/reading.cjs 320 390 768 1440
@@ -136,19 +138,19 @@ node tools/check_gallery_touch.cjs
 SHOTS="$review/screens" node tools/profiles.cjs
 ```
 
-Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK`、`GALLERY_ONLY` 或 `FAST`。资源受限时可以把 profiles.cjs 分两次运行，分别设置 GALLERY_ONLY=1 和 QUICK=1，两项都要通过。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
+Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器。`SITE` 可替换测试网址，`WIDTHS=390,1440` 控制逐人检查宽度。完整检查不要设置 `QUICK`、`GALLERY_ONLY` 或 `FAST`。开发定位可单跑 profiles.cjs 的分项。正式验收用 ATLAS_JOBS=1 降低并行度，两个宽度都保留全项。另在浏览器测试签名切换、缩放复位、横竖屏、长姓名、标签返回、时间线筛选和低速网络重试。抽查有同名异曲、旧艺名、多人合唱、同声优不同角色的案例。断网打开打包页，检查脚本和图像。
 
 检查「我的收藏」的导出文件名和数据格式。用旧站 JSON 备份测试合并、重复项处理和刷新后保留。浏览器按来源隔离数据，跨域迁移步骤见[使用说明](../README.md)。
 
 ### 4.1 离线 ZIP 预验收
 
-网站正式版在已测的干净候选中构建离线包。使用仓库外的全新空目录，记录生成的 SHA-256 和字节数。核对 `README.txt`、`LICENSES.txt` 和唯一的版本化 HTML。用桌面浏览器禁网打开解压后的 HTML，检查搜索、档案、歌曲、Live、日历、收藏及联网提示。
+完整 site 在干净候选中调用打包器，离线用例都读这份 ZIP 的解压文件。直接使用本轮站外结果，记录生成的 SHA-256 和字节数。核对 `README.txt`、`LICENSES.txt` 和唯一的版本化 HTML。用桌面浏览器禁网打开解压后的 HTML，检查搜索、档案、歌曲、Live、日历、收藏及联网提示。
 
 ```bash
 version=$(python3 -c 'import json; print(json.load(open("UPDATE-STATUS.json"))["version"])')
-package=$(mktemp -d "$review/package-XXXXXXXX")
-python3 tools/package_offline.py "$package" &&
-  node tools/offline.cjs "$package/extracted/iMAS-Atlas-V$version.html"
+package="$verification/release/package"
+(cd "$package" && sha256sum -c "iMAS-Atlas-V$version-offline.zip.sha256")
+python3 tools/acceptance.py --check "$verification/release"
 ```
 
 ZIP、校验文件及验证产生的目录不进 Git。离线包随正式版作为 Release 附件分发。读者应下载带 `-offline.zip` 的文件，解压后打开 HTML。GitHub 自动生成的源码压缩包只供获取源码。
@@ -157,7 +159,7 @@ ZIP、校验文件及验证产生的目录不进 Git。离线包随正式版作�
 
 ### 5.1 验收候选与快进主分支
 
-验收通过并确认本轮需要发布后，按 [V1.2 发布流程](releases/maintenance-v1.2.md)先在组织仓库创建新候选分支。以下步骤使用前文的 `repo`、`tested`、`base`，只在有发布授权的任务中执行。每次创建候选时在交接单登记远程分支全名、创建时的完整提交号和检查链接。重试时若创建新分支，另记一行。
+先按[发布前核验](releases/maintenance-v1.3.md)填妥站外人工记录、完成本地 release-check。确认本轮有发布授权，再在组织仓库创建新候选分支。以下步骤使用前文的 `repo`、`tested`、`base`，只在有发布授权的任务中执行。每次创建候选时在交接单登记远程分支全名、创建时的完整提交号和检查链接。重试时若创建新分支，另记一行。
 
 ```sh
 candidate="release-verify/$tested"
@@ -166,7 +168,9 @@ git push "$repo" "$tested:refs/heads/$candidate"
 
 核对 [Atlas verification](https://github.com/imas-atlas/imas-atlas.github.io/actions/workflows/verify.yml) 的分支、事件、提交和结果。只有本次候选的 `push` 运行成功且文件树一致才进入下一步。用 GitHub 连接器时可直接在已核对父提交和树的远端候选提交上创建分支，以远端完整 SHA 验证与快进。不得在检查后再重建提交。
 
-重新读取远程 `main`。若它已前进，在工作分支合并最新提交、更新 `base`，重新审阅并测试。以下命令仅在基准未变、工作区干净、当前提交就是已测提交且可快进时发布。推送被拒绝时核对仓库状态，禁止强制推送。
+候选检查成功后按[发布前核验](releases/maintenance-v1.3.md)执行远端 release-check。上述和下方的 Git 命令适用于本地与远端提交号一致的情形。若托管工具重建提交，须保证文件树和唯一父提交相同，以通过核验的远端完整提交号创建候选、快进和复验，不能推送原本地提交。
+
+重新读取远程 `main`。若它已前进，从新基准重新整理本轮改动，生成仅以新 `base` 为父提交的单一候选，重新审阅和完整验收。以下命令仅在基准未变、工作区干净、当前提交就是已测提交且可快进时发布。推送被拒绝时核对仓库状态，禁止强制推送。
 
 ```sh
 git fetch --no-tags "$repo" refs/heads/main &&

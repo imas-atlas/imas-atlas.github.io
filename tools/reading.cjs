@@ -43,6 +43,7 @@ async function check(browser,width){
   if(process.env.FULL_READING==='1'){
    const ids=await page.evaluate(()=>[...idols.map(p=>p.i),...Directory.all.filter(p=>p.cat!=='org').map(p=>p.id)]);
    assert.equal(ids.length,summary[0]);
+   const opened=new Set();
    for(let offset=0;offset<ids.length;offset+=12){
     const problems=await page.evaluate(batch=>{
      const issues=[];
@@ -60,7 +61,10 @@ async function check(browser,width){
      return issues;
     },ids.slice(offset,offset+12));
     assert.deepEqual(problems,[],width+' layout '+problems);
+    for(const id of ids.slice(offset,offset+12))opened.add(id);
    }
+   assert.equal(opened.size,summary[0]);
+   console.log('Opened',width,opened.size);
    await page.evaluate(()=>profile(40042,false));
   }
   const panel=page.locator('#dialog[open] .atlas-reading');

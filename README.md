@@ -89,7 +89,7 @@
 发现错漏时，请[提交反馈](https://github.com/imas-atlas/imas-atlas.github.io/issues/new/choose)，附上条目链接、具体差异和可核对的来源。演唱人员有出入时，请注明发行版本、品番或公演日期、场次与曲序。欢迎补充目前[仍待核实的资料](docs/PENDING.md)。请勿上传私人聊天记录、收藏备份或带账号信息的截图。
 
 - **参与编辑**　[贡献指南](.github/CONTRIBUTING.md) · [收录与展示原则](docs/PROJECT-PRINCIPLES.md) · [资料来源](docs/SOURCES.md) · [逐条核查清单](reviews/README.md)
-- **维护项目**　[维护规范 V1.2](docs/releases/maintenance-v1.2.md) · [模块与测试](docs/architecture/README.md) · [设计规范](docs/DESIGN-SYSTEM.md) · [更新手册](docs/MAINTENANCE.md) · [协作提示词](docs/prompts/README.md)
+- **维护项目**　[维护规范 V1.3](docs/releases/maintenance-v1.3.md) · [模块与测试](docs/architecture/README.md) · [设计规范](docs/DESIGN-SYSTEM.md) · [更新手册](docs/MAINTENANCE.md) · [协作提示词](docs/prompts/README.md)
 
 ## 关于项目
 
