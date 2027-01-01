@@ -3,9 +3,7 @@
 复制下方全文，填写日期和发布范围。日期采用日本当地日期。单独做历史勘误时不推进整站截止日。
 
 ```text
-按维护规范 V1.1 或仓库中更新的规范操作。先从 HANDOFF.md 找到当前规范、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站使用 js/、css/、data/，离线构建入口为 tools/build.py。根据本次授权验收。网站发布前先完成本地整体验收、字体与视觉比对，人工查看电脑、手机、平板和禁网离线版。确认允许发布后，先将候选提交推送至 release-verify/ 下的新分支，核实该提交的 Actions 成功且主分支未变，才可快进同一提交。只读演练禁止远端写入。
-
-按 docs/MAINTENANCE.md 第 5 节完成授权范围内的发布收尾。逐条登记本轮候选和重试分支全名、完整 SHA 与检查链接。网站新版本上线复核后发布 GitHub Release，核实标签、实际网站提交和 Latest。纯维护不发新版本，补发用原网站提交。验收通过后按记录逐条核对并清理本轮临时分支，保留有变动或仍在使用的分支。回读远端，按交接单报告结果与遗留项。
+按维护规范 V1.2 或仓库中更新的规范操作。由 HANDOFF.md 找到当前规则、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站代码在 js/、css/、data/。只长期维护 main，日常不建备份分支。重大版本可按授权将完整 Git 镜像、发布说明和附件另存到仓库外。只读演练禁止远端写入。
 
 请为 iM@S Atlas 完成一次资料增量核查和历史纠错，保护已确认的资料、网站体验、深链接和收藏。唯一正式仓库 https://github.com/imas-atlas/imas-atlas.github.io ，正式站 https://imas-atlas.github.io/ 。
 
@@ -14,7 +12,7 @@
 网站目标版本【填写已决定的版本。未确定时先完成资料审查和本地验证】
 发布授权【填写本地审阅、提交 PR 或验收通过后发布至组织主分支。留空仅作本地审阅】
 
-一、确认起点。读取当前 main 的 AGENTS.md、HANDOFF.md、docs/PROJECT-PRINCIPLES.md、docs/MAINTENANCE.md、.github/CONTRIBUTING.md、docs/SOURCES.md、docs/DATA-SCHEMA.md、UPDATE-STATUS.json、docs/PENDING.md、reviews/README.md 和 CHANGELOG.md。核对工作树、远端主分支、Pages 部署、线上 release.js 与快照，记录 base、旧版本、主资料 checkedThrough 和站点目录独立日期。核查截止日与发布日期分别记录。不得从旧报告的数量推断本轮结论。
+一、确认起点。读取当前 main 的 AGENTS.md、HANDOFF.md、docs/PROJECT-PRINCIPLES.md、docs/MAINTENANCE.md、.github/CONTRIBUTING.md、docs/SOURCES.md、docs/DATA-SCHEMA.md、UPDATE-STATUS.json、docs/PENDING.md、reviews/README.md 和 CHANGELOG.md。核对工作树、远端主分支、Pages 部署、线上 release.js 与快照，记录 base、旧版本、主资料 checkedThrough、站点目录整理日和人物链接核查日。核查截止日与发布日期分别记录。不得从旧报告的数量推断本轮结论。
 
 二、分工收集。建议让不同人员或 Agent 分别核对人物与关系、组合和唱片、Live 与时间线、站点链接和电脑、手机、平板及离线体验。先分清写入边界，由一人整合。按手册在仓库外用新目录执行 diff、watch_sources.py 和 compare_idols.py。从上次截止日含首尾日查到目标日，回查旧资料更正、延期、取消、补发与跨年公告。对失败来源使用可交叉核对的公开替代依据，无法查证的逐项登记，不能把访问失败写成没有新内容。
 
@@ -27,6 +25,10 @@
 六、记录和验收。按真实完成范围更新 docs/PENDING.md、reviews、CHANGELOG.md 和必要的字段文档。只在版本明确、核查范围完成且获准更新网站时按手册执行 bump、record。局部核对或历史勘误不推进全站 checkedThrough。再运行 python3 tools/project_docs.py --write，并在干净候选上执行 bash tools/verify.sh site "$base" "$verification"，其中 verification 是在仓库外的本轮采集目录内另建的全新空子目录。检查电脑、手机横竖屏、触屏、简繁、输入法、返回、原图、搜索、旧收藏、逐曲阵容和离线包。人工复查截图差异，修正后重新验收。可请未继承聊天记录的独立 Agent 在临时副本盲测，禁止它推送。
 
 七、只在本轮明确授权且验收通过时发布。再次确认组织仓库、远端基准、已测候选与文件树。远端变化先整合重验，禁止强推。发布后核实主分支及 Pages 成功提交、真实网页版本、缓存、移动与桌面深链接、社群目录及关键交互。失败需说明原因，必要时按手册用反向提交回退。未获发布授权时保留本地成果并说明状态。
+
+涉及人物延伸阅读时，按人物 ID 和站点核查。区分官方资料、民间百科和人物专题。读取重定向后的正文，结合姓名、作品、声优或职务确认身份。遇到访问限制，换用同站公开接口、索引或浏览器复查。未确认项留待核，不凭一次失败推断不存在。按 reviews/reading.json 维护证据，核查日期独立记录。已发布的链接变更要保留 previous 和 reason。仅在获准更新人物链接时用 python3 tools/reading.py --write 生成 data/reading.js。运行 python3 tools/reading.py --check 和 node tools/reading.cjs 320 390 768 1440，检查新标签页、原档案和离线提示。
+
+仅在获准发布时按 docs/MAINTENANCE.md 第 4、5 节收尾。先完成本地验收、字体和视觉差异核对。网站正式版按 tools/build.py 和 tools/package_offline.py 构建并禁网测试。登记本轮 release-verify/ 候选和重试分支全名、完整 SHA 和检查链接。核实该候选的 Actions 通过且远端基准未变，再快进同一提交。网站新版本经线上复验后发布正式 Release，核对标签、部署提交和 Latest。下载本版 ZIP 和 SHA-256 文件，按手册用 tools/package_offline.py 的 --verify 复验。补发依据原上线提交。纯维护不改网站、不发新版本或附件。验收后按登记逐条清理本轮临时分支并回读远端。历史备份另核授权、原 SHA 与主分支祖先关系，不能按前缀清理。
 
 请用中文交付变更摘要、按类别的增减及证据、仍待核项目、检查环境与结果、远程提交和部署状态。明确区分未验证、确认无变化与来源确证，下一轮从实际核查截止日接续。
 ```

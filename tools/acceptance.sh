@@ -27,6 +27,7 @@ SHOTS="$review/atlas" node tools/check_atlas.cjs
 SHOTS="$review/directory" node tools/directory_links.cjs
 SHOTS="$review/guide" node tools/fair_guide.cjs
 node tools/directory251.cjs 320 390 760 761 768 1024 1440
+FULL_READING=1 SHOTS="$review/reading" node tools/reading.cjs 320 390 768 1440
 node tools/music251.cjs 320 390 768 1440
 SHOTS="$review/interface" node tools/interface251.cjs 320 390 760 761 768 844 1024 1440
 node tools/fair_profiles.cjs 320 390 768 1440
@@ -42,5 +43,6 @@ node tools/check_gallery_touch.cjs
 REPORT="$review/art" WIDTHS=390,1440 node tools/profiles.cjs
 SITE="file://$review/offline.html" node tools/title_flows.cjs 390
 SITE="file://$review/offline.html" node tools/calendar/flows.cjs 390
+SITE="file://$review/offline.html" node tools/reading.cjs 390 768 1440
 node tools/offline.cjs "$review/offline.html"
 echo "本地验收通过。上线前核对变更和分支，上线后复验实际地址。"

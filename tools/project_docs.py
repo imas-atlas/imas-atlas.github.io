@@ -104,6 +104,14 @@ def main():
         if old.count(START)!=1 or old.count(END)!=1 or old.index(START)>old.index(END):
             raise SystemExit('请恢复唯一的统计标记区 '+name)
         new = old[:old.index(START)]+block+old[old.index(END)+len(END):]
+        if name=='README.md':
+            v = json.loads((ROOT/'UPDATE-STATUS.json').read_text(encoding='utf-8'))['version']
+            prefix = 'https://github.com/imas-atlas/imas-atlas.github.io/releases/download/v'
+            package = prefix+v+'/iMAS-Atlas-V'+v+'-offline.zip'
+            pattern = re.escape(prefix)+r'[\d.]+/iMAS-Atlas-V[\d.]+-offline\.zip'
+            new = re.sub(pattern, package, new)
+            if new.count(package+')')!=2 or new.count(package+'.sha256)')!=1:
+                errors.append('请核对首页两处离线包和一处 SHA-256 文件链接')
         if old != new:
             if args.write:
                 file.write_text(new,encoding='utf-8')

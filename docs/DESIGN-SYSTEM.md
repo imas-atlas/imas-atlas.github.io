@@ -1,6 +1,6 @@
 # iM@S Atlas 界面设计规范
 
-维护规范 V1.1 · 基于网站 V2.5.2 · [多端实拍与复验](visual-baseline/README.md) · [接手指南](../HANDOFF.md)
+维护规范 V1.2 · 基于网站 V2.6.0 · [多端实拍与复验](visual-baseline/README.md) · [接手指南](../HANDOFF.md)
 
 第一次来的人应能从搜索、企划、人物、一首歌或一场 Live 开始，沿着作品和署名查到出处。先看相邻页面怎样处理同一操作，再决定是否需要新增样式。改动时保留旧链接、已核实资料、用户收藏和浏览路径。
 
@@ -14,13 +14,14 @@
 | 搜索与简繁 | [js/suggest.js](../js/suggest.js)、[css/search.css](../css/search.css)、[js/locale.js](../js/locale.js)、[css/interface.css](../css/interface.css) | 拼音输入中的候选、同名、无结果、日文原名、返回键 |
 | 企划地图与入坑路线 | [css/guide.css](../css/guide.css)、[js/guide.js](../js/guide.js)、[js/directory.js](../js/directory.js) | 按机构切页、无标识时的简称、缩放、复位、路线进度 |
 | 人物目录和档案 | [css/directory.css](../css/directory.css)、[css/profile.css](../css/profile.css)、[css/gallery.css](../css/gallery.css) | 角色和真人身份、长地名、未知值、不同立绘、深链接 |
+| 人物延伸阅读 | [js/reading-panel.js](../js/reading-panel.js)、[css/reading.css](../css/reading.css) | 三类来源、语言、新标签页、无条目、断网提示 |
 | 关系、歌曲、创作者、Live | [js/relations.js](../js/relations.js)、[js/live.js](../js/live.js)、[css/stage.css](../css/stage.css)、[css/creators.css](../css/creators.css)、[css/shows.css](../css/shows.css) | 多人阵容、同曲不同版、同日多场、逐曲身份、出处和回退 |
 | 时间线、日历 | [css/chronicle.css](../css/chronicle.css)、[css/calendar.css](../css/calendar.css)、[js/calendar.js](../js/calendar.js) | 企划筛选、跨月、时区、当天、没有条目的日期 |
 | 站点与社群、页脚声明 | [links/links.css](../links/links.css)、[links/links.js](../links/links.js)、[css/interface.css](../css/interface.css) | 展开子目录、来源标识、定向提醒、键盘关闭、回到原位置 |
 
 ## 2. 复用颜色与排版
 
-| 用途 | V2.5.2 实现 |
+| 用途 | V2.6.0 实现 |
 | --- | --- |
 | 主文字、次级说明 | `--ink #142c55`、`--sub #577494` |
 | 主要操作、选中项 | `--blue #126bf1`，活动页同时有下划线，筛选和标签明确表示选中态 |
@@ -48,6 +49,7 @@
 2. 列表有依据的顺序、官方阵容及资料完整性优先。星耀季节分别展示初始、追加、对手阵容，三席按日本日期轮换。检查多日覆盖与身份对应。固定日期的截图只用于复现。多企划角色保留各个相关入口，资料丰度和个人偏好都不作为关系亲疏的证据。
 3. 头像、档案构图、放大查看分别检查。头像允许现有取景，查看器保留对应版本的完整画布。不得用 AI 补绘角色、标识或签名，不以相似版本替换缺口。图像依据见 [素材清单](../data/art-sources.json) 和 [标识记录](MARKS.md)。
 4. 演唱身份按[版本与逐曲依据](../tools/MUSIC-251.md)展示。保留作词、作曲、编曲、演唱及其他参与角色的区别。团体署名、共同出演与逐曲演唱各有依据，卡片空间有限时允许折叠并提供完整详情入口。
+5. 延伸阅读按官方资料、民间百科、人物专题排列。来源名称、语言和新标签页提示始终可读。无内容的分组不留空标题。官方资料用文字和绿色共同区分。核对 320 像素窄屏换行、键盘焦点、触控和返回后原档案位置。文本定位可能受浏览器支持度影响，链接名称要说明资料类型。
 
 ## 5. 交付检查
 

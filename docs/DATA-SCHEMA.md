@@ -1,5 +1,13 @@
 # iM@S Atlas 数据字段与引用
 
+## V2.6.0 人物延伸阅读
+
+- `reviews/reading.json` 保存人物与站点的核查状态和依据。`checked` 为本次核查日。`people` 的键沿用 `data/catalog.js` 和 `data/people-data.js` 的人物 ID，按字符串查找。`name` 用于核对身份。核查范围和日期见[专项记录](audits/reading-2.6.0.md)。
+- `checks[站点键]` 保存 `status` 与 `evidence`。核实对应的 `verified` 项记录 `url`。`blocked` 表示访问受限，`unknown` 表示依据不足，`ambiguous` 表示仍有歧义。这三种状态均不表示词条不存在。
+- `python3 tools/reading.py --write` 生成 `data/reading.js`。前台用 `ATLAS_READING.entries[人物ID][站点键]` 取目标网址，`ATLAS_READING.sites[站点键]` 取显示名与语言。仅写入核实的直达链接。保留路径大小写、必要参数、小节锚点和 `#:~:text=` 文本定位。
+- 每位人物都要记录 [CORE 中的五个站点](../tools/reading.py)的核查结果，其余来源按内容补充。新增站点时同步维护 `SITES` 的显示名、语言、允许域名和 [展示分组](../js/reading-panel.js)。
+- 已发布网址更改时保留同一站点键，`previous` 填原网址，`reason` 写明更改依据。用 `python3 tools/reading.py --check --base "$base"` 比较上次基准。人物链接独立于 `links/data.js` 的站点目录、旧收藏编号和主资料截止日。核查证据不随页面加载。
+
 ## V2.5.2 目录、图像与演唱身份
 
 当前资料在 `data/`，交互脚本在 `js/`。网站加载顺序见[入口](../index.html)，延迟分片与单文件内嵌顺序由 [打包器](../tools/build.py)复核。数据路径迁移不改变 ID 和数组下标。

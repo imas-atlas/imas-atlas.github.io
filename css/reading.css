@@ -1,0 +1,27 @@
+.atlas-reading{margin:26px 0 14px;border-top:1px solid #e0ebf7;padding-top:18px;text-align:left}
+.atlas-reading h3{display:flex;align-items:center;gap:9px;font-size:19px;line-height:1.5;font-weight:700;margin:0;color:#142e52}
+.atlas-reading h3 svg{color:#1574da}
+.read-group{margin-top:14px}
+.read-group strong{display:block;margin-bottom:6px;font-size:13px;font-weight:600;line-height:1.5;color:#526a88}
+.read-group>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,214px),1fr))}
+.atlas-reading .read-group a{display:flex;align-items:center;gap:8px;min-height:44px;line-height:1.5;border:1px solid #dae7f6;background:#f8fbff;border-radius:12px;padding:8px 12px;color:#145fae;font-weight:600;text-decoration:none;font-size:14px;overflow-wrap:anywhere}
+.atlas-reading .read-official a{color:#096952;border-color:#cce9e0;background:#f1fbf7}
+.read-group small{font-size:12px;font-weight:500;flex:none;margin-left:auto}
+.read-group svg{flex:none}
+.atlas-reading .read-group a:hover,.atlas-reading .read-group a:focus-visible{border-color:currentColor;box-shadow:0 2px 8px #145fae12}
+.read-note{font-size:12px;color:#576c87;line-height:1.6;margin-top:10px}
+footer.wrap .atlas-zip{display:inline-flex;align-items:center;min-height:30px;gap:6px;color:#1360b4;font-weight:600;text-decoration:none;font-size:14px}
+footer.wrap .atlas-zip:hover{text-decoration:underline}
+.about-body a[href$=".zip"]{color:#145fae;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.atlas-reading{container-type:inline-size;scroll-margin-block:100px}
+.atlas-reading a{scroll-margin-block:100px}
+.read-group>div:has(a:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (min-width:342px) and (max-width:440px){
+ .read-group>div:has(a:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atlas-reading .read-group>div:has(a:nth-child(2)) a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;align-content:center;font-size:13px;padding:8px 10px}
+ .read-group>div:has(a:nth-child(2)) a span{grid-column:1/-1}
+ .read-group>div:has(a:nth-child(2)) small{margin-left:0}
+}
+@container (max-width:341px){
+ .read-group>div:has(a:nth-child(4)){grid-template-columns:minmax(0,1fr)}
+}

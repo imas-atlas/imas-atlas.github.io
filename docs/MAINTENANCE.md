@@ -1,16 +1,27 @@
 # iM@S Atlas 更新手册
 
+[维护规范 V1.2](releases/maintenance-v1.2.md) · [接手指南](../HANDOFF.md) · [交接单](releases/handoff-template.md)
+
 正式网址为 [https://imas-atlas.github.io/](https://imas-atlas.github.io/)。只在组织仓库 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io) 维护和发布。GitHub Pages 使用 `Deploy from a branch`，来源为 `main` 分支的 `/ (root)`。保留根目录的 `.nojekyll`，站内链接使用根网址加 `#` 路由。不要更新个人仓库或其 Pages 设置。
 
-**先选任务类型。** 仅维护文档、仓库首页和验证工具时，按[贡献指南](../.github/CONTRIBUTING.md)执行 `docs` 检查，跳过网站采集、`bump` 和 `record`，不得改动快照或站点文件。以下第 1 至 5 节用于网站更新。环境、协作与交接从 [HANDOFF.md](../HANDOFF.md) 进入。
+**先选任务类型。** 仅维护文档、仓库首页和验证工具时，按[贡献指南](../.github/CONTRIBUTING.md)执行 `docs` 检查，跳过网站采集、`bump` 和 `record`，不得改动快照或站点文件。第 1 至 4 节用于网站更新。纯维护获准合入时也执行第 5 节的候选检查、主分支与部署复核和临时分支清理，跳过网站版本发布。
 
-先读[上次发布快照](../UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](../CHANGELOG.md)。网站版本和主资料截止日以快照为准。站点与社群的整理日期单列在目录数据中。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，自动检查不会直接更新线上网站。
+先读[上次发布快照](../UPDATE-STATUS.json)、[待核清单](PENDING.md) 与[变更记录](../CHANGELOG.md)。网站版本和主资料截止日以快照为准。站点与社群的整理日期单列在目录数据中。后续按“把 iM@S Atlas 补到某日”的目标继续。候选发现、资料审校、打包和发布分开执行，常规验证不会发布网站。正式版发布后，离线工作流会向对应的 Release 补齐附件。
 
 ### 站点与社群及公共展示
 
 同站点、同平台保留一个主目录。账号须有可核实的资讯、翻译、协作、公共交流或活动用途。按具体入口核对企划、语言、运营主体、有效范围及内容提醒，不按关注数排序。优先保留可复查的原始网址。改动目录后同步收藏编号，复验备份兼容性。根页面和目录页面一起更新缓存版本，单文件离线包将外部目录入口指向在线页面。
 
 全站示例按检索目的选择。企划、关系和作品展示沿用有依据的名单及顺序，人物卡不按手记篇数确定亲疏。增加旧作品资料后复核代表曲和同阵容录音的版本、跨企划搜索和返回路径。新增确认的收录可扩充测试基准，保留旧链接的回归用例。
+
+### 人物延伸阅读
+
+1. 逐一对照 `data/catalog.js` 和 `data/people-data.js` 的人物 ID。偶像、职员、其他角色和幕后人员采用相同标准。逐人逐站记录状态与依据，注明本次核对日期，保留可追溯的历史差异。
+2. 看最终页面的主体、标题及上下文。姓名或别名之外，交叉核对作品、所属、声优、生日、职务或相关人物。遇同名、改名、不同作品的制作人、角色与演员同页时要能区分身份。优先人物专页和独立小节。资料分散时可链接到可复核的人物介绍、剧情或署名位置，标明材料类型。搜索结果、消歧页和同名曲目不能代替人物资料。
+3. 重定向后复核目标和锚点。使用文本定位时检查目标文字在正文中是否唯一，保留编码，并检查不支持定位的浏览器打开整页时的可读性。遇限流、登录、验证页或超时，按站点规则稍后重试，交叉查看公开接口、站内索引或可访问的浏览器页面。仅有 HTTP 200、拼出的 URL 或单次访问失败都不足以判断。新候选未确认时留待核。旧链接暂不可读时保留原证据，确认错链或迁址后再更正。已发布的链接如需更换或撤下，在原站点记录中用 `previous` 保存旧地址，`reason` 记录原因。
+4. 修改 `reviews/reading.json`，按[核查记录](audits/reading-2.6.0.md)区分官方资料、民间百科及人物专题。仅展示有身份依据的链接，不按热度或链接数量排序。链接核查日与 `checkedThrough`、站点目录整理日分开记录。
+5. 审完变更后运行 `python3 tools/reading.py --write` 生成 `data/reading.js`，再用 `python3 tools/reading.py --check` 比对。人工核对各企划及人员类别的新增、减少、重复目标与空值。脚本通过不能代替阅读目标页。
+6. 按实际入口检查所有变动的外链、语言与官方标记。人物链接使用 `target="_blank"` 与 `rel="noopener noreferrer"`，保留原档案、所选标签和返回路径。离线版提示外站需要联网。站点目录还要复查旧收藏、入口用途和内容提醒。
 
 ### 语言、检索和档案
 
@@ -21,7 +32,7 @@
 
 ## 1. 从上次截止日继续
 
-使用 Python 3.10 以上、curl、Git，浏览器测试另用 Node 和 Playwright，图像边界检查用 Python 的 Pillow。先检查 `git remote -v` 中的拉取与推送地址，确定指向上述组织仓库。确认工作区干净，读取远程 `main`，核对 Pages 最近成功的部署提交、线上 `release.js` 与本地版本。记录当前提交以备回退，从该提交开工作分支。
+使用 Python 3.10 以上、curl、Git，浏览器测试另用 Node 和 Playwright，图像边界检查用 Python 的 Pillow。先检查 `git remote -v` 中的拉取与推送地址，确定指向上述组织仓库。确认工作区干净，读取远程 `main`，核对 Pages 最近成功的部署提交、线上 `release.js` 与本地版本。记录当前提交以备回退，从该提交开本地工作分支。只长期维护 `main`，日常不建 `backup/` 分支。重大版本另见第 5.5 节。
 
 以下示例使用仓库全址，需在同一终端执行。远端与线上不一致时先查明原因。资料更新时将 `end` 改为本次核对目标日，按日本当地日期记录游戏、唱片和公演。只改网站界面或品牌时保留 `end="$start"`，跳过来源采集。
 
@@ -80,6 +91,7 @@ python3 tools/compare_idols.py "$review/people"
 
 ```sh
 python3 tools/maintain.py diff --since "$start" --through "$end"
+python3 tools/reading.py --check --base "$base"
 python3 tools/check_gallery.py
 python3 tools/audit_versions.py
 node tools/shows/check.cjs
@@ -105,6 +117,7 @@ node tools/live252.cjs
 node tools/offline.cjs "$review/offline.html"
 node tools/check_atlas.cjs
 node tools/directory_links.cjs
+node tools/reading.cjs 320 390 768 1440
 node tools/fair_guide.cjs
 node tools/fair_profiles.cjs
 node tools/calendar/flows.cjs 320 390 844 1440
@@ -127,11 +140,24 @@ Playwright 使用自带 Chromium 或 `CHROMIUM` 环境变量指定的浏览器�
 
 检查「我的收藏」的导出文件名和数据格式。用旧站 JSON 备份测试合并、重复项处理和刷新后保留。浏览器按来源隔离数据，跨域迁移步骤见[使用说明](../README.md)。
 
+### 4.1 离线 ZIP 预验收
+
+网站正式版在已测的干净候选中构建离线包。使用仓库外的全新空目录，记录生成的 SHA-256 和字节数。核对 `README.txt`、`LICENSES.txt` 和唯一的版本化 HTML。用桌面浏览器禁网打开解压后的 HTML，检查搜索、档案、歌曲、Live、日历、收藏及联网提示。
+
+```bash
+version=$(python3 -c 'import json; print(json.load(open("UPDATE-STATUS.json"))["version"])')
+package=$(mktemp -d "$review/package-XXXXXXXX")
+python3 tools/package_offline.py "$package" &&
+  node tools/offline.cjs "$package/extracted/iMAS-Atlas-V$version.html"
+```
+
+ZIP、校验文件及验证产生的目录不进 Git。离线包随正式版作为 Release 附件分发。读者应下载带 `-offline.zip` 的文件，解压后打开 HTML。GitHub 自动生成的源码压缩包只供获取源码。
+
 ## 5. 发布、线上复核与回退
 
 ### 5.1 验收候选与快进主分支
 
-验收通过并确认本轮需要发布后，按 [V1.1 候选检查](releases/maintenance-v1.1.md)先在组织仓库创建新候选分支。以下步骤使用前文的 `repo`、`tested`、`base`，只在有发布授权的任务中执行。每次创建候选时在交接单登记远程分支全名、创建时的完整提交号和检查链接。重试时若创建新分支，另记一行。
+验收通过并确认本轮需要发布后，按 [V1.2 发布流程](releases/maintenance-v1.2.md)先在组织仓库创建新候选分支。以下步骤使用前文的 `repo`、`tested`、`base`，只在有发布授权的任务中执行。每次创建候选时在交接单登记远程分支全名、创建时的完整提交号和检查链接。重试时若创建新分支，另记一行。
 
 ```sh
 candidate="release-verify/$tested"
@@ -160,17 +186,48 @@ git fetch --no-tags "$repo" refs/heads/main &&
 **网站新版本**通过线上复核后，按本轮授权在[组织仓库的 Releases](https://github.com/imas-atlas/imas-atlas.github.io/releases) 发布正式版。**纯维护提交**即使触发 Pages，也不新发网站版本、不移动原标签。补发缺失的 Release 时，从该版本的成功部署记录、发布快照和变更记录确定当时的完整提交号。
 
 1. 对照目标提交的 `UPDATE-STATUS.json`、`release.js` 与 `CHANGELOG.md`，使用小写 `v` 加版本号作为标签。先查远端标签和已有 Release，包含草稿及预发布。附注标签须解析到实际提交。标签指向其他提交时停止并记录冲突，禁止覆盖或重打。已有正确正式版则复用。若有同名草稿或预发布，先核对其用途和授权，避免重复发布或误转正式版。只有标签时从该标签发布，缺标签时明确选择已核实的网站提交。
-2. 标题含站名、版本和更新重点。用中文说明用户可见变化、资料截止日，附在线站点和固定到本版提交的更新及核查链接。核对发布目标后公开发布。当前正式版设为 Latest，补发历史版本时保留较新正式版的 Latest 标记。
+2. 标题含站名、版本和更新重点。用中文说明用户可见变化、资料截止日，附在线站点和固定到本版提交的更新及核查链接。写明离线 ZIP、同名 `.sha256` 文件和解压方式。核对发布目标后公开发布。当前正式版设为 Latest，补发历史版本时保留较新正式版的 Latest 标记。
 3. 打开公开的 Release 页，确认非草稿、非预发布。核对版本、说明链接、标签实际指向的完整 SHA 及 Latest。记录 Release 地址。若失败，先保留本轮分支和检查记录，排查后从缺失步骤继续。
 
-### 5.3 清理本轮临时分支
+### 5.3 发布并复验离线附件
 
-网站更新须先复核正式站和 Release。纯维护须先确认主分支检查、Pages 和实站复核都通过。两类任务都要清理本轮临时分支。未获授权的操作列入交接单。
+1. 查看 [Offline ZIP 工作流](../.github/workflows/offline.yml)及[运行记录](https://github.com/imas-atlas/imas-atlas.github.io/actions/workflows/offline.yml)。正式 Release 发布后，工作流从对应标签构建、解压、禁网测试，只上传缺少的文件，重新下载两项文件并逐字节比较和校验。它只向对应 Release 写入附件。
+2. 如果没有触发或上传中断，先确认标签仍指向已上线的提交。可从 `main` 手动运行该工作流，填入完整标签名。已存在的同名文件若与复建结果不符，保留并排查，禁止直接覆盖。补发 V2.5.2 附件时，工作流只接受 `6759275c55ccd4f0cf5d1152434ab88bdbde21af`，仅从主分支借用打包脚本。
+3. 访问公开 Release 和网页的下载入口，核对 URL、版本及文件名。从该标签的干净副本重新下载附件并复验。以下示例用于 V2.6.0 起的标签，沿用第 4.1 节的 `version` 和已设置的 `review`。两项下载都要成功，下载目录初始为空，每次复验都改用新目录。
+
+```bash
+(
+  set -eu
+  tag="v${version:?先核对网站版本}"
+  download=$(mktemp -d "$review/download-XXXXXXXX")
+  assets="https://github.com/imas-atlas/imas-atlas.github.io/releases/download/$tag"
+  archive="iMAS-Atlas-V$version-offline.zip"
+  for file in "$archive" "$archive.sha256"; do
+    curl --fail --location --show-error "$assets/$file" --output "$download/$file"
+  done
+  python3 tools/package_offline.py "$download" --verify
+  node tools/offline.cjs "$download/extracted/iMAS-Atlas-V$version.html"
+)
+```
+
+`--verify` 核对 ZIP 的 SHA-256、文件清单及解压内容与本版复建结果。记录下载地址、字节数、实际散列值及禁网结果。若运行环境受限，分别报告工作流、下载入口和本地实测状态。附件缺失或结果冲突时保留现场，修复后重验。
+
+### 5.4 清理本轮临时分支
+
+网站更新须先复核正式站、Release 和离线附件。纯维护须先确认主分支检查、Pages 和实站复核都通过。两类任务都要清理本轮临时分支。未获授权的操作列入交接单。
 
 1. 仅处理本轮登记的 `release-verify/` 分支，包括已被正式版本取代的失败候选和重试分支。确认检查已结束、没有打开的关联 PR、没有独有的待保留工作，且提交可恢复。若检查仍在进行、分支受保护或归属不明，先保留并写明原因。
-2. 删除前逐条回读远端全名与完整 SHA，必须与创建记录相同。分支已不存在则记为已清理，提交变化则停止处理该分支。使用支持预期 SHA 校验的客户端时启用该保护。逐条按全名删除，禁止按前缀批量删除，禁止合并旧候选。保留 `main`、`backup/`、标签及其他工作分支。
+2. 删除前逐条回读远端全名与完整 SHA，必须与创建记录相同。分支已不存在则记为已清理，提交变化则停止处理该分支。使用支持预期 SHA 校验的客户端时启用该保护。逐条按全名删除，禁止按前缀批量删除，禁止合并旧候选。保留 `main`、标签及清单外分支。
 3. 重新列出远端分支与标签。对照清理前清单，确认只少了指定分支，复核主分支、备份、标签和公开 Release。在[交接单](releases/handoff-template.md)列出清理结果、保留项和原因。未完成项不得标成已结案。
 
-### 5.4 回退
+**历史备份单独处理。** V2.6.0 发布后，仅对[已登记的四条引用](releases/maintenance-v1.2.md)按当次授权执行。先读最新远程 `main`，逐条比对登记的分支名与完整 SHA。用完整历史执行 `git merge-base --is-ancestor "$backup_sha" "$main_sha"`，确认每个旧提交仍在当前主分支历史中。浅克隆证据不足时补齐历史或用远端比较确认。检查分支保护、关联 PR、活跃工作和未合入提交。删除前再次核对，逐条按预期 SHA 删除。保留任何已变化或无法确认的引用。最后比对远端分支、标签与 Release，在交接单单列结果。
+
+### 5.5 重大版本的独立备份
+
+日常依靠主分支历史、版本标签和 Release 追溯。重大版本、仓库迁移或大规模重构前，可在获准的仓库外位置另存完整 Git 镜像和独立的 Release 附件。使用新的存放目录，保留先前快照。Git 镜像不包含上传的 ZIP、校验文件或 Release 说明，需另行保存。
+
+记录备份时间、版本、标签和完整提交号，复查镜像 `git fsck --full` 结果。从镜像还原临时副本，核对标签提交、附件散列及离线可用性。私有位置和访问凭据不写入公开仓库。
+
+### 5.6 回退
 
 需要回退时，从最新远程 `main` 开修复分支，核对 `$base..$tested` 与后续改动。用 `git revert` 逐个撤销本轮有问题的提交，保留其他人的更新。按上述流程重测、快进发布并复验实际网站。不要重写历史，也不要将原站作为回退目标。

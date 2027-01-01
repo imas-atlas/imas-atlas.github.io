@@ -6,9 +6,9 @@
 
 ## 本地浏览与验收环境
 
-浏览只需打开 `index.html`。也可在干净的仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问 [本机首页](http://127.0.0.1:8000/)。这个本地服务器会暴露仓库内容，请勿绑定公网。需要离线单文件时，准备好下列依赖后运行 `python3 tools/build.py ../offline.html`。
+浏览只需打开 `index.html`。也可在干净的仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问 [本机首页](http://127.0.0.1:8000/)。这个本地服务器会暴露仓库内容，请勿绑定公网。读者可从[正式版](https://github.com/imas-atlas/imas-atlas.github.io/releases/latest)下载 `-offline.zip`，完整解压后打开 HTML。开发时可用 `python3 tools/build.py ../offline.html` 单独构建页面。
 
-维护规范 V1.1 的复验环境采用 Bash、Git、curl、Python 3.12.16、Node.js 24.24.0、npm 11，浏览器与图像库见[依赖锁](../tools/qa/package-lock.json)和 [Python 依赖](../tools/qa/requirements.txt)。Linux 需要中文和日文字体，建议安装 Noto CJK。Windows 可用 WSL。以下命令在仓库根目录和同一终端执行，依赖不进入网页。
+维护规范 V1.2 的复验环境采用 Bash、Git、curl、Python 3.12.16、Node.js 24.24.0、npm 11，浏览器与图像库见[依赖锁](../tools/qa/package-lock.json)和 [Python 依赖](../tools/qa/requirements.txt)。Linux 需要中文和日文字体，建议安装 Noto CJK。Windows 可用 WSL。以下命令在仓库根目录和同一终端执行，依赖不进入网页。
 
 ```bash
 python3 -m venv ../atlas-venv
@@ -36,7 +36,12 @@ python3 tools/maintain.py check
 python3 tools/project_docs.py --check
 ```
 
-演练和离线审查使用指定的本地基准，记录未联网核实的项目。不要在做完修改后把 `base` 改成自己的新提交。需要分工时预先约定文件归属，生成与发布只由一位整合者执行。
+只长期维护 `main`，不创建日常备份分支。演练和离线审查使用指定的本地基准，记录未联网核实的项目。不要在做完修改后把 `base` 改成自己的新提交。需要分工时预先约定文件归属，生成与发布只由一位整合者执行。
+
+## 人物外链与离线包
+
+- 人物链接请给出人物 ID、最终 URL、声优或作品等身份依据、核查日期及访问限制。按[字段说明](../docs/DATA-SCHEMA.md)修改 `reviews/reading.json` 后执行 `python3 tools/reading.py --write`、`python3 tools/reading.py --check` 和 `node tools/reading.cjs 320 390 768 1440`。不要仅拼接姓名或手改生成表。
+- 正式版另建空目录 `package=$(mktemp -d)`，用 `python3 tools/package_offline.py "$package"` 构建。按[更新手册第 4、5 节](../docs/MAINTENANCE.md)检查解压、禁网使用及下载复验。网站变更与核查记录一并走网站验收。
 
 ## 如何验收
 
@@ -51,6 +56,6 @@ python3 tools/project_docs.py --check
 
 - 三种模式都默认检查字体并自动比较 20 份视觉参照，不会部署、刷新快照或接受差异。`docs` 和 `ci` 拍摄两种视口。报告目录需在站外，每次用新的空目录。仓库首页用本地 Markdown 渲染预检，提交后还应核实 GitHub 实际界面。
 - [防丢失检查](../docs/preservation.md)发现差异时优先恢复误改。确属纠错时逐项提交公开依据，文件名为 `reviews/corrections/<基准完整提交号>.json`，脚本只取本次基准对应的记录。私下演练可用第 4 个参数传入外部文件。内容须人工审查，不能批量放行。历史核查清单保留结案记录。
-- [自动检查](workflows/verify.yml)面向 `release-verify/**` 候选、主分支、指向主分支的 PR 和手动运行，仅读仓库。不要将它当作 Pages 发布开关。依照[维护规范 V1.1](../docs/releases/maintenance-v1.1.md)先在本地完成对应验收，再检查候选分支通过，核实远程没有前进。
+- [自动检查](workflows/verify.yml)面向 `release-verify/**` 候选、主分支、指向主分支的 PR 和手动运行，仅读仓库。不要将它当作 Pages 发布开关。依照[维护规范 V1.2](../docs/releases/maintenance-v1.2.md)先在本地完成对应验收，再检查候选分支通过，核实远程没有前进。
 - 交付前用 `git diff --check` 和 `git status --short` 核对范围。保留当前已验提交或完整文件树的标识。提交后核对实际树、Pages 成功记录和线上页面。工作区、分支或基准改变时重验。
-- 按[更新手册第 5 节](../docs/MAINTENANCE.md)核对网站版本的正式 Release 和标签，逐条清理本轮临时分支并回读远端。纯维护不重发网站版本。
+- 按[更新手册第 5 节](../docs/MAINTENANCE.md)核对网站版本的正式 Release、标签、ZIP 和 SHA-256 文件。复验下载后逐条清理本轮临时分支并回读远端。纯维护不重发网站版本或附件。

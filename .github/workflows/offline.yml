@@ -1,0 +1,85 @@
+name: Offline ZIP
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '已确认的正式版标签，如 v2.6.0'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: offline-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.repository == 'imas-atlas/imas-atlas.github.io' && ((github.event_name == 'release' && !github.event.release.prerelease) || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate published tag against the release ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha=$(git rev-parse --verify "refs/tags/$TAG^{commit}")
+          git merge-base --is-ancestor "$sha" HEAD
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then test "$sha" = "$GITHUB_SHA"; fi
+          gh release view "$TAG" --json isDraft,isPrerelease,tagName | jq -e --arg t "$TAG" '.tagName==$t and (.isDraft or .isPrerelease | not)'
+          echo "SHA=$sha" >> "$GITHUB_ENV"
+          git checkout --detach "$sha"
+          test "v$(jq -r .version UPDATE-STATUS.json)" = "$TAG"
+          if [[ "$TAG" == v2.5.2 ]]; then
+            test "$sha" = 6759275c55ccd4f0cf5d1152434ab88bdbde21af
+            git show origin/main:tools/package_offline.py > tools/package_offline.py
+          fi
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Build from the tag and exercise the extracted HTML offline
+        run: |
+          set -euo pipefail
+          npm ci --prefix tools/qa --ignore-scripts --no-audit --no-fund
+          tools/qa/node_modules/.bin/playwright install --with-deps --only-shell chromium
+          python3 tools/maintain.py check
+          python3 tools/package_offline.py "$RUNNER_TEMP/zip"
+          NODE_PATH="$PWD/tools/qa/node_modules" node tools/offline.cjs "$RUNNER_TEMP/zip/extracted/iMAS-Atlas-V${TAG#v}.html"
+          git diff --exit-code
+      - name: Add only missing files and compare both downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git ls-remote --exit-code origin "refs/tags/$TAG" "refs/tags/$TAG^{}" | grep -F "$SHA"$'\t'
+          assets=$(gh release view "$TAG" --json isDraft,isPrerelease,assets)
+          jq -e '(.isDraft or .isPrerelease) | not' <<< "$assets"
+          cd "$RUNNER_TEMP/zip"
+          zip="iMAS-Atlas-V${TAG#v}-offline.zip"
+          mkdir fetched
+          for file in "$zip" "$zip.sha256"; do
+            if ! jq -e --arg f "$file" 'any(.assets[]; .name == $f)' <<< "$assets"; then
+              gh release upload "$TAG" "$file"
+            fi
+            gh release download "$TAG" -p "$file" -D fetched
+            cmp "$file" "fetched/$file"
+          done
+          cd fetched
+          sha256sum -c "$zip.sha256"
+          cat "$zip.sha256" >> "$GITHUB_STEP_SUMMARY"

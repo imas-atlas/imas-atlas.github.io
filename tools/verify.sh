@@ -28,6 +28,7 @@ python3 tools/project_docs.py --check "${flags[@]}"
 python3 tools/maintain.py check
 python3 tools/check_fonts.py
 python3 tools/check_layout.py
+python3 tools/reading.py --check --base "$base"
 python3 tools/test_preservation.py
 changes=()
 if [[ -n "${4:-}" ]]; then
@@ -54,6 +55,7 @@ else
   node tools/site_media.cjs
   node tools/check_atlas.cjs
   node tools/interface251.cjs 390 768 1440
+  node tools/reading.cjs 390 768 1440
   node tools/visual_baseline.cjs --output "$out/visual" --check --quick
 fi
 echo "已完成 $mode 自动检查。继续人工查看 $out 的截图，并核实变更范围。"

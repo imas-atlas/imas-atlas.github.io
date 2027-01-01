@@ -1,6 +1,6 @@
 # 改哪一处、检查哪些地方
 
-根目录是 GitHub Pages 的静态发布目录。主站从 [index.html](../../index.html) 加载本地样式与脚本。第二入口是 [站点与社群](../../links/index.html)。[tools/build.py](../../tools/build.py) 负责数据一致性与离线打包。维护工具和下列文档不由页面加载。
+根目录是 GitHub Pages 的静态发布目录。主站从 [index.html](../../index.html) 加载本地样式与脚本。第二入口是 [站点与社群](../../links/index.html)。[tools/build.py](../../tools/build.py) 负责数据一致性与离线打包。[离线打包脚本](../../tools/package_offline.py)将单文件、说明和许可封装为版本化 ZIP。维护工具和下列文档不由页面加载。
 
 ## 根目录与工具
 
@@ -23,12 +23,18 @@
 | 首页、`#guide/map/main`、`#guide/start` | `js/sky.js`、`data/guide-data.js`、`js/guide.js`、`js/app.js` | 地图切页与缩放、入坑路线、默认展示公平性。`guide.cjs`、`fair_guide.cjs` |
 | `#guide/history`、`#guide/calendar` | `data/guide-data.js`、`data/calendar-data.js`、`js/calendar.js`、`js/dayindex.js` | 生日、公演、跨日事件和来源。`calendar/check.cjs`、`calendar/flows.cjs` |
 | `#idols/as`、`#idols/st`、人物详情 | `data/catalog.js`、`data/people-data.js`、`data/genders.js`、`js/directory.js`、`js/profile.js` | 多身份、企划阵容、档案、组合、返回。`profiles.cjs`、`fair_profiles.cjs`、`interface251.cjs` |
+| 人物详情的延伸阅读 | `reviews/reading.json` → `tools/reading.py` → `data/reading.js`，展示用 `js/reading-panel.js`、`css/reading.css` | 对照人物 ID、重定向、语言和身份记录，检查新标签页与断网提示。`reading.py --check`、`reading.cjs 320 390 768 1440` |
 | 立绘、标识、签名 | `data/art-sources.json`、`data/gallery-data.js`、`js/gallery.js`、`data/marks.js`、`data/signs*.js`、`assets/` | 生成 `data/bounds.js`，预览来自 `assets/ui/home-*.webp`。`check_gallery.py`、`site_media.cjs`、`check_gallery_touch.cjs` |
 | `#relations`、分组详情 | `data/stories.js`、`data/catalog.js`、`js/relations.js` | 双向称谓、作品关系、组合成员和录音依据。`fair_profiles.cjs`、`music251.cjs` |
 | `#songs`、歌曲及创作者 | `data/discs*.js`、`data/variants.js`、`data/origins.js`、`data/credits.js`、`data/creators-data.js`、`js/creators.js` | 原署名、版本和分工与录音行号对应。`audit_versions.py`、`songs.cjs`、`version_links.cjs` |
 | `#live`、场次与曲序 | `data/archive.js`、`js/live.js`、`js/shows.js` | 场次、地点、嘉宾、支援与歌曲反查。`shows/check.cjs`、`shows.cjs`、`music251.cjs` |
 | 综合搜索、联想、简繁 | `js/search.js`、`js/suggest.js`、`js/locale.js`、`js/title-search.js`、`data/titles*.js` | 原题与别名不得合并实体。`maintain_titles.py`、`title_flows.cjs`、`search23.cjs`、`interface251.cjs` |
 | `/links/`、`#favs`、分享与返回 | `links/data.js`、`js/site-pins.js`、`js/library.js`、`js/navigation.js` | 旧编号、导出、合并、刷新。`directory_links.cjs`、`directory251.cjs`、`collection.cjs`、`navigation.cjs` |
+
+## 从网站版本找到离线包
+
+- [页脚与版本窗口](../../js/sky.js)按 `release.js` 中的网站版本链接到对应 Release 的 ZIP。保留版本号、大小写和扩展名，防止旧页面下载错版。
+- [候选验证](../../.github/workflows/verify.yml)只读检查。正式 Release 由 [Offline ZIP](../../.github/workflows/offline.yml)按标签构建并补齐 ZIP 和 SHA-256 文件。公开下载与复验见[更新手册第 5.3 节](../MAINTENANCE.md)。
 
 ## 一条资料从哪里来
 

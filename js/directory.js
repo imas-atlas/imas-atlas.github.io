@@ -239,7 +239,7 @@ function createDirectory(db){
    <div class="sn-reading">${sub}</div>${cv}</div>
    <div class="sn-tools"><button data-sky="copy" aria-label="复制档案链接">${Sky.ic('share',21)}</button></div></div>`;
   const info=controls('关联入口',tags.join(''))+bd+(p.work?'<p>'+escape(p.work)+'</p>':'')+
-   (p.cat!=='org'&&names.length?'<p class="pd-alias">别称与检索名　'+names.join('、')+'</p>':'')+detail;
+   (p.cat!=='org'&&names.length?'<p class="pd-alias">别称与检索名　'+names.join('、')+'</p>':'')+detail+readingPanel(p.id);
   const panels=[['about',p.cat==='org'?'机构档案':'个人档案',info],['related','人物关系',related(id)],['archive',p.cat==='real'?'音乐创作':'歌曲与 Live',archive(p)],['sources','资料出处',links(p)]].filter(row=>row[2]);
   if(!panels.some(([k])=>k===sheetTab))sheetTab='about';
   const tabs=panels.map(([k,label])=>`<button data-pd-tab="${k}" aria-pressed="${sheetTab===k}" aria-controls="pd-${k}">${label}</button>`).join('');
