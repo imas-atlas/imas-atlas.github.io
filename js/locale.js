@@ -9,7 +9,7 @@ window.AtlasLocale=(()=>{
   for(const [k,v] of Object.entries(pairs))put(k,v);
   return {put,table}
  };
- const words=lex({...d.phrases,'企划':'企劃','企划名':'企劃名','企划内':'企劃內','制作人':'製作人','作词':'作詞','音乐':'音樂','发展':'發展','日历':'日曆','经历':'經歷','历程':'歷程','详细':'詳細','搜寻':'搜尋','搜索':'搜尋','搜索结果':'搜尋結果','搜索框':'搜尋框','软件':'軟體','出身地':'出身地','登录':'登入','账号':'帳號','加载':'載入','查看':'查看','头发':'頭髮','理发':'理髮','台上':'台上','后台':'後台','绰号':'綽號','图鉴':'圖鑑','收藏夹':'收藏夾','闪耀色彩':'閃耀色彩','团体':'團體','线索':'線索','新手':'新手','一只':'一隻','只有':'只有','里面':'裡面','哪里':'哪裡','这里':'這裡','链接':'連結'});
+ const words=lex({...d.phrases,'企划':'企劃','企划名':'企劃名','企划内':'企劃內','制作人':'製作人','作词':'作詞','音乐':'音樂','发展':'發展','日历':'日曆','经历':'經歷','历程':'歷程','详细':'詳細','搜寻':'搜尋','搜索':'搜尋','搜索结果':'搜尋結果','搜索框':'搜尋框','软件':'軟體','出身地':'出身地','登录':'登入','账号':'帳號','加载':'載入','查看':'查看','头发':'頭髮','理发':'理髮','台上':'台上','后台':'後台','绰号':'綽號','图鉴':'圖鑑','收藏夹':'收藏夾','闪耀色彩':'閃耀色彩','团体':'團體','线索':'線索','一只':'一隻','只有':'只有','里面':'裡面','哪里':'哪裡','这里':'這裡','链接':'連結'});
  const backwards=lex({...d.reverse,'搜尋':'搜索','製作人':'制作人','連結':'链接','載入':'加载','帳號':'账号'});
  const main={...d.to,'里':'里','台':'台','准':'準','后':'後','为':'為','说':'說','内':'內','着':'著','划':'劃','历':'歷','系':'系','签':'簽','线':'線','别':'別','群':'群','启':'啟','闲':'閒'};
  const original=new Map(),raw=new WeakMap(),attrs=['aria-label','alt','title','placeholder','aria-description'];
@@ -103,7 +103,7 @@ window.AtlasLocale=(()=>{
   return '<span class="atlas-insignia" aria-hidden="true">'+(item?'<img alt="" src="'+item.src+'">':'<span class="atlas-short" translate="no">'+text+'</span>')+'</span>'
  }
  function statement(){
-  const body='<div class="about-body atlas-author"><h2>作者声明</h2><p>iM@S Atlas 是由偶像大师系列爱好者个人策划与维护的非官方中文图鉴。</p><p>希望刚接触这个系列的朋友能从感兴趣的歌曲、舞台或角色出发，逐步认识各个企划。熟悉系列的制作人也可以在这里查阅人物、组合与演出资料。</p><p>本站按作品设定和实际演出记录整理资料，力求平等呈现各企划、组合与角色。如发现遗漏或错误，欢迎联系管理员。</p><p>本站与万代南梦宫娱乐及相关权利方无官方隶属关系。作品、角色、图片和商标的权利归各自权利方所有。</p><div class="atlas-contact"><a target="_blank" rel="noopener noreferrer" href="https://github.com/imas-atlas/imas-atlas.github.io">GitHub 项目仓库 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://x.com/shanghai821">X · @shanghai821 ↗</a></div></div>';
+  const body='<div class="about-body atlas-author"><h2>作者声明</h2><p>iM@S Atlas 是由偶像大师系列爱好者个人策划与维护的非官方中文图鉴。</p><p>在这里，可以从一位偶像、一首歌或一场 Live 出发，查阅各企划的人物、组合与演出资料。</p><p>本站按作品设定和实际演出记录整理资料，力求平等呈现各企划、组合与角色。如发现遗漏或错误，欢迎联系管理员。</p><p>本站与万代南梦宫娱乐及相关权利方无官方隶属关系。作品、角色、图片和商标的权利归各自权利方所有。</p><div class="atlas-contact"><a target="_blank" rel="noopener noreferrer" href="https://github.com/imas-atlas/imas-atlas.github.io">GitHub 项目仓库 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://x.com/shanghai821">X · @shanghai821 ↗</a></div></div>';
   const dialog=document.createElement('dialog');dialog.className='about atlas-declaration';dialog.setAttribute('aria-label','作者声明');
   dialog.innerHTML='<button class="close" aria-label="关闭" type="button">×</button>'+body;
   dialog.querySelector('button').onclick=()=>dialog.close();

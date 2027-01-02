@@ -1,0 +1,80 @@
+[
+  {
+    "id": "6d7b04c4fc630275347c6e62979252a481dc109b199c3a517129d893d672dee8",
+    "path": "/catalog/idols/10003/place",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "简体地名统一字形，地点不变，另存日文原写法供检索。"
+  },
+  {
+    "id": "33d11c3a31df39ce08e8f07246eeae59cd9e203b21595526ca3bc0a2a47d357c",
+    "path": "/catalog/idols/20071/place",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "简体地名统一字形，地点不变，另存日文原写法供检索。"
+  },
+  {
+    "id": "2487745fe5ee192bc956fe7271ff406df8e24581b614b3d1d012683263f504ef",
+    "path": "/catalog/idols/20075/place",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "简体地名统一字形，地点不变，另存日文原写法供检索。"
+  },
+  {
+    "id": "1e40c425fcf074e135407b026cff91ca167f8c898d4f4ef5ed4a06de4b393f4d",
+    "path": "/catalog/idols/20095/place",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "简体地名统一字形，地点不变，另存日文原写法供检索。"
+  },
+  {
+    "id": "197609344c41c78ef86ea86ecaca9e9c1cbf9f6b229ddaa966fcef5904141657",
+    "path": "/catalog/idols/20185/place",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "简体地名统一字形，地点不变，另存日文原写法供检索。"
+  },
+  {
+    "id": "8aaeb40582455d188ace8e76ce4b60aee8fc84ea2d07a241e80123002e4dae1b",
+    "path": "/catalog/idols/20188/place",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "简体地名统一字形，地点不变，另存日文原写法供检索。"
+  },
+  {
+    "id": "e5a4117664db827951dc1c91db1f36be80f2a66902a676757fff43651521aa5e",
+    "path": "/catalog/idols/70002/notes",
+    "source": "https://www.4gamer.net/games/092/G009237/20090917014/",
+    "reason": "将误译的后辈姓名改为站内同一人物赛内莉亚（サイネリア），保留故事和出处。"
+  },
+  {
+    "id": "c4bc3d8d028727d29a9a52e9c5a1b5e9af4591db3547d2c727531b9032e4e04b",
+    "path": "/catalog/idols/70007/notes",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "与黑井崇男个人档案的剧情提示一致，双向保留原有关系及出处，展开后可查。"
+  },
+  {
+    "id": "8dc1f6636d5e9ce886297e64ced2668a715d81db3ccb521a8301a8e1d8f7fbdd",
+    "path": "/catalog/idols/70007/related",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/catalog.js",
+    "reason": "与黑井崇男个人档案的剧情提示一致，双向保留原有关系及出处，展开后可查。"
+  },
+  {
+    "id": "7978d551580f2d2d8c076541ed3b72f83831331f5c0b9e4e2a04597c0a41f9d6",
+    "path": "/people/other/cineria/cv",
+    "source": "https://imas-db.jp/song/event/idolmaster_876pro_fes_day2.html",
+    "reason": "根据朗读剧署名更新主显示，广播剧曾用名ゆりん保留于艺名沿革与检索。"
+  },
+  {
+    "id": "2c53eab76b4535a5f2cbafd441a728951645596127ed021be312a2919ecab13f",
+    "path": "/people/staff/kuroi/related",
+    "source": "https://github.com/imas-atlas/imas-atlas.github.io/blob/8e0b07a043312e183c98053e30ab686e88739f11/data/people-data.js",
+    "reason": "与黑井崇男个人档案的剧情提示一致，双向保留原有关系及出处，展开后可查。"
+  },
+  {
+    "id": "25ec1f20fbf0888d3f2d82dac440dbb3c5ebc00b2a94a72b9e1a648f3420400b",
+    "path": "/stories/同一首歌里，阵营不同的心白和诗花/0/body",
+    "source": "https://columbia.jp/prod-info/COCX-41738/",
+    "reason": "双人手记聚焦标题的两人，三人另有同轨手记，两个入口都保留第 4 轨完整十二人署名，不重复计权。"
+  },
+  {
+    "id": "8505454e8fe228b0fde8b5aac40929201e63c354b031474c3f7a69c13dd29bbc",
+    "path": "/stories/同一首歌里，阵营不同的心白和诗花/0/ids",
+    "source": "https://columbia.jp/prod-info/COCX-41738/",
+    "reason": "双人手记聚焦标题的两人，三人另有同轨手记，两个入口都保留第 4 轨完整十二人署名，不重复计权。"
+  }
+]

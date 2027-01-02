@@ -191,3 +191,12 @@ body:is(.search-open,[data-view="search"]) #searchbox button:not([hidden]){displ
 @media(max-width:760px){.sn-badge{height:23px;max-width:62px}.sn-unit-logo{height:38px;max-width:38%}}
 
 .ng .ng-office{filter:brightness(0) saturate(100%) invert(29%) sepia(76%) saturate(2647%) hue-rotate(196deg)}
+/* Keep the longer introduction away from the cast and above the search box. */
+@media(min-width:761px){
+ .sunrise .s-intro p{max-width:min(38vw,540px)}
+}
+.sunrise .s-intro p span{display:inline-block}
+@media(max-width:365px){
+ .sunrise .s-intro p{font-size:12px}
+ .sunrise .s-search{margin-top:11px}
+}

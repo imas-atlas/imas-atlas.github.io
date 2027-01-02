@@ -113,3 +113,4 @@
 .mt-background[open] summary svg{transform:rotate(180deg)}
 .mt-background p{margin:2px 0 5px}
 .mt-background a{display:inline-flex;align-items:center;color:#175aaa;font-size:13px}
+.sf-org-note{padding:11px 15px;margin:0 0 14px;background:#eff7ff;border-radius:14px;color:#195890;font-size:15px}

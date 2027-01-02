@@ -34,7 +34,7 @@
 ## 检查分享地址和浏览历史
 
 - [导航](../../js/navigation.js)统一保存人物、立绘、标签和历史记录。另查 [图鉴和全景图](../../js/guide.js)、[歌曲与 Live](../../js/live.js) 和 [主入口](../../js/app.js) 的加载顺序。
-- [就绪检查](../../tools/profile_ready.cjs)同时核对页面和历史记录。[地址回归](../../tools/route_stability.cjs)还会捕捉切换途中错误的历史写入，正式检查见 [V1.4](../releases/maintenance-v1.4.md)。
+- [就绪检查](../../tools/profile_ready.cjs)同时核对页面和历史记录。[地址回归](../../tools/route_stability.cjs)还会捕捉切换途中错误的历史写入，正式检查见 [V1.5](../releases/maintenance-v1.5.md)。
 
 ## 从网站版本找到离线包
 
@@ -47,3 +47,9 @@
 2. 具体关联可沿 `人物 ID → 分组 / 录音行 → 署名与曲目键 → 场次 ID + 曲序` 追踪。关系只在有证据的两项之间成立。相同姓名、相同成员或相同曲名都不足以建立下一条关系。
 3. [曲名表](../../tools/titles/README.md)、[公演别名](../../tools/shows/README.md)、[日历](../../tools/calendar/README.md)各有源表和生成流程。先审增量，再生成。不得把生成物直接当作证据。`tools/registry.json`、`js/site-pins.js`、`UPDATE-STATUS.json` 和 `release.js` 由维护流程同步。勿单独手改计数、缓存或 registry 来使测试通过。
 4. 检查 `git diff`，按[更新手册](../MAINTENANCE.md)运行全量回归。静态页面、完整打包、浏览器交互与线上地址分别核对。测试失败时先留存复现与原始差异，再修复。
+
+## V2.6.5 入口与回归
+
+[首页和专区](../../js/guide.js) · [声优沿革](../../js/directory.js) · [搜索词与联想](../../js/suggest.js) · [实际署名](../../js/live.js) · [全站结果](../../js/search.js) · [目录筛选](../../links/links.js) · [日历分享](../../js/calendar.js)
+
+[专项命令和多端要求](../releases/maintenance-v1.5.md)同时适用于网页版和解压文件。目录页面单独通过站点测试。

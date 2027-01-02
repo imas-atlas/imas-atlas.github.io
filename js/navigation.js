@@ -170,7 +170,7 @@ function createNaviHistory(){
   Directory.readParams(q)
  }
  function initialProfile(h){
-  if(h==='#guide/calendar'&&page==='guide'){NaviCalendar.jump();return}
+  if(h.split('?')[0]==='#guide/calendar'&&page==='guide'){NaviCalendar.jump(h);return}
   // Legacy Live links open the profile in this same render, never on a
   // later frame which could already belong to a different concert.
   const legacy=page==='live'&&h.startsWith('#live/idol/');

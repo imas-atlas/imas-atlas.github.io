@@ -125,3 +125,28 @@ footer{gap:12px;flex-wrap:wrap;line-height:1.8}
  #categories small{font-size:10px}
  #categories .ld-short{font-size:11px}
 }
+/* Keep the summary short; individual removable choices stay on the next line. */
+.ld-filters .chosen,#ld-chips button,#pick-list label:has(input:checked){color:#1264bf;background:#edf6ff;border-color:#91c6f6}
+#ld-chips:not(:empty){display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#ld-chips button{padding:5px 12px;min-height:35px;border-radius:18px;font-size:14px}
+#picker{position:fixed;inset:var(--y,12px) auto auto var(--x,12px);width:386px;max-width:96vw;max-height:calc(100dvh - 24px);margin:0;padding:18px;overflow:hidden;border-radius:20px}
+#picker[open]{display:flex;flex-direction:column;gap:10px}
+#picker::backdrop{background:#15345722;backdrop-filter:none}
+.ld-pick-head,.ld-pick-end{display:flex;justify-content:space-between;align-items:center;gap:5px;flex:none}
+#picker-title{font-size:19px}
+#pick-rule,#pick-count{font-size:13px;color:#49647f}
+#pick-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:auto;overscroll-behavior:contain;padding:3px}
+#pick-list label{cursor:pointer;display:flex;align-items:center;gap:7px;min-height:44px;color:#344c67;border-radius:10px;background:#f5f8fc;font-size:14px;padding:6px 8px;border:1px solid transparent}
+#pick-list label:focus-within{outline:2px solid #166bdb}
+#pick-list input{accent-color:#126bea;width:17px;height:17px;flex:none}
+#reset-group{color:#125eac;min-height:36px}
+#pick-done{background:#126ce7;color:white;min-height:43px;padding:0 20px;border-radius:12px}
+html:has(.ld-body){scroll-padding-block:90px 90px}
+@media(max-width:700px),(max-height:530px){
+ #picker{inset:auto 0 0;width:min(100%,520px);margin:auto;max-width:100%;max-height:90dvh;padding:14px 12px calc(14px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+ #picker::backdrop{background:#10234066}
+ #pick-list label{font-size:13px}
+}
+@media(max-height:420px){#picker[open]{gap:5px;max-height:98dvh}}
+.ld-filters [aria-haspopup]{margin-left:0}
+.ld-filters [aria-haspopup] svg{transform:rotate(90deg)}

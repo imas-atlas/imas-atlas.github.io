@@ -49,9 +49,10 @@ async function audit(p){
   const shared=check.shared([30017,50005,50006]),disc=shared.filter(e=>e.kind==='disc'&&e.t.code==='COCX-41738'&&e.t.no==='4');
   verify(disc.length===1&&disc[0].ids.length===12,'Recording identity or complete cast');
   const notes=shared.filter(e=>e.v?.recordings?.some(([code,no])=>code==='COCX-41738'&&no==='4'));
-  verify(notes.length>=2&&notes.every(e=>check.evidence(e)===null),'Articles counted as new recordings');
+  const duo=check.shared([70009,70007]).filter(e=>e.v?.recordings?.some(([code,no])=>code==='COCX-41738'&&no==='4'));
+  verify(notes.length===1&&duo.length===1&&same(duo[0].v.ids,[70009,70007])&&same(notes[0].v.ids,[30017,50005,50006])&&[...notes,...duo].every(e=>check.evidence(e)===null),'Articles counted as new recordings');
   const weights=a=>check.partners(30017,a).map(r=>[r.i,r.weight]);
-  verify(same(weights([...disc,...notes,...disc]),weights(disc)),'A repeated recording changed the score');
+  verify(same(weights([...disc,...notes,...duo,...notes,...disc]),weights(disc)),'A repeated recording changed the score');
   const concert=check.shared([10002]).find(e=>e.kind==='live');
   verify(concert&&same(weights([concert]),weights([concert,concert])),'A repeated performance changed the score');
   const counts={};
@@ -60,7 +61,9 @@ async function audit(p){
   for(const brand of Directory.primary){
    const pool=check.quizOptions(brand,new Set());
    const entries=check.bank.filter(v=>v.b===brand);
-   const expected=new Set(entries.flatMap(v=>v.g?.members||[v.i]));
+   const eligible=units.filter(g=>g.brand===brand&&g.kind==='组合'&&g.members.length>=2&&g.members.length<=5&&
+    !g.guests?.length&&g.members.every(i=>people.get(i)?.b===brand)&&g.url);
+   const expected=new Set([...eligible.flatMap(g=>g.members),...entries.filter(v=>!v.g).map(v=>v.i)]);
    verify(pool.size===expected.size&&[...expected].every(i=>pool.has(i)),'Missing quiz lead '+brand);
    for(const [i,rows] of pool)verify(rows.length===entries.filter(t=>t.i===i||t.g?.members.includes(i)).length,'Lost question '+i)
   }
@@ -97,6 +100,8 @@ async function exercise(browser,w,full){
   await inspect('entry');
   await click('[data-rel=person]');await p.waitForSelector('.rn-ranking');
   await click('[data-rel=random]');await p.waitForSelector('.rn-story');await inspect('random');
+  assert.equal(await p.locator('[data-rel=quiz]').count(),0);
+  await p.goto(root+'#guide/start/quiz',{waitUntil:'domcontentloaded'});
   await click('[data-rel=quiz]');
   for(let i=0;i<5;i++){
    await click('.rn-game [data-rel=answer]');
@@ -111,10 +116,10 @@ async function exercise(browser,w,full){
    const ids=await p.locator('dialog[open] .sn-friends [data-id]').evaluateAll(ns=>ns.map(e=>+e.dataset.id));
    assert.deepEqual(ids.slice(0,first.length).sort(),first.slice().sort(),b+' '+id);
    await inspect('profile '+id);
-   if(id===50005){
+   if(id===50005||id===70009){
     await click('dialog[open] .profile-tabs [data-pane=relations]');
     const links=p.locator('dialog[open] .rn-panel summary').filter({hasText:'12 人完整署名'});
-    assert.ok(await links.count()>=2);await links.first().click();
+    assert.ok(await links.count()>=1);await links.first().click();
     assert.ok(await links.first().evaluate(s=>s.parentElement.querySelector('p').innerText.split('、').length===12));
     await inspect('full credits')
    }

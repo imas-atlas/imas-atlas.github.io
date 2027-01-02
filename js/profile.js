@@ -34,7 +34,7 @@ function skyProfile(p,pane,idx){
  <h1 style="--count:${Math.max(5,names)}">${safe(p.cn)}</h1>
  <div class="sn-reading" lang=ja>${safe(p.yomi)}</div><div class=sn-roman>${safe(p.roman)}</div>${cv}</div>
  <div class=sn-tools>${skyHeart(p)}<button data-sky=share aria-label="复制人物链接">${Sky.ic('share',21)}</button></div></div>
- <div id="sections">${tabsFor(id,pane)}</div></div></div></div>`
+ ${window.AtlasCast.panel(p)}<div id="sections">${tabsFor(id,pane)}</div></div></div></div>`
 }
 function frameStyle(f,thumb=false){
  const [w,h]=f.size,[x,y,bw,bh]=f.box||[0,0,w,h];
@@ -129,10 +129,11 @@ function skyFacts(p,groups){
  ${profileFriends(id,groups)}
  ${!scope.songs&&!scope.history?'<p class="pr-availability">暂未收录可核实的演唱曲目或演出记录。可从人物关系'+(scope.groups?'和组合':'')+'了解这位角色。'+(p.upcoming?.length?'<button data-pane="live">已公布的演出 '+icon('next',13)+'</button>':'')+'</p>':''}
  ${songs.length?skyHeading('代表歌曲','songs','全部歌曲')+`<div class=sn-tracks>${songs.map((s,i)=>{
- const hit=ProfileLinks.pick(s,id),type=hit.exact?(s.category==='个人曲'?'Solo':s.category):'关联曲';
+ const hit=ProfileLinks.pick(s,id),type=hit.exact?s.category:'关联曲';
  const html=`<b>0${i+1}</b><span lang=ja>${safe(s.name)}</span>${hit.row&&!['gamecast','game'].includes(hit.row.type)?'<i>'+type+'</i>':''}${Sky.ic('next',17)}`;
  return ProfileLinks.render(hit,html,'sn-track')||`<button class=sn-track data-pane="songs">${html}</button>`}).join('')}</div>`:''}
  <div class="sn-details">${headerData(p)}<p>${[p.trait,p.pcall?'对制作人的称呼　'+p.pcall:'',p.blood?'血型　'+p.blood:''].filter(Boolean).map(safe).join('　·　')}</p>
+ ${p.placeJa?'<p>出身地原文　<span lang="ja">'+safe(p.placeJa)+'</span></p>':''}
  <div class="chips">
  <button data-art="${id}">完整立绘 ${Sky.ic('expand',14)}</button>
  ${sign?`<button data-sign="${id}">角色签名 ${Sky.ic('expand',14)}</button>`:''}
@@ -170,7 +171,7 @@ function skyLife(p){
 const ProfileLinks=(()=>{
  const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
  const spelling=s=>s.normalize('NFKC').toLowerCase().replace(/[ \t　"'’“”~〜]/gu,'');
- const labels={cd:'CD',digital:'配信',short:'短版',arrange:'改编',cover:'翻唱',solo:'Solo',gamecast:'游戏署名',game:'游戏可选'};
+ const labels={cd:'CD',digital:'配信',short:'短版',arrange:'改编',cover:'翻唱',solo:'Solo 版',gamecast:'游戏署名',game:'游戏可选'};
  const format=t=>labels[t.type]||'发行';
  function pick(s,id){
   const api=Live.network,key=api.songKey(s.name,s.brand||people.get(id)?.b);

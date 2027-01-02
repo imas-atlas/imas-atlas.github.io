@@ -279,3 +279,15 @@
 .ch-actions .ch-gig.ch-multi{overflow-wrap:anywhere;min-width:0;font-size:13px;line-height:1.4}
 .ch-gig.ch-multi svg{flex:none}
 @media(max-width:600px){.ch-actions .ch-gig.ch-multi{flex-basis:100%;justify-content:space-between;text-align:left}}
+.nc .nc-share{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:37px;min-height:36px;color:#0c61c5;border:1px solid #d5e7f8;border-radius:22px;background:#f7fbff;font-size:14px;padding:0 12px}
+.nc .nc-head{position:relative}
+.nc-head .sn-copylink{position:absolute;right:0;top:100%;z-index:3;background:#fff}
+@media(max-width:600px){
+ .nc-share span,.nc .nc-head i{display:none}
+ .nc .nc-share{padding:0 5px;font-size:11px}
+}
+@media(max-width:365px){
+ .nc .nc-head{gap:4px}
+ .nc .nc-head h2{font-size:18px}
+ .nc-head h2 svg{display:none}
+}

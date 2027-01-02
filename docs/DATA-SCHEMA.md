@@ -54,7 +54,7 @@
 | `imasAtlas.likes.v1` | 收藏的偶像编号。日历据此标记担当生日。 |
 | `imasAtlas.library.v1` | 其他五类收藏、最近 40 项浏览记录及记录开关。 |
 | `imasAtlas.calendar.zone.v1` | 日历时区。 |
-| `imasAtlas.reading.v1` | 新人或制作人阅读模式。 |
+| `imasAtlas.reading.v1` | 旧版阅读偏好，仅保留旧值，不再参与显示或索引。 |
 | `imasAtlas.continue.1` | 上次探索的导览路径。 |
 | `imasAtlas.live.cues.<场次编号>` | 对应场次的观看计时标记。 |
 
@@ -107,3 +107,10 @@
 `js/title-search.js` 共用搜索器，`titlesNN.js` 是生成的有序分片。第 0 片记录曲库条目数及单字折叠表，后续各片为来源 URL 段或 `[歌曲键, [[名称类别, 写法, 出处序号], …]]` 列表。出处序号 -1 表示无网页直链，读音及规则依据查语言源表。运行时始终用歌曲键连接实际曲库。生成过程中的序号只对同一次导出的临时目录有效。
 
 `intl` 表示查证的外文发行名或去掉标准版本后缀的主体。`zhOfficial` 预留给已核实官方中文名。`zh`、`fan` 和 `en` 是资料站及社区用法，`loan` 是外来语拼写，`kana` 和 `romaji` 是读音。原名、版本名和舞台曲名直接从曲库读取。一个写法可以命中多个键，同一首歌的不同检索名不会产生多条歌曲记录。详情页合并仅空格、标点等不同的写法。
+
+## V2.6.5 兼容约定
+
+- 人物主字段 `cv` 显示当前署名。[AtlasCast](../js/directory.js) 以稳定 ID 关联 previous、former、时间、说明和出处。previous 是前任，former 是同一个人的旧名。两者并存时 former 属于前任。角色原稿与姓名索引、录音表、场次覆盖值分开核验。地名 `placeJa` 可留日文原文。多职务 `jobs` 按机构标识读取。
+- `imasAtlas.routes.1` 按路线保存进度，兼容读取 `imasAtlas.continue.1`。旧人物手记地址可以还原当前主题，原盘及完整署名保留。
+- 日历用 `#guide/calendar?date=2027-02-02&brand=sm&zone=local`。日期验证真实日历，时区模式为 jst 或 local。分享不改接收者偏好。
+- 站点与社群重复参数如 `?project=ml&project=sc&lang=日文`。接受旧单值及逗号分隔，未知值忽略，按目录原顺序输出。用途单选、收藏开关与各多选组取交集。

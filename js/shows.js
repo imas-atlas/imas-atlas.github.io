@@ -113,6 +113,8 @@ window.NaviShows=(()=>{
  }
  function tracks(raw,titles=NaviTitles.search(raw)){
   const result=new Map();
+  // An album is evidence for a recording, never a set list.
+  if(titles.filters.some(f=>f.album))return result;
   if(!String(raw||'').trim()||(!titles.full&&lookup(raw).strong))return result;
   // A short abbreviation is not a middle fragment of a romanized title.
   if(!titles.full&&!titles.filters.length&&/^[a-z0-9]{1,3}$/.test(fold(raw)))return result;

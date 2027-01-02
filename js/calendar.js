@@ -47,7 +47,7 @@ function createCalendar(){
  const zoneText=()=>state.zone?'日本时间':'本地时间';
  const pref=()=>`<div class="nc-filters" role="group" aria-label="按企划筛选">${filters.map(([k,n],i)=>`<button data-cal="filter" data-k="${k}" style="--filter:${hue[i]}" aria-pressed="${active(k)}">${i?'<i></i>':''}${n}</button>`).join('')}</div>`;
  function heading(){
-   return `<div class="s-section s-line nc-head"><h2>${Sky.spark('#3daeff',24)}iM@S 日历</h2><i>CALENDAR</i><div class="nc-time">${icon('clock',16)}<select aria-label="日历时区" data-zone><option value="Asia/Tokyo" ${state.zone?'selected':''}>日本时间</option><option value="" ${state.zone?'':'selected'}>本地时间</option></select>${icon('down',14)}</div></div>`
+   return `<div class="s-section s-line nc-head"><h2>${Sky.spark('#3daeff',24)}iM@S 日历</h2><i>CALENDAR</i><div class="nc-time">${icon('clock',16)}<select aria-label="日历时区" data-zone><option value="Asia/Tokyo" ${state.zone?'selected':''}>日本时间</option><option value="" ${state.zone?'':'selected'}>本地时间</option></select>${icon('down',14)}</div><button type="button" class="nc-share" data-cal="share" aria-label="复制日历链接" title="复制日历链接">${Sky.ic('share',17)}<span>分享</span></button></div>`
  }
  function month(){
    const [year,mm,dd]=parts(state.picked),dow=weekday(iso(year,mm,1)),length=parts(iso(year,mm+1,0))[2],count=Math.ceil((length+dow)/7)*7;
@@ -165,6 +165,7 @@ function createCalendar(){
  function handle(el){
    const {cal,k}=el.dataset;
    switch(cal){
+    case 'share':return skyAction('copy',el);
     case 'like':like(+k);return;
     case 'filter':state.filter=k;resetSee();redraw();return;
     case 'date':selectDay(k);return;
@@ -232,8 +233,24 @@ function createCalendar(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(false)});
   window.addEventListener('focus',()=>refresh(false));window.addEventListener('pageshow',()=>refresh(false));beforeDay();
  }
- function jump(){
-   const returning=recent&&!document.getElementById('navi-cal');
+ // Only public selections belong in a link. Never share favourites or scroll state.
+ function shareHash(explicit=false){
+   const box=document.getElementById('navi-cal')?.getBoundingClientRect();
+   if(!box||!box.height||(!explicit&&(box.top>innerHeight*.55||box.bottom<100)))return '';
+   return '#guide/calendar?'+new URLSearchParams({date:state.picked,brand:state.filter,zone:state.zone?'jst':'local'})
+ }
+ function jump(addressHash=''){
+   if(addressHash.startsWith('#guide/calendar?')){
+     const params=new URLSearchParams(addressHash.split('?')[1]),date=params.get('date')||'';
+     if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&inRange(date)&&iso(...parts(date))===date){
+       const zone=params.get('zone');
+       if(zone==='jst'||zone==='local')state.zone=zone==='jst'?'Asia/Tokyo':'';
+       state.filter=filters.find(([id])=>id===params.get('brand'))?.[0]||'all';
+       refDay=now();state.follow=false;state.picked=date;
+       recent=false;returnY=0;resetSee();redraw();
+     }
+   }
+   const returning=recent&&!addressHash&&!!document.querySelector('.nc-return');
    if(!document.getElementById('navi-cal'))Guide.go('map',true);
    if(returning&&returnY>0){
      window.scrollTo({top:returnY,behavior:'instant'});NaviHistory.save();return
@@ -250,8 +267,9 @@ function createCalendar(){
    if(!filters.some(([key])=>key===s.filter)||!/^\d{4}-\d{2}-\d{2}$/.test(s.picked)||
       s.picked<'2005-01-01'||s.picked>'2199-12-31'||iso(...parts(s.picked))!==s.picked)return;
    for(const key of ['open','moreB','moreH','choose','follow'])state[key]=!!s[key];
+   if(s.zone==='Asia/Tokyo'||s.zone==='')state.zone=s.zone;
    state.filter=s.filter;state.chooserYear=Number.isInteger(s.chooserYear)?s.chooserYear:null;
    recent=!!s.recent;returnY=Number(s.returnY)||0;refDay=now();state.picked=state.follow?refDay:s.picked;
  }
- return {render,wire,jump,get recent(){return recent},snapshot(){return {...state,recent,returnY}},restore}
+ return {render,wire,jump,shareHash,get recent(){return recent},snapshot(){return {...state,recent,returnY}},restore}
 }

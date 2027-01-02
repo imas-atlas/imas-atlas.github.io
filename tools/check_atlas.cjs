@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
 const release = require('../UPDATE-STATUS.json');
 const home = 'https://imas-atlas.github.io/';
 const brand = 'iM@S Atlas';
-const label = brand + ' · 偶像大师入坑指南与全企划图鉴';
+const label = brand + ' · 偶像大师全企划中文图鉴';
 
 function serve(req, res) {
   const url = new URL(req.url, 'http://localhost');

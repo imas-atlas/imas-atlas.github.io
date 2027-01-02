@@ -207,3 +207,16 @@
  .rel .rn-head .rn-actions button svg{width:14px;height:14px}
 }
 @media(max-width:380px){.rel .rn-head .rn-actions button svg{display:none}}
+
+/* Keep the disclosure in normal flow below the portrait on narrow screens. */
+.cast-history{color:var(--ink);font-size:14px;line-height:1.75;margin:0 0 10px;overflow-wrap:anywhere}
+.cast-history summary{cursor:pointer;color:var(--blue);font-weight:700;width:fit-content;padding:6px 0}
+.cast-history[open]>div{padding:12px 16px;background:var(--soft);border-radius:12px}
+.cast-history p{margin:0}
+.cast-history .cast-names{margin-bottom:6px}
+.cast-history button,.cast-history a{color:#125db3;text-decoration:underline;text-underline-offset:3px}
+.cast-history button{font-size:inherit;font-weight:700}
+.cast-sources{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:7px;font-size:13px}
+.cast-sources svg{vertical-align:middle}
+@media(max-width:760px){.cast-history{margin:6px 0 0}.cast-history summary{padding:9px 0}}
+.memory button.pd-inline-name{display:inline;padding:0;vertical-align:baseline;font:inherit;color:#125db3;text-decoration:underline;text-underline-offset:3px}

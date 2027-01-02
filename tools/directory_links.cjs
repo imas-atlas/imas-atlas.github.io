@@ -31,6 +31,9 @@ async function check(browser,site,width){
  p.on('response',r=>{if(r.status()>=400)fail.push([r.status(),r.url()])});
  p.setDefaultTimeout(30000);
  const one=s=>p.locator(s).first(),click=async s=>mobile?one(s).tap():one(s).click();
+ const choose=async(key,id)=>{
+  await click('#'+key);await click('#reset-group');await click('#pick-list input[value="'+id+'"]');await click('#pick-done');
+ };
  const totals=()=>p.evaluate(()=>[new Set([...document.querySelectorAll('.ld-card')].map(e=>e.dataset.dir)).size,document.querySelectorAll('[data-entry]').length]);
  async function checkState(tag){
   assert.deepEqual(fail,[],tag+' '+JSON.stringify(fail));
@@ -102,7 +105,7 @@ async function check(browser,site,width){
   }
   await click('[data-cat=""]');
   for(const origin of ['官方','民间','other']){
-   await p.selectOption('#origin',origin);
+   await choose('origin',origin);
    assert.deepEqual(await idsOnPage(),index.filter(l=>origin==='other'?!['官方','民间'].includes(l.origin):l.origin===origin).map(l=>l.id).sort());
   }
   await click('[data-clear]');
@@ -137,7 +140,7 @@ async function check(browser,site,width){
   await checkState('details');
   assert.equal(await p.locator('[data-dir=tieba] .ld-warn:visible').count(),1);
   await click('[data-dir=tieba] .ld-toggle');
-  await click('[data-cat="news"]');await p.selectOption('#project','sm');await p.selectOption('#lang','日文');await p.selectOption('#origin','官方');
+  await click('[data-cat="news"]');await choose('project','sm');await choose('lang','日文');await choose('origin','官方');
   assert.ok((await totals())[1]>0);
   assert.ok(await p.evaluate(()=>Array.from(document.querySelectorAll('.ld-item')).every(e=>e.textContent.includes('日文')&&e.querySelector('.official'))));
   await checkState('filters');

@@ -16,9 +16,15 @@ async function test(browser,width){
  const expectClosed=()=>p.waitForSelector('#dialog[open]',{state:'hidden'});
  try{
   await go('idols/gk');await click('[data-state=wait]');await p.selectOption('#sort','age');
-  await click('[data-act=quiz]');await click('[data-range=current]');
-  assert.deepEqual(await p.evaluate(()=>[quiz.pool.length,quiz.target.length,quiz.pool.every(t=>list().includes(t))]),[4,4,true]);
-  await click('#dialog .close');await click('.grid [data-id]');await wait('#dialog[open]');
+  const expected=await p.evaluate(()=>list().map(t=>t.i).sort());
+  assert.equal(await p.locator('[data-act=quiz]').count(),0);
+  await click('#nav [data-page=guide]');await click('.s-explore [data-guide=start]');
+  await click('.ng-tools [data-guide="start/practice"]');await click('.ng-scope[data-guide="start/practice/gk"]');
+  await p.selectOption('#ng-practice-status','start/practice/gk/wait');await click('[data-range="gk/wait"]');
+  assert.deepEqual(await p.evaluate(()=>[quiz.pool.length,quiz.target.length,quiz.pool.map(t=>t.i).sort()]),[4,4,expected]);
+  await click('#dialog .close');
+  for(const target of ['[data-range=gk]','[data-range=all]','.ng-lanes','.s-explore','.grid .entry']){await p.goBack();await wait(target)}
+  await click('.grid [data-id]');await wait('#dialog[open]');
   assert.equal(await p.evaluate(()=>detailList.length),4);
   await p.waitForFunction(()=>location.hash.includes('status=wait')&&location.hash.includes('/view/'));
   await p.reload({waitUntil:'domcontentloaded',timeout:85000});await wait('#dialog .sn-crumb');await click('.sn-crumb [data-act=close]');await expectClosed();
@@ -55,7 +61,9 @@ async function test(browser,width){
   await click('.profile-tabs [data-pane=songs]');await click('[data-score=release]');
   await click('.sn-top [data-act=options]:visible');await click('.v21-extra .close');
   await wait('#dialog .profile-tabs [data-pane=songs][aria-pressed=true]');
-  await click('.sn-top [data-act=options]:visible');await click('.v21-extra [data-reading=producer]');
+  await click('.sn-top [data-act=options]:visible');await wait('.v21-extra');
+  assert.equal(await p.locator('.v21-extra [data-reading],.v21-extra .pref-choices').count(),0);
+  await click('.v21-extra .close');await wait('#dialog .score-choices [data-score=release][aria-pressed=true]');
   assert.equal(await p.evaluate(()=>NaviHistory.look()),2);
   await p.locator('#dialog').evaluate(el=>el.scrollTop=el.scrollHeight);await wait('.v21-floatback:visible');
   await inspect('long profile, preferences and art version');await click('.v21-floatback');await expectClosed();

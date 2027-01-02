@@ -99,7 +99,13 @@ def plan(out):
     add('check_gallery_touch', 'check_gallery_touch.cjs', [390,730,844,320,360,430,768,390], via='internal')
     add('version_links', 'version_links.cjs')
     add('route_stability', 'route_stability.cjs', OFFLINE, rows=30)
+    # Public workflows and the extracted single-file build exercise identical
+    # identities and routes. The directory remains a separate online page.
+    for key in ('guide265','cv265','music265','features265'):
+        add(key,key+'.cjs', FOUR if key!='features265' else [320,375,390,430,768,820,844,1024,1180,1280,1440,1920])
     site = (out/HTML).as_uri()
+    for key in ('guide265','cv265','music265','features265'):
+        add('offline_'+key,key+'.cjs',OFFLINE,SITE=site)
     add('offline_title_flows', 'title_flows.cjs', [390], rows=7, SITE=site)
     add('offline_alias_flows', 'alias_flows.cjs', OFFLINE, rows=4, shots='offline_alias_flows', images=4, SITE=site)
     add('offline_calendar_flows', 'calendar/flows.cjs', [390], rows=3, SITE=site)
@@ -187,6 +193,12 @@ def observations(t, out):
         expected = [f'{w} {mode} round {i} OK' for w in widths for i in range(1,31)]
         require(sorted(actual) == sorted(expected), f'{key} 地址切换轮次、环境或宽度不符')
         return len(expected)
+    if key.endswith('265'):
+        suite = key.removeprefix('offline_')
+        label = 'cast and profiles '+r'\{[^\n]+\}' if suite=='cv265' else suite
+        seen = re.findall(r'^(\d+) '+label+r' OK$',body,re.M)
+        require(seen==list(map(str,widths)),key+' 宽度、次序或完成标记不符')
+        return len(seen)
     if key == 'profile23':
         require(f'Profile and group audit {{"totals":{{"persons":{c["person"]},' in body, '缺少人物和组合核查')
     if key == 'fair_profiles':

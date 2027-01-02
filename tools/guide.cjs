@@ -52,7 +52,7 @@ async function inspect(b,w){
   await click('.ng-defs .ng-text');await click('#ng-term-focus .ng-text');
   await p.waitForSelector('#ng-term-focus',{state:'detached'});
   assert.equal(await p.inputValue('#ng-term-input'),'MOIW');
-  await click('[data-guide=start]');await click('[data-guide="start/idol"]');
+  await click('#nav [data-page=guide]');await click('.s-explore [data-guide=start]');await click('.ng-lane[data-guide="start/idol"]');
   await p.fill('#ng-route-input','春香');await click('.ng-opt');
   await check('journey');await back();
   assert.equal(await p.inputValue('#ng-route-input'),'春香');

@@ -1,5 +1,5 @@
 {
-  "site": "2.6.2",
+  "site": "2.6.5",
   "browser": "151.0.7922.34",
   "playwright": "1.62.1",
   "fixed": "2027-01-01T03:00:00Z",
@@ -14,8 +14,7 @@
       "height": 900,
       "target": "/",
       "selector": "#navi-cal .nc-day[aria-current=date]",
-      "sha256": "0c00ef0e84d32da6d59919e58e84d72824a4d582896c348ab8797ce20408bbd7",
-      "browser": "131.0.6778.0"
+      "sha256": "7612c8c08ab94981e32be9b6f57d3bbd9258375e11e18710c9d5bd7cd124a116"
     },
     {
       "filename": "calendar-mobile.png",
@@ -23,8 +22,7 @@
       "height": 844,
       "target": "/",
       "selector": "#navi-cal .nc-day[aria-current=date]",
-      "sha256": "c1134c294a40a88191a9cb298553c66468ce6fb1038b5877e5befcf513a1dc08",
-      "browser": "131.0.6778.0"
+      "sha256": "9933c29eec0cc0ba17d4d7a96f6de449c2b615a2ae2db56711b104fec8aa4ae6"
     },
     {
       "filename": "home-desktop.png",
@@ -32,7 +30,7 @@
       "height": 900,
       "target": "/",
       "selector": "#sky-search input",
-      "sha256": "3c5e0bada5263a894d0c3a74e210dbb825f7087f5906e3f0d16c213478683e38"
+      "sha256": "032efc8b2815402a50b8358bb3b3da9424bd7737602f9cc37b9374fa9062e104"
     },
     {
       "filename": "home-mobile.png",
@@ -40,7 +38,7 @@
       "height": 844,
       "target": "/",
       "selector": "#sky-search input",
-      "sha256": "f4d4f7f6519a412f2b1a76b6cd7c625177360c295ed1468e39a358ca12aabe8b"
+      "sha256": "c731091f6f43b59b87775e0f50d9a7ee59a9bdc28d8b819906db85b40c59c479"
     },
     {
       "filename": "links-desktop.png",
@@ -48,7 +46,7 @@
       "height": 900,
       "target": "links/index.html",
       "selector": "#cards .ld-card",
-      "sha256": "087254450b19c8feb617a599599d8859c6467ab2cbc1e5ead1bdf37e6143d39d"
+      "sha256": "5cecbdfd160002c1dfa8be618f38148b0c64acfcf4e774a34cc47c633ee0099e"
     },
     {
       "filename": "links-mobile.png",
@@ -56,7 +54,7 @@
       "height": 844,
       "target": "links/index.html",
       "selector": "#cards .ld-card",
-      "sha256": "e959496ed1c9c3642ab9f08cd220c9d53b6cfa808ff6b80caff1cca06644a98c"
+      "sha256": "77972661782ed87429223f85190332b12b723b7770bcb127e03a013c2749e9ba"
     },
     {
       "filename": "live-desktop.png",
@@ -64,7 +62,7 @@
       "height": 900,
       "target": "#live/show/cinderella10th_okinawa_day2~0",
       "selector": ".lv-set",
-      "sha256": "1ce6937de82229253f2ff4d3c48ad402bd42c57e74ac1f09715bcf92e3e2adfd"
+      "sha256": "5d41419955c2b960bf333e0a03d94caa331ad1e04994ce81465e9127618e5fdf"
     },
     {
       "filename": "live-mobile.png",
@@ -72,7 +70,7 @@
       "height": 844,
       "target": "#live/show/cinderella10th_okinawa_day2~0",
       "selector": ".lv-set",
-      "sha256": "373e912ea2b2a69e9ea0a12b72e0871df8b327a4032ac85c365f3fae0b0f1150"
+      "sha256": "bbeb1e5a027c8e326d10319a45e26845f6422bc4a04d73cbd5769da31aa61d16"
     },
     {
       "filename": "map-desktop.png",
@@ -80,7 +78,7 @@
       "height": 900,
       "target": "#guide/map/main",
       "selector": ".ng-ask",
-      "sha256": "d28be52178a0aada0d19bfe9cf21bcc4fdf15a9f2e514d62acd4bc2647ed06aa"
+      "sha256": "21afd401da262e8c9204935888773c4781ffafea83fe4ff099dbfeb1c5724d5f"
     },
     {
       "filename": "map-mobile.png",
@@ -88,7 +86,7 @@
       "height": 844,
       "target": "#guide/map/main",
       "selector": ".ng-ask",
-      "sha256": "619c6785fdb1697119407799ca2bde2b2c33b85df3a73303c6b74f1bc74a6d0e"
+      "sha256": "05d0a80d95ba89456f3f4d32b70cc344f338f69854befa5db37b1304d22a5c0b"
     },
     {
       "filename": "profile-desktop.png",
@@ -112,7 +110,7 @@
       "height": 900,
       "target": "#relations/10002",
       "selector": ".rn-ranking",
-      "sha256": "60f912c1932a543780c300c97d5d69d4f1bd1db7aec99420ffbf3362622d0e47"
+      "sha256": "d3421b8d5965fc63119a2faee6eed313e093a97df0cf9ef4e5041849dd38c8e3"
     },
     {
       "filename": "relations-mobile.png",
@@ -120,7 +118,7 @@
       "height": 844,
       "target": "#relations/10002",
       "selector": ".rn-ranking",
-      "sha256": "43daee73d4413e7e5947fc58eda2c197ef8c024e6561f624e97d500304bb3693"
+      "sha256": "48060806033d5718dc919c7065bab643a34efa0237388ca3a42b262e49a6fb39"
     },
     {
       "filename": "search-desktop.png",
@@ -128,7 +126,7 @@
       "height": 900,
       "target": "/",
       "selector": "#suggestions:not([hidden]) .suggest-rows button",
-      "sha256": "3b47cef12c375420b486997a669d786660235571316c01242edaf01aa927bf4c"
+      "sha256": "f945cbebf709da6270d3e32f716f3a4c5eccce9d227e06987d4fa356bd570268"
     },
     {
       "filename": "search-mobile.png",
@@ -136,7 +134,7 @@
       "height": 844,
       "target": "/",
       "selector": "#suggestions:not([hidden]) .suggest-rows button",
-      "sha256": "aca06bff1b4a0ffe57025c3a9498b2c3a810c74241e37479413645cc97c4853f"
+      "sha256": "21e4ec67145acfb7941b67a0c34bc7091c65c2c943faf111c5618bdda3aec035"
     },
     {
       "filename": "song-desktop.png",
@@ -144,7 +142,7 @@
       "height": 900,
       "target": "#songs/song/crystloud",
       "selector": ".mu-primary",
-      "sha256": "b6a9f60f1ef387ed4b2b8940a83845d9d089e0d43a33c14cd403268195807fd3"
+      "sha256": "5d05222e3b7d9457171af205884d528263b48be0dcd785e648706a33b1a2aa23"
     },
     {
       "filename": "song-mobile.png",
@@ -152,7 +150,7 @@
       "height": 844,
       "target": "#songs/song/crystloud",
       "selector": ".mu-primary",
-      "sha256": "64ca157c7d493ad9509e16d6a5612ee32a3a1b4a1f792994f3b01b09888dc19a"
+      "sha256": "34825c17fa7c8655725d1727dc0c64f58897c058515528ff156178dd623ce0a7"
     },
     {
       "filename": "starlit-desktop.png",
@@ -160,7 +158,7 @@
       "height": 900,
       "target": "#idols/st",
       "selector": ".st-roles",
-      "sha256": "fe1345b796ed228767343e3721b12d3ef76b335644c9532a1c0abcdd09a67b71"
+      "sha256": "32ff1d8734080dac7f0183275ded4de5890706c06fa4a45cddcb7a3b029aeda4"
     },
     {
       "filename": "starlit-mobile.png",

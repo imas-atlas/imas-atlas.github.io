@@ -1,8 +1,36 @@
 'use strict';
+// Query expansions are search hints only. Never use a meme to infer a singer.
+window.AtlasLookup=(()=>{
+ const phrases={60003:['suki薯条','薯条梗','薯ki薯条','suki薯条梗'],60002:['手毬炸猪排','手球炸猪排','炸猪排事件'],50005:['甘奈pl','甘奈对p','甘奈对pl','甘奈plove'],30017:['剧场禁止打棒球','琴叶棒球']};
+ // The historical 'terms' field mixes names, works, community terms and
+ // places. Only reviewed name spellings may identify a singer.
+ const spellings=new Set([
+  'Asselin Beelzebuth II','Asuran','Aslan','Ikaruga Ruka','Luca Ikaruga','Eto Misaki','なーちゃん','奈酱',
+  'oosaki amana','oosaki tenka','Shiomi Shuko','Shijo Takane','じゅーご','藤田言音','Hoshi Shoko','ちゃんみお',
+  'Yang Feifei','Yao Feifei','梦梦','梦见莉亚梦','Roco','Handa Michiko','Michiko Handa','Roco Handa',
+  '日高あい','爱酱','愛ちゃん','ELLIE','エリー','TomoriManaka','灯里愛夏','爱夏','KamizuruCosmo','Kosumo',
+  'こすも','こすみん','Sara Letora Oliveira Utagawa','UtagawaLetora','雅楽川れとら','雅樂川れとら',
+  '蕾托拉','蕾特拉','雷托拉','サラ・レトラ・オリヴェイラ・雅楽川','Letora','レオン','れおん','Reon',
+  'シイカ','シーカ','Shiika','Shiika Kuroi','黒井詩花','黑井诗花','アヤ','コハク','心白','Kohaku'
+ ]);
+ const names=p=>[p.cn,p.jp,p.yomi,p.en,p.roman,p.roman.split(' ').reverse().join(' '),...p.nickJ,...p.nickC,...(aliases[p.i]||'').split(' ').filter(n=>n!=='星组'),...p.terms.filter(n=>spellings.has(n))];
+ const hints=p=>[...p.terms,...(aliases[p.i]||'').split(' '),p.place,p.placeJa,...(phrases[p.i]||[])];
+ const voices=p=>[p.cv,...(window.AtlasCast?.names(p)||[])].filter(Boolean);
+ const shortcuts=[
+  ['iM@S 日历',['生日','生日月历','日历','月历','那年今天'],{calendarJump:''}],
+  ['人物关系',['关系图','人物关系图','人物关系'],{page:'relations'}],
+  ['发展时间线',['历史','时间线','发展历程'],{guide:'history'}],
+  ['制作人辞典',['词典','辞典','术语','用语'],{guide:'terms'}],
+  ['企划全景图',['企划','企划全景','企划关系','作品'],{guide:'map/main'}],
+  ['事务所与学校',['机构','事务所','学校'],{guide:'map/offices'}],
+  ['站点与社群',['百科','网站','站点','社群','友情链接','wiki'],{sites:''}]
+ ];
+ return {names,hints,voices,shortcuts}
+})();
 // Lightweight identity index is usable before the optional music bundle arrives.
 // Use the regular action buttons, so back navigation and deep links stay consistent.
 window.AtlasSuggest=(()=>{
- const types={'偶像':['idols','#146cdc'],'歌曲':['song','#ac4178'],'Live':['mic','#7451c9'],'组合':['relation','#057b70'],'机构':['home','#7755be'],'企划':['star','#ab5b00'],'创作者':['book','#365abd'],'职员':['idols','#357190'],'角色':['idols','#357190'],'幕后':['mic','#357190'],'关系':['relation','#14776b']};
+ const types={'功能':['star','#107568'],'辞典':['book','#14776b'],'偶像':['idols','#146cdc'],'歌曲':['song','#ac4178'],'Live':['mic','#7451c9'],'组合':['relation','#057b70'],'机构':['home','#7755be'],'企划':['star','#ab5b00'],'创作者':['book','#365abd'],'职员':['idols','#357190'],'角色':['idols','#357190'],'幕后':['mic','#357190'],'关系':['relation','#14776b']};
  const order=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});
  const fold=s=>AtlasLocale.fold(s).normalize('NFKC').toLowerCase().replace(/@/g,'a').replace(/[ァ-ヶ]/gu,k=>String.fromCodePoint(k.codePointAt(0)-96)).normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC').replace(/[\s\p{P}\p{S}]/gu,'');
  let index=[],extended=false,controller,panel,refresh;
@@ -14,9 +42,11 @@ window.AtlasSuggest=(()=>{
    const labels=[name,cv||''].concat([...new Set(aliases.filter(t=>typeof t==='string'&&t.trim()&&t!==name))]);
    index.push({cat,name,sub,action,labels,keys:labels.map(fold),songKeys:cat==='歌曲'?labels.map(NaviTitles.fold):null})
   }
-  for(const p of idols)row('偶像',p.cn,brand(p.b),{id:p.i},[p.jp,p.yomi,p.en,p.roman,p.roman.split(' ').reverse().join(' '),...p.nickJ,...p.nickC],p.cv);
+  for(const p of idols)row('偶像',p.cn,brand(p.b),{id:p.i},[...AtlasLookup.names(p),...AtlasLookup.voices(p),...AtlasLookup.hints(p)],p.cv);
+  for(const [name,other,action] of AtlasLookup.shortcuts)row('功能',name,'',action,other);
+  for(const t of NAVI.terms)row('辞典',t.term,t.type,{guide:'terms/all/'+encodeURIComponent(t.term)},t.aliases);
   for(const n of NAVI.nodes)if(!Directory.org.some(o=>o.cn===n.name))row('企划',n.name,n.kind,{guide:'map/'+n.id},[n.jp,...(window.imasSiteFinder?.nodes[n.id]||[]),n.id]);
-  for(const p of Directory.all)row(({staff:'职员',other:'角色',org:'机构',real:'幕后'})[p.cat],p.cn,p.job||brand(p.b),{person:p.id},[p.jp,p.roman,p.yomi,p.code,...p.aliases||[],p.cat==='org'?p.id:''],p.cv);
+  for(const p of Directory.all)row(({staff:'职员',other:'角色',org:'机构',real:'幕后'})[p.cat],p.cn,Directory.jobTitle(p)||brand(p.b),{person:p.id},[p.jp,p.roman,p.yomi,p.code,...AtlasLookup.voices(p),...p.aliases||[],p.cat==='org'?p.id:''],p.cv);
   for(const g of units)row('组合',tag(g),[brand(g.brand),g.series].filter(Boolean).join(' · '),{unit:g.id},[g.name,g.cn,...(ready?NaviTitles.groupAliases(g):[])]);
   if(!ready)return;
   const rel=new Map();
@@ -112,7 +142,9 @@ window.AtlasSuggest=(()=>{
     const {cat,name,sub,labels,action}=item,[icon,color]=types[cat];
     const a=document.createElement('button');
     Object.assign(a.dataset,action);a.style.setProperty('--cat',color);
-    const alias=hit&&!(cat==='Live'&&/^moiw/i.test(labels[hit]))&&!fold(name).includes(fold(q))&&fold(labels[hit])!==fold(sub)?(hit===1?'声优 · ':'')+labels[hit]:'';
+    const person=action.id?people.get(action.id):action.person?Directory.lookup(action.person):null;
+    const role=person&&hit>1&&window.AtlasCast?.names(person).includes(labels[hit])?AtlasCast.label(person,labels[hit])+' · ':'';
+    const alias=hit&&!(cat==='Live'&&/^moiw/i.test(labels[hit]))&&!fold(name).includes(fold(q))&&fold(labels[hit])!==fold(sub)?(hit===1?'声优 · ':role)+labels[hit]:'';
     const info=[alias,sub].filter(Boolean).join(' · ');
     const fixed=['歌曲','Live','创作者','组合'].includes(cat)?' translate="no"':'';
     a.innerHTML='<i>'+Sky.ic(icon,19)+'</i><span class="suggest-copy"><b'+fixed+'>'+highlight(name,q,cat==='歌曲')+'</b>'+(info?'<small'+(cat==='Live'?' translate="no"':'')+'>'+highlight(info,q,cat==='歌曲')+'</small>':'')+'</span><span class="suggest-type">'+cat+'</span>'+Sky.ic('next',16);

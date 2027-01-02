@@ -51,12 +51,75 @@ const page='links',kw='',search=document.getElementById('query');
   const t=[d.name,l.name,l.label,l.group,l.category,l.section,l.description,...(l.aliases||[]),...(l.tags||[])].join(' ');
   l.blob=norm([t,l.origin,...l.languages,l.url,alias.get(d.name)||'',...projects.filter(p=>l.projects.includes(p[0])).flat()].join(' '));
  }
- const options=(all,rows)=>'<option value="">'+all+'</option>'+rows.map(([k,name])=>'<option value="'+html(k)+'">'+html(name)+'</option>').join('');
- $('#lang').innerHTML=options('全部语言',langs.map(t=>[t,t]));
- $('#project').innerHTML=options('全部企划',projects.filter(p=>links.some(l=>l.projects.includes(p[0]))));
  const params=new URLSearchParams(location.search);
- const value=(k)=>{let el=$('#'+k);el.value=params.get(k)||'';if(el.selectedIndex<0)el.selectedIndex=0};
- for(const k of ['project','lang','origin'])value(k);
+ // Each link is evaluated once. An empty selection means no restriction.
+ const fields={
+  project:['企划',projects.filter(([id])=>links.some(l=>l.projects.includes(id)))],
+  lang:['语言',langs.map(t=>[t,t])],
+  origin:['来源',[['官方','官方'],['民间','民间'],['other','媒体及其他机构']]]
+ };
+ const filters={};
+ for(const [key,[title,items]] of Object.entries(fields)){
+  const valid=params.getAll(key).flatMap(t=>t.split(','));
+  filters[key]=new Set(items.map(([id])=>id).filter(id=>valid.includes(id)));
+  $('#'+key).addEventListener('click',()=>openPicker(key));
+ }
+ const picker=$('#picker');
+ let picking;
+ function place(){
+  const box=$('#'+picking).getBoundingClientRect();
+  picker.style.setProperty('--x',Math.max(12,Math.min(innerWidth-picker.offsetWidth-12,box.left))+'px');
+  picker.style.setProperty('--y',Math.max(12,Math.min(innerHeight-picker.offsetHeight-12,box.bottom+6))+'px');
+ }
+ function openPicker(key){
+  picking=key;
+  const [title,items]=fields[key];
+  $('#picker-title').textContent='筛选'+title;
+  $('#pick-list').innerHTML=items.map(([id,n])=>'<label><input type="checkbox" value="'+html(id)+'"'+(filters[key].has(id)?' checked':'')+'>'+html(n)+'</label>').join('');
+  $('#pick-count').textContent=$('#total').textContent;
+  picker.showModal();place();$('#pick-list').scrollTop=0;
+  $('#pick-list input').focus({preventScroll:true});
+ }
+ picker.addEventListener('change',e=>{
+  const el=e.target; if(el.checked)filters[picking].add(el.value);else filters[picking].delete(el.value);
+  draw();
+ });
+ picker.addEventListener('click',e=>{
+  if(e.target!==picker)return;
+  const r=picker.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close();
+ });
+ $('#pick-done').onclick=()=>picker.close();
+ $('#reset-group').onclick=()=>{
+  filters[picking].clear();
+  for(const el of picker.querySelectorAll('input'))el.checked=false;
+  draw()
+ };
+ window.addEventListener('resize',()=>{if(picker.open)place()});
+ function paintFilters(){
+  const chips=[];
+  for(const [key,[title,items]] of Object.entries(fields)){
+   const n=filters[key].size,btn=$('#'+key);
+   btn.innerHTML=(n?title+' · '+n:'全部'+title)+icon('next',14);
+   btn.classList.toggle('chosen',!!n);
+   for(const [id,t] of items)if(filters[key].has(id))chips.push('<button data-drop="'+key+'" value="'+html(id)+'" aria-label="移除'+html(t)+'">'+html(t)+' ×</button>');
+  }
+  $('#ld-chips').innerHTML=chips.join('');
+ }
+ $('#ld-chips').addEventListener('click',e=>{
+  const key=e.target.dataset.drop;if(!key)return;
+  filters[key].delete(e.target.value);draw();$('#'+key).focus({preventScroll:true});
+ });
+ // Keep keyboard traversal clear of both bars, including landscape phones.
+ document.addEventListener('focusin',e=>{
+  const el=e.target;
+  if(!el.closest('main,footer')||picker.open||!el.matches(':focus-visible'))return;
+  requestAnimationFrame(()=>{
+   if(!el.isConnected||document.activeElement!==el||picker.open)return;
+   const r=el.getBoundingClientRect();
+   if(r.bottom>innerHeight-82||r.top<86)el.scrollIntoView({block:'center',behavior:'instant'});
+  });
+ });
  search.value=(params.get('q')||'').slice(0,150);
  // Numeric bookmarks refer to the seven original platform groups.
  const requested=params.get('cat');
@@ -120,11 +183,12 @@ const page='links',kw='',search=document.getElementById('query');
    if(use)return includes(l,use);
    return (!byName.has(phrase)&&l.titles.includes(phrase))||query.every(k=>matchesTerm(l,k));
   }
-  const project=$('#project').value,lang=$('#lang').value,origin=$('#origin').value;
-  const active=!!(q||lang||project||origin||saved);
-  const matches=(l,d)=>(!saved||pins.has(l.id))&&(!lang||l.languages.includes(lang))&&
-   (!project||l.projects.includes(project))&&(!origin||(origin==='other'?!['民间','官方'].includes(l.origin):l.origin===origin))&&
-   relevant(l,d);
+  const {project,lang,origin}=filters;
+  const active=!!(q||lang.size||project.size||origin.size||saved);
+  const matches=(l,d)=>(!saved||pins.has(l.id))&&(!lang.size||l.languages.some(k=>lang.has(k)))&&
+   (!project.size||l.projects.some(k=>project.has(k)))&&
+   (!origin.size||origin.has(['民间','官方'].includes(l.origin)?l.origin:'other'))&&relevant(l,d);
+  paintFilters();
   const results=sites.map(d=>[d,d.links.filter(l=>matches(l,d))]).filter(([,ls])=>ls.length);
   const available=results.flatMap(([,ls])=>ls);
   for(const b of document.querySelectorAll('[data-cat]')){
@@ -155,10 +219,14 @@ const page='links',kw='',search=document.getElementById('query');
   $('#saved').setAttribute('aria-pressed',saved);
   $('[data-clear]').hidden=!active&&!cat&&legacy<0;
   $('#total').textContent=(legacy>=0?'原分类「'+legacyNames[legacy]+'」 · ':'')+dirs.size+' 个目录　·　'+n+' 个链接';
+  if(picker.open)$('#pick-count').textContent=$('#total').textContent;
   $('#cards').innerHTML=n?sections.join(''):'<div class="ld-empty"><h2>'+(saved&&!pins.size?'还没收藏站点':'没有匹配的站点')+'</h2><p>'+(saved&&!pins.size?'点链接旁的心形按钮，就能在这里找到它。':'试试其他语言、企划或更短的关键词。')+'</p><button data-clear>查看全部站点</button></div>';
   if(update){
    const next=new URLSearchParams();
-   for(const [k,v]of Object.entries({q,cat:legacy>=0?legacy+1:cat,lang,project,origin,saved:saved?1:0}))if(v)next.set(k,v);
+   for(const [k,v]of Object.entries({q,cat:legacy>=0?legacy+1:cat,saved:saved?1:0}))if(v)next.set(k,v);
+   for(const [key,[,items]] of Object.entries(fields)){
+    for(const [id] of items)if(filters[key].has(id))next.append(key,id);
+   }
    history.replaceState(null,'',location.pathname+(next.size?'?'+next:''))
   }
  }
@@ -170,8 +238,9 @@ const page='links',kw='',search=document.getElementById('query');
  window.addEventListener('storage',e=>{if(!e.key||e.key===AtlasPins.key)sync()});
  window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
  search.addEventListener('input',()=>draw());
- $('.ld-filters').addEventListener('change',()=>draw());
+
  document.addEventListener('keydown',e=>{
+  if(picker.open)return;
   if(e.key==='Escape'&&!$('#shortcuts').hidden){menu(false);opener?.focus()}
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,select,textarea')){e.preventDefault();search.focus()}
  });
@@ -203,7 +272,7 @@ const page='links',kw='',search=document.getElementById('query');
   }
   if('cat' in v){cat=v.cat;legacy=-1}
   else if(b.id==='cancel'){search.value='';search.focus()}
-  else if('clear' in v){search.value='';saved=false;cat='';legacy=-1;for(const s of document.querySelectorAll('select'))s.selectedIndex=0}
+  else if('clear' in v){search.value='';saved=false;cat='';legacy=-1;for(const f of Object.values(filters))f.clear()}
   else if(b.id==='saved')saved=!saved;
   else return;
   draw();

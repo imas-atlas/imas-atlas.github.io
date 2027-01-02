@@ -153,9 +153,19 @@ function createRelations(api,stories){
   return {state:{...state},past:past.slice(-40),view:$('.rn-window')?.view?.()}
  }
  let view=null;
+ // A previous link to the Kohaku/Shika note carried three other performers.
+ // Only that pinned article changes focus. A five-person query still searches
+ // all five people and the evidence index retains the full recording.
+ function restoreNote(s){
+  const v=stories[s.note];
+  if(!v||v.spoiler)return;
+  if(s.ids.join()==='30017,50005,50006,70009,70007'&&v.ids.join()==='70009,70007'&&
+     v.recordings?.some(([code,no])=>code==='COCX-41738'&&+no===4))s.ids=v.ids.slice();
+  if(v.ids.join()!==s.ids.join())delete s.note
+ }
  function restoreSnapshot(s){
   if(!s?.state)return;
-  state={...fresh(),...s.state};past=s.past.slice();view=s.view||null;
+  state={...fresh(),...s.state};restoreNote(state);past=s.past.map(item=>({...item}));past.forEach(restoreNote);view=s.view||null;
  }
  function hash(){
   const flags=[state.small&&'small',state.cross&&'cross',state.metric!=='mix'&&'by-'+state.metric,state.offset&&'at-'+state.offset,state.note!=null&&'note-'+state.note,state.empty&&'empty'].filter(Boolean);
@@ -168,7 +178,7 @@ function createRelations(api,stories){
   if(m&&['all',m].includes(state.filter))state.metric=m;
   state.offset=Math.floor((Number(flags.find(f=>/^at-\d{1,5}$/.test(f))?.slice(3))||0)/6)*6;
   const note=flags.find(f=>/^note-\d{1,5}$/.test(f))?.slice(5);
-  if(note!=null&&stories[note]&&!stories[note].spoiler&&stories[note].ids.join()===state.ids.join())state.note=+note;
+  if(note!=null&&stories[note]&&!stories[note].spoiler){state.note=+note;restoreNote(state)}
   state.empty=!state.ids.length&&flags.includes('empty');
  }
  function change(ids,k='all',push=true,inherit=false){
@@ -224,7 +234,7 @@ function createRelations(api,stories){
   </section>`
  }
  function header(){
-  return `<div class="rn-head"><div>${past.length||api.hasReturn()?btn('back',icon('back',15)+' 返回','','rn-link'):''}<h1>关系探索</h1>${btn('help','？','','rn-help','aria-label="关系探索使用说明"')}</div><div class="rn-actions">${btn('person',icon('shuffle',16)+' 随机认人','','rn-light')}${btn('random',icon('book',16)+' 随机读手记','','rn-light')}${btn('quiz',icon('cards',16)+' 猜关系','','rn-main')}</div></div>`
+  return `<div class="rn-head"><div>${past.length||api.hasReturn()?btn('back',icon('back',15)+' 返回','','rn-link'):''}<h1>关系探索</h1>${btn('help','？','','rn-help','aria-label="关系探索使用说明"')}</div><div class="rn-actions">${btn('person',icon('shuffle',16)+' 随机偶像','','rn-light')}${btn('random',icon('book',16)+' 随机读手记','','rn-light')}</div></div>`
  }
  function lookup(q){
   const term=searchNorm(q);
@@ -419,7 +429,7 @@ function createRelations(api,stories){
   show(`<div class="about-body"><h2>读懂关系图</h2><p>从头像进入交集，再点任一头像就能换中心。最多选 6 人，只有同一条记录里出现了所有人，才算共同记录。图中标出当前排序的 6 位伙伴，线条颜色对应资料类型或所选企划。</p>
   <p>已收录 ${stories.length} 条人物手记，按官方设定、具体作品剧情、声优互动、社区说法分列。设定与剧情也会引用二手资料，点出处可以核对。只在某个故事或剧中剧成立的关系，请以该故事为限。</p>
   <p>组合含限定与衍生组合。录音曲数按曲名合并。版本按唱片编号、曲序和署名区分，重复发行不重复加权。Live 合唱按场次中的曲目统计，包含标注的预录和角色演出，待核名单除外。游戏可选不计录音。小阵容筛选保留最多 10 人，并隐藏 Live 全员曲。外部共同出演者计入人数，人数待核的合作不列入小阵容。</p>
-  <p>最短路径按人物之间的步数计算，采用设定、剧情、组合、同版录音、Live 合唱和固定游戏阵容。排除粉丝解读、声优、其他分组与游戏可选名单。只跟随人数筛选，类型切换不影响找路。每一步都可点开。综合排序优先展示亲属和核心队友。介绍同一录音、演出或组合的手记可单独阅读，合作只按实际记录计分。玩家配队、游戏可选、社区与声优话题不影响综合分。随机认人从人物名单抽取，随机读手记从无剧透手记中抽取。所有统计仅限本站已收录的资料。</p></div>`,'about')
+  <p>最短路径按人物之间的步数计算，采用设定、剧情、组合、同版录音、Live 合唱和固定游戏阵容。排除粉丝解读、声优、其他分组与游戏可选名单。只跟随人数筛选，类型切换不影响找路。每一步都可点开。综合排序优先展示亲属和核心队友。介绍同一录音、演出或组合的手记可单独阅读，合作只按实际记录计分。玩家配队、游戏可选、社区与声优话题不影响综合分。随机偶像从人物名单抽取，随机读手记从无剧透手记中抽取。所有统计仅限本站已收录的资料。</p></div>`,'about')
  }
  function questionBank(){
   const bank=[
@@ -442,8 +452,7 @@ function createRelations(api,stories){
   const fixed=bank.map(([i,answer,title,why],n)=>({i,answer,title,why,b:people.get(i).b,exclude:[i,answer,...exclude[n]]}));
   // One template per credited group. Each lead gets a single entry in quizOptions.
   const teams=units.filter(g=>Directory.primary.includes(g.brand)&&g.kind==='组合'&&g.members.length>=2&&g.members.length<=5&&
-    !g.guests?.length&&g.members.every(i=>known(i)&&people.get(i).b===g.brand)&&g.url&&
-    ![3,8,34,35,50,54].includes(g.uid));
+    !g.guests?.length&&g.members.every(i=>known(i)&&people.get(i).b===g.brand)&&g.url);
   return [...fixed,...teams.map(g=>({b:g.brand,g,exclude:g.members}))]
  }
  const bank=questionBank();
@@ -485,7 +494,7 @@ function createRelations(api,stories){
   const item=qz.items[qz.n];
   if(!item)return show(`<div class="about-body rn-game"><h2>答对了 ${qz.score} / 5 题</h2>${hint('点开配对，回顾这组人物的交集。')}${qz.items.map(q=>btn('select',face(q.i)+esc(name(q.i))+' × '+face(q.answer)+esc(name(q.answer)),[q.i,q.answer],'rn-person')).join('')}${btn('quiz','再来一轮','','rn-main')}</div>`,'about');
   const {i,answer,title,why,options,pick}=item;
-  show(`<div class="about-body rn-game"><small>关系小测　${qz.n+1} / 5</small><h2>${face(i)}${esc(title)}</h2><div>${options.map(p=>btn('answer',face(p)+esc(name(p)),p,'rn-answer '+(pick===undefined?'':p===answer?'right':p===pick?'wrong':''),pick!==undefined?'disabled':'')).join('')}</div>${pick===undefined?'':`<p><b>${pick===answer?'答对了！':'答案是'+esc(name(answer))+'。'}</b>${esc(why)}</p>${item.source?'<p class=rn-refs>'+links(item.source,'查看组合资料')+'</p>':''}${btn('next',qz.n===4?'查看结果':'下一题','','rn-main')}`}</div>`,'about')
+  show(`<div class="about-body rn-game"><small>猜关系　${qz.n+1} / 5</small><h2>${face(i)}${esc(title)}</h2><div>${options.map(p=>btn('answer',face(p)+esc(name(p)),p,'rn-answer '+(pick===undefined?'':p===answer?'right':p===pick?'wrong':''),pick!==undefined?'disabled':'')).join('')}</div>${pick===undefined?'':`<p><b>${pick===answer?'答对了！':'答案是'+esc(name(answer))+'。'}</b>${esc(why)}</p>${item.source?'<p class=rn-refs>'+links(item.source,'查看组合资料')+'</p>':''}${btn('next',qz.n===4?'查看结果':'下一题','','rn-main')}`}</div>`,'about')
  }
  function act(d,el){
   const {rel:a,v:x}=d,ids=state.ids;

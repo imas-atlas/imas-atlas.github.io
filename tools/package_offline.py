@@ -49,7 +49,7 @@ def main():
     ref = out/'reference'
     ref.mkdir()
     subprocess.run([sys.executable, str(ROOT/'tools/build.py'), str(ref/html)], check=True)
-    (ref/files[1]).write_bytes(f"""iM@S Atlas V{v} · 偶像大师入坑指南与全企划图鉴
+    (ref/files[1]).write_bytes(f"""iM@S Atlas V{v} · 偶像大师全企划中文图鉴
 资料核查至 {release['checkedThrough']}
 
 请先完整解压，用桌面浏览器打开 {html}。无需安装或启动服务器。

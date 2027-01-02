@@ -51,9 +51,19 @@ async function check(browser,w){
   const filtered=hash();assert.ok(filtered.includes('year=2023')&&filtered.includes('brand=ml'));
   await p.goto('about:blank');await go(filtered,'.lv-grid');assert.match(await text('.lv-count'),/15 个场次/);await inspect('live archive filters');
   await go('#live/show/ijigenfes_utagassen_day1~0/1','.lv-track[open]');
+  assert.equal(await p.locator('.lv-track [data-l=stage],.lv-head [data-l=stage],.lv-head .ng-direct').count(),0);
   await click('.lv-track[open] [data-l=song]');await p.waitForSelector('#mu-compare');
   assert.match(hash(),/ijigenfes_utagassen_day1/);await inspect('stage to song comparison');
-  await go('#live/stage/ijigenfes_utagassen_day1~0/0','.lv-stage');await click('[data-l=next]');assert.match(await text('.lv-stage h1'),/Shine!!/);
+  assert.equal(await p.locator('.mu-links .ng-direct,.mu-route-picks').count(),0);
+  await go('#guide/start','.ng-tools');
+  await click('[data-guide="start/stage"]');await p.waitForSelector('#ng-stage-show');
+  await p.selectOption('#ng-stage-show','start/stage/ijigenfes_utagassen_day1~0/0');
+  await p.waitForSelector('#ng-stage-track');
+  await p.selectOption('#ng-stage-track','start/stage/ijigenfes_utagassen_day1~0/1');
+  await click('a[href="#live/stage/ijigenfes_utagassen_day1~0/1"]');await p.waitForSelector('.lv-stage');
+  assert.match(await text('.lv-stage h1'),/Shine!!/);
+  await go('#live/stage/ijigenfes_utagassen_day1~0/0','.lv-stage');
+  await p.waitForFunction(()=>document.querySelector('[data-lsel=track]')?.value==='0');await click('[data-l=next]');assert.match(await text('.lv-stage h1'),/Shine!!/);
   const shown=()=>p.evaluate(()=>{const rect=document.querySelector('.lv-transport').getBoundingClientRect();return rect.y>=-2&&rect.bottom<innerHeight-60});
   assert.ok(await shown());await p.fill('#lv-time','1:00');await click('[data-l=savecue]');
   for(const time of ['1:01','0:01']){await p.fill('#lv-time',time);await click('[data-l=seek]')}

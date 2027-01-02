@@ -56,3 +56,8 @@
 .lv-pshow>h4{margin:14px 0 6px;font-size:14px;color:#475f78}
 .mu-compare>span.lv-muted{display:block;margin:6px 0;overflow-wrap:anywhere}
 .group-music>p{margin:12px 0;line-height:1.75;overflow-wrap:anywhere}
+
+.mu-filter-note{margin:8px 0;color:#375a87;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.mu-hero .mu-art{overflow:clip}
+.mu-related summary{cursor:pointer;font-weight:600;color:#315e92}
+.mu-related .lv-jump{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:left;margin-top:8px}

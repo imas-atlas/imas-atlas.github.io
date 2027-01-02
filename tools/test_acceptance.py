@@ -53,6 +53,25 @@ class TestAcceptance(unittest.TestCase):
         for name in ('offline_reading','offline_title_flows','offline_calendar_flows'):
             self.assertEqual(self.by_id[name]['env']['SITE'], (self.out/qa.HTML).as_uri())
 
+    def test_atlas_scope(self):
+        for suite in ('guide265','music265','cv265','features265'):
+            for prefix in ('','offline_'):
+                task = self.by_id[prefix+suite]
+                expected = [390,768,1440] if prefix else [320,390,768,1440]
+                if suite=='features265' and not prefix:
+                    expected = [320,375,390,430,768,820,844,1024,1180,1280,1440,1920]
+                self.assertEqual(task['widths'],expected)
+                self.assertEqual(task['env'].get('SITE'),(self.out/qa.HTML).as_uri() if prefix else None)
+                file = self.out/task['log']
+                label = 'cast and profiles {"people":346}' if suite=='cv265' else suite
+                rows = [f'{w} {label} OK\n' for w in expected]
+                file.write_text(''.join(rows))
+                self.assertEqual(qa.observations(task,self.out),len(rows))
+                for invalid in (rows[:-1], rows+[rows[0]], rows[::-1],['390 skipped OK']):
+                    file.write_text(''.join(invalid))
+                    with self.assertRaises(ValueError):
+                        qa.observations(task,self.out)
+
     def test_navigation_rounds(self):
         for mode, key in [('offline','offline_route_stability'), ('site','route_stability')]:
             task = self.by_id[key]
