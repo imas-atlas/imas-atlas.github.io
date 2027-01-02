@@ -1,6 +1,6 @@
 # iM@S Atlas 界面设计规范
 
-维护规范 V1.5 · 基于网站 V2.6.5 · [多端实拍与复验](visual-baseline/README.md) · [接手指南](../HANDOFF.md)
+[维护规范 V1.6](releases/maintenance-v1.6.md) · [多端实拍与复验](visual-baseline/README.md) · [接手指南](../HANDOFF.md)
 
 第一次来的人应能从搜索、企划、人物、一首歌或一场 Live 开始，沿着作品和署名查到出处。先看相邻页面怎样处理同一操作，再决定是否需要新增样式。改动时保留旧链接、已核实资料、用户收藏和浏览路径。
 
@@ -11,6 +11,7 @@
 | 需要调整的界面 | 首先核对 | 容易遗漏的状态 |
 | --- | --- | --- |
 | 页头、导航、首页 | [css/sky.css](../css/sky.css)、[js/sky.js](../js/sky.js)、[css/interface.css](../css/interface.css) | 本地收藏、首次访问、继续探索、底部导航、更多菜单 |
+| 作品库与分集 | [css/works.css](../css/works.css)、[js/works-view.js](../js/works-view.js)、[js/navigation.js](../js/navigation.js) | 长原题、横竖宣传图、无图排版、筛选返回、剧透折叠、商店外链与分集直达 |
 | 搜索与简繁 | [js/suggest.js](../js/suggest.js)、[css/search.css](../css/search.css)、[js/locale.js](../js/locale.js)、[css/interface.css](../css/interface.css) | 拼音输入中的候选、同名、无结果、日文原名、返回键 |
 | 企划地图与入坑路线 | [css/guide.css](../css/guide.css)、[js/guide.js](../js/guide.js)、[js/directory.js](../js/directory.js) | 按机构切页、无标识时的简称、缩放、复位、路线进度 |
 | 人物目录和档案 | [css/directory.css](../css/directory.css)、[css/profile.css](../css/profile.css)、[css/gallery.css](../css/gallery.css) | 角色和真人身份、长地名、未知值、不同立绘、深链接 |
@@ -50,6 +51,7 @@
 3. 头像、档案构图、放大查看分别检查。头像允许现有取景，查看器保留对应版本的完整画布。不得用 AI 补绘角色、标识或签名，不以相似版本替换缺口。图像依据见 [素材清单](../data/art-sources.json) 和 [标识记录](MARKS.md)。
 4. 演唱身份按[版本与逐曲依据](../tools/MUSIC-251.md)展示。保留作词、作曲、编曲、演唱及其他参与角色的区别。团体署名、共同出演与逐曲演唱各有依据，卡片空间有限时允许折叠并提供完整详情入口。
 5. 延伸阅读按官方资料、民间百科、人物专题排列。来源名称、语言和新标签页提示始终可读。无内容的分组不留空标题。官方资料用文字和绿色共同区分。核对 320 像素窄屏换行、键盘焦点、触控和返回后原档案位置。文本定位可能受浏览器支持度影响，链接名称要说明资料类型。
+6. 作品卡保留可读的作品名和媒介信息。缺图时用文字排版，宣传图沿用[整图规范](MARKS.md)。分集梗概与含剧透的场面回顾分开，关联人物、歌曲和公演的入口不提前露出情节结局。
 
 ## 5. 交付检查
 

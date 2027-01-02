@@ -4,7 +4,7 @@
 
 ```text
 网站面向全部读者，首页只保留一个新人专区入口。保持普通资料完整、历任声优按作品及录音和场次匹配、艺名和换人分开、名册与关联分开、同一证据不重复计权。多选目录按具体入口去重，旧网址和进度继续有效。
-先读 docs/releases/maintenance-v1.5.md 及更新的规范。由 HANDOFF.md 找到当前规则、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站代码在 js/、css/、data/。只长期维护 main，日常不建备份分支。重大版本可按授权将完整 Git 镜像、发布说明和附件另存到仓库外。只读演练禁止远端写入。
+先读 docs/releases/maintenance-v1.6.md 及更新的规范。由 HANDOFF.md 找到当前规则、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站代码在 js/、css/、data/。只长期维护 main，日常不建备份分支。重大版本可按授权将完整 Git 镜像、发布说明和附件另存到仓库外。只读演练禁止远端写入。
 
 请从当前 GitHub 仓库接手 iM@S Atlas（偶像大师入坑指南与全企划图鉴）。把自己当作第一次参与的维护者。不要假定你读过旧会话，也不要依据个人记忆或早期备份恢复站点。
 
@@ -32,5 +32,7 @@
 
 用 python3 tools/atlas.py doctor 检查环境。按 docs/evidence.md 分配来源，每条记录核对身份、版本和准确位置，跨会话只能复用经校验的进度。歌曲通称核查覆盖各企划、译名和已有别名，须有明确对应、使用依据及同名回归。不要因网站不可访问删减已知事实。
 
-按 docs/releases/maintenance-v1.5.md 记录实际视口、命令、失败和待核。工具或工作流更改另跑 site，验收体系调整要在同一份网站上做新旧对照。独立接手者只看干净副本。按实际证据填写站外 review.json，执行 release-check。本轮确有发布授权才可上传候选。获得同一远端提交的成功记录后再带 --remote 和 --workflow 复核，主分支未变才允许快进。任何快捷检查或历史报告均不能替代本轮验收。
+涉及作品库，先核对 data/works.js、reviews/works-hold.json 和 reviews/works-art.json。确认作品、版本、分集的统计单位及原始出处。按 #works、#works/V004、#works/V004/1 复查直达、关联与返回，区分同名角色、剧中演唱和真实 Live。
+
+按 docs/releases/maintenance-v1.6.md 记录实际视口、命令、失败和待核。工具或工作流更改另跑 site，验收体系调整要在同一份网站上做新旧对照。独立接手者只看干净副本。按实际证据填写站外 review.json，执行 release-check。本轮确有发布授权才可上传候选。获得同一远端提交的成功记录后再带 --remote 和 --workflow 复核，主分支未变才允许快进。任何快捷检查或历史报告均不能替代本轮验收。
 ```

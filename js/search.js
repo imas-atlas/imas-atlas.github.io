@@ -1,7 +1,7 @@
 'use strict';
 // Build indexes on the first search. Filter the same data that backs the destination pages.
 window.imasSiteFinder??=(()=>{
- const labels={shortcut:['功能','map'],event:['发展时间线','clock'],directory:['人物与机构','cards'],person:['偶像','user'],team:['组合与分组','people'],project:['企划与作品','map'],word:['词条与梗','book'],relation:['人物关系','network'],creator:['音乐创作者','music'],song:['歌曲','music'],show:['Live 场次','live']};
+ const labels={media:['作品','book'],shortcut:['功能','map'],event:['发展时间线','clock'],directory:['人物与机构','cards'],person:['偶像','user'],team:['组合与分组','people'],project:['企划与联动','map'],word:['词条与梗','book'],relation:['人物关系','network'],creator:['音乐创作者','music'],song:['歌曲','music'],show:['Live 场次','live']};
  const kind={story:'剧情',official:'官方设定',fan:'社区与梗',cv:'声优互动'};
  const families={'双海姉妹':[10009,10010],'双海亚美真美':[10009,10010],'双海亚美双海真美':[10009,10010],'双海双子':[10009,10010],'双海姊妹':[10009,10010],'双海':[10009,10010],'大崎姐妹':[50005,50006],'花海姐妹':[60001,60010],'双海姐妹':[10009,10010],'久川姐妹':[20131,20132],'城崎姐妹':[20086,20087]};
  Object.assign(families,{'秋月家':[10001,40004],'双海亜美真美':[10009,10010],'双海亜美双海真美':[10009,10010],'亜美真美':[10009,10010],'亚美真美':[10009,10010],'ふたみしまい':[10009,10010]});
@@ -51,7 +51,8 @@ window.imasSiteFinder??=(()=>{
   if(voyager)register('voy',[['五企划联合版',voyager.ids]]);
   register('moiw',[['已收录的合同 Live',window.LIVE_DB.shows.filter(s=>s.g.startsWith('moiw')).flatMap(s=>s.cast)]]);
   const shortcut=AtlasLookup.shortcuts.map(([title,other,action])=>record({title,action},[title,...other]));
-  return {api,shortcut,event,directory,person,team,project,word,relation,creator:[],song,show,casts}
+  const media=(window.AtlasWorks?.items()||[]).map(w=>record(w,[w.title,w.cn,...(w.aliases||[])],[w.brand,w.kind,w.category]));
+  return {api,media,shortcut,event,directory,person,team,project,word,relation,creator:[],song,show,casts}
  }
  // A nickname or unique given name can identify a singer. A meme alone cannot.
  function identify(q){
@@ -309,6 +310,7 @@ window.imasSiteFinder??=(()=>{
   if(k==='directory')return Directory.tile(x,'pd-search');
   if(k==='creator')return Credits.tile(x,undefined,{q:last.raw});
   if(k==='event')return button('data-guide="history/'+x.date.slice(0,4)+'/any/any/'+safe(x.id)+'"',shell(x.title,[x.date,x.subtitle||x.type].join(' · '),'','发展时间线'));
+  if(k==='media')return button('data-work="'+x.id+'"',shell(x.cn||x.title,[x.brand,x.category,x.year].filter(Boolean).join(' · ')));
   if(k==='project')return button('data-guide="map/'+x.id+'"',shell(x.name,x.jp,'',x.kind));
   if(k==='word')return button('data-guide="terms/all/'+safe(encodeURIComponent(x.term))+'"',shell(x.term,x.aliases.slice(0,3).join(' · ')||'查看释义',null,x.type));
   if(k==='team')return button('data-unit="'+x.id+'"',shell([tag(x),x.cn!==tag(x)?x.cn:''].filter(Boolean).join(' · '),brands[x.brand][0]+' · '+x.kind+' · '+groupSize(x)+' 人',face(people.get(x.members[0])),names(x.members,3)));

@@ -65,3 +65,7 @@ node tools/review_queue.cjs --base "$base"
 ```
 
 [返回交接入口](../HANDOFF.md) · [资料防丢失检查](../docs/preservation.md) · [生日待查名单](../tools/calendar/baseline.json) · [曲名与读音](../tools/titles/README.md)
+
+## 作品与分集
+
+[待核清单](works-hold.json)保留普查编号、现有依据及暂缓原因。[图片出处](works-art.json)记录官方页面和本地文件摘要。核对[维护规范 V1.6](../docs/releases/maintenance-v1.6.md)后按原编号移入[正式目录](../data/works.js)，再运行 `python3 tools/check_works.py`。新发现的线索和已经核实的资料分开维护。

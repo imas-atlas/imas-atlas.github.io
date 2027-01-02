@@ -63,7 +63,7 @@ def main():
 © THE IDOLM@STER™ & © Bandai Namco Entertainment Inc.
 随附字体与转换词典的许可见 LICENSES.txt。本包不授予第三方素材的再利用许可。
 """.replace('\n','\r\n').encode('utf-8-sig'))
-    parts = [source+'/docs/SOURCES.md', source+'/data/art-sources.json']
+    parts = [source+'/docs/SOURCES.md', source+'/data/art-sources.json', source+'/reviews/works-art.json']
     for file in ('docs/FONT-LICENSES.txt','tools/OpenCC-LICENSE.md'):
         parts.extend([file, (ROOT/file).read_text(encoding='utf8')])
     (ref/files[2]).write_bytes(('\n\n'.join(parts)+'\n').encode('utf8'))

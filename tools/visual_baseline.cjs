@@ -35,6 +35,8 @@ const primary = [
   ['search', '', '#suggestions:not([hidden]) .suggest-rows button', async page => {
     await page.fill('#sky-search input', 'MOIW');
   }],
+  ['works', '#works', '.wk-grid .wk-card'],
+  ['episode', '#works/V017/1', '.wk-episode'],
   ['starlit', '#idols/st', '.st-roles'],
   ['links', 'links/index.html', '#cards .ld-card']
 ];

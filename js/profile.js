@@ -132,6 +132,7 @@ function skyFacts(p,groups){
  const hit=ProfileLinks.pick(s,id),type=hit.exact?s.category:'关联曲';
  const html=`<b>0${i+1}</b><span lang=ja>${safe(s.name)}</span>${hit.row&&!['gamecast','game'].includes(hit.row.type)?'<i>'+type+'</i>':''}${Sky.ic('next',17)}`;
  return ProfileLinks.render(hit,html,'sn-track')||`<button class=sn-track data-pane="songs">${html}</button>`}).join('')}</div>`:''}
+ ${window.AtlasWorks?.forPerson(p.i)||''}
  <div class="sn-details">${headerData(p)}<p>${[p.trait,p.pcall?'对制作人的称呼　'+p.pcall:'',p.blood?'血型　'+p.blood:''].filter(Boolean).map(safe).join('　·　')}</p>
  ${p.placeJa?'<p>出身地原文　<span lang="ja">'+safe(p.placeJa)+'</span></p>':''}
  <div class="chips">

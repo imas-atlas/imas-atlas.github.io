@@ -53,3 +53,11 @@
 [首页和专区](../../js/guide.js) · [声优沿革](../../js/directory.js) · [搜索词与联想](../../js/suggest.js) · [实际署名](../../js/live.js) · [全站结果](../../js/search.js) · [目录筛选](../../links/links.js) · [日历分享](../../js/calendar.js)
 
 [专项命令和多端要求](../releases/maintenance-v1.5.md)同时适用于网页版和解压文件。目录页面单独通过站点测试。
+
+## V2.7.0 作品库与分集
+
+从 `#works` 进入目录，`#works/V004` 与 `#works/V004/1` 分别指向作品与分集。列表筛选使用地址参数，人物浮层由浏览历史恢复。
+
+- [作品资料](../../data/works.js)与[界面](../../js/works-view.js)随完整资料延迟载入。分集、人物、歌曲、场次和时间线从同一组编号建立双向链接。
+- [作品样式](../../css/works.css)使用全站导航。离线打包将作品图片放入 HTML，外站来源和商店仍需联网。
+- [来源与版本](../releases/maintenance-v1.6.md)说明正式目录与待核清单的界限。先跑[资料检查](../../tools/check_works.py)，再用[跨端检查](../../tools/works.cjs)验证作品与原有栏目。

@@ -1,5 +1,5 @@
 {
-  "site": "2.6.5",
+  "site": "2.7.0",
   "browser": "151.0.7922.34",
   "playwright": "1.62.1",
   "fixed": "2027-01-01T03:00:00Z",
@@ -22,7 +22,23 @@
       "height": 844,
       "target": "/",
       "selector": "#navi-cal .nc-day[aria-current=date]",
-      "sha256": "9933c29eec0cc0ba17d4d7a96f6de449c2b615a2ae2db56711b104fec8aa4ae6"
+      "sha256": "900a0af83b27fb70b1cc5c31893f7f5a038468492505ee4128e1b6ab31f32ff7"
+    },
+    {
+      "filename": "episode-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#works/V017/1",
+      "selector": ".wk-episode",
+      "sha256": "181ae85680e2456c6e773b87483fa9a27f5686546a2f3cc6bec4d326601f23bd"
+    },
+    {
+      "filename": "episode-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#works/V017/1",
+      "selector": ".wk-episode",
+      "sha256": "8446aa89d1f34a4840fd6966cf2be1e305d00518627511021961367af588ff50"
     },
     {
       "filename": "home-desktop.png",
@@ -30,7 +46,7 @@
       "height": 900,
       "target": "/",
       "selector": "#sky-search input",
-      "sha256": "032efc8b2815402a50b8358bb3b3da9424bd7737602f9cc37b9374fa9062e104"
+      "sha256": "482faf1bed263401d64520ba9a3ac747e2f78346f949cfec45986d17d4c0d580"
     },
     {
       "filename": "home-mobile.png",
@@ -38,7 +54,7 @@
       "height": 844,
       "target": "/",
       "selector": "#sky-search input",
-      "sha256": "c731091f6f43b59b87775e0f50d9a7ee59a9bdc28d8b819906db85b40c59c479"
+      "sha256": "fba78b0e913c56457f80287fb271dd74fb394d5071d8c9c59f0f500fda228e16"
     },
     {
       "filename": "links-desktop.png",
@@ -46,7 +62,7 @@
       "height": 900,
       "target": "links/index.html",
       "selector": "#cards .ld-card",
-      "sha256": "5cecbdfd160002c1dfa8be618f38148b0c64acfcf4e774a34cc47c633ee0099e"
+      "sha256": "4cfc529babda1dbf355cdda309f3a5a762542cb18802f419948bd02832135ef3"
     },
     {
       "filename": "links-mobile.png",
@@ -54,7 +70,7 @@
       "height": 844,
       "target": "links/index.html",
       "selector": "#cards .ld-card",
-      "sha256": "77972661782ed87429223f85190332b12b723b7770bcb127e03a013c2749e9ba"
+      "sha256": "18e6db1604f073a9ba66c347b1dd9d60053f68256418124bc76f4c8a0945abd1"
     },
     {
       "filename": "live-desktop.png",
@@ -62,7 +78,7 @@
       "height": 900,
       "target": "#live/show/cinderella10th_okinawa_day2~0",
       "selector": ".lv-set",
-      "sha256": "5d41419955c2b960bf333e0a03d94caa331ad1e04994ce81465e9127618e5fdf"
+      "sha256": "d755c22b53c2b095788327cab3ca21947c99dae745f5f3276316452dd5f0df78"
     },
     {
       "filename": "live-mobile.png",
@@ -70,7 +86,7 @@
       "height": 844,
       "target": "#live/show/cinderella10th_okinawa_day2~0",
       "selector": ".lv-set",
-      "sha256": "bbeb1e5a027c8e326d10319a45e26845f6422bc4a04d73cbd5769da31aa61d16"
+      "sha256": "84262dda19399d80a1559b065de3ed42ce7d0c05da3a2929afe98ab5c246162c"
     },
     {
       "filename": "map-desktop.png",
@@ -78,7 +94,7 @@
       "height": 900,
       "target": "#guide/map/main",
       "selector": ".ng-ask",
-      "sha256": "21afd401da262e8c9204935888773c4781ffafea83fe4ff099dbfeb1c5724d5f"
+      "sha256": "05bcd5cdd3fa17fdadcb2257e6d2eb1e95727b136c92cf2db7f1510bb924559a"
     },
     {
       "filename": "map-mobile.png",
@@ -86,7 +102,7 @@
       "height": 844,
       "target": "#guide/map/main",
       "selector": ".ng-ask",
-      "sha256": "05d0a80d95ba89456f3f4d32b70cc344f338f69854befa5db37b1304d22a5c0b"
+      "sha256": "e1278138bd621aa99553166acc97360e050c42dd82f751be5a658e6ca6edd434"
     },
     {
       "filename": "profile-desktop.png",
@@ -94,7 +110,7 @@
       "height": 900,
       "target": "#idols/sm/view/40042",
       "selector": "#dialog[open] .sn-stage img",
-      "sha256": "53d234005c8c0eaae7cef2c20396277cce04aea3cb3da0b4c1cb5c37cd7388a1"
+      "sha256": "82d6253ed223c93121eb9365bd075856e3155bff01513507ecb2ede3efd90a02"
     },
     {
       "filename": "profile-mobile.png",
@@ -102,7 +118,7 @@
       "height": 844,
       "target": "#idols/sm/view/40042",
       "selector": "#dialog[open] .sn-stage img",
-      "sha256": "8bd237f29b967a9e36aa48b0f1bc5e112e4e7a1c46a2b7988fbd786834bdcd85"
+      "sha256": "9be0896730f16b71b34c8acea8f9704a8460c0c0cd56b8b7832a9c3c6dcfbd03"
     },
     {
       "filename": "relations-desktop.png",
@@ -110,7 +126,7 @@
       "height": 900,
       "target": "#relations/10002",
       "selector": ".rn-ranking",
-      "sha256": "d3421b8d5965fc63119a2faee6eed313e093a97df0cf9ef4e5041849dd38c8e3"
+      "sha256": "515df2d6a6a89563326d1402f7a8d7fc33ba6d4f903659a9197be5316d29118c"
     },
     {
       "filename": "relations-mobile.png",
@@ -118,7 +134,7 @@
       "height": 844,
       "target": "#relations/10002",
       "selector": ".rn-ranking",
-      "sha256": "48060806033d5718dc919c7065bab643a34efa0237388ca3a42b262e49a6fb39"
+      "sha256": "fc30843fc5bd4a267a1081f2e067fea4d2724dfe338d7396b633ce4d1e753a14"
     },
     {
       "filename": "search-desktop.png",
@@ -126,7 +142,7 @@
       "height": 900,
       "target": "/",
       "selector": "#suggestions:not([hidden]) .suggest-rows button",
-      "sha256": "f945cbebf709da6270d3e32f716f3a4c5eccce9d227e06987d4fa356bd570268"
+      "sha256": "9fed90959b0867c8fa7b3a250ac9bd30c3413f10962e1e7263c085503b8a4e43"
     },
     {
       "filename": "search-mobile.png",
@@ -142,7 +158,7 @@
       "height": 900,
       "target": "#songs/song/crystloud",
       "selector": ".mu-primary",
-      "sha256": "5d05222e3b7d9457171af205884d528263b48be0dcd785e648706a33b1a2aa23"
+      "sha256": "1848f9445cc0f34a940ae0d9fa9de29d9cf2c83faa23d6308bca81fc66af6261"
     },
     {
       "filename": "song-mobile.png",
@@ -150,7 +166,7 @@
       "height": 844,
       "target": "#songs/song/crystloud",
       "selector": ".mu-primary",
-      "sha256": "34825c17fa7c8655725d1727dc0c64f58897c058515528ff156178dd623ce0a7"
+      "sha256": "38d475b037b3b291f25e4641be01af24c0c71e4dfde6358941ff53b5a60424dd"
     },
     {
       "filename": "starlit-desktop.png",
@@ -158,7 +174,7 @@
       "height": 900,
       "target": "#idols/st",
       "selector": ".st-roles",
-      "sha256": "32ff1d8734080dac7f0183275ded4de5890706c06fa4a45cddcb7a3b029aeda4"
+      "sha256": "51526f698d06b6f0f5a503a5a7bc409dd7ae02b3d75478052dbda1a3dc2e35cc"
     },
     {
       "filename": "starlit-mobile.png",
@@ -166,7 +182,23 @@
       "height": 844,
       "target": "#idols/st",
       "selector": ".st-roles",
-      "sha256": "cba7b7930df82ee973745be6747f66d7d1379edfb1cb9969720978458f2ecb8e"
+      "sha256": "2e79fc0f13ea4c28116f2a8ca58ee5699e0f0b7485d46de1c6f2b8ef3fdfa88e"
+    },
+    {
+      "filename": "works-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "target": "#works",
+      "selector": ".wk-grid .wk-card",
+      "sha256": "7424fd4268905822ca04f4eb88ffb43d35bd303ed0a3126f80f6e28afc2a1a19"
+    },
+    {
+      "filename": "works-mobile.png",
+      "width": 390,
+      "height": 844,
+      "target": "#works",
+      "selector": ".wk-grid .wk-card",
+      "sha256": "ca1f526cdb3da5a27b644ae2081b03419e192d2df18d992195e1fe85a960e53b"
     }
   ],
   "failures": []

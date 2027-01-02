@@ -1,5 +1,23 @@
 # iM@S Atlas 数据字段与引用
 
+## V2.7.0 作品和分集
+
+[作品数据](../data/works.js) 将三个数组放在 `window.ATLAS_WORKS`。目录使用 `items`，分集使用 `episodes`。`moments` 以 `show` 绑定场次并保留现场报道，通过 `term` 关联辞典，或通过 `work`、`no` 和 `song` 关联特定集数与实演曲目。作品编号由一位大写字母与三位数字组成，新增记录不占用曾用或待核编号。跨栏目索引由 [js/works-view.js](../js/works-view.js) 派生。录入和复验见 [V1.6](releases/maintenance-v1.6.md)。
+
+| 位置 | 字段及约束 |
+| --- | --- |
+| 作品身份 | `id` 为固定字符串。`title` 保存原题，`cn` 为中文展示名，`aliases` 为检索名。`brands` 为去重的适用企划列表，`brand` 用全角斜线「／」按原顺序连接。另有媒介 `category`、具体形式 `kind` 和收录范围 `scope`。 |
+| 时间与说明 | `year` 配合 `yearBasis` 区分首发、首播、影院先映、地区版或现存记录等口径。日期未定时省略年份，必填说明 `note` 可交代公告年。`status` 标明适用状态，`intro` 概括内容或玩法。 |
+| 作品依据与关系 | `sources` 各项保留 `url`、`host`、`type`，类型对应实际运营方或材料性质。`parentId` 指向上级作品，`related` 储存相关作品编号，`eventIds` 引用时间线事件。每条游戏、动画事件只归到一条作品记录。检查上级链循环、相关作品自指和同名误接。 |
+| 手游 | `stores` 记录 `region` 和 `checkDate`。按平台核对 `appStore` 与 `appleId`、`googlePlay` 与 `packageId`。编号按字符串保留，地区和核对日不能推定为运营范围和发行日期。 |
+| 作品图 | `art` 对应 `assets/works/键.webp` 和[图源表](../reviews/works-art.json)的键。图源表的 `page` 是原页面，`source` 是原图网址，`sha256` 对应实际分发的 WebP 文件。缺图时省略 `art`。 |
+| 分集身份 | `work` 引用作品编号，`no` 为该作品采用的集号。二者共同唯一。`title` 是分集原题，`summary` 为中文梗概，`scene` 单列带语境的场面，`sources` 为本集的来源网址数组。逐集页放在首位，另有其他站点的交叉依据。注意与作品层的对象数组区分。 |
+| 人物与用曲 | `people` 保留本集主要人物的日文原名。`songs` 各项含 `title`、`use`、`credit`，有版本依据可加 `version`。用途取片头、片尾、插曲、剧中演唱或背景音乐。纯器乐的演唱署名留空，片头与剧中演唱须有署名。同集同用途下不重复登记同一曲名。阵容不能由人物列表反推。 |
+
+`#works`、`#works/V004`、`#works/V004/1` 分别直达目录、作品和分集。目录参数 `q`、`group`、`brand`、`year`、`scope`、`order`、`limit` 表示检索词、媒介组、企划、年份、范围、排序和显示上限。与站点目录 `/links/` 的主题键 `works` 分开。灰姑娘女孩第二季 `V018` 沿用第 14 集开始的连续编号，闪耀色彩第二季 `V073` 从第 1 集起算。不要用数组下标重排集号。
+
+[待核记录](../reviews/works-hold.json)按原编号保留 `reason` 和现有线索。补证后核对相同编号能否转入目录，留存处理依据和变更前后的身份。待核记录不参与站内索引与条数统计。
+
 ## V2.6.2 站点与社群
 
 - `topics` 保存五类的稳定键、标题、图标与提示。每条链接有唯一 `topic`、去重的 `also` 数组和可检索的小类 `section`。初始列表按主类排列，筛选可包含兼属，显示条数按入口 ID 去重。来源看 `origin`，官方身份和主题独立。

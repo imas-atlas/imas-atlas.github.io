@@ -320,13 +320,17 @@ def build(output):
     manifest = re.search(r'<template id="extra-bundles" data-version="[^"]+" data-files="([^"]+)"></template>', page)
     check(manifest, '缺少资料清单')
     deferred = manifest.group(1).split()
-    check(deferred == ["data/archive.js", *[f.relative_to(ROOT).as_posix() for f in files], "data/origins.js", "js/live.js", "js/shows.js", "data/creators-data.js", "data/credits.js", "js/creators.js", "data/stories.js", "js/relations.js", *sorted(f.relative_to(ROOT).as_posix() for f in ROOT.glob("data/titles[0-9][0-9].js")), "js/title-search.js", "js/search.js", "data/gallery-data.js", "data/bounds.js", "js/gallery.js"], "核对延迟加载顺序")
+    check(deferred == ["data/archive.js", *[f.relative_to(ROOT).as_posix() for f in files], "data/origins.js", "js/live.js", "js/shows.js", "data/creators-data.js", "data/credits.js", "js/creators.js", "data/stories.js", "js/relations.js", *sorted(f.relative_to(ROOT).as_posix() for f in ROOT.glob("data/titles[0-9][0-9].js")), "js/title-search.js", "js/search.js", "data/gallery-data.js", "data/bounds.js", "js/gallery.js", "data/works.js", "js/works-view.js"], "核对延迟加载顺序")
     def inline_script(name):
         body = online_directory_links(read(name))
         check(body.strip(), name + " 不能为空")
         if name == "data/ui-index.js":
             body = read("data/marks.js")+"\n"+"\n".join(read(f) for f in sorted(ROOT.glob("data/signs*.js")))
         prefix = inline_art(images) if name == "data/catalog.js" else ""
+        if name == "data/works.js":
+            art = {f.stem: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode("ascii")
+                   for f in sorted(ROOT.glob("assets/works/*.webp"))}
+            body = "window.WORK_ART=" + json.dumps(art, separators=(",", ":")) + ";\n" + body
         if name == "data/archive.js":
             body = "window.POSTERS=" + json.dumps(posters, separators=(",", ":")) + ";\n" + body
         return prefix + '<script>' + body.replace('</script>', '<\\/script>') + '</script>'

@@ -1,0 +1,2679 @@
+[
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B085",
+    "title": "週刊アイドルマスター",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": 2007,
+    "yearBasis": "首发或首播",
+    "category": "其他出版物",
+    "kind": "周刊",
+    "scope": "资料出版物",
+    "difficulty": "高",
+    "difficultyReason": "四册分期核查。",
+    "note": "Xbox 360 版配套刊物。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA%E3%81%AE%E4%BD%9C%E5%93%81%E4%B8%80%E8%A6%A7",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Idolmaster_media",
+        "host": "en.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R077",
+    "title": "春香とやよいの弥生式らじお",
+    "brand": "XENOGLOSSIA",
+    "brands": [
+      "XENOGLOSSIA"
+    ],
+    "year": 2007,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "广播节目",
+    "scope": "作品与系列",
+    "difficulty": "中",
+    "difficultyReason": "动画声优阵容与游戏版不同",
+    "note": "井口裕香与小清水亚美主持的动画联动广播",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA%E3%81%AE%E4%BD%9C%E5%93%81%E4%B8%80%E8%A6%A7",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Idolmaster_media",
+        "host": "en.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "核对可访问的原始公告或发行信息",
+    "id": "X003",
+    "title": "アイドルマスター relations 第1巻限定版ドラマCD",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": 2008,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "漫画附剧",
+    "scope": "附属与特典",
+    "difficulty": "中",
+    "difficultyReason": "独立登记广播剧，关联漫画限定版。",
+    "note": "2008 年 2 月 9 日随上田夢人版漫画第一卷发行。",
+    "evidence": "含一手来源",
+    "sources": [
+      {
+        "url": "https://data.ichijinsha.co.jp/detail/75806081",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://www.ichijinsha.co.jp/idolmaster/product/relations/",
+        "host": "ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://imas-db.jp/song/cd/63.html",
+        "host": "imas-db.jp",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [],
+    "parentId": "B004",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター relations"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B091",
+    "title": "アイドルマスター ディアリースターズ デリシャスアルバム",
+    "brand": "Dearly Stars",
+    "brands": [
+      "Dearly Stars"
+    ],
+    "year": 2009,
+    "yearBasis": "首发或首播",
+    "category": "其他出版物",
+    "kind": "游戏资料集",
+    "scope": "资料出版物",
+    "difficulty": "中",
+    "difficultyReason": "需补查绝版书目。",
+    "note": "ISBN 978-4-04-726164-8。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Idolmaster_media",
+        "host": "en.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R152",
+    "title": "アイドルマスター ブレイク！ 限定版特典CD",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": 2009,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "漫画附剧",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "需找到出版方目录复核各卷的剧轨",
+    "note": "漫画第 2 卷限定版中衔接曲目的角色短剧。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://imastadium.blog.fc2.com/blog-entry-150.html",
+        "host": "imastadium.blog.fc2.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://imasnews765.com/?p=1103",
+        "host": "imasnews765.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "B005",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ブレイク！"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B092",
+    "title": "杏仁豆腐イラストワークス ブリリアントアイドル",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": 2010,
+    "yearBasis": "首发或首播",
+    "category": "其他出版物",
+    "kind": "画集",
+    "scope": "资料出版物",
+    "difficulty": "中",
+    "difficultyReason": "插图出处需逐图查证。",
+    "note": "ISBN 978-4-75-801185-3。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Idolmaster_media",
+        "host": "en.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B093",
+    "title": "アイドルマスター2 公式ガイドブック",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": 2011,
+    "yearBasis": "首发或首播",
+    "category": "其他出版物",
+    "kind": "游戏攻略",
+    "scope": "资料出版物",
+    "difficulty": "中",
+    "difficultyReason": "版本兼容需复核。",
+    "note": "ISBN 978-4-09-106473-8。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Idolmaster_media",
+        "host": "en.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "核对可访问的原始公告或发行信息",
+    "id": "X004",
+    "title": "アイドルマスター Splash Red for ディアリースターズ 第3巻限定版ドラマCD",
+    "brand": "Dearly Stars",
+    "brands": [
+      "Dearly Stars"
+    ],
+    "year": 2011,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "漫画附剧",
+    "scope": "附属与特典",
+    "difficulty": "中",
+    "difficultyReason": "三条主线同日发行，需分别对应各自的广播剧。",
+    "note": "2011 年 7 月 27 日随日高爱篇第三卷发行的原创广播剧。",
+    "evidence": "含一手来源",
+    "sources": [
+      {
+        "url": "https://data.ichijinsha.co.jp/detail/75806250",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://data.ichijinsha.co.jp/month/2011-07",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://imasnews765.com/?p=2379",
+        "host": "imasnews765.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [],
+    "parentId": "B007",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター Splash Red for ディアリースターズ"
+  },
+  {
+    "reason": "核对可访问的原始公告或发行信息",
+    "id": "X005",
+    "title": "アイドルマスター Innocent Blue for ディアリースターズ 第3巻限定版ドラマCD",
+    "brand": "Dearly Stars",
+    "brands": [
+      "Dearly Stars"
+    ],
+    "year": 2011,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "漫画附剧",
+    "scope": "附属与特典",
+    "difficulty": "中",
+    "difficultyReason": "三条主线同日发行，需分别对应各自的广播剧。",
+    "note": "2011 年 7 月 27 日随水谷绘理篇第三卷发行的原创广播剧。",
+    "evidence": "含一手来源",
+    "sources": [
+      {
+        "url": "https://data.ichijinsha.co.jp/detail/75806252",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://data.ichijinsha.co.jp/month/2011-07",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://imasnews765.com/?p=2379",
+        "host": "imasnews765.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [],
+    "parentId": "B008",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター Innocent Blue for ディアリースターズ"
+  },
+  {
+    "reason": "核对可访问的原始公告或发行信息",
+    "id": "X006",
+    "title": "アイドルマスター Neue Green for ディアリースターズ 第3巻限定版ドラマCD",
+    "brand": "Dearly Stars",
+    "brands": [
+      "Dearly Stars"
+    ],
+    "year": 2011,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "漫画附剧",
+    "scope": "附属与特典",
+    "difficulty": "中",
+    "difficultyReason": "三条主线同日发行，需分别对应各自的广播剧。",
+    "note": "2011 年 7 月 27 日随秋月凉篇第三卷发行的原创广播剧。",
+    "evidence": "含一手来源",
+    "sources": [
+      {
+        "url": "https://data.ichijinsha.co.jp/detail/75806254",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://data.ichijinsha.co.jp/month/2011-07",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://imasnews765.com/?p=2379",
+        "host": "imasnews765.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [],
+    "parentId": "B009",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター Neue Green for ディアリースターズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B021",
+    "title": "アイドルマスター シンデレラガールズ 本日のデレラジさん",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2012,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "杂志短漫",
+    "scope": "作品与系列",
+    "difficulty": "高",
+    "difficultyReason": "核实每篇的实际首刊信息。",
+    "note": "与《本日のアイドルさん》合本，独立题名。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Idolmaster_media",
+        "host": "en.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B096",
+    "title": "THE IDOLM@STER LIVE in SLOT! PERFECT COLLECTION",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": 2012,
+    "yearBasis": "首发或首播",
+    "category": "其他出版物",
+    "kind": "机台资料集",
+    "scope": "资料出版物",
+    "difficulty": "中",
+    "difficultyReason": "标题含 LIVE，实际对应机台。",
+    "note": "ISBN 978-4-77-781062-8。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_The_Idolmaster_media",
+        "host": "en.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://www.1999.co.jp/10202376",
+        "host": "1999.co.jp",
+        "type": "流通平台",
+        "http": 403,
+        "check": "需换渠道复查"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B047",
+    "title": "シンデレラガールズ劇場 拡大版",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2013,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "游戏内漫画",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "已停服，检索旧刊与存档。",
+    "note": "常规五格以外的扩展形式。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G010",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シンデレラガールズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R087",
+    "title": "THE IDOLM@STER ミュージックディスクコレクション",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": 2013,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "景品附剧",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "需从各盘识别剧情与重录内容",
+    "note": "按一番赏景品系列归档，拆出角色剧情。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA%E3%81%AE%E4%BD%9C%E5%93%81%E4%B8%80%E8%A6%A7",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R156",
+    "title": "アイドルマスター シンデレラガールズ コミックアンソロジー ドラマCD",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2013,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "漫画附剧",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "需按属性对照限定版并补查出版方目录",
+    "note": "按三种属性发行的漫画选集各第 2 卷所附剧情。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://imasnews765.com/?p=7836",
+        "host": "imasnews765.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://himanaossan.blog134.fc2.com/blog-entry-3356.html",
+        "host": "himanaossan.blog134.fc2.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "核对可访问的原始公告或发行信息",
+    "id": "B055",
+    "title": "みりおんコミックシアター",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2014,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "游戏内五格",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "游戏已停服，分册还原篇目。",
+    "note": "GREE 游戏内五格，部分随纸质漫画特装版收录。",
+    "evidence": "含一手来源",
+    "sources": [
+      {
+        "url": "https://data.ichijinsha.co.jp/detail/75808326",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%83%9F%E3%83%AA%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%96!",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [],
+    "eventIds": []
+  },
+  {
+    "reason": "核实是否属于正式作品及收录边界",
+    "id": "V065",
+    "title": "アイドルマスター ミリオンライブ！ 1周年記念SRカード スペシャルアニメーション",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2014,
+    "yearBasis": "首发或首播",
+    "category": "动画",
+    "kind": "游戏内特典动画",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "原服务已结束，需核实留存画面",
+    "note": "GREE版一周年卡牌附短动画，先挂到游戏下，独立剧情待核。",
+    "evidence": "范围待核",
+    "sources": [
+      {
+        "url": "https://idolmaster.jp/blog/?m=20140227",
+        "host": "idolmaster.jp",
+        "type": "官方",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://music765plus.com/%E3%83%9F%E3%83%AA%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%96_%E3%82%A2%E3%83%8B%E3%83%A1%E9%96%A2%E9%80%A3PV%E3%83%A1%E3%83%A2",
+        "host": "music765plus.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "核定范围"
+    ],
+    "parentId": "G013",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B116",
+    "title": "アニメ放映記念 応援1コマ",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2015,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "游戏内单格",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "限时企划与常设作品需区分。",
+    "note": "原版社交游戏纪念电视播出的限时单格。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://imas-cg.net/%E3%80%90%E3%83%A2%E3%83%90%E3%83%9E%E3%82%B9%E3%80%91%E3%80%8A%E3%82%A2%E3%83%8B%E3%83%A1%E6%94%BE%E6%98%A0%E8%A8%98%E5%BF%B5%E3%80%8B%E3%80%8C%E5%BF%9C%E6%8F%B41%E3%82%B3%E3%83%9E%E3%80%8D%E5%85%AC%E9%96%8B%EF%BC%81.html",
+        "host": "imas-cg.net",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B117",
+    "title": "アイドルマスター シンデレラガールズ スターライトステージ 1コマ劇場",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2015,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "游戏内单格",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "分散在角色条目下，需逐篇统计。",
+    "note": "加载画面的角色短漫。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA_%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://kazukipk.blog.fc2.com/blog-entry-82.html",
+        "host": "kazukipk.blog.fc2.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G020",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シンデレラガールズ スターライトステージ"
+  },
+  {
+    "reason": "核实是否属于正式作品及收录边界",
+    "id": "B044",
+    "title": "アイドルマスターシリーズぷろとん4コマ集2005-2015",
+    "brand": "跨企划",
+    "brands": [
+      "跨企划"
+    ],
+    "year": 2016,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "电子选集",
+    "scope": "作品与系列",
+    "difficulty": "高",
+    "difficultyReason": "需核对授权范围及旧刊重复篇。",
+    "note": "作者说明已签署授权，待核实际发行页与日期。",
+    "evidence": "范围待核",
+    "sources": [
+      {
+        "url": "https://tonburi.exblog.jp/25890755/",
+        "host": "tonburi.exblog.jp",
+        "type": "公告／账号",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA%E3%81%AE%E4%BD%9C%E5%93%81%E4%B8%80%E8%A6%A7",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "核定范围",
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R054",
+    "title": "デレステチャレンジ！",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2016,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "网络节目",
+    "scope": "作品与系列",
+    "difficulty": "中",
+    "difficultyReason": "核对分期、改名及公开范围",
+    "note": "以《星光舞台》游戏挑战为主题",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://bangumi.imas-db.jp/title/299",
+        "host": "bangumi.imas-db.jp",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "补可读的作品页或发行记录",
+    "id": "S043",
+    "title": "315カレープロデュース！",
+    "brand": "SideM",
+    "brands": [
+      "SideM"
+    ],
+    "year": 2016,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "原服务已结束，需核对留档范围和活动内的虚构设定。",
+    "note": "社交游戏内四月特别企划。保留当年活动名，后续按剧情与玩法分拆。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://wikiwiki.jp/sidem/%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A",
+        "host": "wikiwiki.jp",
+        "type": "百科／资料库",
+        "http": 403,
+        "check": "需换渠道复查"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G016",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター SideM"
+  },
+  {
+    "reason": "补可读的作品页或发行记录",
+    "id": "B118",
+    "title": "アイドルマスター ミリオンライブ！ シアターデイズ 1コマ漫画",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2017,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "游戏内单格",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "需补核游戏内正式称呼及每篇上线日。",
+    "note": "《剧场时光》加载画面单格漫画，按功能名归档。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamezet.net/theaterdays/73608/",
+        "host": "gamezet.net",
+        "type": "社区／其他",
+        "http": 403,
+        "check": "需换渠道复查"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "V039",
+    "title": "アイドルマスター シンデレラガールズ劇場「ボヨンの回」",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2017,
+    "yearBasis": "首发或首播",
+    "category": "动画",
+    "kind": "影碟短篇",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "影碟店目录需原盘复核",
+    "note": "第1季第2卷附赠。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://dist.joshinweb.jp/dp/4571436934642.html",
+        "host": "dist.joshinweb.jp",
+        "type": "流通平台",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://www.amiami.jp/top/detail/detail?gcode=MED-DVD2-36145-R",
+        "host": "amiami.jp",
+        "type": "流通平台",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "V029",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シンデレラガールズ劇場 1st SEASON"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B048",
+    "title": "シンデレラガールズ劇場わいど☆",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2018,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "游戏内漫画",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "单独编号，勿与旧五格合并。",
+    "note": "Starlight Stage 内另行刊载。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G020",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シンデレラガールズ スターライトステージ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B052",
+    "title": "アイドルマスター シンデレラガールズ WILD WIND GIRL Burning Road",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2018,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "番外连载",
+    "scope": "作品与系列",
+    "difficulty": "中",
+    "difficultyReason": "与正篇合本对照。",
+    "note": "月刊少年チャンピオン刊载的独立题名番外。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "核实是否属于正式作品及收录边界",
+    "id": "R080",
+    "title": "アイドルマスター.KR 公式ニコニコチャンネル（キャスト同時視聴）",
+    "brand": ".KR",
+    "brands": [
+      ".KR"
+    ],
+    "year": 2018,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "观影节目",
+    "scope": "作品与系列",
+    "difficulty": "高",
+    "difficultyReason": "节目存档和正式期数待查，频道名暂代标题",
+    "note": "日本官方频道开设时与韩国演员连线，同步观看剧集。",
+    "evidence": "范围待核",
+    "sources": [
+      {
+        "url": "https://imasnews765.com/?p=19367",
+        "host": "imasnews765.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "核定范围",
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S023",
+    "title": "FISHER DAYS ～失われた楽譜～",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2018,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "补可读的作品页或发行记录",
+    "id": "S045",
+    "title": "集める！デザイン！建てる！理由あって事務所建設！",
+    "brand": "SideM",
+    "brands": [
+      "SideM"
+    ],
+    "year": 2018,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "原服务已结束，需核对留档范围和活动内的虚构设定。",
+    "note": "社交游戏内四月特别企划。保留当年活动名，后续按剧情与玩法分拆。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://wikiwiki.jp/sidem/%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A",
+        "host": "wikiwiki.jp",
+        "type": "百科／资料库",
+        "http": 403,
+        "check": "需换渠道复查"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G016",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター SideM"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "V043",
+    "title": "アイドルマスター シンデレラガールズ劇場「ニュージェネレーションの回」",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2018,
+    "yearBasis": "首发或首播",
+    "category": "动画",
+    "kind": "影碟短篇",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "二级商品目录需原盘复核",
+    "note": "第2季第3卷附赠，含「夢の先の夢」「星はここに」「いつかの私、今の私」。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://www.kinokuniya.co.jp/f/dsg-10-4571436940490",
+        "host": "kinokuniya.co.jp",
+        "type": "流通平台",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "V029",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シンデレラガールズ劇場 1st SEASON"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B054",
+    "title": "アイドルマスター シンデレラガールズ U149 第3芸能課だよ",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2019,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "网络短漫",
+    "scope": "作品与系列",
+    "difficulty": "高",
+    "difficultyReason": "分离正篇、社媒番外及改编。",
+    "note": "サイコミ官方账号发布的衍生短漫。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC_%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%AB%E3%82%BA",
+        "host": "ja.wikipedia.org",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://note.com/ext/n/n0d3662b66e03",
+        "host": "note.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R055",
+    "title": "デレマスチャンネル 2nd season",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2019,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "广播节目",
+    "scope": "作品与系列",
+    "difficulty": "中",
+    "difficultyReason": "停服后的回看与节目编号需另核",
+    "note": "游戏内虚构角色广播第二季",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://bangumi.imas-db.jp/title/555",
+        "host": "bangumi.imas-db.jp",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S022",
+    "title": "出撃！アイドルヒーローズ",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2019,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "B046",
+    "title": "スタマス4コマ",
+    "brand": "跨企划",
+    "brands": [
+      "跨企划"
+    ],
+    "year": 2020,
+    "yearBasis": "首发或首播",
+    "category": "漫画",
+    "kind": "网络四格",
+    "scope": "作品与系列",
+    "difficulty": "高",
+    "difficultyReason": "从分散社媒核实首话、篇号。",
+    "note": "《星耀季节》四格，首话「四季折々」，2020 年 10 月开始。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/idolmaster/comments/j79e2z",
+        "host": "reddit.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://note.com/a_harukagakkai/n/na970c1828673",
+        "host": "note.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G033",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター スターリットシーズン"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S024",
+    "title": "超ビーチバレー ～超全国大会編～",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2020,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S030",
+    "title": "屋台を救え！焼きそば☆花火団",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2020,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/472238",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S031",
+    "title": "HARMONIZER",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2020,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/472332",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "补可读的作品页或发行记录",
+    "id": "S047",
+    "title": "防衛機構P.A.S.S.I.O.N ～翔べ！315カイザー～",
+    "brand": "SideM",
+    "brands": [
+      "SideM"
+    ],
+    "year": 2020,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "原服务已结束，需核对留档范围和活动内的虚构设定。",
+    "note": "社交游戏内四月特别企划。保留当年活动名，后续按剧情与玩法分拆。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://wikiwiki.jp/sidem/%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A",
+        "host": "wikiwiki.jp",
+        "type": "百科／资料库",
+        "http": 403,
+        "check": "需换渠道复查"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G016",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター SideM"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S051",
+    "title": "Secret×Rose",
+    "brand": "闪耀色彩",
+    "brands": [
+      "闪耀色彩"
+    ],
+    "year": 2020,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "核实不同分支、初次公开年及后续回看方式。",
+    "note": "enza 版四月特别企划。主线设定与特别企划分开索引。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://wikiwiki.jp/shinycolors/Secret%20x%20Rose",
+        "host": "wikiwiki.jp",
+        "type": "百科／资料库",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://www.setandset.com/archives/scendlessloop2020.html",
+        "host": "setandset.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G028",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シャイニーカラーズ"
+  },
+  {
+    "reason": "核实是否属于正式作品及收录边界",
+    "id": "V052",
+    "title": "アイドルマスター シンデレラガールズ 9周年記念PV",
+    "brand": "灰姑娘女孩",
+    "brands": [
+      "灰姑娘女孩"
+    ],
+    "year": 2020,
+    "yearBasis": "首发或首播",
+    "category": "动画",
+    "kind": "周年宣传短片",
+    "scope": "附属与特典",
+    "difficulty": "中",
+    "difficultyReason": "与周年活动宣传区分",
+    "note": "官方周年纪念影像，独立叙事范围待复核。",
+    "evidence": "范围待核",
+    "sources": [
+      {
+        "url": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20201128_3",
+        "host": "cinderella-library.idolmaster-official.jp",
+        "type": "官方",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ysiE6YutMY0",
+        "host": "youtube.com",
+        "type": "公告／账号",
+        "http": null,
+        "check": "未做批量探测"
+      }
+    ],
+    "actions": [
+      "核定范围"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R026",
+    "title": "〖AP生配信〗Pのみ。",
+    "brand": "跨企划",
+    "brands": [
+      "跨企划"
+    ],
+    "year": 2021,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "网络节目",
+    "scope": "作品与系列",
+    "difficulty": "中",
+    "difficultyReason": "核对分期、改名及公开范围",
+    "note": "频道工作人员主持的制作人节目",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://bangumi.imas-db.jp/title/812",
+        "host": "bangumi.imas-db.jp",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R027",
+    "title": "アイマスch ラジオ定例",
+    "brand": "跨企划",
+    "brands": [
+      "跨企划"
+    ],
+    "year": 2021,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "广播节目",
+    "scope": "作品与系列",
+    "difficulty": "中",
+    "difficultyReason": "核对分期、改名及公开范围",
+    "note": "官方频道的定期交流栏目",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://bangumi.imas-db.jp/title/818",
+        "host": "bangumi.imas-db.jp",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S025",
+    "title": "ミリ女ファイト！",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2021,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S032",
+    "title": "4らぐ めいくあっぷ！",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2021,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/472450",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S033",
+    "title": "Jelly PoP Drops!",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2021,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/472585",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S034",
+    "title": "GENKAI×SPEED!!トゥインクルパトロール",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2021,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/472716",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S035",
+    "title": "ミラーリング・ティーパーティ",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2021,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/472840",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "补可读的作品页或发行记录",
+    "id": "S048",
+    "title": "高い空！ 広い土地！ 理由あって無人島開拓！",
+    "brand": "SideM",
+    "brands": [
+      "SideM"
+    ],
+    "year": 2021,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "原服务已结束，需核对留档范围和活动内的虚构设定。",
+    "note": "社交游戏内四月特别企划。保留当年活动名，后续按剧情与玩法分拆。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://wikiwiki.jp/sidem/%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A",
+        "host": "wikiwiki.jp",
+        "type": "百科／资料库",
+        "http": 403,
+        "check": "需换渠道复查"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G016",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター SideM"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S052",
+    "title": "World×Code",
+    "brand": "闪耀色彩",
+    "brands": [
+      "闪耀色彩"
+    ],
+    "year": 2021,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "核实不同分支、初次公开年及后续回看方式。",
+    "note": "enza 版四月特别企划。主线设定与特别企划分开索引。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://dengekionline.com/articles/74281/",
+        "host": "dengekionline.com",
+        "type": "新闻／报道",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G028",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シャイニーカラーズ"
+  },
+  {
+    "reason": "核对可访问的原始公告或发行信息",
+    "id": "X008",
+    "title": "THE IDOLM@STER MILLION LIVE! THEATER DAYS Brand New Song 特装版オリジナルドラマ",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2021,
+    "yearBasis": "首发或首播",
+    "category": "有声作品",
+    "kind": "漫画附剧",
+    "scope": "附属与特典",
+    "difficulty": "中",
+    "difficultyReason": "按首个含剧情的特装卷起算，排除只收录歌曲的附盘。",
+    "note": "第四卷起有 FleurS 原创广播剧，第六卷也附有原创故事。",
+    "evidence": "含一手来源",
+    "sources": [
+      {
+        "url": "https://data.ichijinsha.co.jp/detail/75801730",
+        "host": "data.ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://www.ichijinsha.co.jp/special/mbns/",
+        "host": "ichijinsha.co.jp",
+        "type": "出版发行／制作",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://www.music765plus.com/MILLION_LIVE%21_%E3%82%B3%E3%83%9F%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AECD",
+        "host": "music765plus.com",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [],
+    "parentId": "B059",
+    "eventIds": [],
+    "parentTitle": "THE IDOLM@STER MILLION LIVE! THEATER DAYS Brand New Song"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S026",
+    "title": "美咲ちゃんメーカー",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2022,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S036",
+    "title": "クリスカ ふたりのレターメイズ",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2022,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/473011",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S037",
+    "title": "Everlasting Maze",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2022,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/473184",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S038",
+    "title": "＼トモダチあつまれ！／ピコピコせんせーしょん",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2022,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/536436",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S049",
+    "title": "夢か現か!?にゃんて素敵な315!!!ごはん",
+    "brand": "SideM",
+    "brands": [
+      "SideM"
+    ],
+    "year": 2022,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "原服务已结束，需核对留档范围和活动内的虚构设定。",
+    "note": "社交游戏内四月特别企划。保留当年活动名，后续按剧情与玩法分拆。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://wikiwiki.jp/sidem/%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A",
+        "host": "wikiwiki.jp",
+        "type": "百科／资料库",
+        "http": 403,
+        "check": "需换渠道复查"
+      },
+      {
+        "url": "https://imas-history.com/entry/2025/05/02/102707",
+        "host": "imas-history.com",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G016",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター SideM"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S053",
+    "title": "DETECTIVE × MURDER",
+    "brand": "闪耀色彩",
+    "brands": [
+      "闪耀色彩"
+    ],
+    "year": 2022,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "核实不同分支、初次公开年及后续回看方式。",
+    "note": "enza 版四月特别企划。主线设定与特别企划分开索引。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://imas-history.com/entry/2025/05/02/102707",
+        "host": "imas-history.com",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G028",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シャイニーカラーズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S058",
+    "title": "アンユーズアルライブ2022",
+    "brand": "跨企划",
+    "brands": [
+      "跨企划"
+    ],
+    "year": 2022,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "还原初次开放时间与复刻记录，核对是否保留完整剧情。",
+    "note": "按首次公开年登记，同一内容后续常驻或复刻不重复计数。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://imas-history.com/entry/2025/05/02/102707",
+        "host": "imas-history.com",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G032",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ポップリンクス"
+  },
+  {
+    "reason": "核对可访问的原始公告或发行信息",
+    "id": "R078",
+    "title": "【Official Lesson】アイドル育成プロジェクト vα-liv",
+    "brand": "vα-liv",
+    "brands": [
+      "vα-liv"
+    ],
+    "year": 2023,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "网络节目",
+    "scope": "作品与系列",
+    "difficulty": "高",
+    "difficultyReason": "需区分前后篇、测评与出道后的节目",
+    "note": "邀请讲师为三位候补生开展不同主题课程。",
+    "evidence": "其他来源",
+    "sources": [
+      {
+        "url": "https://www.youtube.com/watch?v=vvCB6efpkm8",
+        "host": "youtube.com",
+        "type": "公告／账号",
+        "http": null,
+        "check": "未做批量探测"
+      },
+      {
+        "url": "https://bangumi.imas-db.jp/title/966/program",
+        "host": "bangumi.imas-db.jp",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S027",
+    "title": "アイドルスペースウォーズ",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2023,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S039",
+    "title": "ドラマティック・エモーション ～クール系ソリティア～",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2023,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/786745",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "R034",
+    "title": "THE IDOLM@STER MILLION LIVE! シアター通信",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2024,
+    "yearBasis": "首发或首播",
+    "category": "广播与节目",
+    "kind": "网络节目",
+    "scope": "作品与系列",
+    "difficulty": "中",
+    "difficultyReason": "核对分期、改名及公开范围",
+    "note": "百万现场动画后续节目",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://bangumi.imas-db.jp/title/1002",
+        "host": "bangumi.imas-db.jp",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "eventIds": []
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S028",
+    "title": "シークレットパズル～5つの秘宝～",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2024,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S040",
+    "title": "ギブミーティアラ",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2024,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/887150",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S054",
+    "title": "大崎甜花を起こせ",
+    "brand": "闪耀色彩",
+    "brands": [
+      "闪耀色彩"
+    ],
+    "year": 2024,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "核实不同分支、初次公开年及后续回看方式。",
+    "note": "enza 版四月特别企划。主线设定与特别企划分开索引。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://imas-history.com/entry/2025/10/22/111114",
+        "host": "imas-history.com",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G028",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シャイニーカラーズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S057",
+    "title": "4lternative 1dentity",
+    "brand": "闪耀色彩",
+    "brands": [
+      "闪耀色彩"
+    ],
+    "year": 2024,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "还原初次开放时间与复刻记录，核对是否保留完整剧情。",
+    "note": "按首次公开年登记，同一内容后续常驻或复刻不重复计数。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://imas-history.com/entry/2025/10/22/111114",
+        "host": "imas-history.com",
+        "type": "百科／资料库",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G036",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シャイニーカラーズ Song for Prism"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S029",
+    "title": "THEATER MAZE ～Play PAC-MAN!～",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2025,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S041",
+    "title": "ハルマチ Say cheese！～カメラで撮ってよ。～",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2025,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随曲目活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/907349",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S055",
+    "title": "SCHOOL/BIZARRE",
+    "brand": "闪耀色彩",
+    "brands": [
+      "闪耀色彩"
+    ],
+    "year": 2025,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "核实不同分支、初次公开年及后续回看方式。",
+    "note": "enza 版四月特别企划。主线设定与特别企划分开索引。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gameo.jp/imassc/148125",
+        "host": "gameo.jp",
+        "type": "社区／其他",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G028",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シャイニーカラーズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S042",
+    "title": "<～BATTLE OF MASCOT外伝～>ハイパーやみらびランドQ",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2026,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "游戏内小游戏",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "社区攻略保留了活动记录，需补游戏内公告并对照首次开放日。",
+    "note": "最初随四月限定活动开放。游戏角常驻日期另记。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://gamerch.com/imasml-theater/471976",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      },
+      {
+        "url": "https://gamerch.com/imasml-theater/977458",
+        "host": "gamerch.com",
+        "type": "百科／资料库",
+        "http": 202,
+        "check": "已受理，正文需复核"
+      }
+    ],
+    "actions": [
+      "补一手出处",
+      "复查链接"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S056",
+    "title": "BLEND / MIX",
+    "brand": "闪耀色彩",
+    "brands": [
+      "闪耀色彩"
+    ],
+    "year": 2026,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "高",
+    "difficultyReason": "核实不同分支、初次公开年及后续回看方式。",
+    "note": "enza 版四月特别企划。主线设定与特别企划分开索引。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://www.famitsu.com/article/202604/70470",
+        "host": "famitsu.com",
+        "type": "新闻／报道",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G028",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター シャイニーカラーズ"
+  },
+  {
+    "reason": "追查发行方、制作方或第二个独立可靠来源",
+    "id": "S059",
+    "title": "4月1日のドリームステージ",
+    "brand": "学园偶像大师",
+    "brands": [
+      "学园偶像大师"
+    ],
+    "year": 2026,
+    "yearBasis": "首次开放",
+    "category": "游戏",
+    "kind": "限时特别企划",
+    "scope": "游戏内单元",
+    "difficulty": "中",
+    "difficultyReason": "还原初次开放时间与复刻记录，核对是否保留完整剧情。",
+    "note": "按首次公开年登记，同一内容后续常驻或复刻不重复计数。",
+    "evidence": "仅二手线索",
+    "sources": [
+      {
+        "url": "https://dengekionline.com/article/202604/70525",
+        "host": "dengekionline.com",
+        "type": "新闻／报道",
+        "http": 200,
+        "check": "请求成功"
+      }
+    ],
+    "actions": [
+      "补一手出处"
+    ],
+    "parentId": "G037",
+    "eventIds": [],
+    "parentTitle": "学園アイドルマスター"
+  },
+  {
+    "reason": "核实是否属于正式作品及收录边界",
+    "id": "V088",
+    "title": "アイドルマスター ミリオンライブ！ シアターデイズ 9周年特別PV",
+    "brand": "百万现场",
+    "brands": [
+      "百万现场"
+    ],
+    "year": 2026,
+    "yearBasis": "首发或首播",
+    "category": "动画",
+    "kind": "游戏纪念影像",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "先作为游戏附属影像，核实原创段落后再定是否独立展示",
+    "note": "万代及官方频道发布的周年影像，署名包含MR制作团队，独立叙事范围待核。",
+    "evidence": "范围待核",
+    "sources": [
+      {
+        "url": "https://prtimes.jp/main/html/rd/p/000002236.000051316.html",
+        "host": "prtimes.jp",
+        "type": "新闻／报道",
+        "http": 200,
+        "check": "请求成功"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ClFlJcOY8jE",
+        "host": "youtube.com",
+        "type": "公告／账号",
+        "http": null,
+        "check": "未做批量探测"
+      }
+    ],
+    "actions": [
+      "核定范围",
+      "补一手出处"
+    ],
+    "parentId": "G025",
+    "eventIds": [],
+    "parentTitle": "アイドルマスター ミリオンライブ！ シアターデイズ"
+  },
+  {
+    "reason": "核实是否属于正式作品及收录边界",
+    "id": "B127",
+    "title": "ゲーマガファンクラブ（ぷろとん）",
+    "brand": "765 本家",
+    "brands": [
+      "765 本家"
+    ],
+    "year": null,
+    "yearBasis": "年份待核",
+    "category": "漫画",
+    "kind": "杂志四格",
+    "scope": "附属与特典",
+    "difficulty": "高",
+    "difficultyReason": "需复核原刊版权页。",
+    "note": "根据作者列出的旧作篇名登记，待核原连载刊号及监修。",
+    "evidence": "范围待核",
+    "sources": [
+      {
+        "url": "https://tonburi.exblog.jp/25890755/",
+        "host": "tonburi.exblog.jp",
+        "type": "公告／账号",
+        "http": 403,
+        "check": "需换渠道复查"
+      }
+    ],
+    "actions": [
+      "核定范围",
+      "补一手出处",
+      "核首发年",
+      "复查链接"
+    ],
+    "eventIds": []
+  }
+]

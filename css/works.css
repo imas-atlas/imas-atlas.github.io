@@ -1,0 +1,105 @@
+/* Works shares the site header, type scale and light-blue controls. */
+#wk-content,.wk-shell,.wk-linked{min-width:0;overflow-wrap:anywhere}
+#list.wk-shell{display:block;margin:0 auto;padding:24px 0 56px;color:#19365a;max-width:1240px;width:100%}
+.wk-shell h1,.wk-shell h2,.wk-shell p,.wk-linked p{margin:0;letter-spacing:0;line-height:1.5}
+.wk-shell h1{font-size:clamp(24px,2.4vw,34px);font-weight:800}
+.wk-shell h2{font-size:21px;display:flex;align-items:center;gap:9px}
+.wk-shell h2:before{content:'✦';color:#30a4f2}
+.wk-shell h2 span,.wk-shell small,.wk-shell .wk-native,.wk-title p,.wk-linked p{color:#58708e;font-size:14px;font-weight:500}
+.wk-title,.wk-count,.wk-strip>div:first-child,.wk-turn{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.wk-title{margin-bottom:23px}
+.wk-title h1{color:#103564}
+.wk-title label{display:flex;align-items:center;gap:10px;padding:0 17px;background:#f6faff;border:1px solid #cfdff1;border-radius:26px;width:min(45%,420px);color:#567799}
+.wk-title label:focus-within{outline:2px solid #438fea}
+.wk-title input{border:0;outline:none;box-shadow:none;background:transparent;font:inherit;color:#163b68;width:100%;min-width:0;padding:13px 0}
+.wk-types,.wk-filters,.wk-store,.wk-pills,.wk-crumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.wk-types{border-bottom:1px solid #e2edf8;padding-bottom:12px;margin-bottom:13px}
+.wk-shell button,.wk-shell select,.wk-shell a,.wk-pills button,.wk-pills>span{white-space:normal;overflow-wrap:anywhere;max-width:100%;height:auto;min-width:0;line-height:1.5;cursor:pointer;border:0;border-radius:11px;padding:9px 14px;font-size:15px;font-weight:650;color:#205e9e;background:#eff7ff;text-decoration:none;transition:background .16s,box-shadow .16s}
+.wk-pills>span{cursor:default}
+.wk-shell .wk-types button{background:transparent;font-size:16px}
+.wk-shell button[aria-pressed=true],.wk-shell .wk-store a{background:#1166d8;color:white}
+.wk-shell a{display:inline-flex;align-items:center;gap:6px}
+.wk-shell .wk-filters button,.wk-shell select,.wk-pills button,.wk-shell .wk-pills button{background:white;border:1px solid #dce8f5;font-size:14px;padding:8px 11px}
+.wk-shell button:hover,.wk-shell a:hover,.wk-pills button:hover{box-shadow:0 2px 9px #2466ae22;color:#104eae;background:#e4f3ff}
+.wk-shell button:focus-visible,.wk-linked button:focus-visible{outline:3px solid #499eff;outline-offset:-3px}
+.wk-matches,.wk-strip,.wk-block,.wk-count{margin-top:26px}
+.wk-strip{padding:17px 18px 0;border-radius:20px;background:linear-gradient(114deg,#eaf8ff,#f3f3ff)}
+.wk-strip button[data-wk],.wk-count button,.wk-crumb button,.wk-turn button{background:transparent;padding:7px 3px;color:#1465bd}
+.wk-rail{display:flex;gap:15px;overflow-x:auto;padding:12px 3px 17px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#b9d6f1 transparent}
+.wk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+.wk-shell .wk-card{display:flex;text-align:left;align-items:stretch;background:white;border:1px solid #dce8f4;padding:0;overflow:hidden;color:#19375d;box-shadow:0 2px 7px #416ca009;border-radius:15px}
+.wk-shell .wk-card:hover{border-color:#8abafa;background:#fff;box-shadow:0 4px 14px #4f86bd22}
+.wk-shell .wk-rail .wk-card{scroll-snap-align:start;flex:0 0 230px;flex-direction:column;gap:0}
+.wk-meta{display:flex;flex:1;flex-direction:column;gap:7px;padding:13px;min-width:0}
+.wk-card small{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;color:#305f91;font-size:12px}
+.wk-card i{font-style:normal;background:#edf6ff;color:#1e62ad;border-radius:6px;padding:1px 6px}
+.wk-meta strong{font-weight:730;font-size:16px}
+.wk-meta>span{margin-top:auto;color:#607691;font-size:13px;font-weight:500}
+.wk-art{--t:#286bb4;--b:#e6f6ff;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:7px;flex:none;width:24%;color:var(--t);background:linear-gradient(150deg,#f6fbff,var(--b));font-size:12px;text-align:center;padding:5px}
+.wk-art[data-medium="动画"]{--t:#7450ab;--b:#efe6ff}
+.wk-art[data-medium="漫画"]{--t:#b04777;--b:#ffeaf3}
+.wk-art[data-medium="游戏"]{--t:#167970;--b:#d6f8f2}
+.wk-art[data-medium="广播与音声"]{--t:#6356ae;--b:#e5eaff}
+.wk-art[data-medium="影视与舞台"]{--t:#984822;--b:#ffeee4}
+.wk-art[data-medium="小说与故事"]{--t:#2b7292;--b:#d5f6ff}
+.wk-image{position:relative;padding:0}
+.wk-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.wk-grid .wk-image{width:32%}
+.wk-rail .wk-art{width:100%;aspect-ratio:1.9}
+.wk-more,.wk-empty{text-align:center;padding:16px}
+.wk-crumb{margin-bottom:14px}
+.wk-head,.wk-episode,.wk-block{border-radius:22px;background:white;padding:clamp(17px,3vw,36px);border:1px solid #dce8f4}
+.wk-head{display:grid;grid-template-columns:36% minmax(0,1fr);gap:32px;align-items:start;background:linear-gradient(130deg,#f1f9ff,#fff 60%)}
+.wk-head .wk-art{width:100%;aspect-ratio:1.5;border-radius:16px;overflow:hidden;font-size:21px}
+.wk-head p,.wk-episode p{margin-top:10px;line-height:1.85;font-size:16px}
+.wk-head .wk-facts{font-size:15px;color:#175da8;font-weight:620}
+.wk-head h1,.wk-episode h1{font-size:clamp(23px,2.1vw,30px);margin:7px 0}
+.wk-pills,.wk-store,.wk-sources,.wk-linked,.wk-chapters{margin-top:14px}
+.wk-store{margin-bottom:9px}
+.wk-sources summary,.wk-scene summary,.wk-episode summary,.wk-linked summary{cursor:pointer;font-size:15px;color:#205f9f;font-weight:650;padding:8px 0}
+.wk-sources a{margin:6px 5px 0 0;font-size:13px;text-align:left}
+.wk-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.wk-chapters button{background:#f5f9ff;color:#173960;display:grid;grid-template-columns:32px 1fr 19px;align-items:center;text-align:left;gap:6px;padding:15px}
+.wk-chapters button b,.wk-chapters button svg{color:#126bd1}
+.wk-episode{max-width:880px;margin:auto}
+.wk-turn{margin-bottom:20px}
+.wk-turn:last-child{margin:12px 0 0}
+.wk-episode h2{margin-top:26px;font-size:19px}
+.wk-scene,.wk-linked{background:#f3f8ff;border-radius:12px;padding:8px 17px;margin:17px 0}
+.wk-linked[open],.wk-scene[open]{padding-bottom:15px}
+.wk-linked[open]>div{margin-top:10px}
+.wk-episode ul{padding:0;list-style:none}
+.wk-episode li{padding:14px 0;display:grid;grid-template-columns:80px minmax(0,1fr);align-items:start;border-bottom:1px solid #e4edf7;gap:10px}
+.wk-episode li>span{background:#ebf5ff;color:#2263ad;border-radius:8px;padding:6px 4px;text-align:center;font-size:14px;font-weight:650}
+.wk-episode li>div>button{padding:4px 0;background:none;text-align:left;color:#075ec7;font-size:17px}
+.wk-episode li p{font-size:15px;margin:3px 0}
+.wk-episode li small{display:block}
+.wk-episode li .wk-pills{max-height:300px;overflow:auto;overscroll-behavior:contain}
+@media(max-width:1150px){.wk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wk-head{gap:19px}}
+@media(max-width:900px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-types{gap:4px}.wk-shell .wk-types button{padding:8px 10px;font-size:15px}}
+@media(max-width:700px){
+ #list.wk-shell{padding:16px 0 32px}
+ .wk-title{display:block;margin-bottom:12px}
+ .wk-title label{width:100%;margin-top:13px}
+ .wk-title input{padding:10px 0;font-size:16px}
+ .wk-shell .wk-types button{font-size:14px;padding:9px 7px}
+ .wk-filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .wk-shell .wk-filters>select,.wk-shell .wk-filters>button{padding:9px 4px}
+ .wk-strip{padding:10px 10px 0;margin-top:16px}
+ .wk-shell h2{font-size:18px;gap:4px}
+ .wk-strip button[data-wk],.wk-count button{font-size:13px}
+ .wk-shell .wk-rail .wk-card{flex-basis:185px}
+ .wk-meta{gap:5px;padding:11px}
+ .wk-meta strong{font-size:15px}
+ .wk-grid{gap:10px}
+ .wk-head{display:block}
+ .wk-head .wk-art{margin-bottom:17px;aspect-ratio:2}
+ .wk-head .wk-art:not(.wk-image){display:none}
+ .wk-head p,.wk-episode p{font-size:15px}
+ .wk-chapters{grid-template-columns:minmax(0,1fr)}
+ .wk-episode li{grid-template-columns:68px minmax(0,1fr)}
+ .wk-shell .wk-pills button,.wk-pills button{font-size:14px;padding:9px}
+ .wk-turn{gap:6px}
+ .wk-turn button{font-size:14px}
+}
+@media(max-width:565px){.wk-grid{grid-template-columns:minmax(0,1fr)}.wk-meta{padding:12px 14px}}

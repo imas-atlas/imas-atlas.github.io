@@ -20,7 +20,14 @@ async function test(browser,width){
   assert.equal(await p.locator('[data-act=quiz]').count(),0);
   await click('#nav [data-page=guide]');await click('.s-explore [data-guide=start]');
   await click('.ng-tools [data-guide="start/practice"]');await click('.ng-scope[data-guide="start/practice/gk"]');
-  await p.selectOption('#ng-practice-status','start/practice/gk/wait');await click('[data-range="gk/wait"]');
+  // selectOption fires input/change without the click that normally starts a
+  // new history action. Let the scope tap finish its end-of-task callback.
+  await wait('[data-range=gk]');
+  const scope=await p.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve([location.hash,history.length]),0)));
+  assert.equal(scope[0],'#guide/start/practice/gk');
+  await p.selectOption('#ng-practice-status','start/practice/gk/wait');
+  assert.deepEqual(await p.evaluate(()=>[location.hash,history.length]),['#guide/start/practice/gk/wait',scope[1]+1]);
+  await click('[data-range="gk/wait"]');
   assert.deepEqual(await p.evaluate(()=>[quiz.pool.length,quiz.target.length,quiz.pool.map(t=>t.i).sort()]),[4,4,expected]);
   await click('#dialog .close');
   for(const target of ['[data-range=gk]','[data-range=all]','.ng-lanes','.s-explore','.grid .entry']){await p.goBack();await wait(target)}

@@ -155,7 +155,7 @@ body:is(.search-open,[data-view="search"]) #searchbox button:not([hidden]){displ
  #nav button .phone-label,.sn-nav button .phone-label{display:block;font-size:12px}
  #nav button svg,.sn-nav button svg{width:22px;height:22px}
  #nav button.on:after,.sn-nav button.on:after{top:0;bottom:auto;width:29px;height:3px;left:0;right:0;margin:auto}
- #nav button.nw-relations,#nav button.nw-live,.sn-nav button.nw-live,.sn-nav button.nw-relations{display:none}
+ #nav button.nw-more,.sn-nav button.nw-more{display:none}
  body:is(.search-open,[data-view="search"]) .sn-header .s-logo i{display:none}
  body:is(.search-open,[data-view=search]) .sn-header #searchbox{height:39px;margin:auto;max-width:none}
  .s-hero .s-sprinkles{mask-image:linear-gradient(0deg,transparent 29%,black 70%)}

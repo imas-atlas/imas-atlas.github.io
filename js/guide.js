@@ -459,6 +459,7 @@ function createGuide(data,api){
     <div class="ch-related">${tags(e.lineup?'偶像大师出演':'相关企划',e.lineup||e.brands)}${tags('特邀出演',e.guests)}${tags('歌曲关联',e.songBrands,e.songNote)}</div>
    </div>
    ${buttons?`<div class="ch-actions">${buttons}</div>`:''}
+   ${window.AtlasWorks?.forEvent(e.id)||''}
    ${cards||staff?`<div class="ng-row ch-cast">${cards}${staff}</div>`:''}
    ${tuneLink||links?`<div class="ng-row ch-refs">${tuneLink}${links}</div>`:''}
    ${btn('!returnEvents',icon('down',14)+' 回到事件列表','ch-back-list')}</article>`
@@ -537,7 +538,7 @@ function createGuide(data,api){
  function termBlock(t,j,focus=false,k='all'){
   return `<article class="ng-def" ${focus?'id="ng-term-focus"':''}><div>${flag(t.type)}<h3>${esc(t.term)}</h3></div>
   ${t.aliases.length?`<small>${esc(t.aliases.join(' · '))}</small>`:''}
-  <p>${esc(t.body)}</p><div class="ng-row">${t.group?unitButton(units.find(g=>g.name===t.group)):t.node?nodeChip(t.node):''}${source([t.source,t.url])}${focus?(k?btn('!termsBack/'+k,icon('back',14)+' 返回结果','ng-text'):''):btn('terms/'+k+'/'+encodeURIComponent(t.term),'定位词条 '+arrow(),'ng-text')}</div></article>`
+  <p>${esc(t.body)}</p>${focus?(window.AtlasWorks?.forTerm(t.term)||''):''}<div class="ng-row">${t.group?unitButton(units.find(g=>g.name===t.group)):t.node?nodeChip(t.node):''}${source([t.source,t.url])}${focus?(k?btn('!termsBack/'+k,icon('back',14)+' 返回结果','ng-text'):''):btn('terms/'+k+'/'+encodeURIComponent(t.term),'定位词条 '+arrow(),'ng-text')}</div></article>`
  }
  const matchTerm=(t,q)=>[t.term,...t.aliases].some(k=>searchNorm(k).includes(q));
  function termsList(k,v){

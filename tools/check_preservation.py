@@ -204,8 +204,12 @@ def snapshot(read, paths):
     ui = js("ui-index")
     for data in (marks, ui):
         data["signs"] = {key: positions(rows) for key, rows in data["signs"].items()}
+    works = js("works") if "works.js" in paths else {"items": [], "episodes": []}
     authors, signatures, urls, _ = js("creators-data")
     return {
+        "works": index(works["items"]),
+        "workMoments": index(works.get("moments", []), "show"),
+        "episodes": unique((str(e["work"]) + "/" + str(e["no"]), e) for e in works["episodes"]),
         "catalog": catalog, "people": people, "guide": guide, "stories": stories,
         "gender": gender, "genderSources": index(evidence, "atlas_id"),
         "birthdays": index(js("calendar-data")["birthdays"]),

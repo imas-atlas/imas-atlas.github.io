@@ -4,7 +4,7 @@ const page='links',kw='',search=document.getElementById('query');
  const $=s=>document.querySelector(s), icon=Sky.ic, {sites,categories:legacyNames,topics,checked}=window.ATLAS_SITES;
  const html=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const base=location.protocol==='file:'?'../index.html':'../';
- const route={guide:'',idols:'#idols/as',songs:'#songs',relations:'#relations',live:'#live',favs:'#favs'};
+ const route={works:'#works',guide:'',idols:'#idols/as',songs:'#songs',relations:'#relations',live:'#live',favs:'#favs'};
  if(location.protocol==='file:')for(const link of document.querySelectorAll('a[href^="../"]'))link.href=base+link.hash;
  $('#logo').innerHTML=Sky.logo;
  $('#nav').innerHTML=skyTabs('more');

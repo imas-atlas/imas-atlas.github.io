@@ -1044,6 +1044,7 @@ function createLive(data){
     <h1>${esc(omitDay(s.n,s))}${s.sub?'<br>'+esc(omitDay(s.sub,s)):''}</h1><p>${esc(s.v)}</p>
     <div class="lv-acts">${btn('jump','查看歌单 '+icon('down',14),'','lv-primary')}${NaviLibrary.pin(['show',s.id])}</div></div></section>
     ${days.length>1?`<div class="lv-chips lv-days-select">${days.map(t=>btn('switch',esc(t.sub||t.day)+`<small>${when(t).slice(5)}</small>`,`data-show="${t.id}" aria-pressed="${t===s}"`)).join('')}</div>`:''}
+    ${window.AtlasWorks?.forLive(s)||''}
     ${spot?`<p class="lv-highlight">${icon('star',16)}${esc(spot)}</p>`:''}
     <details class="lv-cast"><summary><strong>${s.external?'偶像大师一方':'出演阵容'}　${countCredits(s.cast)}</strong>${faces(s.cast,7,4)}${icon('down',17)}</summary>
     <p class="lv-muted">${s.external?'人数仅计偶像大师一方，其他出演者见对应曲目。':'按角色或演出署名计数。角色登台与声优本人到场有区别。'}${s.pre?.some(i=>s.cast.includes(i))?'预录音源已标记。':''}</p>${castList(s.cast,s,false,true)}
@@ -1116,11 +1117,12 @@ function createLive(data){
  }
  function historyPage(){
   const d=music.get(selected),a=d.live,orig=d.records.filter(isRoster);
-  if(!a.length)return musicHead(d);
+  const head=musicHead(d)+(window.AtlasWorks?.forSong(d.key)||'');
+  if(!a.length)return head;
   const rows=a.filter(({r,s})=>passes(r,s)&&(!historyMode||lineup(r)===historyMode||historyMode==='special'&&/mix|ver[. ]|メドレー|ショート|アレンジ|remix|串烧|短版|重编/i.test(r[1]+' '+(r[4]||''))||historyMode==='cross'&&cross(r)));
   const comparable=rows.filter(({r})=>confirmed(r)&&!r.external);
   const top=opened.map(k=>rowById.get(k)).filter(Boolean),common=top.length===2?top[0].r[2].filter(i=>top[1].r[2].includes(i)):[];
-  return `${musicHead(d)}
+  return `${head}
   ${opened.length?`<div class="lv-compare"><div class="lv-pair"><strong>${top.length===2?'两场共有 '+countCredits(common):'再选一场对比阵容'}</strong>${btn('unpick','清空')}</div>${top.length===2?castList(common,top[0].s):''}
   <div class="lv-split">${top.map(({s,r})=>`<div><strong>${details(s)}</strong><small>${esc(fullName(s))}</small>${r[5]?`<p class="lv-warn">${esc(r[5])}</p>`:''}${top.length===2?'<b>仅此场</b>':''}${castList(r[2].filter(i=>!common.includes(i)),s)}${r[2].length===common.length?'<small>无额外成员</small>':''}</div>`).join('')}</div></div>`:''}
   <div class="lv-pair lv-count"><strong>历次舞台 · ${rows.length}</strong>${comparable.length>1&&opened.length!==2?btn('auto','对比最早和最近', 'data-old="'+comparable.at(-1).s.id+':'+comparable.at(-1).j+'" data-new="'+comparable[0].s.id+':'+comparable[0].j+'"', 'lv-note-btn'):''}</div>

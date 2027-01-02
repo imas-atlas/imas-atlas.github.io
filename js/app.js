@@ -221,6 +221,10 @@ function all(){
  Directory.sync();Guide.sync();
  $('#pd-more').hidden=!!kw||!['idols','groups'].includes(page);
  if(!$('#pd-more').hidden)$('#pd-more').innerHTML=Directory.shelf();
+ if(page==='works'&&!kw){
+  if(Live.active)Live.leave();
+  $('#projects').hidden=$('#banner').hidden=true;$('#list').className='';AtlasWorks.render();return
+ }
  if(page==='search'&&!kw){
   if(Live.active)Live.leave();
   $('#projects').hidden=$('#banner').hidden=true;$('#list').className='';
@@ -537,6 +541,7 @@ document.addEventListener('click',ev=>{
 });
 function applyAction(btn){
  let d=btn.dataset;
+ if(d.page==='works'||d.work!==undefined)return AtlasWorks.open(d.work||'');
  if(d.starlit&&Object.hasOwn(starlitRosters,d.starlit)){
   NaviHistory.push('page');
   if(modal.open)hide();Guide.exit();reset();brand='st';page='idols';starlitPart=d.starlit;

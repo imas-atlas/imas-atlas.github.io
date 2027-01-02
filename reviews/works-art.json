@@ -1,0 +1,87 @@
+{
+  "V016": {
+    "page": "https://www.idolmaster-anime.jp/",
+    "source": "http://www.idolmaster-anime.jp/og.jpg",
+    "sha256": "bd4a91fed21ac94199c82221e0a40cb43fd9a89b0ec1d1bb835f1135345b336b"
+  },
+  "V017": {
+    "page": "https://imas-cinderella.com/news/?article_id=33103",
+    "source": "https://imas-cinderella.com/news/SYS/CONTENTS/2014122923192151841634/w300",
+    "sha256": "3ffdb091d720ed30d2a32f2f57395f1c94fb9ba48a8d86027a243e9b8c327879"
+  },
+  "V061": {
+    "page": "https://imas-sidem.com/",
+    "source": "https://imas-sidem.com/ogp.png",
+    "sha256": "35ace6f3aec6fa85e3e8353dbd2f243234673c68fb6e5007b9a6f74213b2972f"
+  },
+  "V057": {
+    "page": "https://idolmaster-official.jp/cinderellagirls/u149_anime/",
+    "source": "https://idolmaster-official.jp/cinderellagirls/u149_anime/assets/images/common/common/ogp_3.jpg",
+    "sha256": "55f0a2dc3c65e6b15375ffacd4fbd9900e9722ac4ddc0bb59099be17380e2a61"
+  },
+  "V069": {
+    "page": "https://millionlive-anime.idolmaster-official.jp/",
+    "source": "https://millionlive-anime.idolmaster-official.jp/Is370IbVyq/wp-content/themes/ani-million-v2/assets/ogp_ova.jpg",
+    "sha256": "42096e4be66118ad454e5044516e964ee015fc65090dabd19f05ef18ad616c4e"
+  },
+  "V071": {
+    "page": "https://shinycolors-anime.idolmaster-official.jp/",
+    "source": "https://shinycolors-anime.idolmaster-official.jp/assets/img/ogp.png",
+    "sha256": "1baa0b214ba47277000bcc756859289d3fae9dd9dd9fd2b7670a4be7f339edd0"
+  },
+  "V073": {
+    "page": "https://shinycolors-anime2nd.idolmaster-official.jp/",
+    "source": "https://shinycolors-anime2nd.idolmaster-official.jp/assets/img/ogp.png?date=1015",
+    "sha256": "2d93d85e504f31aa0eeb93ba59e635f66ee99a6494c3755ba37e1997951bd91d"
+  },
+  "G020": {
+    "page": "https://cinderella.idolmaster.jp/sl-stage/",
+    "source": "https://cinderella.idolmaster.jp/sl-stage/ogp.jpg",
+    "sha256": "b2d66a513e52d1906277a93ec10961041d44cb0f6587f045754203041caba4fb"
+  },
+  "G025": {
+    "page": "https://millionlive-theaterdays.idolmaster-official.jp/",
+    "source": "https://millionlive-theaterdays.idolmaster-official.jp/assets/img/ogp.png?20260526",
+    "sha256": "4e40d645f966e8715376f2325df5b9840faf5b2beee37d435235af239bb8f926"
+  },
+  "G028": {
+    "page": "https://shinycolors.idolmaster.jp/",
+    "source": "https://shinycolors.idolmaster.jp/assets/img/ogp.png",
+    "sha256": "43b3ca2fe31eb15be583991a0f71878da33cb5437dc1bb95f4f5b6df1e008c25"
+  },
+  "G036": {
+    "page": "https://shinycolors-song-for-prism.idolmaster-official.jp/",
+    "source": "https://shinycolors-song-for-prism.idolmaster-official.jp/assets/img/ogp.png",
+    "sha256": "e3d872b7783fe9712e0d3b52cd8af70acf001b047247325b26f48d6d1faedf2e"
+  },
+  "G037": {
+    "page": "https://gakuen.idolmaster-official.jp/",
+    "source": "https://gakuen.idolmaster-official.jp/assets/img/ogp.png?date=0516",
+    "sha256": "86c3c8c44514acecdd31711f8f49a6712a50cf3033efedf0b6e0b5777f819d81"
+  },
+  "G038": {
+    "page": "https://bandainamco-am.co.jp/am/vg/idolmaster-tours/",
+    "source": "https://bandainamco-am.co.jp/am/vg/idolmaster-tours/img.jpg",
+    "sha256": "3cb6317bf170f7f1c47e6ad0af7cdc24479216182c8a56c55cb88c2f0d38ceda"
+  },
+  "G033": {
+    "page": "https://starlit-season.idolmaster.jp/",
+    "source": "https://starlit-season.idolmaster.jp/ogp.jpg",
+    "sha256": "1917738bf9eb4e5c948b159ca93cf0f00da6ff63838e84c35446f332277e30bc"
+  },
+  "V001": {
+    "page": "https://www.sunrise-inc.co.jp/idolmaster/",
+    "source": "https://www.sunrise-inc.co.jp/idolmaster/img_top/mv.jpg",
+    "sha256": "1389e8ea3c4f93f2cacc66f1fc226f51bc4f3e584ba7af2ee298da483b1f681f"
+  },
+  "V004": {
+    "page": "https://www.idolmaster-anime.jp/tv/",
+    "source": "https://www.idolmaster-anime.jp/tv/img/img_top0.png",
+    "sha256": "104e7f7071911cd7df175c6c5038fe782ce63953b33eb7e99b54550aa44350b4"
+  },
+  "V018": {
+    "page": "https://imas-cinderella.com/news/?article_id=35180",
+    "source": "https://imas-cinderella.com/news/SYS/CONTENTS/2015062722085745839644/w590",
+    "sha256": "14308ae69d90e304050ba4abf9c05eba0f72ec3d909352a773e3190376d4b39b"
+  }
+}

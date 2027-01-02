@@ -2,6 +2,8 @@
 
 [设计规范](../DESIGN-SYSTEM.md) · [截图清单和校验值](index.json) · [拍摄脚本](../../tools/visual_baseline.cjs) · [对比脚本](../../tools/compare_visual.py)
 
+V2.7.0 的主导航改为首页、人物图鉴、作品、歌曲和 Live。新增作品库与分集页，保留历史、关系和其余页面检查。比较时对照[更新前截图](https://github.com/imas-atlas/imas-atlas.github.io/tree/5dd3bf1f9ebb0e5dee1d8464f7b09b3134b4c2a7/docs/visual-baseline)核实非导航区域。
+
 V2.6.5 对照[改版前参照](https://github.com/imas-atlas/imas-atlas.github.io/tree/8e0b07a043312e183c98053e30ab686e88739f11/docs/visual-baseline)复核首页、搜索、地图、关系、歌曲、Live、日历、目录与桌面星耀季节的入口、字号和筛选区。只更新这些视图，保留水嶋咲两张和手机星耀季节。新版日历与其他视图均采用 Chromium 151。
 
 V2.6.2 只替换「站点与社群」两张原图，反映五类导航、辅助说明与筛选栏。其余 18 张参照保持不变。[旧版参照](https://github.com/imas-atlas/imas-atlas.github.io/tree/750f42beca3c5bfe33e98dc393de5c52c21e36b4/docs/visual-baseline)可用于追溯原布局。
@@ -12,6 +14,8 @@ V2.5.2 复核了页面顶部的粗斜体站标以及公演图和窄屏余数。1
 | --- | --- | --- | --- |
 | 首页，首次访问 | [桌面](home-desktop.png) | [手机](home-mobile.png) | 六企划卡、语言切换、导航和搜索框 |
 | 首页输入 `MOIW` | [桌面](search-desktop.png) | [手机](search-mobile.png) | 候选类型、日期、查看全部结果 |
+| 作品库 | [桌面](works-desktop.png) | [手机](works-mobile.png) | 筛选、分集横列、作品类型 |
+| 动画分集 | [桌面](episode-desktop.png) | [手机](episode-mobile.png) | 主要人物、剧透折叠、歌曲 |
 | 企划全景图 | [桌面](map-desktop.png) | [手机](map-mobile.png) | 六个节点、缩放控件、介绍和问答 |
 | 星耀季节初始阵容 | [桌面](starlit-desktop.png) | [手机](starlit-mobile.png) | 三席轮换、阵容切换和计数 |
 | SideM 人物档案 | [桌面](profile-desktop.png) | [手机](profile-mobile.png) | 构图、读音、声优、五项档案字号 |
@@ -31,9 +35,9 @@ review=$(mktemp -d ../atlas-visual-XXXXXX)
 node tools/visual_baseline.cjs --output "$review/quick" --quick --check
 ```
 
-- **快速模式**　重拍上表 20 张。每次访问独立、空白的浏览器存储，从本地文件进入。等待目标界面、字体和视口内图片就绪，检查脚本错误、文档和打开弹窗的宽度。
+- **快速模式**　重拍上表 24 张。每次访问独立、空白的浏览器存储，从本地文件进入。等待目标界面、字体和视口内图片就绪，检查脚本错误、文档和打开弹窗的宽度。
 - **完整模式**　去掉 `--quick` 后加拍 1920 × 1080、768 × 1024、844 × 390、320 × 720 四种视口的同一组页面。另在桌面和手机各加拍 12 个状态，包括机构两页、入坑路线、时间线、辞典、四类人物目录、创作者、切换立绘和作者声明。总计 84 张，均附在本轮输出目录的 `index.json` 中。
-- **比较范围**　`--check` 自动比对仓库中保存的 20 张。另 64 张须人工复核或用两次完整输出比对。省略 `--check` 仅采集，保留实际结果供排查。
+- **比较范围**　`--check` 自动比对仓库中保存的 24 张。另 72 张须人工复核或用两次完整输出比对。省略 `--check` 仅采集，保留实际结果供排查。
 
 要核查改动前后的全部页面，在两个版本上分开拍摄。下面的命令在同一终端运行，前后两次使用相同的 `review` 目录。先在改动前执行第一行，改动完成后执行后两行。
 

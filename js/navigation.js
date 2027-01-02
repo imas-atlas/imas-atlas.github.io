@@ -6,6 +6,7 @@ function createNaviHistory(){
   const saved=history.state?.imas21;
   return saved?.hash===location.hash?saved:null
  }
+ let committedAddress='';
  let kind='', restoring=false, going=false, dirty=0, action=null, pending=false;
  const panes=['facts','relations','groups','songs','live','history'];
  const isAtlas=()=>['idols','groups','favs','people'].includes(page);
@@ -33,7 +34,7 @@ function createNaviHistory(){
   return personal()?{id:cur,art,pane:activePane,look:look(),members:detailList,trail,top:modal.scrollTop,expanded:details(modal)}:null
  }
  function read(){
-  return {kind,page,brand,unit,starlitPart,series,sort,kw,calendar:NaviCalendar?.snapshot(),library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
+  return {kind,page,works:page==='works'?AtlasWorks.path():null,brand,unit,starlitPart,series,sort,kw,calendar:NaviCalendar?.snapshot(),library:NaviLibrary.tab,libraryLimit:NaviLibrary.limit,open:document.body.classList.contains('search-open'),y:window.scrollY,
    directory:Directory.snapshot(),finder:page==='search'&&kw?window.imasSiteFinder?.snapshot():null,
    guide:Guide.snapshot?.(),live:isWork()||personal()?Live.snapshot?.():null,
    relations:page==='relations'?Relations.snapshot?.():null,scores:[...scoreTabs],expanded:details($('#list')),sheet:sheet()}
@@ -70,6 +71,7 @@ function createNaviHistory(){
  function url(){
   if(isAtlas())return atlasURL();
   if(personal())return dmode==='detail'?personURL():'#people/'+Directory.lookup(cur).cat+'/view/'+cur;
+  if(page==='works')return AtlasWorks.path();
   if(isWork())return Live.path();
   if(page==='search'){
    const s=kw&&window.imasSiteFinder?.snapshot(),p=new URLSearchParams();
@@ -87,7 +89,7 @@ function createNaviHistory(){
    const path=location.pathname+location.search+hash;
    value.hash=new URL(path,location.href).hash;
    if(history.state?.imas21&&JSON.stringify(value)===JSON.stringify(history.state.imas21)&&location.hash===value.hash)return;
-   history.replaceState({imas21:value},'',path)
+   history.replaceState({imas21:value},'',path);committedAddress=location.href
   }catch(e){console.warn('无法保存本页浏览位置',e)}
  }
  function queue(){
@@ -141,6 +143,7 @@ function createNaviHistory(){
    if(s.guide)Guide.restoreSnapshot?.(s.guide);
    if(s.live)Live.restoreSnapshot?.(s.live);
    if(s.relations)Relations.restoreSnapshot?.(s.relations);
+   if(page==='works')AtlasWorks.read(s.works||'#works');
    if(s.finder)window.imasSiteFinder?.restoreSnapshot(s.finder,kw);
    scoreTabs.clear();for(const [id,tab] of s.scores||[])scoreTabs.set(id,tab);
    all();expand($('#list'),s.expanded);
@@ -158,6 +161,9 @@ function createNaviHistory(){
  function prepare(h){
   trail=[];detailList=[];
   const q=new URLSearchParams(h.split('?')[1]||'');
+  if(/^#works(?:[/?]|$)/.test(h)){
+   if(modal.open)hide();reset();Guide.exit();page='works';AtlasWorks.read(h)
+  }
   if(h.startsWith('#find/')){
    page='search';try{kw=search.value=decodeURIComponent(h.slice(6).split('?')[0])}catch{kw=search.value=''}
    document.body.classList.add('search-open');
@@ -208,7 +214,13 @@ function createNaviHistory(){
   clearTimeout(dirty);action=null;going=false;
   if(!ready)cancelLoadingAction();
   pending=ready&&!s;
-  if(!s){kind='';return}
+  if(!s){
+   kind='';
+   // Navigating to the same fragment may push an empty entry and fire only
+   // popstate. No hashchange will follow to finish this already-rendered page.
+   if(ready&&committedAddress===location.href){pending=false;save()}
+   return
+  }
   e.stopImmediatePropagation();
   // Back from the viewer leaves the existing profile, its scroll position
   // and the last viewed frame intact. Forward can reopen the same image.

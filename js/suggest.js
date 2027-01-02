@@ -30,7 +30,7 @@ window.AtlasLookup=(()=>{
 // Lightweight identity index is usable before the optional music bundle arrives.
 // Use the regular action buttons, so back navigation and deep links stay consistent.
 window.AtlasSuggest=(()=>{
- const types={'功能':['star','#107568'],'辞典':['book','#14776b'],'偶像':['idols','#146cdc'],'歌曲':['song','#ac4178'],'Live':['mic','#7451c9'],'组合':['relation','#057b70'],'机构':['home','#7755be'],'企划':['star','#ab5b00'],'创作者':['book','#365abd'],'职员':['idols','#357190'],'角色':['idols','#357190'],'幕后':['mic','#357190'],'关系':['relation','#14776b']};
+ const types={'作品':['works','#315dbf'],'功能':['star','#107568'],'辞典':['book','#14776b'],'偶像':['idols','#146cdc'],'歌曲':['song','#ac4178'],'Live':['mic','#7451c9'],'组合':['relation','#057b70'],'机构':['home','#7755be'],'企划':['star','#ab5b00'],'创作者':['book','#365abd'],'职员':['idols','#357190'],'角色':['idols','#357190'],'幕后':['mic','#357190'],'关系':['relation','#14776b']};
  const order=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});
  const fold=s=>AtlasLocale.fold(s).normalize('NFKC').toLowerCase().replace(/@/g,'a').replace(/[ァ-ヶ]/gu,k=>String.fromCodePoint(k.codePointAt(0)-96)).normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC').replace(/[\s\p{P}\p{S}]/gu,'');
  let index=[],extended=false,controller,panel,refresh;
@@ -49,6 +49,7 @@ window.AtlasSuggest=(()=>{
   for(const p of Directory.all)row(({staff:'职员',other:'角色',org:'机构',real:'幕后'})[p.cat],p.cn,Directory.jobTitle(p)||brand(p.b),{person:p.id},[p.jp,p.roman,p.yomi,p.code,...AtlasLookup.voices(p),...p.aliases||[],p.cat==='org'?p.id:''],p.cv);
   for(const g of units)row('组合',tag(g),[brand(g.brand),g.series].filter(Boolean).join(' · '),{unit:g.id},[g.name,g.cn,...(ready?NaviTitles.groupAliases(g):[])]);
   if(!ready)return;
+  for(const w of window.AtlasWorks?.items()||[])row('作品',w.cn||w.title,[w.brand,w.category,w.year].filter(Boolean).join(' · '),{work:w.id},[w.title,...(w.aliases||[])]);
   const rel=new Map();
   for(const [n,ids] of Object.entries(imasSiteFinder.families)){
    const k=ids.join(',');if(!rel.has(k))rel.set(k,[]);rel.get(k).push(n)

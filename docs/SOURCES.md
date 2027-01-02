@@ -2,6 +2,18 @@
 
 [核查索引](audits/README.md)按版本保留原始出处与未决事项。
 
+## V2.7.0 作品资料的核查示例
+
+按[作品维护规范](releases/maintenance-v1.6.md)逐项记录证据能说明的范围。一个作品官网可以证明标题与归属，首发时间、某一集的表演或当时的演唱阵容还要各自定位。下列实例可用于交叉复查。
+
+| 对象 | 核查位置与口径 |
+| --- | --- |
+| 本家电视动画 `V004` | 对照[第 13 集](https://www.idolmaster-anime.jp/tv/yokoku/ep13.html)、[制作人访谈](https://dengekionline.com/elem/000/000/437/437778/index-3.html)及[唱片目录](https://columbia.jp/idolmaster/COCX-36901.html)。唱片收录不能代替完整的本集用曲表。第 25 集《私たちはずっと…でしょう？》与首播暂名的对应见[厂牌更正](https://columbia.jp/idolmaster/imasnews/120120.html#owabi)。 |
+| SideM `V061` | [第 2 集官网](https://imas-sidem.com/story/02.html)分列片头、片尾署名。核对[录音审计](audits/music265.md)中的 LACA-9571 第 22 轨。《Beyond The Dream》保留 315 STARS 名义，W 的参加情况仍待核。 |
+| U149 `V057` | [分集页](https://idolmaster-official.jp/cinderellagirls/u149_anime/story/story_10.html)核原题、情节和用曲提示，[原声带](https://columbia.jp/idolmaster/COCX-42151.html)分碟列出用途与署名。官网附有片头视频链接时，仍须核对该集实际播出情况。[第 4 卷](https://idolmaster-official.jp/cinderellagirls/u149_anime/bd/bd_04.html)的新作另查。 |
+| 手机游戏 | 从发行方的产品页查开发商、地区和平台。以[学园偶像大师官网](https://gakuen.idolmaster-official.jp/)为例，分别核对日区 [App Store](https://apps.apple.com/jp/app/id6446659989) 和 [Google Play](https://play.google.com/store/apps/details?id=com.bandainamcoent.idolmaster_gakuen&hl=ja&gl=JP)。不要把同名音乐、攻略或配套应用当作本体。 |
+| 出版物 | 对照出版社的书名、版次、ISBN 和发行日。例见一迅社的[闪耀色彩画集第 1 卷](https://data.ichijinsha.co.jp/detail/75802166)与[剧本集](https://data.ichijinsha.co.jp/detail/75802305)。发行页能确认实体书信息，书中篇章仍要查目录。 |
+
 ## V2.6.0 人物延伸阅读
 
 [逐人核查](audits/reading-2.6.0.md)记录人物页的身份匹配证据。认定官方资料须核实运营主体与内容归属。民间百科和人物专题按实际性质分别展示。收录某个入口只确认目标人物与页面相符，页内具体说法仍须按原始资料核查。

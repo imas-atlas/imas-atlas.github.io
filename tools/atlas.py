@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 MODES = ('docs', 'ci', 'site')
 DEV = ('check', 'test')
-PRIMARY = 'home map relations song live calendar profile search starlit links'.split()
+PRIMARY = 'home map relations song live calendar profile search works episode starlit links'.split()
 EXTRA = 'offices schools intro history terms staff other org real creators gallery author'.split()
 SCREENS = dict(desktop=1440, mobile=390, tablet=768, compact=320, landscape=844, wide=1920)
 REVIEWS = ('scope', 'sources', 'fairness', 'desktop', 'phone', 'tablet', 'screenshots',
@@ -82,6 +82,7 @@ def commands(mode, base, out, exceptions=None):
         yield 'release-notes', ['python3','tools/ship.py','--check-notes',base]
     yield 'fonts', ['python3','tools/check_fonts.py']
     yield 'layout', ['python3','tools/check_layout.py']
+    yield 'works-data', ['python3','tools/check_works.py']
     yield 'reading-data', ['python3','tools/reading.py','--check','--base',base]
     for name in ('preservation','acceptance','evidence','scope','atlas','ship'):
         yield 'test-'+name, ['python3','tools/test_'+name+'.py']
@@ -96,7 +97,9 @@ def commands(mode, base, out, exceptions=None):
     yield 'readme', ['node','tools/check_readme.cjs',str(out/'readme')]
     if mode == 'site':
         yield 'release', ['bash','tools/acceptance.sh',str(out/'release')]
+        yield 'works', ['node','tools/works.cjs',str(out/'release')]
     else:
+        yield 'works', ['node','tools/works.cjs']
         yield 'credits', ['python3','tools/audit_versions.py']
         for key in ('shows/check','songs252','live252','calendar/check','site_media','check_atlas','interface251','reading'):
             widths = ['390','768','1440'] if key in ('interface251','reading') else []
@@ -123,8 +126,14 @@ def count(name, log, out, mode, base):
     require(log.strip(),name+' 未产生执行记录')
     if name=='visual':
         size = captures(out, mode=='site')
-        require('Compared 20 references' in log and f'{size} captures in ' in log, '缺少视觉比较')
+        require(f'Compared {len(PRIMARY)*2} references' in log and f'{size} captures in ' in log, '缺少视觉比较')
         return size
+    if name=='works':
+        variants=['site','offline'] if mode=='site' else ['site']
+        expected={(v,str(w)) for v in variants for w in (320,390,768,1440)}
+        passed={tuple(line.split()[:2]) for line in log.splitlines() if line.endswith(' OK')}
+        require(passed==expected,'作品库跨端检查不全')
+        return len(expected)
     if name=='release':
         sub = load(out/'release/results.json')
         require(sub['status']=='PASS' and sub['tasks'] and
