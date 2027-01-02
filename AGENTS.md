@@ -1,5 +1,7 @@
 # 维护 iM@S Atlas
 
+[维护规范 V1.7](docs/releases/maintenance-v1.7.md) 涵盖作品复核、主图及图标、跨栏检索、离线对照和独立接手。按[三种通用提示词](docs/prompts/README.md)选择任务入口。
+
 [正式站点](https://imas-atlas.github.io/)只使用 `imas-atlas/imas-atlas.github.io` 仓库维护和发布。GitHub Pages 从 `main` 的根目录发布。不要向个人仓库推送、部署或修改设置。
 
 更新前阅读 docs/MAINTENANCE.md、UPDATE-STATUS.json、docs/PENDING.md 和 docs/DATA-SCHEMA.md，核对远程 main 提交和线上版本。默认以最近一次已核实截止日为增量起点，同时处理历史勘误。若只改站名、界面或工具，保持 checkedThrough 不变。不要从早期离线包覆盖当前资料。
@@ -9,11 +11,11 @@
 - 作品名、署名、角色状态、阵容及出处逐项对应，避免将预告、翻唱、原唱、录音、同台写成同一件事。保留合理异名和旧链接。
 - 工具和报告见 tools。全量结构检查、电脑、手机、平板与离线交互回归后，重新核对远程 main，仅快进到已通过测试的提交。发布后核验部署提交、实际站点、深链接和版本信息。回退用反向提交，不重写历史。未确认或缺漏项如实列入 docs/PENDING.md。
 
-## 维护规范 V1.6
+## 维护规范 V1.7
 
 普通页面供所有读者查询，首页「探索更多」只保留一项新人专区入口。勿恢复阅读模式、人物默认推荐或跨页教学。换声优与改艺名分开，曲目和现场按该次实际署名判断。检查旧书签、历史进度、目录多选、机构名册和日历分享。
 
-先读[本版变更](docs/releases/maintenance-v1.6.md)和[已知问题](docs/KNOWN-ISSUES.md)。本地核验通过后只上传 `release-verify/<远端完整 SHA>`。核对远端验证及主分支后按授权快进同一提交。[Atlas release](.github/workflows/ship.yml) 随 main 启动，验明线上部署并在升版时发布带 ZIP 和校验文件的正式版，复验后仅清理本次候选。按[更新手册第 5 节](docs/MAINTENANCE.md)核对运行、实站、标签、Latest、下载和分支清单。异常中断先保留现场，核对后恢复同一 SHA。纯维护保留原版本及附件。
+先读[本版变更](docs/releases/maintenance-v1.7.md)和[已知问题](docs/KNOWN-ISSUES.md)。本地核验通过后只上传 `release-verify/<远端完整 SHA>`。核对远端验证及主分支后按授权快进同一提交。[Atlas release](.github/workflows/ship.yml) 随 main 启动，验明线上部署并在升版时发布带 ZIP 和校验文件的正式版，复验后仅清理本次候选。按[更新手册第 5 节](docs/MAINTENANCE.md)核对运行、实站、标签、Latest、下载和分支清单。异常中断先保留现场，核对后恢复同一 SHA。纯维护保留原版本及附件。
 
 只长期维护 `main`，不建例行备份分支。重大版本可按授权另存仓库镜像及 Release 附件。历史备份与本轮候选分开处理，先核实原提交仍在主分支历史中。
 
@@ -23,5 +25,5 @@
 4. 依赖与验证见[贡献指南](.github/CONTRIBUTING.md)。用已确认的基准运行 [防丢失比较](docs/preservation.md)，逐项解释纠错。对照 [reviews](reviews/README.md) 保留结案历史。不要通过删用例、放宽检查或重新生成整份基准来消除失败。
 5. 纯维护任务不调整网站、已有资料、版本号、核查截止日或网站更新记录。变更维护流程时同步更新交接入口、相关提示词和验收命令。资料与界面任务遵循 [docs/MAINTENANCE.md](docs/MAINTENANCE.md)。改完后写明验证方式、真实结果和未完成项。不得把模拟设备说成真机，把提交成功说成上线验证通过。
 6. 人物延伸阅读按人物和站点逐项核实，区分官方资料、民间百科和人物专题。访问失败保留待核。维护 `reviews/reading.json`，执行 `python3 tools/reading.py --check`。检查[核查记录](docs/audits/reading-2.6.0.md)和新标签页行为。
-7. 用 [V1.6 流程](docs/releases/maintenance-v1.6.md)区分开发、验收和授权发布。[核查计划](docs/evidence.md)可合并页面访问，逐对象的证据、原始锚点和待核项均须保留。歌曲别名查原题、版本与社区用例，独立复核碰撞及检索范围。工具或工作流还要完整 site 验收，改变验收体系时与旧版对照。正式交付先完成独立接手和人工证据，再执行本地及远端两次 release-check。始终由获授权的人或工具单独执行远端写入。
+7. 用 [V1.7 流程](docs/releases/maintenance-v1.7.md)区分开发、验收和授权发布。[核查计划](docs/evidence.md)可合并页面访问，逐对象的证据、原始锚点和待核项均须保留。歌曲别名查原题、版本与社区用例，独立复核碰撞及检索范围。工具或工作流还要完整 site 验收，改变验收体系时与旧版对照。正式交付先完成独立接手和人工证据，再执行本地及远端两次 release-check。始终由获授权的人或工具单独执行远端写入。
 8. 维护站点与社群时先看[五类归属和核查依据](docs/audits/links-2.6.2.md)。逐条区分用途与来源，保留每类提示和每条一句简介，复测旧分享地址、搜索、收藏和多端布局。

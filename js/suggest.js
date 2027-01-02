@@ -30,7 +30,7 @@ window.AtlasLookup=(()=>{
 // Lightweight identity index is usable before the optional music bundle arrives.
 // Use the regular action buttons, so back navigation and deep links stay consistent.
 window.AtlasSuggest=(()=>{
- const types={'作品':['works','#315dbf'],'功能':['star','#107568'],'辞典':['book','#14776b'],'偶像':['idols','#146cdc'],'歌曲':['song','#ac4178'],'Live':['mic','#7451c9'],'组合':['relation','#057b70'],'机构':['home','#7755be'],'企划':['star','#ab5b00'],'创作者':['book','#365abd'],'职员':['idols','#357190'],'角色':['idols','#357190'],'幕后':['mic','#357190'],'关系':['relation','#14776b']};
+ const types={'分集':['works','#315dbf'],'作品':['works','#315dbf'],'功能':['star','#107568'],'辞典':['book','#14776b'],'偶像':['idols','#146cdc'],'歌曲':['song','#ac4178'],'Live':['mic','#7451c9'],'组合':['relation','#057b70'],'机构':['home','#7755be'],'企划':['star','#ab5b00'],'创作者':['book','#365abd'],'职员':['idols','#357190'],'角色':['idols','#357190'],'幕后':['mic','#357190'],'关系':['relation','#14776b']};
  const order=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});
  const fold=s=>AtlasLocale.fold(s).normalize('NFKC').toLowerCase().replace(/@/g,'a').replace(/[ァ-ヶ]/gu,k=>String.fromCodePoint(k.codePointAt(0)-96)).normalize('NFD').replace(/[\u0300-\u036f]/gu,'').normalize('NFC').replace(/[\s\p{P}\p{S}]/gu,'');
  let index=[],extended=false,controller,panel,refresh;
@@ -85,6 +85,17 @@ window.AtlasSuggest=(()=>{
     if(!score)break
    }
    if(score<99)found.push({item,score,hit})
+  }
+  if(ready&&window.AtlasWorks){
+   const match=AtlasWorks.query(q);
+   for(const x of match.hits){
+    const item={cat:'分集',name:x.title,sub:x.sub,labels:[x.title],action:{work:x.id}};
+    found.push({item,score:x.rank<0?-1:x.rank+3,hit:0})
+   }
+   for(const [w,score] of match.found){
+    if(score>1||found.some(h=>h.item.action.work===w.id))continue;
+    found.push({item:{cat:'作品',name:w.cn||w.title,sub:w.category,labels:[w.title],action:{work:w.id}},hit:0,score:score+1})
+   }
   }
   // Show both spellings when two works share an abbreviation. On ties,
   // respect the typed capitalization before the usual alphabetical order.
@@ -148,7 +159,7 @@ window.AtlasSuggest=(()=>{
     const alias=hit&&!(cat==='Live'&&/^moiw/i.test(labels[hit]))&&!fold(name).includes(fold(q))&&fold(labels[hit])!==fold(sub)?(hit===1?'声优 · ':role)+labels[hit]:'';
     const info=[alias,sub].filter(Boolean).join(' · ');
     const fixed=['歌曲','Live','创作者','组合'].includes(cat)?' translate="no"':'';
-    a.innerHTML='<i>'+Sky.ic(icon,19)+'</i><span class="suggest-copy"><b'+fixed+'>'+highlight(name,q,cat==='歌曲')+'</b>'+(info?'<small'+(cat==='Live'?' translate="no"':'')+'>'+highlight(info,q,cat==='歌曲')+'</small>':'')+'</span><span class="suggest-type">'+cat+'</span>'+Sky.ic('next',16);
+    a.innerHTML='<i>'+(action.work&&window.AtlasWorks?.iconFor(action.work)||Sky.ic(icon,19))+'</i><span class="suggest-copy"><b'+fixed+'>'+highlight(name,q,cat==='歌曲')+'</b>'+(info?'<small'+(cat==='Live'?' translate="no"':'')+'>'+highlight(info,q,cat==='歌曲')+'</small>':'')+'</span><span class="suggest-type">'+cat+'</span>'+Sky.ic('next',16);
     a.title=name+'  '+info;box.append(a)
    }
    const more=document.createElement('button');more.className='suggest-all';more.dataset.query=q;

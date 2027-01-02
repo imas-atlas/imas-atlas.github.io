@@ -2,86 +2,2388 @@
   "V016": {
     "page": "https://www.idolmaster-anime.jp/",
     "source": "http://www.idolmaster-anime.jp/og.jpg",
-    "sha256": "bd4a91fed21ac94199c82221e0a40cb43fd9a89b0ec1d1bb835f1135345b336b"
+    "sha256": "bd4a91fed21ac94199c82221e0a40cb43fd9a89b0ec1d1bb835f1135345b336b",
+    "checked": "2027-01-02",
+    "rawSha256": "6fd56673956b12cfc96f42a4e424b0cfceadf73728ffd8689969165df980c0a2"
   },
   "V017": {
     "page": "https://imas-cinderella.com/news/?article_id=33103",
     "source": "https://imas-cinderella.com/news/SYS/CONTENTS/2014122923192151841634/w300",
-    "sha256": "3ffdb091d720ed30d2a32f2f57395f1c94fb9ba48a8d86027a243e9b8c327879"
+    "sha256": "3ffdb091d720ed30d2a32f2f57395f1c94fb9ba48a8d86027a243e9b8c327879",
+    "checked": "2027-01-02",
+    "rawSha256": "ec7db0e79942081ef6c233aa9396f9e7cc8fee683fb433a9d346f81d1f8ac285"
   },
   "V061": {
     "page": "https://imas-sidem.com/",
     "source": "https://imas-sidem.com/ogp.png",
-    "sha256": "35ace6f3aec6fa85e3e8353dbd2f243234673c68fb6e5007b9a6f74213b2972f"
+    "sha256": "35ace6f3aec6fa85e3e8353dbd2f243234673c68fb6e5007b9a6f74213b2972f",
+    "checked": "2027-01-02",
+    "rawSha256": "f1178947709f04f34d3221484456c3ea292e499ef05568e03e27d3b6c8693d45"
   },
   "V057": {
     "page": "https://idolmaster-official.jp/cinderellagirls/u149_anime/",
     "source": "https://idolmaster-official.jp/cinderellagirls/u149_anime/assets/images/common/common/ogp_3.jpg",
-    "sha256": "55f0a2dc3c65e6b15375ffacd4fbd9900e9722ac4ddc0bb59099be17380e2a61"
+    "sha256": "55f0a2dc3c65e6b15375ffacd4fbd9900e9722ac4ddc0bb59099be17380e2a61",
+    "checked": "2027-01-02",
+    "rawSha256": "5ce34fa7b07547f82dbd3136068fc43a2f4942182a0af8ccea6744395439bc47"
   },
   "V069": {
     "page": "https://millionlive-anime.idolmaster-official.jp/",
     "source": "https://millionlive-anime.idolmaster-official.jp/Is370IbVyq/wp-content/themes/ani-million-v2/assets/ogp_ova.jpg",
-    "sha256": "42096e4be66118ad454e5044516e964ee015fc65090dabd19f05ef18ad616c4e"
+    "sha256": "42096e4be66118ad454e5044516e964ee015fc65090dabd19f05ef18ad616c4e",
+    "checked": "2027-01-02",
+    "rawSha256": "f258d43b57acf1f51559f4fa04451aadb0efeaa680c2d31573abd2911e7144f0"
   },
   "V071": {
     "page": "https://shinycolors-anime.idolmaster-official.jp/",
     "source": "https://shinycolors-anime.idolmaster-official.jp/assets/img/ogp.png",
-    "sha256": "1baa0b214ba47277000bcc756859289d3fae9dd9dd9fd2b7670a4be7f339edd0"
+    "sha256": "1baa0b214ba47277000bcc756859289d3fae9dd9dd9fd2b7670a4be7f339edd0",
+    "checked": "2027-01-02",
+    "rawSha256": "1e7d7bc655cd219cc0b0e2fc6461edf1415e15a07049a0df583084dbfdd02815"
   },
   "V073": {
     "page": "https://shinycolors-anime2nd.idolmaster-official.jp/",
     "source": "https://shinycolors-anime2nd.idolmaster-official.jp/assets/img/ogp.png?date=1015",
-    "sha256": "2d93d85e504f31aa0eeb93ba59e635f66ee99a6494c3755ba37e1997951bd91d"
+    "sha256": "2d93d85e504f31aa0eeb93ba59e635f66ee99a6494c3755ba37e1997951bd91d",
+    "checked": "2027-01-02",
+    "rawSha256": "fb6bb6798820feeb6f9c799d4332d843d70cbe7d9c08993983063350b98354ef"
   },
   "G020": {
     "page": "https://cinderella.idolmaster.jp/sl-stage/",
     "source": "https://cinderella.idolmaster.jp/sl-stage/ogp.jpg",
-    "sha256": "b2d66a513e52d1906277a93ec10961041d44cb0f6587f045754203041caba4fb"
+    "sha256": "b2d66a513e52d1906277a93ec10961041d44cb0f6587f045754203041caba4fb",
+    "checked": "2027-01-02",
+    "rawSha256": "da0fd3b4ca192009c84db51ab038a8adfa5f995b44298f6e5c2f56a6899cbc48"
   },
   "G025": {
     "page": "https://millionlive-theaterdays.idolmaster-official.jp/",
     "source": "https://millionlive-theaterdays.idolmaster-official.jp/assets/img/ogp.png?20260526",
-    "sha256": "4e40d645f966e8715376f2325df5b9840faf5b2beee37d435235af239bb8f926"
+    "sha256": "4e40d645f966e8715376f2325df5b9840faf5b2beee37d435235af239bb8f926",
+    "checked": "2027-01-02",
+    "rawSha256": "e76b4a62dacac8d87a6b6ff08be2d2f0bb341339234fc31a4c17495304c5d08a"
   },
   "G028": {
     "page": "https://shinycolors.idolmaster.jp/",
     "source": "https://shinycolors.idolmaster.jp/assets/img/ogp.png",
-    "sha256": "43b3ca2fe31eb15be583991a0f71878da33cb5437dc1bb95f4f5b6df1e008c25"
+    "sha256": "43b3ca2fe31eb15be583991a0f71878da33cb5437dc1bb95f4f5b6df1e008c25",
+    "checked": "2027-01-02",
+    "rawSha256": "43fc707069fdb17f8cafbe3fac241dd35a74a8fbeaace52821a4acdd4b594c3b"
   },
   "G036": {
     "page": "https://shinycolors-song-for-prism.idolmaster-official.jp/",
     "source": "https://shinycolors-song-for-prism.idolmaster-official.jp/assets/img/ogp.png",
-    "sha256": "e3d872b7783fe9712e0d3b52cd8af70acf001b047247325b26f48d6d1faedf2e"
+    "sha256": "e3d872b7783fe9712e0d3b52cd8af70acf001b047247325b26f48d6d1faedf2e",
+    "checked": "2027-01-02",
+    "rawSha256": "740ec5dc973b3b20ea9baf34b187d07635ea56b7a28daeb85c849d2794cc40fa"
   },
   "G037": {
     "page": "https://gakuen.idolmaster-official.jp/",
     "source": "https://gakuen.idolmaster-official.jp/assets/img/ogp.png?date=0516",
-    "sha256": "86c3c8c44514acecdd31711f8f49a6712a50cf3033efedf0b6e0b5777f819d81"
+    "sha256": "86c3c8c44514acecdd31711f8f49a6712a50cf3033efedf0b6e0b5777f819d81",
+    "checked": "2027-01-02",
+    "rawSha256": "9028f3c12eea7b18a7926a620e4159e90722521fc8de2725a18f83651cd75f96"
   },
   "G038": {
     "page": "https://bandainamco-am.co.jp/am/vg/idolmaster-tours/",
     "source": "https://bandainamco-am.co.jp/am/vg/idolmaster-tours/img.jpg",
-    "sha256": "3cb6317bf170f7f1c47e6ad0af7cdc24479216182c8a56c55cb88c2f0d38ceda"
+    "sha256": "3cb6317bf170f7f1c47e6ad0af7cdc24479216182c8a56c55cb88c2f0d38ceda",
+    "checked": "2027-01-02",
+    "rawSha256": "78ea84caf845bff734658b1842678472194db103ddea9c4ecaec62eac8d0422f"
   },
   "G033": {
     "page": "https://starlit-season.idolmaster.jp/",
     "source": "https://starlit-season.idolmaster.jp/ogp.jpg",
-    "sha256": "1917738bf9eb4e5c948b159ca93cf0f00da6ff63838e84c35446f332277e30bc"
+    "sha256": "1917738bf9eb4e5c948b159ca93cf0f00da6ff63838e84c35446f332277e30bc",
+    "checked": "2027-01-02",
+    "rawSha256": "74a7bae3c723b6d7b7bab9a40dd8bb94edfb354707b2a6dd29031820abc0f5fc"
   },
   "V001": {
     "page": "https://www.sunrise-inc.co.jp/idolmaster/",
     "source": "https://www.sunrise-inc.co.jp/idolmaster/img_top/mv.jpg",
-    "sha256": "1389e8ea3c4f93f2cacc66f1fc226f51bc4f3e584ba7af2ee298da483b1f681f"
+    "sha256": "1389e8ea3c4f93f2cacc66f1fc226f51bc4f3e584ba7af2ee298da483b1f681f",
+    "checked": "2027-01-02",
+    "rawSha256": "4f66afc51155af80b253c59bceeb3a896de2cacf4f78beea91601ad2b97bcd7a"
   },
   "V004": {
     "page": "https://www.idolmaster-anime.jp/tv/",
     "source": "https://www.idolmaster-anime.jp/tv/img/img_top0.png",
-    "sha256": "104e7f7071911cd7df175c6c5038fe782ce63953b33eb7e99b54550aa44350b4"
+    "sha256": "104e7f7071911cd7df175c6c5038fe782ce63953b33eb7e99b54550aa44350b4",
+    "checked": "2027-01-02",
+    "rawSha256": "add3b80d9823a450631d9eb6528151b54247c5940b2b067532169db805db335e"
   },
   "V018": {
     "page": "https://imas-cinderella.com/news/?article_id=35180",
     "source": "https://imas-cinderella.com/news/SYS/CONTENTS/2015062722085745839644/w590",
-    "sha256": "14308ae69d90e304050ba4abf9c05eba0f72ec3d909352a773e3190376d4b39b"
+    "sha256": "14308ae69d90e304050ba4abf9c05eba0f72ec3d909352a773e3190376d4b39b",
+    "checked": "2027-01-02",
+    "rawSha256": "1ee203e68eeddff30f54005095b6f23f0871d84a7a3e116db1cb5c16de0f2227"
+  },
+  "B001": {
+    "page": "https://www.kadokawa.co.jp/product/200706000148/",
+    "source": "https://cdn.kdkw.jp/cover_1000/200706/200706000148.webp",
+    "checked": "2027-01-02",
+    "sha256": "d47c3d0201e9e0929aaa993972d08fab1e9057db76fcd148702106e7ca5b1888",
+    "rawSha256": "9e92d5ef6e79b417cdc1ef7852d7cbe2fde1a1b8451dea584edc73fb84dcfbeb",
+    "width": 405,
+    "height": 580
+  },
+  "B005": {
+    "page": "https://www.kodansha.co.jp/comic/products/0000045917",
+    "source": "https://dvs-cover.kodansha.co.jp/0000045917/D7vRlwxS8BEK2vhDLjGZMmjTbOykEFkjt8bEWApF.jpg",
+    "checked": "2027-01-02",
+    "sha256": "8c4d7237881f45c2700e561330888390990fe292c15384b5fc26d66b299248bc",
+    "rawSha256": "f5f2a7dabc8a43ba33be3c5eff1d8150624dd76906bb1762d831a7cb1714cd60",
+    "width": 388,
+    "height": 580
+  },
+  "B010": {
+    "page": "https://www.kadokawa.co.jp/product/201108000837/",
+    "source": "https://cdn.kdkw.jp/cover_1000/201108/201108000837.webp",
+    "checked": "2027-01-02",
+    "sha256": "5a8cdf24fa2ab1d39b11de6b74405e72cf6ab1a9b2de18c9e1b4e719190f38b6",
+    "rawSha256": "5b8d68358da53e660f3498f055d854cfc0daa30d46f593c666dbf4cb7adf3df2",
+    "width": 180,
+    "height": 257
+  },
+  "B011": {
+    "page": "https://www.kadokawa.co.jp/product/201107000777/",
+    "source": "https://cdn.kdkw.jp/cover_1000/201107/201107000777.webp",
+    "checked": "2027-01-02",
+    "sha256": "c9fa32f5a63cc878e0e06806356150666551799dc76e3db3b5b700ebbdab44fe",
+    "rawSha256": "5da238a98516e7139f9d46fb0e6fe373a6dddc116177b63a983869bf19782a6a",
+    "width": 180,
+    "height": 257
+  },
+  "B012": {
+    "page": "https://www.kadokawa.co.jp/product/201109000256/",
+    "source": "https://cdn.kdkw.jp/cover_1000/201109/201109000256.webp",
+    "checked": "2027-01-02",
+    "sha256": "42f2698f6548dfe83486679e07267184fa3272b67bc2a79fa2872e1707fb5422",
+    "rawSha256": "53866dfcae191c5299c266afc048c0998d7fa16e4ce233e72c9c26c05463cf72",
+    "width": 180,
+    "height": 257
+  },
+  "B013": {
+    "page": "https://www.hakusensha.co.jp/comicslist/45925/",
+    "source": "https://www.hakusensha.co.jp/wp_hakusensha/postimage/2016/lists/9784592196105.jpg",
+    "checked": "2027-01-02",
+    "sha256": "018738a42aaba0cdbe0495b389fb1a4f8c2ac18aca758b0ab495526f1238976b",
+    "rawSha256": "141848e22ad57ff88b5554873944d6990ac0f03934ea66d8df772dac33714a8d",
+    "width": 240,
+    "height": 378
+  },
+  "B014": {
+    "page": "https://www.hakusensha.co.jp/comicslist/46164/",
+    "source": "https://www.hakusensha.co.jp/wp_hakusensha/postimage/2016/lists/9784592197669.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c8b9a1fcd9dbd249c6a6dec7d20774c89b2dad0ab1dc49d94c3353a1a337dc9c",
+    "rawSha256": "c875c70622ecb32b2b89e311a303144cb8ae175f4d395ffc6750f0f55afc0772",
+    "width": 240,
+    "height": 378
+  },
+  "B017": {
+    "page": "https://magazine.jp.square-enix.com/top/comics/detail/9784757539037/",
+    "source": "https://magazine.jp.square-enix.com/top/shoei/9784757539037.jpg?t=20230131103223",
+    "checked": "2027-01-02",
+    "sha256": "86856881419ab4e7499edb35142c2f117dbf36bb3db948c7743ab9ab5564912e",
+    "rawSha256": "189152678b27331b9d283f06ffdb80f66ba5954d74803ac2310faf7756856697",
+    "width": 400,
+    "height": 568
+  },
+  "B023": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20120328_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20120328_1/20120328_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "6cefcc00010eda1c1a41c0c7ef68656b399eab2b8f0bb5a2509e4ca19f22cdd3",
+    "rawSha256": "284326eae0ddc594f0f7575615a308a454104a8ebdf82b030ee258c6b3948147",
+    "width": 520,
+    "height": 561
+  },
+  "B027": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20161015_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20161015_1/20161015_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "ff0a89467ee9a4fdc344c35317254a26927b4a8d3de24ff344c0c414c633d02d",
+    "rawSha256": "5689f0e5c84a4f1cea7245d028bdeb8bc95fd524dc7837028dd2b49dd096730f",
+    "width": 406,
+    "height": 580
+  },
+  "B028": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_antho01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "3d820ca7a12e94ee0385aa9457ded214e8e3be7fb985a4cd932913cdf92d80f2",
+    "rawSha256": "e2b7ac2d78bf4b797ba4da0377fdcafb7dbfaa327b8618a3f440293be0ea5394",
+    "width": 180,
+    "height": 254
+  },
+  "B029": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_antho03fox.jpg",
+    "checked": "2027-01-02",
+    "sha256": "6c2422e32500c799bbe7ee1349ef6dd2f2bd0343af50bc495fd540cc093d6986",
+    "rawSha256": "c5a6c253a3c587bb3fccbb601fce9be59d2955c30fd956626ec1b1c5e338eaaf",
+    "width": 180,
+    "height": 253
+  },
+  "B030": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_comic_on.jpg",
+    "checked": "2027-01-02",
+    "sha256": "f72153970fa23121b2da5d2c32f8326c09281ea9c43c9c2c09d487c59ce3ce9d",
+    "rawSha256": "180825dc46f1b375916ba3284cc141ac3a1dc07466bb8ef5eed28d032dd2f1c1",
+    "width": 145,
+    "height": 200
+  },
+  "B031": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_comic_off.jpg",
+    "checked": "2027-01-02",
+    "sha256": "1d50fa40905dbd8da67396c4207f22058876050257a00298231c8b32def69776",
+    "rawSha256": "6e9e79cf4ee3a4a14e309979d6a3b82825f907dbf69f047401c36b2dfe83e356",
+    "width": 143,
+    "height": 200
+  },
+  "B037": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_nov01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "596376afd41002099ceddff9dd5da9a9b65530da0f2b1fe639ef9e25bf92e76c",
+    "rawSha256": "1d0ca6eb96ecdca43b9e852a1b1c0d3555393942f81dadec9a6a91568749c5f5",
+    "width": 180,
+    "height": 254
+  },
+  "B038": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_nov02.jpg",
+    "checked": "2027-01-02",
+    "sha256": "0773653baccfaa5bb1ecb11393c9088ab5b186495eef1e9c64990d400e43558f",
+    "rawSha256": "6b84bcf04f4992c68424a384ca62468d2c5cf75cd0adfca4ac98e0409b0ad51d",
+    "width": 180,
+    "height": 254
+  },
+  "B042": {
+    "page": "https://idolmaster-official.jp/news/01_4293.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1002/IDOLMASTER/2022/06/KV.png",
+    "checked": "2027-01-02",
+    "sha256": "e6f5c195d89f2b519cfe59c52f6035dfd3be0164506155a65da73dd4ae4fa671",
+    "rawSha256": "6f9b7e000f783ee88dab158aa9a4e1304f1ea614d8116c00e694e9c26e2df009",
+    "width": 520,
+    "height": 390
+  },
+  "B051": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20160406_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20160406_1/20160406_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "bc3c76c50170fc4ce076bb51c2a4882451522ce434709eb28af375c805dd0c48",
+    "rawSha256": "de3b6e717d675bf408ca77983dbad0af029dfb35c958138b177c6dce3a6d0d04",
+    "width": 408,
+    "height": 580
+  },
+  "B053": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20171223_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20171223_1/20171223_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "425d41376757d85508052c97350e05cfbcb226b9861e756efc9840eb60a353f9",
+    "rawSha256": "67680c6a434e928bea1ac4a3c40c9457fc3d228e05b5f6ba1e32c380a6cb189f",
+    "width": 402,
+    "height": 580
+  },
+  "B057": {
+    "page": "https://www.kadokawa.co.jp/product/321705000175/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321705/321705000175.webp",
+    "checked": "2027-01-02",
+    "sha256": "c87ece21d94a5e41384f173df3560bdcf5959afa56e4690e0ed0992de099f8cd",
+    "rawSha256": "ca3720e6cbfa8a5789a9d58643b8c591ee4e666579dde8c5e3b98168ce0a3a75",
+    "width": 408,
+    "height": 580
+  },
+  "B058": {
+    "page": "https://www.kadokawa.co.jp/product/322404000971/",
+    "source": "https://cdn.kdkw.jp/cover_1000/322404/322404000950.webp",
+    "checked": "2027-01-02",
+    "sha256": "61cc36aaee61dd00d80f277b772831232638d85831b4f7df75afadb0b6eeefd1",
+    "rawSha256": "74b1cfe19d5ce07ed172569ffe3ffeda6e7a75ebc4540e9797870a529e20a5b8",
+    "width": 408,
+    "height": 580
+  },
+  "B066": {
+    "page": "https://www.kadokawa.co.jp/product/321805000394/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321805/321805000394.webp",
+    "checked": "2027-01-02",
+    "sha256": "9ad5d3cda3d0792bb1b5265a7307fa7c192f89661cc8a41d42bb875c83ee0659",
+    "rawSha256": "ad42c26548d1503c5850b796050bc73733a667a18ac3c5db360a0cbaaf877451",
+    "width": 408,
+    "height": 580
+  },
+  "B068": {
+    "page": "https://www.kadokawa.co.jp/product/301509001331/",
+    "source": "https://cdn.kdkw.jp/cover_1000/301509/301509001331.webp",
+    "checked": "2027-01-02",
+    "sha256": "db0f6061a7d50263979fc225e6ba987ba9ef25ffdcbe5f37ad28f17fad99e0f3",
+    "rawSha256": "3d3983a791d69c077b470d89174c28f795e05b41165306cf30acb57d8846409c",
+    "width": 408,
+    "height": 580
+  },
+  "B071": {
+    "page": "https://www.kadokawa.co.jp/product/322101000403/",
+    "source": "https://cdn.kdkw.jp/cover_1000/322101/322101000403.webp",
+    "checked": "2027-01-02",
+    "sha256": "5731f1bf43e5102baec67d7f2e8c60bc2f8080ab104cb1111512f1fe1e2344ae",
+    "rawSha256": "2631dc6573bf09017b3345226282b55d2509c91ed5b4530af68d3c5bc8aae5aa",
+    "width": 408,
+    "height": 580
+  },
+  "B072": {
+    "page": "https://www.kadokawa.co.jp/product/321811000650/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321811/321811000650.webp",
+    "checked": "2027-01-02",
+    "sha256": "87838205490425a8b19fce9f2e94a74a1a7945be1eea020a51b71c59d27d8e60",
+    "rawSha256": "95552d0b39e0d0062ff31751d2e31a16b213296aa8655c2512812037e7668d29",
+    "width": 408,
+    "height": 580
+  },
+  "B073": {
+    "page": "https://www.kadokawa.co.jp/product/322401000059/",
+    "source": "https://cdn.kdkw.jp/cover_1000/322401/322401000059.webp",
+    "checked": "2027-01-02",
+    "sha256": "cd5d890037a8d462d990d91fdb5569fb2563cfbe8fa424721f214057b23bcd93",
+    "rawSha256": "800961ee514ceb1c6962267c2766b79fc5c8ee71755d89b36b5a6b1706ca9dce",
+    "width": 407,
+    "height": 580
+  },
+  "B074": {
+    "page": "https://idolmaster-official.jp/news/01_9447",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1017/SHINYCOLORS/2023/09/K2RitEYnPnrNKR8BGDK08IkRdeZXQPgq.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "5aa1356425866ce1862a32ce50395822f6b3fc2e239bf23bc29ddc019053c5b7",
+    "rawSha256": "ae383feb44588db3704ac0da966c855cccd14853cacb628b0a53ec0b51f51e7c",
+    "width": 520,
+    "height": 390
+  },
+  "B075": {
+    "page": "https://www.akitashoten.co.jp/books/9784253298117",
+    "source": "https://www.akitashoten.co.jp/_next/image?url=https%3A%2F%2Fd1xf7u1a37nxei.cloudfront.net%2Ftransformed%2Fbook_entities%2F9784253298117%2Fcover-1.jpg%2F484x.jpg&w=3840&q=75",
+    "checked": "2027-01-02",
+    "sha256": "c153e03e72fcaa1ce3b043e228bbeff1212731bd2c010c7b82735b4c2bbe424f",
+    "rawSha256": "f92437e1d36f0c1a5845546e1713fa06d2cab64b7ea71a40fabb8c0cf394dc49",
+    "width": 408,
+    "height": 580
+  },
+  "B080": {
+    "page": "https://www.kadokawa.co.jp/product/322409000724/",
+    "source": "https://cdn.kdkw.jp/cover_1000/322409/322409000724.webp",
+    "checked": "2027-01-02",
+    "sha256": "b6da65086ededaf81ab7e676d983ca288a04701cc5aaadce3aa2b78059c4cf66",
+    "rawSha256": "2e97bd0af1ca009e7d89cd8b694ef339d430101ff5f3e08f41fb9b583f55b2c7",
+    "width": 408,
+    "height": 580
+  },
+  "B083": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_platinum.jpg",
+    "checked": "2027-01-02",
+    "sha256": "eb2269cc3151b4dfc95dfdf4559cb2f339662fd50fd89b44875369e5e67545a5",
+    "rawSha256": "cf3469311bb0c0f6248237a09ec8ffaf9bb4279e99c4a95053c0f6ba47d0893f",
+    "width": 180,
+    "height": 223
+  },
+  "B084": {
+    "page": "https://www.idolmaster.jp/imas/archive/goods/book_001.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/goods/img/book/bk_chara01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "1d81b957ffbdde402087fa080959c4a21cee879acad6fec0a6fbaab43b76600d",
+    "rawSha256": "101a2dc67f72f24e0cd198a2c19f973a20b941c808906afb6384601a0d659a89",
+    "width": 180,
+    "height": 262
+  },
+  "B088": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_books.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/books_master.jpg",
+    "checked": "2027-01-02",
+    "sha256": "2cd772307223c99202cfe18e887630eda6cbbb13f81e3335e74a7f69f16740b8",
+    "rawSha256": "534f2af1ef82174f4a7b2a66920db2fa44b08c94937b2c7f6d0a41069931e524",
+    "width": 160,
+    "height": 231
+  },
+  "B094": {
+    "page": "https://www.kadokawa.co.jp/product/201110000753/",
+    "source": "https://cdn.kdkw.jp/cover_1000/201110/201110000753.webp",
+    "checked": "2027-01-02",
+    "sha256": "2aa2581243f3536422897b83a8f596a24dcf497874f1c6660b601d96974f60e9",
+    "rawSha256": "6b2ebf83c7746707a1df917fcaa49ffb547047556018f2ceb6baa5bc2143d427",
+    "width": 180,
+    "height": 254
+  },
+  "B095": {
+    "page": "https://hon.gakken.jp/book/1340530700",
+    "source": "https://hon.gakken.jp/img/books/352x452/4054053076.jpg",
+    "checked": "2027-01-02",
+    "sha256": "e441a626b9ed1c0f21c7521f3c63d74c1f345a76cd2726e15c12f5284b27df40",
+    "rawSha256": "86a476d57911cfcfcb2c49b0813a015a92c745523bb28ef0d8750c594fdc4229",
+    "width": 322,
+    "height": 452
+  },
+  "B099": {
+    "page": "https://www.kadokawa.co.jp/product/321506000097/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321506/321506000097.webp",
+    "checked": "2027-01-02",
+    "sha256": "b68573142e79039c67ee48f132e5dc52ab9a4aa279e44a6c598524edc4be32f8",
+    "rawSha256": "b31e21c24357df8e86016ff94f41bf597a26fb798c2bcb652eb2e24a591853ff",
+    "width": 180,
+    "height": 255
+  },
+  "B101": {
+    "page": "https://online.aniplex.co.jp/itemCFxdedJU.html",
+    "source": "https://online.aniplex.co.jp/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw22172c2f/items/items3000/3096/skus/MD18-0024001.jpg",
+    "checked": "2027-01-02",
+    "sha256": "5670b15802eba22388dc5bf6e8e54997b289383699164050cbf25e7929f87364",
+    "rawSha256": "7371ce952e3b02a3627d6308ffc371f6e8073e9fc4b5e489c5176c4dfdd9d53f",
+    "width": 85,
+    "height": 85
+  },
+  "B103": {
+    "page": "https://online.aniplex.co.jp/itemHdnWLMGU.html",
+    "source": "https://online.aniplex.co.jp/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd881f8fb/items/items1000/1154/contents/4167.jpg",
+    "checked": "2027-01-02",
+    "sha256": "75dd1c94c81e7ea1cba29496f74d2c16813c4070f59820c78e016db1135af539",
+    "rawSha256": "8c249c2517cb0d278ee766703ea822856549390dbbb0f4a002420653d748b51b",
+    "width": 520,
+    "height": 520
+  },
+  "B104": {
+    "page": "https://a1p.jp/news/8502/",
+    "source": "https://a1p.jp/wp/wp-content/uploads/2019/03/imasMLV_CVCNS_vol01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "01d0dcbede4fff1e6dbcb3cbf929f97c69bbe19936f7ca8b0cda50a1ae9e0e5b",
+    "rawSha256": "0cf1f7f949c3c6c925a3a34f9d5a3081f35dce9a6cf5b6c2f7f4c1d77f947ff1",
+    "width": 435,
+    "height": 580
+  },
+  "B109": {
+    "page": "https://www.kadokawa.co.jp/product/321508000386/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321508/321508000386.webp",
+    "checked": "2027-01-02",
+    "sha256": "408284a01f429e35944183782c00928ee212884598f13763e2a4568e5b6a4aee",
+    "rawSha256": "75b95421ba82328bcac7e08a1943b407359a314b7f6293647b2e93b651d45b37",
+    "width": 410,
+    "height": 580
+  },
+  "B111": {
+    "page": "https://www.kadokawa.co.jp/product/321801000380/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321801/321801000380.webp",
+    "checked": "2027-01-02",
+    "sha256": "46c662450fc210239ed2c142626d3c7ae63cb3c05f30627e6043488b97b41b17",
+    "rawSha256": "767422fa6f417890fa23299c42d517a0b41ec2808341eb2e301d48aee612bc00",
+    "width": 410,
+    "height": 580
+  },
+  "B112": {
+    "page": "https://www.kadokawa.co.jp/product/321901000380/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321901/321901000380.webp",
+    "checked": "2027-01-02",
+    "sha256": "ece538414238030d5a4d041cd6044ed6819a6c7f173ade7d1ac9c830730bda14",
+    "rawSha256": "b6b810b42ecc8c3882dc75adf4259dafaf8d10a69c63f0399bcfd4ad88dc947b",
+    "width": 411,
+    "height": 580
+  },
+  "B120": {
+    "page": "https://idolmaster-official.jp/news/01_12989.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/011/2024/10/MCr9mi8KGoD6knv5pWW8GxgAAOZNipCa.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "8e0755307c2ee47750dbf776d8829dcfddda2d54396eb1fabc1a9fa5704826f1",
+    "rawSha256": "0f8f1ae119b697b31d19d20d8ab19528171baed0b1a1bbfe876ec25a796a7faa",
+    "width": 520,
+    "height": 368
+  },
+  "B125": {
+    "page": "https://shop.asobistore.jp/feature/sc4th_costumebook/",
+    "source": "https://shop.asobistore.jp/simages/feature/sc4th_costumebook/img/zgepb3/book_img.png",
+    "checked": "2027-01-02",
+    "sha256": "11bc364d38eef5f6110281a1ac896135dd510314a17b8d53b4ffb30763b035e9",
+    "rawSha256": "0652c8908789a624d4e6299a58853a8e996799a3a1bab445532e257bf6268e4c",
+    "width": 376,
+    "height": 519
+  },
+  "G004": {
+    "page": "https://www.idolmaster.jp/imas/l4u/top.html",
+    "source": "https://www.idolmaster.jp/imas/l4u/images/img.jpg",
+    "checked": "2027-01-02",
+    "sha256": "05ce0fea1b8b9ecec77288b9812f6c6fdf7b8e09accea83327fdcbb204ea2626",
+    "rawSha256": "ecde3ff4ab0eabc91afb047fbd7125a0b575174f58d6709fe827e9dada07256d",
+    "width": 450,
+    "height": 253
+  },
+  "G006": {
+    "page": "https://www.nintendo.co.jp/ds/software/vimj/index.html",
+    "source": "https://www.nintendo.co.jp/ds/software/vimj/package.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a867a57c7c1620c650e60c1a64516bbb0421b0d15ad3eb881a77b21e7371f6e6",
+    "rawSha256": "de7b3ec810020cb860b7c6fd2cb6aeeaa52830b1dbf58c10981f35d2d2bc838c",
+    "width": 207,
+    "height": 187
+  },
+  "G010": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20111128_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20111128_1/20111128_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "e6fd1d72c5e98088aad0d0ffd5bb022cb5d4fc3461584e54ecc1093870fa8e5c",
+    "rawSha256": "b455c318aadd947589205914b324dcbf0113891f9a318286f307099ad8c5fcb3",
+    "width": 520,
+    "height": 181
+  },
+  "G016": {
+    "page": "https://idolmaster.jp/blog/?m=20140725",
+    "source": "https://idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2014/02/【2月23日（日）22時解禁素材】アイドルマスター-SideMキービジュアル.png",
+    "checked": "2027-01-02",
+    "sha256": "a6533ccc27826e7d2bede47e6005fcb525b8b8612ceda018485d2adcce7f5810",
+    "rawSha256": "78eadaed8edc10b0eb8c42d01934ac90282fb00788c6b76cbd45337318160ae8",
+    "width": 520,
+    "height": 511
+  },
+  "G019": {
+    "page": "https://idolmaster.jp/blog/?p=10086",
+    "source": "https://idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2015/01/imasCGG4U_logo.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a2091dcdd812bcdcfc052c5ae30b97e9e5962c699da80e553a84def636190373",
+    "rawSha256": "a2a774f10036742de201954d6a2d1699b2b6f8333abb2fe753be0a16685d896d",
+    "width": 520,
+    "height": 235
+  },
+  "G021": {
+    "page": "https://mustsongs.idolmaster.jp/",
+    "source": "https://mustsongs.idolmaster.jp/ogp.jpg",
+    "checked": "2027-01-02",
+    "sha256": "3bb3c17aa2eb829d2d77074c69ddbce8cd853b495e3f41ccbf025575af446171",
+    "rawSha256": "4061f945f4314f47584034cdf5de3f0dca076eb99f7bed9c1a61bbd949c7b31f",
+    "width": 520,
+    "height": 273
+  },
+  "G022": {
+    "page": "https://blog.ja.playstation.com/2015/11/20/20151120-imas/",
+    "source": "https://blog.ja.playstation.com/tachyon/sites/7/2015/11/20151120-imas-thumbnail.jpg",
+    "checked": "2027-01-02",
+    "sha256": "1b6020d4bcad23320d502c6944a2db77bb2b4cd4effd751c14cb115271eb86fe",
+    "rawSha256": "fe7f9bf716bb65d0883eaf1a363cd54811a2a17db9f0f1f4126b186f65f2b45d",
+    "width": 520,
+    "height": 293
+  },
+  "G023": {
+    "page": "https://blog.ja.playstation.com/2016/07/22/20160722-imas/",
+    "source": "https://blog.ja.playstation.com/tachyon/sites/7/2016/07/20160722-imas-thum.jpg",
+    "checked": "2027-01-02",
+    "sha256": "eca9efab0a541f9c708755c043845c87d7b58aa1c3891aa8748870b0762ed3ee",
+    "rawSha256": "64b7f91b63c43592806b57eeef56129b77b9eb6dd348a99f9dcb2267847541a3",
+    "width": 520,
+    "height": 293
+  },
+  "G029": {
+    "page": "https://as.idolmaster-official.jp/game/",
+    "source": "https://as.idolmaster-official.jp/assets/img/game/img_theaterdays.png",
+    "checked": "2027-01-02",
+    "sha256": "7f13becc9ee88d80ad20c604312287eb8c8481957146969adae91ce20302fa66",
+    "rawSha256": "4bc36cf25558fd091a29e14515210719e6b771b077aad93242e80ac3922fc99c",
+    "width": 520,
+    "height": 275
+  },
+  "G031": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20190903_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20190903_2/20190903_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "cdef0f92de2f6febe260e0b7aa269bc2773f0534b530d27d74587da1374e2cd7",
+    "rawSha256": "69a375d90670a7072c83c973b11c65db0869e83cdf12351b782fa183c09a7954",
+    "width": 520,
+    "height": 184
+  },
+  "G032": {
+    "page": "https://idolmaster-official.jp/news/01_1009.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/2021/01/20/正式サービス開始ー.jpg",
+    "checked": "2027-01-02",
+    "sha256": "95f52b5bfa6241ee854e9f07e12c9172d268d196ac6a3a960efc35282e0b2c3a",
+    "rawSha256": "797bbc3aebb53add71e188f6f2797404574b71027ab693acb84da005a7cbe5f0",
+    "width": 520,
+    "height": 293
+  },
+  "G034": {
+    "page": "https://idolmaster-official.jp/news/01_954.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1001/IDOLMASTER/2021/01/バナー_2.png",
+    "checked": "2027-01-02",
+    "sha256": "c9c1e6ad33bba9a9076d37ad74e791a7b85a63d80af7f725456845e27f3256a9",
+    "rawSha256": "7ee6e175e44239e099aed0d950df1648d7fbc7e7105bc2e23358fe0450388f35",
+    "width": 520,
+    "height": 312
+  },
+  "G041": {
+    "page": "https://www.scrapmagazine.com/event/imascg_tmc/",
+    "source": "https://www.scrapmagazine.com/wp-content/uploads/2018/11/181105_01_a_660_934_01-239x338.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c7594c01c41e17d9a56d35ba1de0fea23b38c1a5964ddfcd5ba10e2b5a16b242",
+    "rawSha256": "063b0a53fe7dab4311500de74bb5a0e5499b7e3814e1f2110060520292d300cb",
+    "width": 239,
+    "height": 338
+  },
+  "G042": {
+    "page": "https://www.scrapmagazine.com/event/idolmastercinderellagirls2/",
+    "source": "https://www.scrapmagazine.com/wp-content/uploads/2019/07/imascg2_660_934-239x338.png",
+    "checked": "2027-01-02",
+    "sha256": "e4cb086a6bf14f0d115cb572b8ba16afc87ed40384fc272834971d300d3dad85",
+    "rawSha256": "9989f0ff925f8a5e84530d07ec61268ad379256238aeb1e1a49c05f151ff9f1c",
+    "width": 239,
+    "height": 338
+  },
+  "G043": {
+    "page": "https://idolmaster-official.jp/news/01_248.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1006/CINDERELLAGIRLS/2020/09/RR初出KVw1200×h630.png",
+    "checked": "2027-01-02",
+    "sha256": "ff279d118b76eb42089a87d52f8815e971c842defb847fa6082c89e19cc0d29a",
+    "rawSha256": "4e92731e1bf57472129643e1a0727539dfc32df6c6b8fdc89eb116b49d80d447",
+    "width": 520,
+    "height": 273
+  },
+  "G044": {
+    "page": "https://www.scrapmagazine.com/news/sidem%E3%80%8Cthe-idolmster-sidem-thanks-strry-party%EF%BD%9E%E3%81%BF%E3%82%93%E3%81%AA%E3%81%A7%E3%81%A4%E3%81%8F%E3%82%8B%E6%84%9F%E8%AC%9D%E7%A5%AD%EF%BD%9E%E3%80%8D%E6%8F%8F%E3%81%8D/",
+    "source": "https://www.scrapmagazine.com/wp-content/uploads/2019/08/main_visual_yoko1920-1080.jpg",
+    "checked": "2027-01-02",
+    "sha256": "0e02e00cd268fe129eb56c05569701b980cac0d45fd6fde002908740c4bb8b22",
+    "rawSha256": "c4b638e5239a809ae76086dd50cd0e3f13594ab4dafda42f33257a7993db2d07",
+    "width": 520,
+    "height": 295
+  },
+  "G045": {
+    "page": "https://www.scrapmagazine.com/event/gkmas/",
+    "source": "https://www.scrapmagazine.com/wp-content/uploads/2025/12/660x934-1-239x338.png",
+    "checked": "2027-01-02",
+    "sha256": "22e7c30a71dff5da80525421220f6d254ecf16eff80ebb995686425329f11cdc",
+    "rawSha256": "a14e08f8a272adda0717fcf8e1ea21fc9a058c75bd1287e8a99a4eec74f188b2",
+    "width": 239,
+    "height": 338
+  },
+  "G046": {
+    "page": "https://www.bandai.co.jp/catalog/item.php?jan_cd=4543112840356000",
+    "source": "https://bandai-a.akamaihd.net/bc/img/model/b/1000083511_1.jpg",
+    "checked": "2027-01-02",
+    "sha256": "6e82f4cbf6c1dff7ad407175ad8bdcd88f94a528d1d5f181fa3f7b75408d79a9",
+    "rawSha256": "02baf1c14144d5c8f5c18e88a6f310ac7e315c77e88f09357e0c80d71908282d",
+    "width": 520,
+    "height": 520
+  },
+  "G048": {
+    "page": "https://www.unionarena-tcg.com/jp/products/boosters/ims-1.php",
+    "source": "https://www.unionarena-tcg.com/jp/images/products/boosters/ims-1/sp/mv.jpg?v2",
+    "checked": "2027-01-02",
+    "sha256": "eb88e827992685f47638d88a4d5155d3806cdef6c0e14907504c6363fb01d703",
+    "rawSha256": "e95bc03309633ad4dccd81b28069631bac940faea6e54d8ea387c0c749ad9a9f",
+    "width": 402,
+    "height": 580
+  },
+  "G052": {
+    "page": "https://cinderella.idolmaster.jp/sl-stage/mini-game/puzzle-quest/",
+    "source": "https://cinderella.idolmaster.jp/sl-stage/mini-game/puzzle-quest/assets/images/common/campaign/top/top_logo.png",
+    "checked": "2027-01-02",
+    "sha256": "fa68493633ebd8f171bf5f4cd1b6d19eb8183ffae9689502bbf2d13ce1a4de2e",
+    "rawSha256": "348e45cef46f067fe41b92e29032ee998604408c30fdcfd8fda1e0ecf9dff02a",
+    "width": 520,
+    "height": 388
+  },
+  "S001": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20140401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20140401_1/20140401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "a09a983f2dc812d7e29cb02e5be34724c3885bac1f9f4529f205ef4d59be9560",
+    "rawSha256": "f44a5a0afcf0c60063cd4a17fcbc034fff3015fe0168cf5731228e51bfedc013",
+    "width": 424,
+    "height": 548
+  },
+  "S002": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20150401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20150401_1/20150401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "270999fabfd5f91ded5854e3d4d45ae17aa9f59d10bdb72d22c20f524eaf7c78",
+    "rawSha256": "460e47bc83e3b2f51599791141f4fc3e5f15f10cb0447c03847a09ffc15057e1",
+    "width": 423,
+    "height": 547
+  },
+  "S003": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20160401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20160401_1/20160401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "62de621f874932cefab827fe7edc5ccb83c4cb79b960dfd7ff92adcaee715966",
+    "rawSha256": "2870f5021c4b9310182e58dcacb5fbc4e9818504e4b7f0257b18f4e4dbebcfff",
+    "width": 520,
+    "height": 221
+  },
+  "S004": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20160401_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20160401_2/20160401_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "fa9f546e232417c0281a74075a1c2abb45747dcb063a093c4dca4ac706554ccd",
+    "rawSha256": "afc7fcdce353d4f005c1e74163ad35c4e89ecd369fb583fb41a95366f4fa141a",
+    "width": 520,
+    "height": 258
+  },
+  "S005": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20160401_3",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20160401_3/20160401_3_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "f24fdffa4b5627882c2ffa4ce3af39d917daa653a1745ef2133e48bee7e9f824",
+    "rawSha256": "5671ef77cff6d892750890c6b6bb3ddbf05fa19809e70abe950316037fe9b85e",
+    "width": 520,
+    "height": 292
+  },
+  "S006": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20170314_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20170314_1/20170314_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "64708dad44923f667fc1e407ed359c1ac5e8224d6f935539e5905c0c5fda136b",
+    "rawSha256": "9c0248ef7e7791d5345ca4a71728e42caf5615caca371d1bb312ab4bc858afe8",
+    "width": 464,
+    "height": 580
+  },
+  "S007": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20170401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20170401_1/20170401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "150c4fa8fae1301620b4e9b8432d25acbfb8328f83d55a3f57963adeb15453b0",
+    "rawSha256": "7463a7bcb0674c40cefd62ed4ebf82fcf4e91c085f4f3212ea25ba68d22ec4d9",
+    "width": 450,
+    "height": 254
+  },
+  "S008": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20170401_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20170401_2/20170401_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "279ab7409add52359c3351c3b214bf7f8da8f0915beb293093675e642e6501a7",
+    "rawSha256": "063e63b948a469b8ff318db30712213ca5a05abe6f831d3e168c240e0394d7df",
+    "width": 520,
+    "height": 520
+  },
+  "S009": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20180401_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20180401_2/20180401_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "8c482e7e39b1a310244a220072df6ffd458788582a561c9ff3e98dacbd56e30c",
+    "rawSha256": "1129be391a8bd7de8638883f13a912c8232f8d1d3b370b11ad82b371712418bc",
+    "width": 520,
+    "height": 347
+  },
+  "S010": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20190401_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20190401_2/20190401_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "147660aae702d243f60912061be64f428962e437bc310554cfaf8ef805ffd2f6",
+    "rawSha256": "61eb6cab9b908a615af1064d520d3979b035f47a058fef6c824168d3fcaa4802",
+    "width": 520,
+    "height": 347
+  },
+  "S011": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20200401_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20200401_2/20200401_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "d99eaecd1c8ca797cb965bd5292bc2f8e8f84d62ca9891c42ebb98c7b15fb49e",
+    "rawSha256": "8a0692462e4b53b53a2a6ea33668dd1e59f0d793a0a5ff71edb06742e88256d9",
+    "width": 520,
+    "height": 293
+  },
+  "S012": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20210217_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20210217_1/20210217_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "2d12433ab6a9aa149e9940327cd88ed3b191bcbc978af468da35e0359071530a",
+    "rawSha256": "53b64846429f818678474467be96df67604715acbd567f1e2a91e66ddd994e08",
+    "width": 520,
+    "height": 292
+  },
+  "S013": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20210401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20210401_1/20210401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "97732d22d805022cdd19966b1047e6dce3d6f214e588eaf6999cb18cc440b506",
+    "rawSha256": "416d57da9c9ef15ab2575c523edbf265fd1e276aa3b5bb1f6d3cf06b75b14bc6",
+    "width": 462,
+    "height": 580
+  },
+  "S014": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20210401_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20210401_2/20210401_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "f4c6868eb1a65d4197ed17cfd39f9374f82463f11fa91aceacc2c30c2038e8c3",
+    "rawSha256": "f796b403ec4b8caaf95011045d7b85614e9eda5cf6f260552a0f12706206a066",
+    "width": 520,
+    "height": 233
+  },
+  "S015": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20210402_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20210402_1/20210402_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "7bb093575334585d39e2eeabd4a77227a7a02e8a161d4222e097c15527b42bc3",
+    "rawSha256": "f63bcdfd2a78aab6b1b2fb92416cb5739569c025fbfaffaaa2334b3eb26f0cfa",
+    "width": 520,
+    "height": 234
+  },
+  "S016": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20211127_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20211127_1/20211127_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "67f3e1283e4c94dbc3de8ba7e939ec1bdba7c89c4bfb4e431e9183a4fd33e972",
+    "rawSha256": "52d75c8c01e72529df00c5fa90d8bbaff2706f11b2423ced5af596096c61390b",
+    "width": 520,
+    "height": 217
+  },
+  "S017": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20220401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20220401_1/20220401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "30e3e770f2d64bdc4aa459f7bebb4c734e023c672b7e7ab8062f05b945975c40",
+    "rawSha256": "e24d82cf33f46b74b3d79e1b25f76cfa6d2d8231cd5d64ba34ef2c5b1c23e19b",
+    "width": 520,
+    "height": 227
+  },
+  "S018": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20220401_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20220401_2/20220401_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "8eb89b954edc9b003a87e8fcd9f278d5018d64ff235bcbab331509670e9deb3e",
+    "rawSha256": "2c931a97eb74ca17c2491361a9ac575ceb8db6bfd3a18669830879a62e365967",
+    "width": 520,
+    "height": 233
+  },
+  "S019": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20220720_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20220720_2/20220720_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "c2f4a1c0080a9d38ac23a27d8668cbfac889743446d992ff51ae205215b50aca",
+    "rawSha256": "33a4a67a4921212053c8f137b3fc3da146beb7549296bbe0b31f915787abbcc6",
+    "width": 520,
+    "height": 233
+  },
+  "S020": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20230401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20230401_1/20230401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "3fd073367b1a5b6e0a4cc2d89addd1ac3d343540fa76071df7a35de8668d4351",
+    "rawSha256": "b0255102495380aa02ad3979709248f818a7faa32e509d2fc141d4dcdedcc805",
+    "width": 520,
+    "height": 217
+  },
+  "S021": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20240401_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20240401_1/20240401_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "1cad1f7e82f881aa2458d054cf2d38e77b48056c2cb390f0b4f62746b50bf6f1",
+    "rawSha256": "8e9d32acc3bb2ffcae4f78cb0bd35ebd672c71949092338bcfd041f7cc5b5cfa",
+    "width": 520,
+    "height": 236
+  },
+  "R021": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20200905_3",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20200905_3/20200905_3_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "0170529001f259e34495953a4a69bb903d2d3c7932f981f76c31edc276eed77a",
+    "rawSha256": "f309c03f0e8d60cc5ed481f1988525bafd4a5ba1322a0fedb5a84e7839819212",
+    "width": 520,
+    "height": 456
+  },
+  "R040": {
+    "page": "https://idolmaster-official.jp/news/01_14442",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/002/2025/02/Z6uTzy2Mtjvop0WcB7cCvzEZlaPQCIQL.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "75165a56e967408dfa4eba145ac339f89b549054c2b4d0d31cc4368f84a84be0",
+    "rawSha256": "0f13a2ea0b4861c9bcbe907fc8bbe41e0aa96f2deb75687423dfd148fc2ef9ac",
+    "width": 520,
+    "height": 293
+  },
+  "R041": {
+    "page": "https://idolmaster-official.jp/news/01_2094.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1004/2021/07/16/給湯室告知.png",
+    "checked": "2027-01-02",
+    "sha256": "4087082a0433a11e732c0878b04441dadd339bf7552e6f8c21ce7af83fa68b0e",
+    "rawSha256": "8f56b0db0cbdd2fcac509cda1a3cf29c86d2108c0e9f438a5891bd3699a635ff",
+    "width": 520,
+    "height": 293
+  },
+  "R042": {
+    "page": "https://idolmaster-official.jp/news/01_3207.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1004/2022/01/08/ミリオン給湯室_蓋.jpg",
+    "checked": "2027-01-02",
+    "sha256": "8aca4415de291d362524d470482136106faa62fc6544cca34395e432ff662566",
+    "rawSha256": "221f9abda2f06da49156972bd022febd79fce4d47027af46527e8a23ce0caa56",
+    "width": 520,
+    "height": 293
+  },
+  "R044": {
+    "page": "https://idolmaster-official.jp/news/01_20101",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/002/2026/10/8GC9vV4y71PPsYSA1PSy127DE5HeF6YB.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "e03cc83a2917f54479c34b5706b8cd1948395f6618fa2bba71c9dc160d192e14",
+    "rawSha256": "91c461c912498918249cd1b97b3451ee8b97720e325be2e7991aa6d0b7a7377e",
+    "width": 520,
+    "height": 293
+  },
+  "R059": {
+    "page": "https://prtimes.jp/main/html/rd/p/000001261.000051316.html",
+    "source": "https://prcdn.freetls.fastly.net/release_image/51316/1261/51316-1261-9081cf243ea34f4fa5eb43f957a0b0b6-1080x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+    "checked": "2027-01-02",
+    "sha256": "ac5c8d8104f304b8334c4963100f9e197c8b1e668cefa5d89892324f372d4bd3",
+    "rawSha256": "c5fd91e8e3c86a28fa7c7f33b5e4e3029848e1e1adaf8e90c9ad84da13e44fbc",
+    "width": 520,
+    "height": 520
+  },
+  "R060": {
+    "page": "https://idolmaster-official.jp/gakuen/gakuenradio/",
+    "source": "https://idolmaster-official.jp/gakuen/gakuenradio/img/ogp.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a4a9d525d86a211effc9e9b6619dbc9418ebb063e57dd116f90119e3f1983a11",
+    "rawSha256": "dc783fcef49319309cf497841703cad81cd70b957746ea51627ff7b0ac50f59a",
+    "width": 520,
+    "height": 273
+  },
+  "R070": {
+    "page": "https://idolmaster-official.jp/news/01_2595.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1004/2021/10/08/ゆるます1.png",
+    "checked": "2027-01-02",
+    "sha256": "b05c043b88622f70fe806d792fc53970566caefdb816d2953abf862ee14a5d5b",
+    "rawSha256": "d676b8f855bfecbac564b1e7e1d1cba7c702a4b226658284e8d74e686a4b3b44",
+    "width": 520,
+    "height": 293
+  },
+  "R079": {
+    "page": "https://idolmaster-official.jp/news/01_2392.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1005/IDOLMASTER/2021/09/スターリットレポート_蓋絵.png",
+    "checked": "2027-01-02",
+    "sha256": "348383ad38ff1cdaaf34cd6dfcdc82cf5a2bb0d411297305fbef710b674e41f6",
+    "rawSha256": "98fe772cb05ee0009be5a23338b732463952c1400cabe5a6b0ccca494f7459f5",
+    "width": 520,
+    "height": 293
+  },
+  "R088": {
+    "page": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/01/im40_00_00_02.html",
+    "source": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/im_images/bd02_chihaya_01_0313_01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "2976e50e594749a29b11d21726dfffcf99c2b8ec79e81937b1cfdf3829b13ec1",
+    "rawSha256": "66105dcfc0ce84cd8fc3a3ee212b279fde766342c5e48840ea13daea1c6add7c",
+    "width": 520,
+    "height": 182
+  },
+  "R094": {
+    "page": "https://columbia.jp/prod-info/COCX-34770/",
+    "source": "https://columbia.jp/prod-info/jacket/COCX-34770.jpg",
+    "checked": "2027-01-02",
+    "sha256": "8f75ad93637e5388942a8819965de638beea133eecc641df37746ebd71224d71",
+    "rawSha256": "ed7bfe2ae05b1534ff4b25fbc68a5f38567dc8f39bda74726804914f2b1ea6c4",
+    "width": 400,
+    "height": 400
+  },
+  "R095": {
+    "page": "https://columbia.jp/prod-info/COCX-35375/",
+    "source": "https://columbia.jp/prod-info/jacket/COCX-35375.jpg",
+    "checked": "2027-01-02",
+    "sha256": "900e994ee51ce6a99fab0105703ea6383952117cf2255944a975c85402c0f47c",
+    "rawSha256": "84af234f84665c089ebea2a026d854b58a42f130b69e0181732433c53e64793c",
+    "width": 400,
+    "height": 400
+  },
+  "R096": {
+    "page": "https://columbia.jp/prod-info/COCX-36510/",
+    "source": "https://columbia.jp/prod-info/jacket/COCX-36510.jpg",
+    "checked": "2027-01-02",
+    "sha256": "7ad53ef4f9ed1a482855e74219fa5e6871cd5adf13d21ac812f3af93ce155592",
+    "rawSha256": "9df9cbac056389996d9a79aabc6b38f194e552199de64e3296ccf7a222058942",
+    "width": 400,
+    "height": 400
+  },
+  "R097": {
+    "page": "https://columbia.jp/idolmaster/COCX-41151.html",
+    "source": "https://columbia.jp/idolmaster/img/COCX-41151.jpg",
+    "checked": "2027-01-02",
+    "sha256": "5e2c650fca35d46790ced1e235145757e366fa860f64e915db261a1fae4c5d4a",
+    "rawSha256": "d64a73f68db6e591d2ced2328c855bd4cd436a12171cb6d320adcbd0b9953200",
+    "width": 430,
+    "height": 430
+  },
+  "R099": {
+    "page": "https://columbia.jp/idolmaster/imasnews/160819.html",
+    "source": "https://columbia.jp/idolmaster/imasnews/images/COCC-17211.jpg",
+    "checked": "2027-01-02",
+    "sha256": "237b5ee5d8234a6308eca1b03a111677323582e80c006282f808ae4cb23452d0",
+    "rawSha256": "8ab36587bd7682fa3783de8bcc1b40d0a228bc4911e6c0ea5cede82a783d3814",
+    "width": 200,
+    "height": 200
+  },
+  "R101": {
+    "page": "https://columbia.jp/prod-info/COCX-37130/",
+    "source": "https://columbia.jp/prod-info/jacket/COCX-37130.jpg",
+    "checked": "2027-01-02",
+    "sha256": "5f3981674970e21405e26067617d750f5fc710833aaf5679894ae461b4f1cc66",
+    "rawSha256": "7821c9c7060bee73566771b8adc5ce2db0482dce69241e170f89e88e9dd21b28",
+    "width": 400,
+    "height": 400
+  },
+  "R104": {
+    "page": "https://columbia.jp/idolmaster/cinderella/COCC-16575.html",
+    "source": "https://columbia.jp/idolmaster/cinderella/img/COCC-16575.jpg",
+    "checked": "2027-01-02",
+    "sha256": "b937da8c4f00c6d3eb2159d4fbd878f6063810226fd553b953bf42f16e7ee102",
+    "rawSha256": "48e60d5cbe171421b9a9c7bf7f0b9447db94309afc1d85fe786d32714b7057a8",
+    "width": 430,
+    "height": 430
+  },
+  "R105": {
+    "page": "https://columbia.jp/idolmaster/imasnews/160513.html",
+    "source": "https://columbia.jp/idolmaster/imasnews/images/COCC-17142.jpg",
+    "checked": "2027-01-02",
+    "sha256": "e7aa8e988b8c94e18dd721116ec9efedfe56421f04caef29a1096c5b26a1271a",
+    "rawSha256": "c34316d974328492fbadb7ced486b93a69c0a7d773c9811fdf27563d9ccfc2be",
+    "width": 200,
+    "height": 200
+  },
+  "R106": {
+    "page": "https://columbia.jp/idolmaster/cinderella_ap.html",
+    "source": "https://columbia.jp/idolmaster/img/COCC-17027ss.jpg",
+    "checked": "2027-01-02",
+    "sha256": "f129cd2b3a27af372d46f33af93053a0f3469609a50b4c683ef6283d6fadecd6",
+    "rawSha256": "27ebb5dc49de5226277a0618f1483f424443089c9d0ce56b98042d7d14c68622",
+    "width": 89,
+    "height": 89
+  },
+  "R107": {
+    "page": "https://columbia.jp/prod-info/COCC-17333/",
+    "source": "https://columbia.jp/prod-info/jacket/COCC-17333.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c6b20e5d2e3fbaa5dd14a34358879b6e9b13f042012e1dbc8f1905d41193b51c",
+    "rawSha256": "dc42df7cbe2c619598c09ed442ba05a36408a4ce896ff9899696e53610be44dd",
+    "width": 400,
+    "height": 400
+  },
+  "R108": {
+    "page": "https://columbia.jp/idolmaster/imasnews/161111.html",
+    "source": "https://columbia.jp/idolmaster/imasnews/images/COCC-17245.jpg",
+    "checked": "2027-01-02",
+    "sha256": "cb56e480ad1ba7851eebf2fee1142dfacfab7ccfb8cd0e9112c23e19798147f6",
+    "rawSha256": "af90ef7d76e42759a0061b225d45c1fc35cc7ed13f09ac409e296ee9b7c328f7",
+    "width": 200,
+    "height": 200
+  },
+  "R113": {
+    "page": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-15661.html",
+    "source": "https://www.lantis.jp/sidem/releaseinfo/img/jk_cwz.jpg",
+    "checked": "2027-01-02",
+    "sha256": "84b95f63164a7c0304d3ea1ae272369770dc253ea86ebc88ef69a2e191f5a106",
+    "rawSha256": "2e48d41239079b36561317d1cf5183827211896f828255b6d2384922f0a93f1d",
+    "width": 520,
+    "height": 513
+  },
+  "R114": {
+    "page": "https://www.lantis.jp/sidem/extra/log_2019.html",
+    "source": "https://www.lantis.jp/sidem/extra/img/img_tokuten/5thAD01/animate.jpg",
+    "checked": "2027-01-02",
+    "sha256": "6a7557ddbd5a067ad8d56d466cff4483a13b8d45f10f06c9979cc65722b6db11",
+    "rawSha256": "0db860a4231183a6ed98d7d791f670d2b0163a62df32bd6bdb1195cd27486bca",
+    "width": 426,
+    "height": 300
+  },
+  "R115": {
+    "page": "https://lantis.jp/sidem/releaseinfo/release_LACA-15839.html",
+    "source": "https://lantis.jp/sidem/releaseinfo/img/LACA-15839.jpg",
+    "checked": "2027-01-02",
+    "sha256": "db995f704e07429c3998fdeae3c2cb42b96c3d3fbce19c72ca931759a12dacbf",
+    "rawSha256": "e2b0501ac1fb4a5936ed7e740d79438d8c482e62577100e3953b048f2fb7ae85",
+    "width": 520,
+    "height": 513
+  },
+  "R116": {
+    "page": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-15899.html",
+    "source": "https://www.lantis.jp/sidem/releaseinfo/img/LACA-15899_H1.jpg",
+    "checked": "2027-01-02",
+    "sha256": "bdbe000a8919083a743c7f35c5dc95dadc35689a758af6a31146073d99551d59",
+    "rawSha256": "fbd0c4a20ba20cb040d9412e89fc0efca56ffcd5c45ead9d596c3e7fdff5793e",
+    "width": 520,
+    "height": 512
+  },
+  "R117": {
+    "page": "https://lantis.jp/sidem/releaseinfo/release_LACM-14321.html",
+    "source": "https://lantis.jp/sidem/releaseinfo/img/jk_sl01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "df40d110388c0f3ad7df4691b5af1302c079c5224e6d60c6914a21631d17d25e",
+    "rawSha256": "7ac050ccaff4abe5d2c4824eb73974ccdf1f15658c04c559d8792c99c1cc21c1",
+    "width": 520,
+    "height": 514
+  },
+  "R118": {
+    "page": "https://lantis.jp/sidem/releaseinfo/release_LACM-24031.html",
+    "source": "https://lantis.jp/sidem/releaseinfo/img/LACM-24031.jpg",
+    "checked": "2027-01-02",
+    "sha256": "59fa07a6f23c769f19ae8af1cff3ea2484d81c32a1cf82a3b45b485aff751046",
+    "rawSha256": "e4ed13724a2e7e8acd0ae7bae8c31a4232cc16559b01d60ee04aa1ed568dfe01",
+    "width": 520,
+    "height": 513
+  },
+  "R119": {
+    "page": "https://lantis.jp/sidem/releaseinfo/release_LACM-24182.html",
+    "source": "https://lantis.jp/sidem/releaseinfo/img/jk_GS02.jpg",
+    "checked": "2027-01-02",
+    "sha256": "62c413a8c9d48155bee01cf8422829d4d4ff41b3d748687250506dc610b32ddb",
+    "rawSha256": "a8ad699f1555f1bb290672a3bacf2e3524f7b3e16604b91205c24350629126fa",
+    "width": 520,
+    "height": 516
+  },
+  "R120": {
+    "page": "https://lantis.jp/sidem/releaseinfo/release_LACM-24481.html",
+    "source": "https://lantis.jp/sidem/releaseinfo/img/LACM-24481.jpg",
+    "checked": "2027-01-02",
+    "sha256": "072e5587cb0d5cfc42ab58fd9f2aca51b036039616738f42b6cd6e3cd979fca6",
+    "rawSha256": "255f08b03b02e54f354856eee8cf2b001dd200a9b69153ddbc1d563d6ae60c80",
+    "width": 520,
+    "height": 513
+  },
+  "R122": {
+    "page": "https://idolmaster-official.jp/news/01_10804",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1006/2024/02/d4lCw4xCexAaG0Kv8hAUIZTVK0ieIRvz.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "ae8b25c2e4f067d1c4ba0fcf1ef315af34060353fe5171ee789777b29e37b54d",
+    "rawSha256": "c80633484dcf2d2066ded324910dd2fb3862db2345f2b4679ea62d6aee915194",
+    "width": 520,
+    "height": 292
+  },
+  "R123": {
+    "page": "https://www.lantis.jp/imas/release_LACA-15300.html",
+    "source": "https://www.lantis.jp/imas/img/release_imgs__0011s_0011_LTP02_H1.png",
+    "checked": "2027-01-02",
+    "sha256": "85e75897104f7edd8f485f41bef4edab1fd0ef083588c023024bcf47f6a32ead",
+    "rawSha256": "0880884c78e52c939a0f1d0077cb2deca793ede2491f71b30238741f6dce07f2",
+    "width": 520,
+    "height": 523
+  },
+  "R125": {
+    "page": "https://www.lantis.jp/imas/release_LACM-14531.html",
+    "source": "https://www.lantis.jp/imas/img/release_imgs__0008s_0002_TA01_H1.png",
+    "checked": "2027-01-02",
+    "sha256": "631ec5f9c148ea8c23846730303f79707439987e104b72d9be8ad16269da8240",
+    "rawSha256": "737156e6acbf7a96014b1df84ec474e9c25fb6f8fe0822dad17b4d123df9637c",
+    "width": 520,
+    "height": 517
+  },
+  "R126": {
+    "page": "https://lantis.jp/imas/release_LACM-14811.html",
+    "source": "https://lantis.jp/imas/img/TB01_H1.jpg",
+    "checked": "2027-01-02",
+    "sha256": "8f5910210cf3a7d95d7a35938cacf7cd24f8ca67ef6441c79d43c6c4d75d6576",
+    "rawSha256": "eef8335aca53e0d42570f55f1e7fb69c46692d6040d111c70917606665f7211c",
+    "width": 520,
+    "height": 514
+  },
+  "R127": {
+    "page": "https://www.lantis.jp/imas/release_TC01.html",
+    "source": "https://www.lantis.jp/imas/img/TC01_H1.jpg",
+    "checked": "2027-01-02",
+    "sha256": "237aa46fa4c9289d60b45e97ec886c60a455d998f58b5c6c3a87e17273543205",
+    "rawSha256": "f30fb3daa7b50a3d8f3d54dbab4d818d4d5929b980ddc654638138b548d2f006",
+    "width": 520,
+    "height": 514
+  },
+  "R128": {
+    "page": "https://lantis.jp/imas/release_LACM-14632.html",
+    "source": "https://lantis.jp/imas/img/MTG02_H1.jpg",
+    "checked": "2027-01-02",
+    "sha256": "0015d6cd5d14d749bbcbec6b45041750a860e34676a4c8d50d5091c4c0564cbb",
+    "rawSha256": "26819bda67fe82fff47c35fb1a51cf55f9ec7fdd5429bdd1a3d63ebccab172f4",
+    "width": 520,
+    "height": 514
+  },
+  "R129": {
+    "page": "https://www.lantis.jp/imas/release_LACM-14892.html",
+    "source": "https://www.lantis.jp/imas/img/MTW02_H1.jpg",
+    "checked": "2027-01-02",
+    "sha256": "8722c69c267398c809fb7fe63f88e1477856ac34cc123e3d5edf3c94f60b07ad",
+    "rawSha256": "cd8950df96352b5c6923f70ae716e821b427b97301f08a3b720df048a631cf10",
+    "width": 520,
+    "height": 514
+  },
+  "R130": {
+    "page": "https://www.lantis.jp/imas/release_LACA-15916.html",
+    "source": "https://www.lantis.jp/imas/img/MTS02.jpg",
+    "checked": "2027-01-02",
+    "sha256": "21304fcd717c169c2ef45378acc783022dc09dca706648edd485ec82082a0465",
+    "rawSha256": "b16267b9d9fadf91d714b0f5ced57d35bab8c47b9569c078b8d8b477a414c062",
+    "width": 520,
+    "height": 520
+  },
+  "R132": {
+    "page": "https://www.lantis.jp/imas/release_LACM-24421.html",
+    "source": "https://www.lantis.jp/imas/img/LACM-24421.jpg",
+    "checked": "2027-01-02",
+    "sha256": "46c11a08e369ff50279489abc06bc57012dfdfacd03359c492a377ec7e865a98",
+    "rawSha256": "6ebc48cc244c5f03e6b8245bf379a3d2a11041bee6040942d045de576b158cb5",
+    "width": 520,
+    "height": 520
+  },
+  "R133": {
+    "page": "https://lantis.jp/imas/release_LACM-24611.html",
+    "source": "https://lantis.jp/imas/img/LACM-24611.jpg",
+    "checked": "2027-01-02",
+    "sha256": "087724bc0ee74095d3bcd4bb615b8876f50b1ddbfdc78c400d30ba7fa9b19761",
+    "rawSha256": "135d1485ea00d4d6fb4e74781468106e2a9091e561cfebe8e00b59102480bf44",
+    "width": 520,
+    "height": 520
+  },
+  "R134": {
+    "page": "https://www.lantis.jp/imas/release_LACM-24711.html",
+    "source": "https://www.lantis.jp/imas/img/LACM-24711.jpg",
+    "checked": "2027-01-02",
+    "sha256": "ed5c0e6ed905b1ca2b02c9b85e15a34888b032e7a73342f3c24a87b79b9e3892",
+    "rawSha256": "a50980ecc815663ad136086f3a0464a90543f807f4e6587bd67ccb1db9cdbe39",
+    "width": 520,
+    "height": 520
+  },
+  "R137": {
+    "page": "https://shinycolors.lantis.jp/releaseinfo/lacm-14782/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-14782.jpg",
+    "checked": "2027-01-02",
+    "sha256": "2b2e2f5090ea5dd674d80e8d6cc46ceed34936e432dff523ac1dfcbe02ec5142",
+    "rawSha256": "347ea8fa50a300c0cee7788f41a9853395233d6c370469bb5ce0abb13664e0f1",
+    "width": 378,
+    "height": 378
+  },
+  "R138": {
+    "page": "https://shinycolors.lantis.jp/releaseinfo/lacm-14862/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-14862.jpg",
+    "checked": "2027-01-02",
+    "sha256": "6996520b0bc4fbf43b1aa77890faa545dae42f24d2f05192d89f6953951e2fb3",
+    "rawSha256": "60da28d3e10373de1efa7e6ddc37c35adf2a931a5d8ee16c04c4ecd5ea4c9674",
+    "width": 520,
+    "height": 520
+  },
+  "R139": {
+    "page": "https://shinycolors.lantis.jp/releaseinfo/lacm-14983/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-14983.jpg",
+    "checked": "2027-01-02",
+    "sha256": "ad8344c87d3eb9353a241731b1604b86372cccd48c56872587af32df91595a86",
+    "rawSha256": "30158ca8e007f51b99abf7a107fcbb4a760fe87fb5139bbc8f65f944d852ef00",
+    "width": 520,
+    "height": 520
+  },
+  "R140": {
+    "page": "https://shinycolors.lantis.jp/releaseinfo/lacm-24112/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24112.jpg",
+    "checked": "2027-01-02",
+    "sha256": "cabf00d638ba8727850af15758c11488afca3ae7504666e25603a6d088750127",
+    "rawSha256": "1d8a79d84d969ca1ee8af5d51e1b9bac6be7b974958b781b3971538f561f92ab",
+    "width": 520,
+    "height": 520
+  },
+  "R141": {
+    "page": "https://shinycolors.lantis.jp/releaseinfo/lacm-24252/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2021/12/LACM-24252.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a761bd637461d635ddab23991bbb783953c3f8e8c93aaceb59650fb84661db37",
+    "rawSha256": "bb3624ffd6cfab8d0e5493ac7c4f8ec8937ab83aabdcb1c083f02f859adc2337",
+    "width": 520,
+    "height": 520
+  },
+  "R142": {
+    "page": "https://shinycolors.lantis.jp/releaseinfo/lacm-24361/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2022/12/LACM-24361.jpg",
+    "checked": "2027-01-02",
+    "sha256": "b99c1dd78666e9d61f64bc8370ddd2d7a8b72b59ad222b073c7ef0b46a0ffb62",
+    "rawSha256": "6c0f5252528253d77a983eb897b4fd35e3f63fdadaa332da23da44af84d46d9d",
+    "width": 520,
+    "height": 520
+  },
+  "R144": {
+    "page": "https://shinycolors.lantis.jp/releaseinfo/lacm-24701/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2025/05/LACM-24701.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c9d0bcbe59a5dce64d1952e05207d22e748b7897c0e4fdc83e48b4549a6f4401",
+    "rawSha256": "e98055c376ee386698bdf0ef9713d315df7a9495cfac6e5829b3aa3faa4feb7d",
+    "width": 520,
+    "height": 520
+  },
+  "R163": {
+    "page": "https://columbia.jp/prod-info/COCX-34727/",
+    "source": "https://columbia.jp/prod-info/jacket/COCX-34727.jpg",
+    "checked": "2027-01-02",
+    "sha256": "26ad245dbcadd0a1ebf31b6e6ec46116500797f319808561b9c936f60a9ad6ce",
+    "rawSha256": "b7349dce527d7ebc209d340b43c29dd967ab70b1c49c2a5e1f268d462dd530cc",
+    "width": 400,
+    "height": 355
+  },
+  "R164": {
+    "page": "https://columbia.jp/idolmaster/2008/COCX-35002.html",
+    "source": "https://columbia.jp/idolmaster/2008/images/COCX-35002L.jpg",
+    "checked": "2027-01-02",
+    "sha256": "46b2f68216f982c1202c48b957772ca0d577016f0ef707dc2b0cdc4cb744e56e",
+    "rawSha256": "46acb8ac6aac3a974d891584c119b7eadb2731f6c1ba486331b77bf7fb8926cc",
+    "width": 350,
+    "height": 312
+  },
+  "R165": {
+    "page": "https://columbia.jp/prod-info/COCX-35991/",
+    "source": "https://columbia.jp/prod-info/jacket/COCX-35991.jpg",
+    "checked": "2027-01-02",
+    "sha256": "751c4c25c6446028f30b882f3183501aa85196a909f0f8ca7191a13b153ec814",
+    "rawSha256": "df5350ddac02def5481cbb2c5812e976f5ee52e59cdf6cc6a1ded73c7c1a4ab4",
+    "width": 400,
+    "height": 400
+  },
+  "R166": {
+    "page": "https://columbia.jp/prod-info/COCX-36107/",
+    "source": "https://columbia.jp/prod-info/jacket/COCX-36107.jpg",
+    "checked": "2027-01-02",
+    "sha256": "7b121ef97578e9c3d489b98fc852d834b23084d4dc11d2733875b86b8dcc7a9d",
+    "rawSha256": "cc1880ee1517c0707fe2e223e1ea7e71bf796a786cbc3575d4358ec8c49181d3",
+    "width": 400,
+    "height": 400
+  },
+  "R167": {
+    "page": "https://www.fwinc.co.jp/goods/104421/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2025/09/ぷちますレコード34ジャケ写.jpg",
+    "checked": "2027-01-02",
+    "sha256": "f1c64abeb53096dd0f96d34bbd9640510f05f646230c39b35b767f5a3994a3c5",
+    "rawSha256": "fa3354bae3e3a70bd7ef4dd02b089c0bb5089e1ef0557f94b79e2e63850da40f",
+    "width": 520,
+    "height": 256
+  },
+  "R168": {
+    "page": "https://www.fwinc.co.jp/cd/32996/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2016/07/MFCZ-1047-2.jpg",
+    "checked": "2027-01-02",
+    "sha256": "dd6f60504b7b6a2ff66805f5c1e7667c438aaeee6fddcd0df01f55059e212cc4",
+    "rawSha256": "f22a44e0735999e0344e566552397588318ce56464267269d56c3bdc4276ab2b",
+    "width": 400,
+    "height": 401
+  },
+  "R169": {
+    "page": "https://www.lantis.jp/imas/release_LACM-24004.html",
+    "source": "https://www.lantis.jp/imas/img/LACM-24004.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a5b520d169d71753b10b3de8e4867c309351194abd94324c1c7207f39fcaa971",
+    "rawSha256": "4d6c1495846af91854b6cc4c7272dc3879823646068f432bc9a1ff2902c77ffc",
+    "width": 520,
+    "height": 513
+  },
+  "R170": {
+    "page": "https://lantis.jp/imas/release_LACM-24660.html",
+    "source": "https://lantis.jp/imas/img/LACM-24660.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c43ca29e878e5d0063459c6e3e7c1c36063d32603a04996f4921056662f24f41",
+    "rawSha256": "ecd5cb6aa616d08cad4033c660273de26432c2d042da75dfe53eaee6f434b8ca",
+    "width": 520,
+    "height": 520
+  },
+  "R174": {
+    "page": "https://www.lantis.jp/imas/release_LACA-15501.html",
+    "source": "https://www.lantis.jp/imas/img/release_imgs__0000s_0002_MILLIONRADIO_15501B_0723.png",
+    "checked": "2027-01-02",
+    "sha256": "b3feae0a715f4bbb958b10dfdb09cb62990c9fb1997da96bb4a9a2d18dbe3c58",
+    "rawSha256": "ee0e8c5149c51be814653fe97bfd02d118f1aa8c965e062eefbd35b908af015a",
+    "width": 520,
+    "height": 514
+  },
+  "V010": {
+    "page": "https://www.fwinc.co.jp/ikkimi/puchimas-petit-idolmaster/",
+    "source": "https://www.fwinc.co.jp/ikkimi/wp-content/uploads/2017/07/4208a1e6300701c02c5a50a72e2699c3.jpg",
+    "checked": "2027-01-02",
+    "sha256": "1a99797b6d3c87a7a0006aca4e77f8d879200524c4c85fd2ca1522c47b95d907",
+    "rawSha256": "6251172849362c79dc1bcc2e5eaaaf633765312c5d1eaf31cc5e7b2c43028003",
+    "width": 459,
+    "height": 580
+  },
+  "V013": {
+    "page": "https://www.fwinc.co.jp/ikkimi/puchimas-petitpetit-idolmaster/",
+    "source": "https://www.fwinc.co.jp/ikkimi/wp-content/uploads/2017/07/d78acb82dbaa2e8bc0bd97b457444249.jpg",
+    "checked": "2027-01-02",
+    "sha256": "3c706b2416bd77427fb05e1882e0dd5175d0a230cbe162770060c72a68e735c7",
+    "rawSha256": "aabb98a2a5117062c8b39852a0e71113c740cb1d418572b0db32d190f7b92d1a",
+    "width": 460,
+    "height": 580
+  },
+  "V014": {
+    "page": "https://www.kadokawa.co.jp/product/321703000616/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321703/321703000616.webp",
+    "checked": "2027-01-02",
+    "sha256": "e5413ca73d038b94636ef39a24b3dc72a0dff1b1335c6480c9ddcb51b2a7e647",
+    "rawSha256": "ad0c9fa277c30b3b1a0955d6c94afae7860bd0605193e139b818ce0bf7d1d692",
+    "width": 408,
+    "height": 580
+  },
+  "V020": {
+    "page": "https://idolmaster-official.jp/news/01_2310.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1004/2021/08/25/FIX版サムネ.png",
+    "checked": "2027-01-02",
+    "sha256": "6923d2c9ec132518172e3e7465dece2166ecf47c0d6acb8d82518017a15d6d2a",
+    "rawSha256": "8ed8ad7685b60068274b43dbcc0c6874a52dd0f9b27e88a087d8752d52bf494c",
+    "width": 520,
+    "height": 302
+  },
+  "V029": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20170404_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20170404_2/20170404_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "ed0495a4d1a3845f53047de3daa535e1d7bd7c41d78b2b491e038b76ee88ee90",
+    "rawSha256": "20f2ae92fb7648860fd887cd6e475c767065d0cf50a8606b9c67fc8425d079c6",
+    "width": 444,
+    "height": 580
+  },
+  "V031": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20171003_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20171003_1/20171003_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "e024e61748fa7eac191116faec5e4dd7fae871a187ac70bbb0e723e64b359db6",
+    "rawSha256": "f687b5a5f94d6b3d8276e514c91eaa621ac091ce194fd29b4bcf1cb59d73eed8",
+    "width": 444,
+    "height": 580
+  },
+  "V033": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/45977/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2018/06/MFBG-0010.jpg",
+    "checked": "2027-01-02",
+    "sha256": "e4058f465f4c2c1da671b9e05eb312e5e03a7d6a82a595f6bf019264c78d70a6",
+    "rawSha256": "3387416c9081c950b0b9cd87f0fe79249d8cf56dbda57939170f9c0fc021a09d",
+    "width": 409,
+    "height": 580
+  },
+  "V035": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20190402_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20190402_2/20190402_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "373dd2b16661f61148fa5b03be1c7fec48dd0c0a56e77130f5fe46faac2c960b",
+    "rawSha256": "075e245cf9dbdcddd759002cb2889802ddff7e3a2f6db73ddeeceaa8989c340b",
+    "width": 464,
+    "height": 580
+  },
+  "V038": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20161128_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20161128_2/20161128_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "a7e047cfe2110437b102126e5f424afe20fa56d4e1593102cbd19269411d1bab",
+    "rawSha256": "cc0e2cf068bc55032a40d6babffb2a89f6ad2a681880f4d8c7e8338a77a8d67e",
+    "width": 520,
+    "height": 293
+  },
+  "V041": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/41209/",
+    "source": "https://www.fwinc.co.jp/static/img/good_image/MFBG-0007.jpg",
+    "checked": "2027-01-02",
+    "sha256": "4adbb8458935d3c97b4ff58da0f104866dd4a2d8443c091855b2a7385c707adc",
+    "rawSha256": "8a0b2c1acc22974783c3ab591aae4fb215224e6f5dba99dea21dac2f62d5e3c4",
+    "width": 409,
+    "height": 580
+  },
+  "V045": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/45978/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2018/06/MFBG-0011.jpg",
+    "checked": "2027-01-02",
+    "sha256": "6625ea2bc820bb3c803ea0f1c1ce4961ff8d2f348e57e82086d0fdae59cd4457",
+    "rawSha256": "9306eabfffb5d841a49429c26b74d5ef4ba12d541e6f3a3f4d5b0cd3ccde04ad",
+    "width": 353,
+    "height": 500
+  },
+  "V046": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/45976/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2018/06/MFXG-0012.jpg",
+    "checked": "2027-01-02",
+    "sha256": "64730f689d19720fb0a035fbb967262511577becb19df53564339cf6bb43656e",
+    "rawSha256": "3c5356b9a1f76c17cd231dbc164e4419c53054471149106d3645d83aa021ba39",
+    "width": 409,
+    "height": 580
+  },
+  "V047": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/50789/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2019/04/MFXG-0014.jpg",
+    "checked": "2027-01-02",
+    "sha256": "6c4fba238aceb153fcc8ee241b1a0cae88b070802bfb676fa4d510742ef46fe7",
+    "rawSha256": "db39348e4d8f54df0efaa95f5b09f094f61ec5958bee8d6576b828aa280bde0c",
+    "width": 409,
+    "height": 580
+  },
+  "V048": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/50790/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2019/04/MFXG-0015.jpg",
+    "checked": "2027-01-02",
+    "sha256": "889408cae755f451e8b07200aaed5bd798b2e66231d1a8f54b539e33cc5cb1ff",
+    "rawSha256": "efa18f1f3f5171b8fe8f5b34b341fd31f3f9afcc2387ecfd415c1a01a838107f",
+    "width": 409,
+    "height": 580
+  },
+  "V049": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/50791/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2019/04/MFXG-0016.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c583cb7db65dd45708a89f275c34e7cd32750bea40d546b4225a474dc78805b6",
+    "rawSha256": "c0f67f8e4ac81d0754321d00a8e50a11a6b3db45022f9116ba46a3a658871af2",
+    "width": 409,
+    "height": 580
+  },
+  "V050": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20200324_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20200324_1/20200324_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "22c5170550e0e6782c0a007f07db554ce8c79c0e721e9ac92c241d9fae1ce128",
+    "rawSha256": "6b0532d2e6b0a834af51accdc865af2ba16108de6fb2793e398bce0286e90794",
+    "width": 520,
+    "height": 293
+  },
+  "V051": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20191110_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20191110_2/20191110_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "421db3e5eb334495f57c14a43586bcbb9162e84f1a78cd5531b82008ea96cf5b",
+    "rawSha256": "a5d5706777c23d5588690a4df1b511b116e58cad906f3d2885adb20834cfe9c6",
+    "width": 520,
+    "height": 520
+  },
+  "V054": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20220828_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20220828_1/20220828_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "d49ed4795f5860cd7c064e87d3af69ea7fa4f742511cc5c6e19f8af70e5720a0",
+    "rawSha256": "2730e52d0c225585c4f787810d0ba4794890b013a9615b0b64565dfe684084ce",
+    "width": 520,
+    "height": 293
+  },
+  "V055": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20200903_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20200903_2/20200903_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "53620411c6ecc51d6d976e255e30e15a9b3b606da42e26c048044c16b756a805",
+    "rawSha256": "6e888115389215311aa97aeff91ef738a7054dc2b5bd213d4a1cff7e33ed5a25",
+    "width": 520,
+    "height": 205
+  },
+  "V056": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20210903_2",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20210903_2/20210903_2_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "609d8104121ee698fb1ba5c6d461dc7dfe6d5f9c3de4d276feda6cac3e8c3fba",
+    "rawSha256": "2d71243794e5efa3fa0af6272292cdb75296d8a9785825645d8923fb857bb3ad",
+    "width": 520,
+    "height": 293
+  },
+  "V060": {
+    "page": "https://imas-sidem.com/news/?article_id=44716",
+    "source": "https://imas-sidem.com/news/SYS/CONTENTS/news_44716_photo_1",
+    "checked": "2027-01-02",
+    "sha256": "a50741535204a3d79341be901148f396b0c7b310f7a7b08274495446ab255196",
+    "rawSha256": "b39a1d70e87e1c0ba4822036c5efecbc98ed718b52ac2c483100d9db3b405c5f",
+    "width": 410,
+    "height": 580
+  },
+  "V062": {
+    "page": "https://imas-sidem.com/bd-dvd/07.html",
+    "source": "https://imas-sidem.com/assets/img/bluray/jacket07.jpg",
+    "checked": "2027-01-02",
+    "sha256": "3ded162294c0729f3a21d46e7b1775caa5a571c322143ce1e90c02c4056cbbd4",
+    "rawSha256": "3071b1d74676121224e63a2d3e2f10b4e7d93a673d096c710e57dc5276c85dd2",
+    "width": 520,
+    "height": 383
+  },
+  "V077": {
+    "page": "https://idolmaster.jp/blog/?p=30934",
+    "source": "https://adm.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2017/06/2c8dd515fff4e8094fc3e17369ce5d34.jpg",
+    "checked": "2027-01-02",
+    "sha256": "7a976d7b8080e6bd47874592ac6e03d45bd400b16a8e80f2462a5b8cf4dd6115",
+    "rawSha256": "dae29ce7e24048cf24d064757e03a146ad1179114a78f0accc2d84b6ed2e7db3",
+    "width": 520,
+    "height": 383
+  },
+  "V080": {
+    "page": "https://sidem-stage.idolmaster-official.jp/dramatic_live_stage/introduction/",
+    "source": "https://sidem-stage.idolmaster-official.jp/dramatic_live_stage/ogp.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c3b0d7cf1746c63cc53e50b3e1e58970a7aa2db5fe093b7355721a754b3d8b4a",
+    "rawSha256": "04de4f382edfb130d1ae85a0061f24f0c11f969844ca50c2c3ca4e21564d2e0f",
+    "width": 520,
+    "height": 273
+  },
+  "V081": {
+    "page": "https://idolmaster-official.jp/live_event/sidem_prs2023/about/",
+    "source": "https://idolmaster-official.jp/live_event/sidem_prs2023/ogp.png",
+    "checked": "2027-01-02",
+    "sha256": "38274a0001b863e66fdc20801c84fed59cb8ed0b5ccb02c7fbff7e6b5a80774f",
+    "rawSha256": "82d5425bf639325c71b510722d607e52b06ddfbba6b7049d9d53b8245633cbe0",
+    "width": 520,
+    "height": 273
+  },
+  "V082": {
+    "page": "https://idolmaster-official.jp/live_event/sidem_prs2024/about/",
+    "source": "https://idolmaster-official.jp/live_event/sidem_prs2024/ogp.png",
+    "checked": "2027-01-02",
+    "sha256": "4d3fca60a4cc60a3defbbfb32cf67e52956320a2224c0c8bb4d0b1c2c27fd385",
+    "rawSha256": "7e08d3d1c5aa945ba90fcb50f124ba744029f897934156d31f5dc7a1c80f526c",
+    "width": 520,
+    "height": 273
+  },
+  "V083": {
+    "page": "https://idolmaster-official.jp/live_event/sidem_prs2026/about/",
+    "source": "https://idolmaster-official.jp/live_event/sidem_prs2026/ogp.png?v2",
+    "checked": "2027-01-02",
+    "sha256": "128838a302755aff03ba88f9c0a0be883943641f6f7fdbb69fa4d6b4fdaa7f32",
+    "rawSha256": "eeaf79a7d20a4e614a8e47eb64907727e316214ed7638b55265ff379225631f9",
+    "width": 520,
+    "height": 273
+  },
+  "V085": {
+    "page": "https://www.fwinc.co.jp/bd_dvd/33177/",
+    "source": "https://www.fwinc.co.jp/wp-content/uploads/2016/07/MFXT-0020.jpg",
+    "checked": "2027-01-02",
+    "sha256": "57e0893ca398dc912ff7d9d196a24554213a254eb255370d4a5b3ed9f1dd803d",
+    "rawSha256": "ade3c922563e43e14a66bbed41d3c97e279e03aa5e60fe8b553160cd24b24553",
+    "width": 460,
+    "height": 534
+  },
+  "V086": {
+    "page": "https://idolmaster-official.jp/news/01_13932",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/1001/2024/12/uYU4AEcxaQBxKQOHG5qbDs5QKarHAsqt.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "6fa80bcb64888b7111312d739437cf9cfb59440879b62c72dbcb8e646efbae22",
+    "rawSha256": "029cfbf4056d379879256dce48a67d004f66aa15c30c9b67d387e263424df3ce",
+    "width": 520,
+    "height": 272
+  },
+  "X001": {
+    "page": "https://idolmaster-official.jp/live_event/cg_musical_sh/",
+    "source": "https://idolmaster-official.jp/live_event/cg_musical_sh/images/goods/bnr_goods_03.webp",
+    "checked": "2027-01-02",
+    "sha256": "b75ced62b0394e4937aa584202633ead5ee7875db24590e1b75c32d659f01fe1",
+    "rawSha256": "e86428e6226a3b225434076819d412cd1b125f9e8ad32e1d5fe1915210b6cbec",
+    "width": 520,
+    "height": 292
+  },
+  "X002": {
+    "page": "https://idolmaster-official.jp/live_event/cg_musical_dd/",
+    "source": "https://idolmaster-official.jp/live_event/cg_musical_dd/images/top/mv.webp",
+    "checked": "2027-01-02",
+    "sha256": "3d815d8d45a75f1447fce91182d232106bea8d7c0737ef7f496f96199cad6295",
+    "rawSha256": "22d4d4a0aecbc924e072468f36cf87c584b9cabc9e6eddaf9d1fad0890bfdbc7",
+    "width": 428,
+    "height": 580
+  },
+  "X007": {
+    "page": "https://www.kadokawa.co.jp/product/201109000257/",
+    "source": "https://cdn.kdkw.jp/cover_1000/201109/201109000257.webp",
+    "checked": "2027-01-02",
+    "sha256": "df2c88206911f2b3c0ed48e89f4a536e1552c3023bb3402355c642815a4cb6db",
+    "rawSha256": "a071e06ff29199380fd1db2ffa9ae4137ad2b8409992274b8a888d58ff7ec429",
+    "width": 180,
+    "height": 256
+  },
+  "X009": {
+    "page": "https://www.kadokawa.co.jp/product/322401000060/",
+    "source": "https://cdn.kdkw.jp/cover_1000/322401/322401000060.webp",
+    "checked": "2027-01-02",
+    "sha256": "6bf6aa455c3aae0649068033597bf2a7d682128742be62fdc99ca84985799b3b",
+    "rawSha256": "4060a3d5494fa16a3507bbe970fa814d4b5621cc61646a2d727e4aed8ecd0b4e",
+    "width": 408,
+    "height": 580
+  },
+  "X010": {
+    "page": "https://gakuen.idolmaster-official.jp/media/fankit/schoolguidebook/",
+    "source": "https://gakuen.idolmaster-official.jp/assets/img/media/fankit/schoolguidebook/main.png",
+    "checked": "2027-01-02",
+    "sha256": "8a57377ff530640c9684ad7203df5f9568272dc73fc291791a0762c87aa0eaea",
+    "rawSha256": "24f3937218560f4cfd1751650cfd0df79ba2ac0e1a659117374801c9e2ab2834",
+    "width": 520,
+    "height": 293
+  },
+  "X017": {
+    "page": "https://idolmaster-official.jp/news/01_12662",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/002/2024/09/hNi9qzXrUbPnlWkfmYo5GpkbbSZHT0Fb.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "3753562d2a79c01753c9e6e6356cf9b7a5608d5da883272cf420d01ada779d06",
+    "rawSha256": "14c86a9708b3542b199b56a77c310e1b003200c341bfcc52f9f81977d6e33f56",
+    "width": 520,
+    "height": 293
+  },
+  "X018": {
+    "page": "https://idolmaster-official.jp/news/01_19349",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/018/2026/07/3fsKNKGCLHAgLRqMJJay6atlj3KzRve0.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "c93574be1fc1e62b5ad287651425bc4cc62f7b21264e8f93af74435769c25b5f",
+    "rawSha256": "52db24cba566028caafc4600bc5c5e2216ab950fc2475f438d125b09289dcfdc",
+    "width": 520,
+    "height": 353
+  },
+  "X019": {
+    "page": "https://idolmaster-official.jp/news/01_18499.html",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/002/2026/03/MD003l83B2IMQBDyMmWpv9sPQbWBy1us.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "90ebdc83ccbe959cbe974cbc2baf1b90f2713973bc3be1ef72582ca28773ba36",
+    "rawSha256": "0a01ebf42370b5d7d9523979ed5f1c46d1d7488ddee512db0ec125e72537ce06",
+    "width": 520,
+    "height": 293
+  },
+  "X020": {
+    "page": "https://idolmaster-official.jp/news/01_17790",
+    "source": "https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Image/get?path=/idolmaster/jp/article/018/2025/12/170tdmpZ3c8s3ueA24DDRQW4LuSeBLxK.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "579bda20c3fba7343b2bd6b409c9d430ce6457d1824194928b82254d1d7fcfb3",
+    "rawSha256": "52442dd2997ad301c0a8dacbbb208b589e75f5c4a3d86fccc5234fca9704995d",
+    "width": 520,
+    "height": 293
+  },
+  "B124": {
+    "page": "https://shop.asobistore.jp/products/detail/233612-00-00-00",
+    "source": "https://shop.asobistore.jp/simages/product_image_large/4573685192132-1.jpg?1",
+    "checked": "2027-01-02",
+    "sha256": "609b4e844126979dd3636d894ef4ae621c6690605c88c1370ebad5877e09b463",
+    "rawSha256": "a928a7a04047c1cf566c2e215fc03a120c8ea69bc5ee923f3c18f59955590e60",
+    "width": 500,
+    "height": 500
+  },
+  "B110": {
+    "page": "https://shop.asobistore.jp/products/detail/209345-00-00-00",
+    "source": "https://shop.asobistore.jp/simages/product_image_large/4570141997348.jpg?1",
+    "checked": "2027-01-02",
+    "sha256": "f7a957b46a074bcda697c4663a3d79d3bd9fec4685f3f8e79c99e8106eeff9ed",
+    "rawSha256": "63163e9270a78c0c840498c5a1b16309955fa8f586e0b711be10207e37d02412",
+    "width": 500,
+    "height": 500
+  },
+  "B108": {
+    "page": "https://shop.asobistore.jp/products/detail/209215-00-00-00",
+    "source": "https://shop.asobistore.jp/simages/product_image_large/4573608123090-1.jpg?1",
+    "checked": "2027-01-02",
+    "sha256": "c7dfe278e9525f7fbbf0b193a8358b81bfa04254882dd74cd7272bdce586e644",
+    "rawSha256": "3fcd85edd10a3a7ede404299deef0a03fb9765fcc6464518af17d6dddd560962",
+    "width": 500,
+    "height": 500
+  },
+  "B102": {
+    "page": "https://shop.asobistore.jp/products/detail/151460-00-00-t_nml",
+    "source": "https://shop.asobistore.jp/simages/product_image_large/001_sidem5th_anniversarybook.jpg?1",
+    "checked": "2027-01-02",
+    "sha256": "25878bf7766f469bb6abb5db5154ff130a828c576c27e5dc5e7fe7e9570b6289",
+    "rawSha256": "d361b85806dbd8efe87896a5a2e410772e15af521b7ec943520c67da61e1700c",
+    "width": 500,
+    "height": 500
+  },
+  "B081": {
+    "page": "https://idolmaster.jp/blog/?p=5186",
+    "source": "https://idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2014/06/idlmaster_top680x250.jpg",
+    "checked": "2027-01-02",
+    "sha256": "18a46790a89f79813f07861fd69301152007736087d5d38a4b4a209f55841fe5",
+    "rawSha256": "34c767570cde332e1de988882cd2f3b32b686bdb84e558c5b3bc3a8945c70223",
+    "width": 520,
+    "height": 191
+  },
+  "B105": {
+    "page": "https://idolmaster.jp/blog/?p=26730",
+    "source": "https://adm.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2017/01/75376d6db6b79fbedf626805689c3ba5.jpg",
+    "checked": "2027-01-02",
+    "sha256": "c07001270ec59cfd1873f5d6fb68c5b18db837ad994bdc8b8e28385fa0d09d58",
+    "rawSha256": "84ec3989b3de5317150cafed249619cfc3e39c0adac553ca5a2a0a3fda4b3ac9",
+    "width": 405,
+    "height": 580
+  },
+  "B123": {
+    "page": "https://shop.asobistore.jp/feature/sidem_memorialbook",
+    "source": "https://shop.asobistore.jp/simages/feature/sidem_memorialbook/images/main_item.png?ver002",
+    "checked": "2027-01-02",
+    "sha256": "5661b524efa0996babd51157f27cea8b0ec6b21cac04a77d8ddf0075916f587f",
+    "rawSha256": "3570de284f639ba08f1b5d5ef35f01346f875ddd0cdc6315e2398d370e2ad8f7",
+    "width": 520,
+    "height": 340
+  },
+  "B067": {
+    "page": "https://idolmaster.jp/blog/?p=16678",
+    "source": "https://idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2015/11/%E3%82%A2%E3%82%A4%E3%83%9E%E3%82%B9SideM1a%E6%9B%B8%E5%BD%B1.jpg",
+    "checked": "2027-01-02",
+    "sha256": "3d4ee79e25d13d52d998cb7b4334cb18a56c38f1c1617bc6dc70daab43dff85d",
+    "rawSha256": "cc8a1de89c940c83c06c8202ce306c8a5b38e7598ac29916bc457be5758423f2",
+    "width": 281,
+    "height": 398
+  },
+  "B100": {
+    "page": "https://shop.asobistore.jp/products/detail/182330-00-00-00",
+    "source": "https://shop.asobistore.jp/simages/product_image_large/9784048925211.jpg?1",
+    "checked": "2027-01-02",
+    "sha256": "af8a1eb6a2b303f45261cc6c22545badd67f34b7af07d0f708fab1e182e9744a",
+    "rawSha256": "a6dcb695375fc2350f4b303d120f54785a379767e18c49ba40379d5e5dc4b978",
+    "width": 500,
+    "height": 500
+  },
+  "B065": {
+    "page": "https://www.kadokawa.co.jp/product/321809000593/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321809/321809000593.webp",
+    "checked": "2027-01-02",
+    "sha256": "c982e3e15ce03f5b0458ea15d63909534142effb9c1b52fc03e8d27882fdcd73",
+    "rawSha256": "8344bf7a58a4c13e7d805c6d9775a9d54a5c61dfb056681d8165241173c567cf",
+    "width": 408,
+    "height": 580
+  },
+  "B079": {
+    "page": "https://www.kadokawa.co.jp/product/322407001039/",
+    "source": "https://cdn.kdkw.jp/cover_1000/322407/322407001039.webp",
+    "checked": "2027-01-02",
+    "sha256": "edc2fda1be18ede9982f3b57dd40bfc9efcd53e968f965de502fae83affa7f89",
+    "rawSha256": "40171dcd2e1480e3fb175ef8d59fb8a3e71f15b290112c88f01fa1feeefcb003",
+    "width": 408,
+    "height": 580
+  },
+  "B025": {
+    "page": "https://e-comi.shogakukan.co.jp/books/091257600000d0000000",
+    "source": "https://sbc.e-comi.shogakukan.co.jp/contents/091257600000d0000000/thumbnail/thumbnail.webp",
+    "checked": "2027-01-02",
+    "sha256": "55019fb54d666cd8b1a96c6a6e2956fad2b5c72cf04a31c4dc592f6273e11e37",
+    "rawSha256": "f860dea51af913766a890cee4c199d7655d78259974db1512c396f684bf43d71",
+    "width": 240,
+    "height": 340
+  },
+  "B003": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_books.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/books_cmx_imaym.jpg",
+    "checked": "2027-01-02",
+    "sha256": "d8a463ae4abfaffc6b90b789371e68e4dd5d852d8f3ba7a7b59107dcbcd39159",
+    "rawSha256": "8a6d6873dfc019d30d179972df8657e80374a823a1ab6ecb038aef68fc5cd92c",
+    "width": 160,
+    "height": 229
+  },
+  "B086": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_books.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/books_precious.jpg",
+    "checked": "2027-01-02",
+    "sha256": "ccefeae9150b637b3533779e6bbf85817a7e669738dfbbd786f9b47b444f1497",
+    "rawSha256": "895e0c24a12ab58cadb03c1a6d186ab6753328f9767d1bf69598b80aa1fd002c",
+    "width": 160,
+    "height": 226
+  },
+  "B076": {
+    "page": "https://gakuen.idolmaster-official.jp/media/comics/",
+    "source": "https://adm-gakuen.idolmaster-official.jp/Wjn7BvAoJAu1/wp-content/uploads/2024/05/thumb_comics_0.jpg",
+    "checked": "2027-01-02",
+    "sha256": "962b9f53c3c148f0b0026c279874514f5df87be45392562467f4c4809f533bca",
+    "rawSha256": "206ec944b9ca98257880a31c7cf2616af5cf9e398ae8974ce1c4534bab207fb5",
+    "width": 520,
+    "height": 390
+  },
+  "B019": {
+    "page": "https://magazine.jp.square-enix.com/top/comics/detail/9784757541443/",
+    "source": "https://magazine.jp.square-enix.com/top/shoei/9784757541443.jpg?t=20250207124355",
+    "checked": "2027-01-02",
+    "sha256": "412f7aab8a17edae4214c04495d81de58f2a303ee150f90de95a135bd17380b2",
+    "rawSha256": "b73580e08b14f5fb59aa797cc859a6eaa75ab9370151c2901df0b91eb9bddda0",
+    "width": 400,
+    "height": 568
+  },
+  "B018": {
+    "page": "https://magazine.jp.square-enix.com/top/comics/detail/9784757539273/",
+    "source": "https://magazine.jp.square-enix.com/top/shoei/9784757539273.jpg?t=20230131103223",
+    "checked": "2027-01-02",
+    "sha256": "969cd346e507629b5cd8d9386434dc1d8a42e5499411a7628a1267aad3ef72c4",
+    "rawSha256": "9007078362502f32d09c29b093f8011e1786aef5af3317a0d4e35976a2d18139",
+    "width": 400,
+    "height": 567
+  },
+  "B049": {
+    "page": "https://magazine.jp.square-enix.com/top/comics/detail/9784757539020/",
+    "source": "https://magazine.jp.square-enix.com/top/shoei/9784757539020.jpg?t=20230131103223",
+    "checked": "2027-01-02",
+    "sha256": "cffbb12a891d54863cb883dc163eae651a4b6e1f4add92d6500bf17c65a4f168",
+    "rawSha256": "f2018acaf3f71f87b4537ded7cea3617c09aa7d9abd9b2c23e0706695df180c7",
+    "width": 400,
+    "height": 568
+  },
+  "B020": {
+    "page": "https://magazine.jp.square-enix.com/biggangan/introduction/idol_oftheday/",
+    "source": "https://magazine.jp.square-enix.com/biggangan/images/comics/idol_oftheday_01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "7ac809781823f06d78730992da84e66b4281cc69beefcb48e9757d77ce02a08c",
+    "rawSha256": "8a1a599799a06386128de6f6cae801786eb7324ad84c00b1c4d83e44add2534e",
+    "width": 400,
+    "height": 567
+  },
+  "B006": {
+    "page": "https://www.kadokawa.co.jp/product/200911000196/",
+    "source": "https://cdn.kdkw.jp/cover_1000/200911/200911000196.webp",
+    "checked": "2027-01-02",
+    "sha256": "bf6128c96ab707e259a794147e05e252b8ee672388f4b4e7f729eec3801a5eb7",
+    "rawSha256": "ed71d90691e4d516b0081ba789eb221f9692970c176b2e22c174be7a0c60ddc7",
+    "width": 180,
+    "height": 256
+  },
+  "B064": {
+    "page": "https://www.kadokawa.co.jp/product/321611000329/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321611/321611000329.webp",
+    "checked": "2027-01-02",
+    "sha256": "7722d18570c8a2bd55ae0b5f3cea59e278d7de572bb46cb71b161a964b11fd02",
+    "rawSha256": "889f9fd6d1a630a0dbb4f4fd31e295ac27a1a88abf59f12317ac54cd2b59c2c1",
+    "width": 200,
+    "height": 285
+  },
+  "B063": {
+    "page": "https://www.kadokawa.co.jp/product/321511000736/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321511/321511000736.webp",
+    "checked": "2027-01-02",
+    "sha256": "6e0dcad8afc0420cbfbea1fdc6ec155fe588fb763753cc8c8e302ce8b167fbff",
+    "rawSha256": "f98524f33366fa81eb4aaf8c34dd9e4c0d85981e3b849fa5aa0c85d9e55f8cbf",
+    "width": 180,
+    "height": 257
+  },
+  "B045": {
+    "page": "https://idolmaster-official.jp/news/01_766.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1001/IDOLMASTER/2020/12/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%8950.JPG",
+    "checked": "2027-01-02",
+    "sha256": "4b462c9425c1cecb87a2a59946c9e98a712fbbff4904e0634cf87780f8a0e82f",
+    "rawSha256": "738d7f035fc8b56021a35886ad0f2f687220f044f4093cace33903ce3273d269",
+    "width": 520,
+    "height": 293
+  },
+  "X015": {
+    "page": "https://idolmaster-official.jp/news/01_19209",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1004/2026/06/cJgu2qAevscXj2Ci7sccw0HuQbdOPc1K.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "7632735e32c7e6173e3df3e03eab17e3cb24f4f61308d6e08f1e64de2ff3801f",
+    "rawSha256": "52db6fcef4dd39ef80b6cab2dbeb2461ccb84962028d80c7dc14ec0491395c92",
+    "width": 520,
+    "height": 293
+  },
+  "B082": {
+    "page": "https://idolmaster.jp/blog/?cat=113",
+    "source": "https://tkg.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2019/04/d7a7de94c3c144cc2af7ef89edf13bc6.png",
+    "checked": "2027-01-02",
+    "sha256": "6ae653e57b0c13638394a2a075a6f64d49ac61436c162ef634e4b1be597b5c1c",
+    "rawSha256": "fb5c4576780f2ebe36da26e00cf9229a2f13a4ca6bba66338b53fe76ce0190d9",
+    "width": 408,
+    "height": 580
+  },
+  "B070": {
+    "page": "https://idolmaster-official.jp/news/01_2805.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1008/SIDEM/2021/11/%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%8920.JPG",
+    "checked": "2027-01-02",
+    "sha256": "b295d82bf2253959a605a207a87a3673358e7c6839edd13d25de0bc062a343b4",
+    "rawSha256": "1c6ac7a66e8cea8619520a55828eb6a5b04d211d3895aa3cfc3b9c1b07a45440",
+    "width": 520,
+    "height": 293
+  },
+  "X014": {
+    "page": "https://idolmaster.jp/blog/vy4dffxn2qf1/?paged=270",
+    "source": "https://adm.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2017/11/8a00e2425ac43157a87ff51ff57e8b5a-719x1024.png",
+    "checked": "2027-01-02",
+    "sha256": "7d8460eec5ca82ab398afeca4a097d64f243266de5cda12ac309af78ce70b67e",
+    "rawSha256": "ad7e1986a8674fce909cf43e9263aa4ff789072aa5345a89a507efbee6069d19",
+    "width": 407,
+    "height": 580
+  },
+  "X011": {
+    "page": "https://www.idolmaster.jp/imas/archive/times/index.htm",
+    "source": "https://www.idolmaster.jp/imas/archive/times/img/img01.gif",
+    "checked": "2027-01-02",
+    "sha256": "f7ce962a3aafcdc5a45c895166419f248dfe2cf75712b6a0e7365e0a6c7f667b",
+    "rawSha256": "112ddf1492aebefa2308afda8742b6e2f080ba3a5d9cdf5a7dab690515195181",
+    "width": 90,
+    "height": 128
+  },
+  "R016": {
+    "page": "https://idolmaster-official.jp/shinycolors/shinyradio/",
+    "source": "https://idolmaster-official.jp/shinycolors/shinyradio/img/kv-logo.png",
+    "checked": "2027-01-02",
+    "sha256": "6fb10aaa62344a09cb78981ba62d942ac2831e27ffddd7b081be9473e07fd1b4",
+    "rawSha256": "7db56b65241b05292ff6262d76d602205bf270eab5c66fc4b8df37cb419e17cc",
+    "width": 520,
+    "height": 358
+  },
+  "R020": {
+    "page": "https://idolmaster.jp/blog/?p=51376",
+    "source": "https://adm.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2018/11/31846594f0ed294a4e04c8281d938cca.jpg",
+    "checked": "2027-01-02",
+    "sha256": "462b9fafbc79620bfd6abb9b52c31df2b56f3f3b8c06025adb0b1d7ca4b91a06",
+    "rawSha256": "91e782e049108a5795e0d06cea492f3e27e3ba76159e1a7ccacdf024e3d9a2cd",
+    "width": 520,
+    "height": 390
+  },
+  "R035": {
+    "page": "https://idolmaster-official.jp/news/01_9690.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1001/2023/10/MBHRxeASYGPnaPly8Iy85AExs85LOlgW.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "3203d10ccfcc0b502e784c3ba183c0461be9ac37d12d716c3899ba48a245b144",
+    "rawSha256": "b70b268287a64926466125177cce74edb3fd6e516aa06151991681a2964711eb",
+    "width": 520,
+    "height": 293
+  },
+  "R046": {
+    "page": "https://idolmaster.jp/blog/?m=20180823",
+    "source": "https://adm.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2018/08/8e5f8ff3f359d3aa01cb525182e56bb9.png",
+    "checked": "2027-01-02",
+    "sha256": "2253c5ff8ce95d263da641328ad8ded526f11e82a9bec4d32d7b609a75e93dea",
+    "rawSha256": "dc244fae1578802023c89bd6e236c792722a2c96bb3ee3f97800aabcf59e4aa1",
+    "width": 520,
+    "height": 445
+  },
+  "R047": {
+    "page": "https://idolmaster.jp/blog/?m=20190124",
+    "source": "https://tkg.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2019/01/ffc3303463f82d3df6d1d9932116cb79.jpg",
+    "checked": "2027-01-02",
+    "sha256": "5041bc314115f68aac00f543b259e44c67afd7897f6a7b5cbf12d980f82f65c6",
+    "rawSha256": "5a5520b677aca255f7dbd89a65a16cef8c69a230dba541666c2434cb37472ae9",
+    "width": 520,
+    "height": 293
+  },
+  "R048": {
+    "page": "https://idolmaster-official.jp/news/01_11883",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1001/2024/06/IrClwbmg3E19A9zz6kBdATIpnXth346A.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "0587b7b6ceb698dc678881326d9e7feec77846bdfcfc7a8e831f017ceb977b08",
+    "rawSha256": "a375b415e2d6a185eda4bbb442d7d9944116b29902f36b11f8fc51aa5f44a440",
+    "width": 520,
+    "height": 293
+  },
+  "R052": {
+    "page": "https://asobistore.jp/content/283gym_2022/",
+    "source": "https://asobistore.jp/content/283gym_2022/ogp2210.jpg",
+    "checked": "2027-01-02",
+    "sha256": "ffda125e9cc9b189dfe2cbd920939c473c5ed9f5f842bea874a33fc82529ad4c",
+    "rawSha256": "a01e9793ce721cbd8318e303cdefc1f7127bd8169245809d4ac49293e6755fde",
+    "width": 520,
+    "height": 273
+  },
+  "R057": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20160502_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20160502_1/20160502_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "fc6bc8c625480b29cfff03c7ba923cdafd79d5e8e6ac3b95317c199d7469ccc1",
+    "rawSha256": "310336d42c6a6603d613dbebe77d6529a436956ce2a57a6cc02c5c3c0ff59987",
+    "width": 520,
+    "height": 368
+  },
+  "R064": {
+    "page": "https://idolmaster-official.jp/news/01_3761.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1011/MILLIONLIVE/mili_season-radio_1280x720_Youtube_0512.png",
+    "checked": "2027-01-02",
+    "sha256": "b4fd046942df8c66764865858a725c48ff56522ed372330c2a72b8fbc97c7f3e",
+    "rawSha256": "deac2f90d5df0bbbfb4b07071e19b648a5db5d60380a7682749c267f4918b82f",
+    "width": 520,
+    "height": 293
+  },
+  "R069": {
+    "page": "https://idolmaster.jp/blog/?m=20190920",
+    "source": "https://tkg.idolmaster.jp/blog/vy4dffxn2qf1/wp-content/uploads/2019/07/d9650f13b619eeba16c35a756158ad76.png",
+    "checked": "2027-01-02",
+    "sha256": "766ebae753f4f3573cf25cd277f9a8ed6d8971c91fcec8ee9d46e6709d19023d",
+    "rawSha256": "11e0b267e92a35625bbee899fad6d47958012e86b5e616710754f2e72c8c3ebd",
+    "width": 520,
+    "height": 219
+  },
+  "R071": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20120905_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20120905_1/20120905_1_pic_01.png",
+    "checked": "2027-01-02",
+    "sha256": "25552651811d47e599919b6db11ae80dd3a27aafb7ebd8a38c5996e6c16d4fe8",
+    "rawSha256": "3e780112fea5a1cf9e165d536844962d427a73e8f757ba73388c2cfaf35f414d",
+    "width": 520,
+    "height": 368
+  },
+  "R081": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_disc.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/disc_drama01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "7c3b231e67ef56bbb3774537e6af84988756d932a5f9505a094b3e02fd397536",
+    "rawSha256": "68ff71ece06ed542c3cfd6ab9d0a2ebf47c7110f177e4a9ac4549b3c0da9514d",
+    "width": 160,
+    "height": 158
+  },
+  "R082": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_disc.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/disc_drama_ns01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a33f1626e5bb346632b5e767bed8b5f5ff66404e36e6597b98a2ca590ef74d50",
+    "rawSha256": "c1c9732f0adffdcd9b125318b66872b61ddbd5e2b388032f7d5602a53f698f9d",
+    "width": 160,
+    "height": 138
+  },
+  "R084": {
+    "page": "https://ameblo.jp/project-imas/entry-10965614770.html",
+    "source": "https://stat.ameba.jp/user_images/20110726/13/project-imas/24/95/j/o0800080011374524905.jpg",
+    "checked": "2027-01-02",
+    "sha256": "ef31db2a545c6929f8ef85bb0eeea1f52d9406ec9ac95f2b04417c550ccd03dd",
+    "rawSha256": "42929a70122bd4e91d252c4b66f60367e6b64c02b9c02bdf58a261fe005b8cb1",
+    "width": 520,
+    "height": 520
+  },
+  "R089": {
+    "page": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/01/im40_00_00_04.html",
+    "source": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/im_images/bd04_haruka_images_02.jpg",
+    "checked": "2027-01-02",
+    "sha256": "08d7c374bd61ec0d972250e67a553ba6f2831964a38b79e7a7bb557731e00c7b",
+    "rawSha256": "69b113eae55be9ac03a8604c82c94ae5687dec709f4e41fcd45b3c22f301b219",
+    "width": 520,
+    "height": 413
+  },
+  "R090": {
+    "page": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/01/im40_00_00_07.html",
+    "source": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/im_images/bd06_amimami_02.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a99c1d214c9d5ea51abab12f8d80f8fd1fb0d683975fafaf001774f2a42c52a6",
+    "rawSha256": "e83b413f4b2e24b346c1b39cb04f6024e63418dbb837fef5201316308ef27f74",
+    "width": 315,
+    "height": 315
+  },
+  "R091": {
+    "page": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/01/im40_00_00_08.html",
+    "source": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/im_images/bd08_ritsuko_images_05.jpg",
+    "checked": "2027-01-02",
+    "sha256": "e3708ca91492107d1dd19726e9c078f20309f9eec62804ef4d3ceef2b3480057",
+    "rawSha256": "4d3125297e0191fc861a8ca07909a1a13b4095259f17a355f62e4fb7681cc4f0",
+    "width": 235,
+    "height": 184
+  },
+  "R092": {
+    "page": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/01/im40_00_00_09.html",
+    "source": "https://www.idolmaster.jp/imas/archive/765shop/idolmaster/im_images/bd09_makoto_images_03i.jpg",
+    "checked": "2027-01-02",
+    "sha256": "2506dcdeb1f45da5db7fa14c19a2ebb669f8a11fcd21d78649397b8431b118ed",
+    "rawSha256": "15eee05cfd3f8c68b9c066b1f4e7414cd7f11781b66c2a063e12e89be12fce75",
+    "width": 250,
+    "height": 250
+  },
+  "R093": {
+    "page": "https://shop.columbia.jp/shop/g/gE3102/",
+    "source": "https://shop.columbia.jp/img/goods/L/38956_2.jpg",
+    "checked": "2027-01-02",
+    "sha256": "6c604833b72cf5b64b801d81d67cdf4debf49847f2025c87267e8792a3849d90",
+    "rawSha256": "2ca50fe106b71fdcc5d30ac191b50c7b177282b5d475c30976563ecee3eae5d0",
+    "width": 250,
+    "height": 253
+  },
+  "R098": {
+    "page": "https://columbia.jp/idolmaster/COCX-36899.html",
+    "source": "https://columbia.jp/idolmaster/img/COCX-36899.jpg",
+    "checked": "2027-01-02",
+    "sha256": "035972b78a5bd863cd695e7f0dd4a37bacd8daf4a63ee042b4068d7dea76c84f",
+    "rawSha256": "095282c1ce0d33dd35b57360540aececc8024b137df72169e97ba4a1ad1fe3d4",
+    "width": 430,
+    "height": 383
+  },
+  "R100": {
+    "page": "https://columbia.jp/prod-info/COCC-17402/",
+    "source": "https://columbia.jp/prod-info/jacket/COCC-17402.jpg",
+    "checked": "2027-01-02",
+    "sha256": "bf83565727060ae4b093f0840ecf0c1b0ab9516ba5b185814f0f8511787da785",
+    "rawSha256": "67c6224bd33268cef45ff98cdda59d47f2516d576dafe6d734d0503bd5e8cb57",
+    "width": 400,
+    "height": 400
+  },
+  "R103": {
+    "page": "https://columbia.jp/idolmaster/ds/COCX-35793.html",
+    "source": "https://columbia.jp/idolmaster/ds/images/COCX-35793.png",
+    "checked": "2027-01-02",
+    "sha256": "30ad94b5782f2d9fbed4425a0dcd4e4936128ed1ec6370f994ef701691da4cc8",
+    "rawSha256": "9ab007a5c347fcc1b5321c791f58179d2678eb9331cf161d950deee180dee97b",
+    "width": 518,
+    "height": 518
+  },
+  "R110": {
+    "page": "https://columbia.jp/idolmaster/imasnews/180126.html",
+    "source": "https://columbia.jp/idolmaster/imasnews/images/comic_u149jacket.jpg",
+    "checked": "2027-01-02",
+    "sha256": "517bc46700a7655ae6487fa23f50ed0d5994d0265db319b790e64f2e8babe32c",
+    "rawSha256": "65d5fb6ff8a1833e10e04b190f8fd12d76abc1f80d00243b71003755de9aeb03",
+    "width": 200,
+    "height": 284
+  },
+  "R121": {
+    "page": "https://idolmaster-official.jp/news/01_10891.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1006/SIDEM/2024/03/6g2cLoa9hBRAFboBHvzxUpYweNGev80A.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "0163d8bda1c44a538ab48163d851038f2127a9c22be5bcd909092134bfbacc65",
+    "rawSha256": "de6d67d595b00422b99ba9a4ad789b69b9bcda9d50478dd1012646fc5da6e599",
+    "width": 520,
+    "height": 267
+  },
+  "R124": {
+    "page": "https://www.lantis.jp/imas/release_LACM-15522.html",
+    "source": "https://www.lantis.jp/imas/img/release_imgs__0009s_0002_LTD02_H1.png",
+    "checked": "2027-01-02",
+    "sha256": "5466dd910065a9509f3b19c298b37739ace265eff2a3e4ca21b74da91bb569be",
+    "rawSha256": "4f083177bbd6088b4f4eadeb47de1a7c4ef30f99a94d102de2ef635f5d818603",
+    "width": 520,
+    "height": 518
+  },
+  "R131": {
+    "page": "https://lantis.jp/imas/release_LACM-24471.html",
+    "source": "https://lantis.jp/imas/img/LACM-24471.jpg",
+    "checked": "2027-01-02",
+    "sha256": "14265013f5665351504c7f272399cdc32e3fa4ebafd09750822fefbe48053ef3",
+    "rawSha256": "0d953c81af86d20c9a12f47c6932b5e5bd18a08635988e649ac7e342f1d318e9",
+    "width": 520,
+    "height": 520
+  },
+  "R135": {
+    "page": "https://millionlive-anime.idolmaster-official.jp/news/333/",
+    "source": "https://adm-millionlive-anime.idolmaster-official.jp/Is370IbVyq/wp-content/uploads/2023/07/1920×1080_ロゴのみ_03-1024x576.png",
+    "checked": "2027-01-02",
+    "sha256": "711519883e94207e12213df89593896cfaf98a3aad589ee99604e435028c28b9",
+    "rawSha256": "e743ce5e84310704c4765ff4d1eeaea96760471f2fdc8e80dae77e71ad86c124",
+    "width": 520,
+    "height": 293
+  },
+  "R136": {
+    "page": "https://idolmaster-official.jp/news/01_18810",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1001/2026/04/oFwe86448t7AlxxNYicGFHDfU5Ua6rcV.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "5a9837097717a0bb2e2da9756f3c921f742c7458e70e9b6ed187b7510c482d39",
+    "rawSha256": "8bfb8ad7e0262d6d87c9150116e1e5a98a0842d0a71a38d88f8e89e286e38a32",
+    "width": 520,
+    "height": 272
+  },
+  "R143": {
+    "page": "https://shinycolors.lantis.jp/extra/240607_1/",
+    "source": "https://shinycolors.lantis.jp/X9pa5jNY/wp-content/uploads/2024/06/LACM-24543.jpg",
+    "checked": "2027-01-02",
+    "sha256": "9ac55a7fba6653fe8092bd3e5ea8e8979f3039829cc18c5ba18800314818147e",
+    "rawSha256": "ccc839d4646bc9bdcfe79ef863fececf24b42d62cef17628c809ce1fcb8873bb",
+    "width": 520,
+    "height": 520
+  },
+  "R145": {
+    "page": "https://idolmaster-official.jp/news/01_10772.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/017/2024/02/trqEyM9FwKA2vfWahJlOpINSfMBAXDYm.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "ee46ce3f5d39a268053f57a56ad2dd7e6ba7363345e460bc730c8219cc819224",
+    "rawSha256": "b1417bda2e76f461fcb7a4aada041e05dd864f02a80b27052f5d0297b564d515",
+    "width": 520,
+    "height": 293
+  },
+  "R146": {
+    "page": "https://idolmaster-official.jp/gakuen/gakuenradio/index.html",
+    "source": "https://idolmaster-official.jp/gakuen/gakuenradio/img/voicedrama.jpg",
+    "checked": "2027-01-02",
+    "sha256": "d50c6d13b7a7662878cd3bc05c0401f261d04200ddc2e49a288b40eb24bc0960",
+    "rawSha256": "6a447b4d078395c81c6e5a79ca9a9f71a35883166fd6dc8b5005ea00ce65edd5",
+    "width": 520,
+    "height": 292
+  },
+  "R147": {
+    "page": "https://idolmaster-official.jp/cinderellagirls/u149_anime/sl-stage/",
+    "source": "https://idolmaster-official.jp/cinderellagirls/u149_anime/assets/images/common/sl-stage/679c66f8d9a24d93bca09c5c493b04f4/513d34ae812942918ae3eff34c65c526/0406_01_1303304322lanch.png",
+    "checked": "2027-01-02",
+    "sha256": "fe78a8b120864296460b587db97ca25f4ca54225aebb5423bf8e1d8b4e2dbd18",
+    "rawSha256": "e8e0679c78626e6f769a41303be6a1580dcf2c4e27ce36b01622cd77a2f16c35",
+    "width": 520,
+    "height": 293
+  },
+  "R148": {
+    "page": "https://idolmaster-official.jp/news/01_20720.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/011/2026/12/M4o9LGps0RzFh42LOaHYxqW36cztkYOX.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "82d9c61d73e9c3741e0350c495cc8cc35d7b97189f91f4eb1560d30c75ced9bf",
+    "rawSha256": "eec8ea02deec510dbacb28278690ea208df0760556ce9a7fc6201c74efce020c",
+    "width": 520,
+    "height": 292
+  },
+  "R149": {
+    "page": "https://idolmaster-official.jp/news/01_19972.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/010/2026/09/WUAxFhXdH5D8kJ9xHz5Ubw2cIj6iJYLf.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "78ae169e4bd08231c67fcdcf1e654deb9b3a14021ac136e29aa9b894686adcd2",
+    "rawSha256": "d3a621f688ca5948c3637b81db58f433f7cfdd34135b993e83f15c54be732c71",
+    "width": 520,
+    "height": 293
+  },
+  "R150": {
+    "page": "https://idolmaster-official.jp/news/01_16740.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/009/2025/09/NqO2hen65Zj8f6gL0VtajbAD5BgStrni.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "fbbed0f9bde6309f11b25aec57f66d320cddc04e097f89004fa669c96b268407",
+    "rawSha256": "7a2288e801c5e49c78e77263a1448c90a1dbf1cc6f5082540570ddb575f389aa",
+    "width": 520,
+    "height": 293
+  },
+  "R151": {
+    "page": "https://idolmaster-official.jp/news/01_16002.html",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/010/2025/06/2esnwLpjpt7KubSVjC0lcIJgmh7XyVnY.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "461ac9dcf584ffb0efb1fedef067409202682f7f3b503844c99fbae94b48fa16",
+    "rawSha256": "04c504dd8afc7ead99977baa34be54aa245e87226146efd0d95111c4384195bb",
+    "width": 520,
+    "height": 293
+  },
+  "R153": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_disc.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/disc_radio_ims01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "a729d67ba38a2b84b00fc3656ee1767adcdc2970d92fa443a59d97be3ff43d1a",
+    "rawSha256": "9502a1b2c9c3006e3636a70b8d01f2ae5d396d3e2feef286a09e5e1dfab22fd2",
+    "width": 160,
+    "height": 158
+  },
+  "R154": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_disc.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/disc_r4u01.jpg",
+    "checked": "2027-01-02",
+    "sha256": "3f3e5cc8f25403d22781daf00ed19771eb12adc69014f4285697b1b9149d537e",
+    "rawSha256": "3a7d86aeadf3eff992de04318180b928ca5f04dc4b386109f3537ac8b0f1347f",
+    "width": 160,
+    "height": 160
+  },
+  "R157": {
+    "page": "https://columbia.jp/idolmaster/imasnews/150731.html",
+    "source": "https://columbia.jp/idolmaster/imasnews/images/SACX-1035.jpg",
+    "checked": "2027-01-02",
+    "sha256": "bdd6ab5e4de31a624fab2e1ff12255741ca8c7f5b2f2ac485686bbc6f82a15e4",
+    "rawSha256": "7a68c585cd4de6ab997d71430f476a7de472d3a4e72b02a81469b94d51a0206d",
+    "width": 200,
+    "height": 177
+  },
+  "R158": {
+    "page": "https://idolmaster-official.jp/news/01_19470",
+    "source": "https://idolmaster-official.jp/idolmaster/jp/article/1001/2026/07/AU3YI6YzZtjxepOnH1YyZDCBKrNM4xkt.jpeg",
+    "checked": "2027-01-02",
+    "sha256": "6ee848672d1bfb5da9e6a21ca307264bfcee4a4ed368f2503d6e80c303d0c0bc",
+    "rawSha256": "8fb4400d3e5755ee519f58cc45725382f468ebe2a087fec4516cb0d71bc2b028",
+    "width": 520,
+    "height": 272
+  },
+  "R161": {
+    "page": "https://booth.pm/en/items/7598109",
+    "source": "https://booth.pximg.net/4a10ddb2-76bc-495d-87c7-ce06f0cb7fa8/i/7598109/b51c1a14-6cd9-45a4-86c1-4bf10da72baa_base_resized.jpg",
+    "checked": "2027-01-02",
+    "sha256": "d9a822b852e63ebe4ca9428ef4d394327a190ece9dd8114b436cf0d406c6322e",
+    "rawSha256": "d2c414bd20039909b6163d8d26e4de959e2bae140a41a926558b891dd0c1e681",
+    "width": 520,
+    "height": 520
+  },
+  "R162": {
+    "page": "https://www.idolmaster.jp/imas/items/prod_disc.html",
+    "source": "https://www.idolmaster.jp/imas/items/images/images/disc_fs04.jpg",
+    "checked": "2027-01-02",
+    "sha256": "5dad7bc1dacad7ac06a585e324742c49ffdab792a96d47ba92a32c7592ae404e",
+    "rawSha256": "f611786fb16e56811b6a0f5844f8ce9d381a04e56cfef54445765a0b8d66d7ff",
+    "width": 160,
+    "height": 156
+  },
+  "R173": {
+    "page": "https://www.kadokawa.co.jp/product/321808000618/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321808/321808000618.webp",
+    "checked": "2027-01-02",
+    "sha256": "ff5ebdb0523d5c092f5409aac7f0c1d0b4c0606a42afc23a4103e933da736293",
+    "rawSha256": "a08bd349a53dc2ce2929ccac1e5edbb04e702a9f63a657ac8c55503d6395b6ee",
+    "width": 408,
+    "height": 580
+  },
+  "R171": {
+    "page": "https://www.kadokawa.co.jp/product/321705000112/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321705/321705000112.webp",
+    "checked": "2027-01-02",
+    "sha256": "d9b2aec3a5442e353e6a803fbe97cdae8b90e3cefcc41aad7f5f4820a19042c3",
+    "rawSha256": "d2215836e74e62bef60e2c14bef350ce17e29bb17b110c9d6705e4e02f188eeb",
+    "width": 408,
+    "height": 580
+  },
+  "R172": {
+    "page": "https://www.kadokawa.co.jp/product/321908000405/",
+    "source": "https://cdn.kdkw.jp/cover_1000/321908/321908000405.webp",
+    "checked": "2027-01-02",
+    "sha256": "3d54ee8e4703ad90d8d32295a8889b53bf6b92b7793f9eac86b1edafc2a1efcb",
+    "rawSha256": "fc187affe4869562cf39a7340a0c660ce4cd4356817731f2ec37df04201c701b",
+    "width": 408,
+    "height": 580
+  },
+  "R056": {
+    "page": "https://cinderella-library.idolmaster-official.jp/history/detail/?p=20150105_1",
+    "source": "https://cinderella-library.idolmaster-official.jp/image_data/event/20150105_1/20150105_1_ogp.png",
+    "checked": "2027-01-02",
+    "sha256": "46c9eaed62af620e4a5b7e1ed7d4125f874602aa85bc0cd0bce0ab9c1c8cc1ff",
+    "rawSha256": "5fc95ad135c2045cffb75f8ff40533770326723cfac160a6d08576c58cb6c3aa",
+    "width": 520,
+    "height": 273
   }
 }

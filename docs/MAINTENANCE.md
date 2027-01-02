@@ -1,6 +1,8 @@
 # iM@S Atlas 更新手册
 
-[维护规范 V1.6](releases/maintenance-v1.6.md) · [接手指南](../HANDOFF.md) · [交接单](releases/handoff-template.md)
+按[作品维护第 4 节](releases/maintenance-v1.7.md)加入商店预查、分季回归及同站对照。旧工具失败保留原证据，逐项比对所有受保护资料和产物，再交独立审查。站外阶段包保存基准、增量、素材、台账、校验及尚未执行的步骤。
+
+[维护规范 V1.7](releases/maintenance-v1.7.md) · [接手指南](../HANDOFF.md) · [交接单](releases/handoff-template.md)
 
 正式网址为 [https://imas-atlas.github.io/](https://imas-atlas.github.io/)。只在组织仓库 [imas-atlas/imas-atlas.github.io](https://github.com/imas-atlas/imas-atlas.github.io) 维护和发布。GitHub Pages 使用 `Deploy from a branch`，来源为 `main` 分支的 `/ (root)`。保留根目录的 `.nojekyll`，站内链接使用根网址加 `#` 路由。不要更新个人仓库或其 Pages 设置。
 
@@ -77,9 +79,9 @@ python3 tools/compare_idols.py "$review/people"
 
 ### 作品、游戏与动画分集
 
-按 [V1.6](releases/maintenance-v1.6.md) 核对标题、首发口径、企划、版本、上下级作品与出处。先查[待核记录](../reviews/works-hold.json)和已有编号，再改[作品数据](../data/works.js)。手游另查平台、地区和实际商店页。按官方集号核对主要人物、剧中情境和用曲，不把组合身份自动拆成个人出演。补图按[作品图来源](../reviews/works-art.json)核对适用版本与整幅画布。
+按 [V1.7](releases/maintenance-v1.7.md) 核对标题、首发口径、企划、版本、上下级作品与出处。先查[待核记录](../reviews/works-hold.json)和已有编号，再改[作品数据](../data/works.js)。手游另查平台、地区和实际商店页。按官方集号核对主要人物、剧中情境和用曲，不把组合身份自动拆成个人出演。补图按[作品图来源](../reviews/works-art.json)核对适用版本与整幅画布。
 
-先运行 `python3 tools/check_works.py`，再按 V1.6 第 4 节复验目录、详情、联想、人物、歌曲、Live、时间线与离线返回路径。交接时分列作品和版本、各季分集、用曲、待核和缺图情况，写明新增及更正所据的原始资料。
+先运行 `python3 tools/check_works.py`，再按 V1.7 第 4 节复验目录、详情、联想、人物、歌曲、Live、时间线与离线返回路径。交接时分列作品和版本、各季分集、用曲、待核和缺图情况，写明新增及更正所据的原始资料。
 
 ### 月历与日期
 
@@ -260,6 +262,6 @@ Atlas release 自动处理本轮 `release-verify/<main 完整 SHA>`。候选必�
 
 ## 6. 专项复核
 
-作品改动按 [V1.6](releases/maintenance-v1.6.md) 核对 `#works`、`#works/V004`、`#works/V004/1` 在网页和离线版的直达、刷新、返回。正式上线后另核实作品数据、脚本、样式、首图与时间线旧入口，确认站内条目与候选一致。
+作品改动按 [V1.7](releases/maintenance-v1.7.md) 核对 `#works`、`#works/V004`、`#works/V004/1` 在网页和离线版的直达、刷新、返回。正式上线后另核实作品数据、脚本、样式、首图与时间线旧入口，确认站内条目与候选一致。
 
 按[规范第 1 至 3 节](releases/maintenance-v1.5.md)处理唯一专区入口、旧模式兼容、角色与声优、品番与曲序、跨系列同台、机构和目录筛选。按 [V1.4 第 4 节](releases/maintenance-v1.4.md)保留人工记录和中断恢复要求。不要用新脚本通过取代原任务的范围核对。

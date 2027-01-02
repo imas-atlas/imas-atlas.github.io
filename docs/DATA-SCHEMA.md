@@ -1,8 +1,12 @@
 # iM@S Atlas 数据字段与引用
 
+## V2.7.1 关联与素材
+
+作品可用 detail 补充 intro，用 spoiler 存放后续情节。people 保存角色原名，groups 保存组合 uid，songs 存经核实的关联曲。别名只参与检索。分集 groups 用于双向查找，不指代演唱。moments 同场首条仍按 show 识别，后续条目带唯一 id。art 指向主图，收录卷注明 artCaption。icons 按 appStore 和 googlePlay 分设本地键，停服图标另用 archiveIcon 绑定末次核实的平台，保持与日区现行应用隔离。平台记录见[图标登记](../reviews/store-icons.json)。
+
 ## V2.7.0 作品和分集
 
-[作品数据](../data/works.js) 将三个数组放在 `window.ATLAS_WORKS`。目录使用 `items`，分集使用 `episodes`。`moments` 以 `show` 绑定场次并保留现场报道，通过 `term` 关联辞典，或通过 `work`、`no` 和 `song` 关联特定集数与实演曲目。作品编号由一位大写字母与三位数字组成，新增记录不占用曾用或待核编号。跨栏目索引由 [js/works-view.js](../js/works-view.js) 派生。录入和复验见 [V1.6](releases/maintenance-v1.6.md)。
+[作品数据](../data/works.js) 将三个数组放在 `window.ATLAS_WORKS`。目录使用 `items`，分集使用 `episodes`。`moments` 以 `show` 绑定场次并保留现场报道，通过 `term` 关联辞典，或通过 `work`、`no` 和 `song` 关联特定集数与实演曲目。作品编号由一位大写字母与三位数字组成，新增记录不占用曾用或待核编号。跨栏目索引由 [js/works-view.js](../js/works-view.js) 派生。录入和复验见 [V1.7](releases/maintenance-v1.7.md)。
 
 | 位置 | 字段及约束 |
 | --- | --- |

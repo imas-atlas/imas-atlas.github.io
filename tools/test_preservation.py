@@ -50,6 +50,20 @@ def load(files):
 
 
 class PreservationTest(unittest.TestCase):
+    def test_two_moments_one_show(self):
+        files=fixture()
+        def sample(rows):
+            files['works.js']='window.ATLAS_WORKS='+guard.encode(dict(items=[],episodes=[],moments=rows))+';'
+            return load(files)
+        first={'show':'show','text':'旧回顾'}
+        second={'show':'show','id':'show-second','text':'另一首'}
+        prior=sample([first])
+        both=sample([first,second])
+        self.assertEqual(list(guard.differences(prior,both)),[])
+        self.assertEqual(set(both['workMoments']),{'show','show-second'})
+        self.assertTrue(list(guard.differences(both,sample([second]))))
+        self.assertTrue(list(guard.differences(both,sample([first]))))
+
     def setUp(self):
         self.files = fixture()
         self.old = load(self.files)

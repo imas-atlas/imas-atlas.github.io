@@ -206,7 +206,7 @@ function groupInfo(g){
  const back='<button class=v21-unit-back data-unit-back>'+icon('back',16)+(NaviHistory.has('unit')?' 返回上一页':' 组合一览')+'</button>';
  return back+NaviLibrary.pin(['group',g.uid])+(links.length?'<div class=v21-chips><strong>代表曲</strong>'+links.join('')+'</div>':'')+
   (live.length?'<details class=v21-sub><summary>代表曲的同阵容舞台 · '+live.length+' 条</summary>'+live.map(({s,r,j})=>api.trigger(s,safe(s.d+' · '+r[1]+' · '+api.fullName(s)+' '+(s.day||'')),j,'v21-track v21-stage')).join('')+'</details>':'')+
-  groupMusicLinks(g)+matchingRecordings(g,names)+
+  groupMusicLinks(g)+matchingRecordings(g,names)+(window.AtlasWorks?.forGroup(g.uid)||'')+
   (others.length?'<details class=v21-sub><summary>成员参与的其他系列阵容</summary>'+others.map(t=>'<button class=v21-track data-unit="'+t.id+'">'+safe(tag(t))+' · '+safe(t.series)+'</button>').join('')+'</details>':'')
 }
 function all(){

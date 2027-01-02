@@ -208,7 +208,7 @@ def snapshot(read, paths):
     authors, signatures, urls, _ = js("creators-data")
     return {
         "works": index(works["items"]),
-        "workMoments": index(works.get("moments", []), "show"),
+        "workMoments": unique((m.get("id", m["show"]), m) for m in works.get("moments", [])),
         "episodes": unique((str(e["work"]) + "/" + str(e["no"]), e) for e in works["episodes"]),
         "catalog": catalog, "people": people, "guide": guide, "stories": stories,
         "gender": gender, "genderSources": index(evidence, "atlas_id"),

@@ -19,13 +19,86 @@ window.AtlasWorks=(()=>{
  for(const e of episodes)add(series,e.work,e);
  const formatYear=w=>w.year?String(w.year)+(w.yearBasis==='影院先映'?' 先映':['单行本首发','连载决定公告','增订版发行'].includes(w.yearBasis)?' '+w.yearBasis:['现存早期记录','可追溯年份'].includes(w.yearBasis)?' 有记录':''):'日期未定';
  const group=w=>Object.keys(families).find(k=>families[k].includes(w.category));
- const info=w=>[formatYear(w),w.kind,w.scope==='作品与系列'||w.scope==='分季'?'':w.scope].filter(Boolean).join(' · ');
+ const info=w=>[...new Set([formatYear(w),w.kind,w.scope==='作品与系列'||w.scope==='分季'?'':w.scope].filter(Boolean))].join(' · ');
  let indexed=false,profileMap=new Map(),tokens=new Map(),themeSongs=new Map();
- const castKey=(e,s)=>e.work==='V001'?null:profileMap.get(clean(s));
+ const castKey=(e,s)=>byId.get(e.work)?.brands.includes('XENOGLOSSIA')?null:profileMap.get(clean(s));
  function songKey(s){
   const api=Live.network,k=api.songKey(s.title);
   return api.music.has(k)?k:null
  }
+ // One parser for the catalogue, global results and autocomplete. Season offsets
+ // belong to a specific series. URL fragments always retain the official number.
+ const unitTerms=['イルミネーションスターズ','アンティーカ','放課後クライマックスガールズ','アルストロメリア','ストレイライト','ノクチル'];
+ const unitNames=id=>[units[id]?.name,units[id]?.cn,unitTerms[id]].filter(Boolean);
+ const unitButtons=ids=>(ids||[]).map(id=>'<button data-unit="'+id+'"><span translate="no">'+safe(tag(units[id]))+'</span>'+((units[id].cn&&units[id].cn!==tag(units[id]))?' · '+safe(units[id].cn):'')+'</button>').join('');
+ const partsFor=e=>[e.title,...e.people.flatMap(n=>[n,castKey(e,n)?.cn]),...e.songs.map(s=>s.title),...(e.groups||[]).flatMap(unitNames)].filter(Boolean).map(fold);
+ const epTerms=new Map(),personWorks=new Map(),unitEpisodes=new Map(),unitWorks=new Map();
+ const namesFor=w=>[w.title,w.cn,...w.aliases||[]].filter(Boolean).map(fold);
+ const matchesAll=(fields,parts)=>parts.every(x=>fields.some(n=>n.includes(x)));
+ function query(raw){
+  index();
+  const text=String(raw).normalize('NFKC').trim(),key=fold(text);
+  // Validate numerical syntax before punctuation folding can erase signs.
+  if(/(?:第|ep(?:isode)?\.?|#)\s*[\p{Pd}+−]|[\p{Pd}+−]\s*\d+\s*(?:集|話|话)$|\d[.,]\d+\s*(?:集|話|话)$/iu.test(text)||
+     /\s[\p{Pd}+−]\s*\d+$/u.test(text)&&!works.some(w=>[w.title,w.cn,...w.aliases||[]].some(v=>v&&clean(v)===clean(text))))
+   return {found:new Map(),hits:[],numbered:true};
+  const episode=text.match(/(?:第\s*|ep(?:isode)?\.?\s*|#\s*)(\d{1,4})\s*(?:集|話|话)?$|(\d{1,3})\s*(?:集|話|话)$|\s+(\d{1,3})$/i);
+  const prefix=episode?text.slice(0,episode.index).trim():text;
+  const suffix=/(?:第?([12一二])季|([12])(?:st|nd)season|season([12])|第([12一二])期|s([12]))$/;
+  const season=fold(prefix).match(suffix);
+  const base=season?fold(prefix).slice(0,season.index):fold(prefix);
+  const seasonNo=season?('1一'.includes(season.slice(1).find(Boolean))?1:2):0;
+  const families=[['V017','V018'],['V071','V073']];
+  const pair=season&&base&&families.find(ids=>ids.some(id=>
+   namesFor(byId.get(id)).some(t=>t===base||t.replace(suffix,'')===base)));
+  const typedSeason=!!pair;
+  const numericTitle=episode?.[3]&&works.some(w=>namesFor(w).includes(key));
+  const numbered=episode&&(!episode[3]||typedSeason||!numericTitle&&
+     [...series.keys()].some(id=>namesFor(byId.get(id)).includes(fold(prefix))));
+  const term=numbered?prefix:text,q=fold(term);
+  // Keep literal titles intact. Joint searches accept the same separators as global search.
+  const terms=term.split(/\s*(?:×|\+|\s&\s|、|,|，)\s*/u);
+  const joint=terms.length>1&&terms.length<=6&&terms.every(t=>fold(t))&&!works.some(w=>namesFor(w).includes(key));
+  const parts=typedSeason?[]:numericTitle?[key]:(joint?terms:term.split(/\s+/)).map(fold).filter(Boolean);
+  const epNo=numbered?Number(episode[1]||episode[2]||episode[3]):null;
+  const hits=[],found=new Map();
+  for(const w of works){
+   const names=namesFor(w), fields=tokens.get(w.id);
+   if(typedSeason&&w.id!==pair[seasonNo-1])continue;
+   if(numbered&&!series.has(w.id))continue;
+   const exact=names.includes(key),complete=names.some(x=>x.includes(key));
+   if(!numbered&&!typedSeason&&(complete||matchesAll(fields,parts)))found.set(w,exact?0:complete?2:4);
+   const scope=[...names,fold(w.brand),fold(w.kind)];
+   for(const e of rows(series,w.id)){
+    if(numbered){
+     const n=w.id==='V018'&&typedSeason&&epNo>=1&&epNo<=12?epNo+13:epNo;
+     if(e.no!==n)continue
+    }
+    const local=epTerms.get(e);
+    if(!numbered&&!typedSeason&&!parts.some(x=>local.some(t=>t.includes(x)))&&!local.includes(key))continue;
+    if(!local.includes(key)&&!names.includes(q)&&!matchesAll([...scope,...local],parts))continue;
+    if(!found.has(w))found.set(w,numbered||typedSeason?1:4);
+    hits.push({id:e.work+'/'+e.no,title:nameOf(e),sub:e.title,rank:numbered?-3:local.includes(key)?1:4})
+   }
+  }
+  return {found,hits,numbered:!!numbered}
+ }
+ function forGroup(id){
+  index();
+  return linked('相关作品与分集',rows(unitWorks,id).map(w=>link(w.id,safe(label(w)))).join('')+rows(unitEpisodes,id).map(episodeLink).join(''))
+ }
+ const localImage=key=>window.WORK_ART?.[key]||'assets/works/'+key+'.webp';
+ function iconFor(id,platform='appStore'){
+  const w=byId.get(id),key=w?.icons?.[platform]||w?.archiveIcon;
+  return key?'<img class="wk-icon" width="28" height="28" decoding="async" alt="" src="'+localImage(key)+'">':''
+ }
+ document.addEventListener('error',event=>{
+  const el=event.target;
+  if(el.matches?.('.wk-art img')){
+   const box=el.parentNode;box.classList.remove('wk-image');box.textContent=box.dataset.medium
+  }else if(el.matches?.('.wk-icon'))el.remove()
+ },true);
+
  function index(){
   if(indexed)return;
   for(const p of [...people.values(),...Directory.all]){
@@ -34,6 +107,8 @@ window.AtlasWorks=(()=>{
    else profileMap.set(key,p)
   }
   for(const e of episodes){
+   epTerms.set(e,partsFor(e));
+   for(const id of e.groups||[])add(unitEpisodes,id,e);
    for(const n of e.people){
     const p=castKey(e,n);
     if(p)add(roles,p.i??p.id,e)
@@ -43,14 +118,21 @@ window.AtlasWorks=(()=>{
    }
   }
   for(const w of works){
-   const values=[w.title,w.cn,w.brand,w.kind,w.category,w.year,...w.aliases||[]];
+   const values=[...(w.groups||[]).flatMap(unitNames),...(w.songs||[]),w.title,w.cn,w.brand,w.kind,w.category,w.year,...w.aliases||[]];
    for(const e of rows(series,w.id)){
-    values.push(e.title,...e.people.flatMap(n=>[n,castKey(e,n)?.cn]),...e.songs.map(s=>s.title))
+    values.push(...(e.groups||[]).flatMap(unitNames),e.title,...e.people.flatMap(n=>[n,castKey(e,n)?.cn]),...e.songs.map(s=>s.title))
    }
    for(const h of eventsFor(w)){
     const k=h.song&&songKey({title:h.song});
     if(k)add(themeSongs,k,w)
    }
+   for(const n of w.people||[]){
+    const p=castKey({work:w.id},n);
+    values.push(n,p?.cn);
+    if(p)add(personWorks,p.i??p.id,w)
+   }
+   for(const id of w.groups||[])add(unitWorks,id,w);
+   for(const title of w.songs||[]){const k=songKey({title});if(k)add(themeSongs,k,w)}
    tokens.set(w.id,values.filter(Boolean).map(fold))
   }
   indexed=true
@@ -59,13 +141,13 @@ window.AtlasWorks=(()=>{
  function linked(title,content){return content?`<details class="wk-linked"><summary>${safe(title)}</summary><div class="wk-pills">${content}</div></details>`:''}
  function forPerson(id){
   index();const list=rows(roles,id);
-  return linked('主要出场动画 · '+list.length+' 集',list.map(episodeLink).join(''))
+  return linked('主要出场动画 · '+list.length+' 集',list.map(episodeLink).join(''))+linked('相关作品',rows(personWorks,id).map(w=>link(w.id,safe(label(w)))).join(''))
  }
  function forEvent(id){const w=byEvent.get(id);return w?'<div class="wk-pills">'+link(w.id,'作品 · '+safe(label(w)))+'</div>':''}
  function forSong(k){
   index();const a=rows(cues,k),b=rows(themeSongs,k);
   return linked('动画用曲 · '+a.length+' 集',a.map(e=>link(e.work+'/'+e.no,safe(nameOf(e)+' · '+e.songs.filter(s=>songKey(s)===k).map(s=>s.use).join(' / ')))).join(''))+
-   linked('时间线关联作品',b.filter(w=>!a.some(e=>e.work===w.id)).map(w=>link(w.id,safe(label(w)))).join(''))
+   linked('关联作品',b.filter(w=>!a.some(e=>e.work===w.id)).map(w=>link(w.id,safe(label(w)))).join(''))
  }
  function moment(m,inLive){
   const s=LIVE_DB.shows.find(x=>x.id===m.show);
@@ -103,17 +185,21 @@ window.AtlasWorks=(()=>{
  }
  function mast(w,detail=false){
   const art=w.art?(window.WORK_ART?.[w.art]||'assets/works/'+w.art+'.webp'):'';
-  return `<span class="wk-art${art?' wk-image':''}" data-medium="${group(w)}">${art?`<img ${detail?'':'loading="lazy"'} alt="" src="${art}">`:`${Sky.ic(w.category==='游戏'?'star':w.category==='动画'?'works':'book',30)}<b>${safe(w.category)}</b>`}</span>`
+  return `<span class="wk-art${art?' wk-image':''}" data-medium="${group(w)}">${art?`<img ${detail?'':'loading="lazy" decoding="async"'} alt="" src="${art}">`:`${Sky.ic(w.category==='游戏'?'star':w.category==='动画'?'works':'book',30)}<b>${safe(w.category)}</b>`}</span>`
  }
  const badge=w=>series.has(w.id)?rows(series,w.id).length+' 集':w.stores?'日区商店':w.status||w.category;
+ function cardTitle(w){
+  // A full-width at sign is treated as an East Asian break opportunity by browsers.
+  return safe(label(w)).replace(/[A-Za-z]+＠[A-Za-z]+/g,'<span class="wk-word">$&</span>')
+ }
  function card(w){
-  return link(path(w.id),mast(w)+`<span class="wk-meta"><small>${safe(w.brand)}<i>${safe(badge(w))}</i></small><strong${w.cn?'':' translate="no"'}>${safe(label(w))}</strong><span>${safe(info(w))}</span></span>`,'wk-card')
+  return link(path(w.id),mast(w)+`<span class="wk-meta"><small>${iconFor(w.id)}${safe(w.brand)}<i>${safe(badge(w))}</i></small><strong${w.cn?'':' translate="no"'}>${cardTitle(w)}</strong><span>${safe(info(w))}</span></span>`,'wk-card')
  }
  const btn=(k,v,title,on=false)=>`<button type="button" data-wk="${k}" data-value="${safe(v)}" aria-pressed="${on}">${safe(title)}</button>`;
  const choose=(k,title,choices)=>`<select aria-label="${title}" data-wk="${k}"><option value="">${title}</option>${choices.map(v=>`<option value="${safe(v)}" ${String(v)===f[k]?'selected':''}>${safe(v)}</option>`).join('')}</select>`;
  function catalog(){
   return `<div class="wk-title"><div><h1>作品库</h1><p>${works.length} 条作品与版本 · ${episodes.length} 集动画</p></div>
-   <label>${Sky.ic('search',20)}<input id="wk-q" type="search" placeholder="作品名、别名、动画人物或曲名" aria-label="在作品库中搜索" maxlength="100" value="${safe(f.q)}"></label></div>
+   <label>${Sky.ic('search',20)}<input id="wk-q" type="search" placeholder="作品名、人物、组合、歌曲或集号" aria-label="在作品库中搜索" maxlength="100" value="${safe(f.q)}"></label></div>
    <div class="wk-types">${['',...Object.keys(families)].map(g=>btn('group',g,g||'全部',g===f.group)).join('')}</div>
    <div class="wk-filters">${choose('brand','所有企划',projects)}${choose('year','所有年份',[...new Set(works.map(w=>w.year).filter(Boolean))].sort().reverse())}
    ${choose('scope','全部范围',['动画分集','日区商店',...new Set(works.map(w=>w.scope))])}
@@ -121,13 +207,14 @@ window.AtlasWorks=(()=>{
    <div id="wk-content">${results()}</div>`
  }
  function results(){
-  const q=f.q.trim().split(/\s+/).map(fold).filter(Boolean);
+  const q=f.q.trim(),match=q?query(q):null;
   const a=works.filter(w=>(!f.group||group(w)===f.group)&&(!f.brand||w.brands.includes(f.brand))&&(!f.year||String(w.year)===f.year)&&
-   (!f.scope||w.scope===f.scope||f.scope==='动画分集'&&series.has(w.id)||f.scope==='日区商店'&&w.stores)&&q.every(x=>tokens.get(w.id).some(t=>t.includes(x))));
-  a.sort((a,b)=>a.year&&b.year?(a.year-b.year)*(f.order==='asc'?1:-1)||a.id.localeCompare(b.id):Number(!a.year)-Number(!b.year));
-  const hits=q.length?a.flatMap(w=>rows(series,w.id).filter(e=>matches(e,q))):[];
-  const matching=hits.length?`<section class="wk-matches"><h2>相关分集 <span>${hits.length}</span></h2><div class="wk-pills">${hits.slice(0,8).map(e=>link(path(e.work+'/'+e.no),safe(nameOf(e)))).join('')}</div>
-   ${hits.length>8?linked('其余 '+(hits.length-8)+' 集',hits.slice(8).map(e=>link(path(e.work+'/'+e.no),safe(nameOf(e)))).join('')):''}</section>`:'';
+   (!f.scope||w.scope===f.scope||f.scope==='动画分集'&&series.has(w.id)||f.scope==='日区商店'&&w.stores)&&(!match||match.found.has(w)));
+  a.sort((a,b)=>(match?.found.get(a)-match?.found.get(b))||(a.year&&b.year?(a.year-b.year)*(f.order==='asc'?1:-1)||a.id.localeCompare(b.id):Number(!a.year)-Number(!b.year)));
+  const allowed=new Set(a.map(w=>w.id));
+  const hits=(match?.hits||[]).filter(x=>allowed.has(x.id.split('/')[0]));
+  const matching=hits.length?`<section class="wk-matches"><h2>相关分集 <span>${hits.length}</span></h2><div class="wk-pills">${hits.slice(0,8).map(e=>link(path(e.id),safe(e.title))).join('')}</div>
+   ${hits.length>8?linked('其余 '+(hits.length-8)+' 集',hits.slice(8).map(e=>link(path(e.id),safe(e.title))).join('')):''}</section>`:'';
   const featured=!q.length&&!f.group&&!f.brand&&!f.year&&!f.scope;
   return matching+(featured?`<section class="wk-strip"><div><h2>动画分集</h2>${btn('scope','动画分集','查看全部 '+series.size+' 项 ›')}</div>
    <div class="wk-rail">${[...series.keys()].map(id=>card(byId.get(id))).join('')}</div></section>`:'')+
@@ -168,11 +255,6 @@ window.AtlasWorks=(()=>{
   });
   return `<details class="wk-sources"><summary>资料来源 · ${list.length}</summary>${list.join('')}</details>`
  }
- function matches(e,parts){
-  const fields=[e.title,...e.people.flatMap(n=>[n,castKey(e,n)?.cn]),...e.songs.map(s=>s.title)].filter(Boolean).map(fold);
-  return parts.some(x=>fields.some(n=>n.includes(x)))&&parts.every(x=>fields.some(n=>n.includes(x))||
-   [byId.get(e.work).brand,label(byId.get(e.work)),byId.get(e.work).title].some(n=>fold(n).includes(x)))
- }
  function chapters(w){
   const all=rows(series,w.id);
   if(!all.length)return '';
@@ -180,19 +262,24 @@ window.AtlasWorks=(()=>{
    <div class="wk-chapters">${all.map(e=>link(path(w.id+'/'+e.no),`<b>${String(e.no).padStart(2,'0')}</b><span lang="ja">${safe(e.title)}</span>${Sky.ic('next',16)}`)).join('')}</div></section>`
  }
  function work(w){
-  const stores=w.stores,events=eventsFor(w),rel=[...new Set([w.parentId,...w.related||[],...works.filter(x=>x.parentId===w.id).map(x=>x.id)])].filter(id=>byId.has(id));
+  const stores=w.stores,events=eventsFor(w),rel=[...new Set([w.parentId,...w.related||[],...works.filter(x=>x.parentId===w.id||x.related?.includes(w.id)).map(x=>x.id)])].filter(id=>byId.has(id));
   const quick=w.brands.filter(b=>nodes[b]).map(b=>`<button data-guide="map/${nodes[b]}">${safe(b)} · 企划</button>`).join('');
   const timeline=events.map(h=>`<button data-guide="history/${h.date.slice(0,4)}/any/any/${h.id}">${safe(h.date)}　${safe(h.title)}</button>`).join('');
   const again=events.map(h=>h.song).filter(Boolean).filter((s,i,a)=>a.indexOf(s)===i).map(title=>{
    const k=songKey({title});return k?Live.network.songButton(k,'年表关联曲 · '+safe(title)):''
   }).join('');
   return `<article class="wk-head">${mast(w,true)}<div>
-   <small>${safe(w.brand)}　/　${safe(w.category)}</small><h1${w.cn?'':' translate="no"'}>${safe(label(w))}</h1>
+   <small>${safe(w.brand)}　/　${safe(w.category)}</small><h1${w.cn?'':' translate="no"'}>${iconFor(w.id)}${safe(label(w))}</h1>
    ${w.cn?`<p class="wk-native" lang="ja">${safe(w.title)}</p>`:''}
    <p class="wk-facts">${safe(info(w))}${w.status&&!stores&&w.scope!==w.status?' · '+safe(w.status):''}</p>
-   ${w.intro?`<p>${safe(w.intro)}</p>`:''}${w.note?`<p>${safe(w.note)}</p>`:''}
-   ${stores?`<div class="wk-store">${ext(stores.appStore,'App Store · 日本')}${ext(stores.googlePlay,'Google Play · 日本')}</div><small>商店页面和下载资格可能因地区、账号或设备而异。</small>`:''}
+   ${w.intro?`<p>${safe(w.intro)}</p>`:''}${w.detail?`<p>${safe(w.detail)}</p>`:''}${w.spoiler?`<details class="wk-scene"><summary>后续剧情 · 含剧透</summary><p>${safe(w.spoiler)}</p></details>`:''}
+   ${w.note?`<p>${safe(w.note)}</p>`:''}
+   ${stores?`<div class="wk-store">${['appStore','googlePlay'].map((p,i)=>'<a target="_blank" rel="noopener noreferrer" href="'+safe(stores[p])+'">'+iconFor(w.id,p)+(i?'Google Play':'App Store')+' · 日本 '+Sky.ic('ext',14)+'</a>').join('')}</div><small>商店页面和下载资格可能因地区、账号或设备而异。</small>`:''}
    <div class="wk-pills">${quick}${w.id==='G033'?'<button data-starlit="initial">Project LUMINOUS · 成员</button>':''}${series.has(w.id)?link(path(w.id+'/'+rows(series,w.id)[0].no),'阅读分集 ›'):''}</div>
+   ${w.people?.length||w.groups?.length?'<div class="wk-pills">'+(w.people||[]).map(n=>role({work:w.id},n)).join('')+unitButtons(w.groups)+'</div>':''}
+   ${w.songs?.length?'<div class="wk-pills">'+w.songs.map(title=>{const k=songKey({title});return k?Live.network.songButton(k,'关联曲 · '+safe(title)):safe(title)}).join('')+'</div>':''}
+   ${w.archiveIcon?'<p class="wk-native">标题旁为韩国 Google Play 最后收录的图标（2.1.000 版）。</p>':''}
+   ${w.artCaption?'<p class="wk-native">'+safe(w.artCaption)+'</p>':''}
    ${refs(w.sources)}</div></article>
    ${chapters(w)}
    ${timeline?`<section class="wk-block"><h2>发展时间线</h2><div class="wk-pills">${timeline}${again}</div></section>`:''}
@@ -217,7 +304,7 @@ window.AtlasWorks=(()=>{
    <div class="wk-turn">${jump(i-1,'‹ 上一集')}${link(path(w.id),'分集目录')}${jump(i+1,'下一集 ›')}</div>
    <small>${safe(label(w))}　/　第 ${e.no} 集</small><h1 lang="ja">${safe(e.title)}</h1><p class="wk-story">${safe(e.summary)}</p>
    <h2>主要人物</h2><div class="wk-pills">${e.people.map(n=>role(e,n)).join('')}</div>
-   ${w.id==='V001'?'<p>本作采用独立世界观，与其他企划的同名人物分开介绍。</p>':''}
+   ${e.groups?.length?'<div class="wk-pills">'+unitButtons(e.groups)+'</div>':''}
    ${e.scene?`<details class="wk-scene"><summary>场面回顾 · 含剧透</summary><p>${safe(e.scene)}</p></details>`:''}
    ${e.songs.length?`<h2>本集用曲</h2><ul>${e.songs.map(s=>cue(e,s)).join('')}</ul>`:''}
    ${moments.filter(m=>m.work===e.work&&m.no===e.no).map(m=>moment(m,false)).join('')}
@@ -232,5 +319,5 @@ window.AtlasWorks=(()=>{
    (!w||extra!==undefined||no&&!e?'<p class="wk-empty">没有找到这部作品或分集。</p>':e?episode(w,e):work(w));
   const list=$('#list');list.className='wk-shell';list.innerHTML=body;
  }
- return {items:()=>works,render,path,open,read,forPerson,forEvent,forSong,forLive,forTerm}
+ return {items:()=>works,query,iconFor,forGroup,render,path,open,read,forPerson,forEvent,forSong,forLive,forTerm}
 })();

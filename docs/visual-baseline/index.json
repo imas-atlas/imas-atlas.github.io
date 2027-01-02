@@ -1,5 +1,5 @@
 {
-  "site": "2.7.0",
+  "site": "2.7.1",
   "browser": "151.0.7922.34",
   "playwright": "1.62.1",
   "fixed": "2027-01-01T03:00:00Z",
@@ -190,7 +190,8 @@
       "height": 900,
       "target": "#works",
       "selector": ".wk-grid .wk-card",
-      "sha256": "7424fd4268905822ca04f4eb88ffb43d35bd303ed0a3126f80f6e28afc2a1a19"
+      "sha256": "69316284eb8539f485a312d7f866401a9ca15618139636421ac4946aef784e5c",
+      "browser": "158.0.8127.0"
     },
     {
       "filename": "works-mobile.png",
@@ -198,7 +199,8 @@
       "height": 844,
       "target": "#works",
       "selector": ".wk-grid .wk-card",
-      "sha256": "ca1f526cdb3da5a27b644ae2081b03419e192d2df18d992195e1fe85a960e53b"
+      "sha256": "16d90ad6ab3d9a748f53988a6b51a9f86d9f66f65e53956f001ee9ea0a14f1a1",
+      "browser": "158.0.8127.0"
     }
   ],
   "failures": []

@@ -83,8 +83,9 @@ def commands(mode, base, out, exceptions=None):
     yield 'fonts', ['python3','tools/check_fonts.py']
     yield 'layout', ['python3','tools/check_layout.py']
     yield 'works-data', ['python3','tools/check_works.py']
+    yield 'store-icons', ['node','tools/test_store_icons.cjs']
     yield 'reading-data', ['python3','tools/reading.py','--check','--base',base]
-    for name in ('preservation','acceptance','evidence','scope','atlas','ship'):
+    for name in ('preservation','acceptance','evidence','scope','atlas','ship','works271'):
         yield 'test-'+name, ['python3','tools/test_'+name+'.py']
     default = ROOT/'reviews/corrections'/(base+'.json')
     options = ['--exceptions',str(exceptions or default)] if exceptions or default.exists() else []
@@ -104,6 +105,7 @@ def commands(mode, base, out, exceptions=None):
         for key in ('shows/check','songs252','live252','calendar/check','site_media','check_atlas','interface251','reading'):
             widths = ['390','768','1440'] if key in ('interface251','reading') else []
             yield key.replace('/','-'), ['node','tools/'+key+'.cjs',*widths]
+    yield 'works271', ['node','tools/works271.cjs',*([str(out/'release'),str(out/'catalog')] if mode=='site' else [])]
     yield 'visual', ['node','tools/visual_baseline.cjs','--output',str(out/'visual'),'--check',
                      *([] if mode=='site' else ['--quick'])]
 
@@ -128,6 +130,16 @@ def count(name, log, out, mode, base):
         size = captures(out, mode=='site')
         require(f'Compared {len(PRIMARY)*2} references' in log and f'{size} captures in ' in log, '缺少视觉比较')
         return size
+    if name=='works271':
+        modes=['site','offline'] if mode=='site' else ['site']
+        expected={(m,lang,str(w)) for m in modes for lang in ('hans','hant')
+                  for w in (320,375,390,430,565,566,700,701,768,844,900,901,1024,1150,1151,1440)}
+        require({tuple(line.split()[:3]) for line in log.splitlines() if line.endswith(' cards OK')}==expected,
+                '缺少分季检索或卡片尺寸检查')
+        for label in modes:
+            perf=json.loads(next(x.split(' performance ')[1] for x in log.splitlines() if x.startswith(label+' performance ')))
+            require(perf['coldMs']>0 and perf['sampledPeakHeap']>0 and len(perf['switchMs'])==10 and len(perf['scrollMs'])==30,'缺少性能记录')
+        return len(expected)
     if name=='works':
         variants=['site','offline'] if mode=='site' else ['site']
         expected={(v,str(w)) for v in variants for w in (320,390,768,1440)}

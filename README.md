@@ -2,14 +2,14 @@
 
 **偶像大师全企划中文图鉴**
 
-[**在线图鉴**](https://imas-atlas.github.io/) · [**下载离线版（ZIP）**](https://github.com/imas-atlas/imas-atlas.github.io/releases/download/v2.7.0/iMAS-Atlas-V2.7.0-offline.zip) · [全景图](https://imas-atlas.github.io/#guide/map/main) · [作品库](https://imas-atlas.github.io/#works) · [社群](https://imas-atlas.github.io/links/) · [更新](CHANGELOG.md) · [反馈](https://github.com/imas-atlas/imas-atlas.github.io/issues/new/choose)
+[**在线图鉴**](https://imas-atlas.github.io/) · [**下载离线版（ZIP）**](https://github.com/imas-atlas/imas-atlas.github.io/releases/download/v2.7.1/iMAS-Atlas-V2.7.1-offline.zip) · [全景图](https://imas-atlas.github.io/#guide/map/main) · [作品库](https://imas-atlas.github.io/#works) · [社群](https://imas-atlas.github.io/links/) · [更新](CHANGELOG.md) · [反馈](https://github.com/imas-atlas/imas-atlas.github.io/issues/new/choose)
 
 从一个名字、一首歌或一场 Live 出发，了解《偶像大师》各企划之间的联系。iM@S Atlas 是一份粉丝维护的非官方中文图鉴。支持简体和繁体中文，可在电脑、平板和手机上使用。
 
 [![图鉴首页，可以搜索偶像、歌曲、声优和创作者](docs/visual-baseline/home-desktop.png)](https://imas-atlas.github.io/)
 
 <!-- atlas:begin -->
-**网站 V2.7.0** · 主资料核查至 2026-12-30<br>
+**网站 V2.7.1** · 主资料核查至 2026-12-30<br>
 站点与社群整理于 2027-01-01
 
 346 位偶像 · 322 个分组 · 2,569 首歌曲 · 494 场 Live
@@ -78,7 +78,7 @@
 
 点心形图标即可收藏。换浏览器、换手机或清理站点数据前，请先打开[我的收藏](https://imas-atlas.github.io/#favs)，在「导入与导出」中保存 JSON 文件。在新设备选择该文件，已有收藏会保留，重复项目会跳过。浏览记录和偏好设置留在原浏览器里。
 
-[下载离线版 ZIP](https://github.com/imas-atlas/imas-atlas.github.io/releases/download/v2.7.0/iMAS-Atlas-V2.7.0-offline.zip) · [SHA-256 校验文件](https://github.com/imas-atlas/imas-atlas.github.io/releases/download/v2.7.0/iMAS-Atlas-V2.7.0-offline.zip.sha256) · [历史版本](https://github.com/imas-atlas/imas-atlas.github.io/releases)
+[下载离线版 ZIP](https://github.com/imas-atlas/imas-atlas.github.io/releases/download/v2.7.1/iMAS-Atlas-V2.7.1-offline.zip) · [SHA-256 校验文件](https://github.com/imas-atlas/imas-atlas.github.io/releases/download/v2.7.1/iMAS-Atlas-V2.7.1-offline.zip.sha256) · [历史版本](https://github.com/imas-atlas/imas-atlas.github.io/releases)
 
 完整解压后，用浏览器打开包里唯一的 HTML 文件即可查阅图鉴。文件较大，建议用电脑打开。站点与社群目录、外部链接及下载更新仍需联网。也可以[从源码制作单文件版](.github/CONTRIBUTING.md)。
 
@@ -89,7 +89,7 @@
 发现错漏时，请[提交反馈](https://github.com/imas-atlas/imas-atlas.github.io/issues/new/choose)，附上条目链接、具体差异和可核对的来源。演唱人员有出入时，请注明发行版本、品番或公演日期、场次与曲序。欢迎补充目前[仍待核实的资料](docs/PENDING.md)。请勿上传私人聊天记录、收藏备份或带账号信息的截图。
 
 - **参与编辑**　[贡献指南](.github/CONTRIBUTING.md) · [收录与展示原则](docs/PROJECT-PRINCIPLES.md) · [资料来源](docs/SOURCES.md) · [逐条核查清单](reviews/README.md)
-- **维护项目**　[维护规范 V1.6](docs/releases/maintenance-v1.6.md) · [模块与测试](docs/architecture/README.md) · [设计规范](docs/DESIGN-SYSTEM.md) · [更新手册](docs/MAINTENANCE.md) · [协作提示词](docs/prompts/README.md)
+- **维护项目**　[维护规范 V1.7](docs/releases/maintenance-v1.7.md) · [模块与测试](docs/architecture/README.md) · [设计规范](docs/DESIGN-SYSTEM.md) · [更新手册](docs/MAINTENANCE.md) · [协作提示词](docs/prompts/README.md)
 
 ## 关于项目
 

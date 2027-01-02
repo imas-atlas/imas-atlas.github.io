@@ -4,7 +4,7 @@
 
 ```text
 网站面向全部读者，首页只保留一个新人专区入口。保持普通资料完整、历任声优按作品及录音和场次匹配、艺名和换人分开、名册与关联分开、同一证据不重复计权。多选目录按具体入口去重，旧网址和进度继续有效。
-先读 docs/releases/maintenance-v1.6.md 及更新的规范。由 HANDOFF.md 找到当前规则、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站代码在 js/、css/、data/。只长期维护 main，日常不建备份分支。重大版本可按授权将完整 Git 镜像、发布说明和附件另存到仓库外。只读演练禁止远端写入。
+先读 docs/releases/maintenance-v1.7.md 及更新的规范。由 HANDOFF.md 找到当前规则、docs/KNOWN-ISSUES.md、docs/ROADMAP.md 和 docs/audits/README.md。主站代码在 js/、css/、data/。只长期维护 main，日常不建备份分支。重大版本可按授权将完整 Git 镜像、发布说明和附件另存到仓库外。只读演练禁止远端写入。
 
 请为 iM@S Atlas 完成一次资料增量核查和历史纠错，保护已确认的资料、网站体验、深链接和收藏。唯一正式仓库 https://github.com/imas-atlas/imas-atlas.github.io ，正式站 https://imas-atlas.github.io/ 。
 
@@ -37,5 +37,7 @@
 
 更新作品库时从 data/works.js 和 reviews/works-hold.json 对照原始公告、发行和分集资料。只收录有一手资料或可靠互证的项目，区分首发、分季、版本和附属内容。按地区核对商店页，保留历史资料，更新图源记录。分列本轮查过的作品、分集、用曲和仍待查的范围，不把目录覆盖写成逐话、逐期或全活动剧情已齐。
 
-按 docs/releases/maintenance-v1.6.md 记录实际视口、命令、失败和待核。工具或工作流更改另跑 site，验收体系调整要在同一份网站上做新旧对照。独立接手者只看干净副本。按实际证据填写站外 review.json，执行 release-check。本轮确有发布授权才可上传候选。获得同一远端提交的成功记录后再带 --remote 和 --workflow 复核，主分支未变才允许快进。任何快捷检查或历史报告均不能替代本轮验收。
+作品专项按 V1.7 的七类要求核对人物、梗、剧透、逐曲身份和双向关联。分开登记主图与地区图标，周检只读，发版前复查。按企划与年代核对展示公平性。以稳定编号保存私有差异、证据和恢复说明。测分季错跳、无图卡片、简繁与断网解压版性能。旧工具遇到非空纠错要保留失败并逐项补证，不能放宽原断言。
+
+按 docs/releases/maintenance-v1.7.md 记录实际视口、命令、失败和待核。工具或工作流更改另跑 site，验收体系调整要在同一份网站上做新旧对照。独立接手者只看干净副本。按实际证据填写站外 review.json，执行 release-check。本轮确有发布授权才可上传候选。获得同一远端提交的成功记录后再带 --remote 和 --workflow 复核，主分支未变才允许快进。任何快捷检查或历史报告均不能替代本轮验收。
 ```

@@ -33,9 +33,10 @@
 .wk-meta{display:flex;flex:1;flex-direction:column;gap:7px;padding:13px;min-width:0}
 .wk-card small{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;color:#305f91;font-size:12px}
 .wk-card i{font-style:normal;background:#edf6ff;color:#1e62ad;border-radius:6px;padding:1px 6px}
+.wk-word{display:inline-block;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
 .wk-meta strong{font-weight:730;font-size:16px}
 .wk-meta>span{margin-top:auto;color:#607691;font-size:13px;font-weight:500}
-.wk-art{--t:#286bb4;--b:#e6f6ff;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:7px;flex:none;width:24%;color:var(--t);background:linear-gradient(150deg,#f6fbff,var(--b));font-size:12px;text-align:center;padding:5px}
+.wk-art{--t:#286bb4;--b:#e6f6ff;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:7px;flex:none;width:35%;color:var(--t);background:linear-gradient(150deg,#f6fbff,var(--b));font-size:12px;text-align:center;padding:5px}
 .wk-art[data-medium="动画"]{--t:#7450ab;--b:#efe6ff}
 .wk-art[data-medium="漫画"]{--t:#b04777;--b:#ffeaf3}
 .wk-art[data-medium="游戏"]{--t:#167970;--b:#d6f8f2}
@@ -44,7 +45,17 @@
 .wk-art[data-medium="小说与故事"]{--t:#2b7292;--b:#d5f6ff}
 .wk-image{position:relative;padding:0}
 .wk-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.wk-grid .wk-image{width:32%}
+.wk-grid .wk-card{container-type:inline-size}
+.wk-grid .wk-art{width:clamp(28%,calc(55cqi - 55px),35%)}
+.wk-meta strong,.wk-meta>span{text-wrap:pretty;line-break:strict}
+.wk-icon{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;border-radius:7px;flex:none}
+.wk-head h1 .wk-icon{width:1.45em;height:1.45em;margin-right:.35em;border-radius:22%}
+.wk-card .wk-icon{width:22px;height:22px;border-radius:5px}
+.suggest-rows .wk-icon{width:24px;height:24px}
+.wk-head .wk-store a:hover{background:#0951ad;color:white}
+.wk-card small:has(.wk-icon){justify-content:flex-start}
+.wk-card small i{margin-left:auto}
+.wk-head .wk-art[data-medium="漫画"],.wk-head .wk-art[data-medium="小说与故事"],.wk-head .wk-art[data-medium="其他出版物"]{aspect-ratio:1;max-height:430px}
 .wk-rail .wk-art{width:100%;aspect-ratio:1.9}
 .wk-more,.wk-empty{text-align:center;padding:16px}
 .wk-crumb{margin-bottom:14px}
@@ -90,7 +101,8 @@
  .wk-strip button[data-wk],.wk-count button{font-size:13px}
  .wk-shell .wk-rail .wk-card{flex-basis:185px}
  .wk-meta{gap:5px;padding:11px}
- .wk-meta strong{font-size:15px}
+ .wk-word{display:inline-block;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
+.wk-meta strong{font-size:15px}
  .wk-grid{gap:10px}
  .wk-head{display:block}
  .wk-head .wk-art{margin-bottom:17px;aspect-ratio:2}

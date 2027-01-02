@@ -208,7 +208,7 @@ def collect():
     counts.update(siteDirectories=len(sites),siteLinks=len(links),recordingNotes=len(load('data/archive.js')['recordings']),
                   stageNotes=sum(len(show.get('trackNotes',{})) for show in live))
     sources={}
-    for pattern in ['data/*.js','assets/works/*.webp','reviews/works-art.json','data/art-sources.json','js/*.js','css/*.css','links/*.css','index.html','links/index.html','tools/profile-genders.tsv','tools/build_locale.py','links/*.js','assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
+    for pattern in ['data/*.js','assets/works/*.webp','reviews/works-art.json','reviews/store-icons.json','reviews/store-archive.json','data/art-sources.json','js/*.js','css/*.css','links/*.css','index.html','links/index.html','tools/profile-genders.tsv','tools/build_locale.py','links/*.js','assets/icons/*.png','tools/calendar/*.json','tools/home-previews.json','tools/version-review.json','tools/shows/*.json','tools/titles/*.json','tools/readings/*.tsv','tools/zh_titles/*.tsv','tools/zh_titles/*.json','tools/intl_titles/*.json','tools/alias_*.py','tools/build_titles.py']:
         for f in sorted(ROOT.glob(pattern)):
             sources[f.relative_to(ROOT).as_posix()]=hashlib.sha256(f.read_bytes()).hexdigest()
     summaries=json.loads(read('tools/titles/summary.json'))

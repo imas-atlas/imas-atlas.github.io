@@ -1,6 +1,8 @@
 # iM@S Atlas 收录与展示原则
 
-[维护规范 V1.6](releases/maintenance-v1.6.md) · [接手指南](../HANDOFF.md) · [决策依据](decisions/README.md)
+七类作品均从可核实的内容出发。示例、图片和关联按企划、媒介及年代复核，保留有效事实。角色身份不能按名字、同台或喜好推断。新人介绍只在首页保留一处。
+
+[维护规范 V1.7](releases/maintenance-v1.7.md) · [接手指南](../HANDOFF.md) · [决策依据](decisions/README.md)
 
 ## 读者与公平性
 

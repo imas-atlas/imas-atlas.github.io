@@ -138,13 +138,65 @@ def art(live):
     records = json.loads(read('reviews/works-art.json'))
     folder = ROOT / 'assets/works'
     keys = {r['art'] for r in live.values() if 'art' in r}
-    require(keys == records.keys() == {f.stem for f in folder.glob('*.webp')}, 'art inventory mismatch')
+    icons = json.loads(read('reviews/store-icons.json'))
+    require(icons.keys() == APPS.keys() == {k for k, w in live.items() if 'icons' in w}, 'icon register')
+    assets = set()
+    for k, platforms in icons.items():
+        require(platforms.keys() == live[k]['icons'].keys() == {'appStore','googlePlay'}, k+' icon platforms')
+        for store, r in platforms.items():
+            apple = store == 'appStore'
+            name = k + ('-ios' if apple else '-play')
+            cdn = host(r['source'])
+            require(r['key'] == name == live[k]['icons'][store] and r['page'] == live[k]['stores'][store]
+                    and r['region'] == 'JP' and r['publisher'] == 'Bandai Namco Entertainment Inc.'
+                    and (re.fullmatch(r'is\d+-ssl\.mzstatic\.com', cdn) if apple else cdn == 'play-lh.googleusercontent.com')
+                    and all(re.fullmatch('[a-f0-9]{64}', r[col]) for col in ('normalized','raw','sha256'))
+                    and date.fromisoformat(r['checked']).year >= live[k]['year'], k+' icon identity')
+            buf = (folder / (name+'.webp')).read_bytes()
+            require(buf[:4] == b'RIFF' and buf[8:12] == b'WEBP' and sha256(buf).hexdigest() == r['sha256'], name)
+            assets.add(name)
+    archive = json.loads(read('reviews/store-archive.json'))
+    require(archive.keys() == {k for k, w in live.items() if 'archiveIcon' in w} == {'G030'}, 'historical icons')
+    for k, r in archive.items():
+        require(r['key'] == live[k]['archiveIcon'] == 'G030-play' and r['region']=='KR'
+                and live[k]['status']=='已停服' and 'stores' not in live[k] and r['platform']=='googlePlay'
+                and r['package']=='com.bandainamcoent.imas_millionlive_theaterdays_kr'
+                and host(r['page'])=='appbrain.com' and r['page'].endswith('/'+r['package'])
+                and host(r['source'])=='lh3.googleusercontent.com', 'wrong archive or region')
+        buf = (folder / (r['key']+'.webp')).read_bytes()
+        require(buf[:4]==b'RIFF' and buf[8:12]==b'WEBP' and sha256(buf).hexdigest()==r['sha256'], 'archive image')
+        assets.add(r['key'])
+    require(keys == records.keys() and not keys & assets
+            and keys | assets == {f.stem for f in folder.glob('*.webp')}, 'art inventory mismatch')
+    for k, w in live.items():
+        require(w.get('art', k) == k or (k, w['art']) == ('V044','V033') and w.get('artCaption'), k+' image edition')
     for k in SERIES.keys() | APPS.keys() | {'G033','G038','V016'}:
         require(live[k]['art'] == k, f'{k}: wrong art')
     for k, r in records.items():
         domain = host(r['page'])
-        require(k in live and trusted(domain, OFFICIAL + ('sunrise-inc.co.jp',))
-                and domain == host(r['source'], http=True), f'{k}: art provenance')
+        media = host(r['source'], http=True)
+        same = domain == media and (trusted(domain, OFFICIAL + ('sunrise-inc.co.jp',)) or domain in {
+            'shop.columbia.jp','lantis.jp','shinycolors.lantis.jp','columbia.jp','fwinc.co.jp','scrapmagazine.com',
+            'hakusensha.co.jp','online.aniplex.co.jp','blog.ja.playstation.com','magazine.jp.square-enix.com',
+            'akitashoten.co.jp','hon.gakken.jp','a1p.jp','nintendo.co.jp','unionarena-tcg.com'})
+        distribution = (domain, media) in {
+            ('kadokawa.co.jp','cdn.kdkw.jp'), ('kodansha.co.jp','dvs-cover.kodansha.co.jp'),
+            ('idolmaster-official.jp','cmsapi-frontend.idolmaster-official.jp'),
+            ('idolmaster.jp','adm.idolmaster.jp'), ('idolmaster.jp','tkg.idolmaster.jp'),
+            ('gakuen.idolmaster-official.jp','adm-gakuen.idolmaster-official.jp'),
+            ('millionlive-anime.idolmaster-official.jp','adm-millionlive-anime.idolmaster-official.jp'),
+            ('e-comi.shogakukan.co.jp','sbc.e-comi.shogakukan.co.jp'), ('bandai.co.jp','bandai-a.akamaihd.net')}
+        release = (k == 'R059' and r['page'] == 'https://prtimes.jp/main/html/rd/p/000001261.000051316.html'
+                   and r['source'].startswith('https://prcdn.freetls.fastly.net/release_image/51316/1261/'))
+        partner = (k == 'R084' and r['page'] == 'https://ameblo.jp/project-imas/entry-10965614770.html'
+                   and r['source'].startswith('https://stat.ameba.jp/user_images/20110726/13/project-imas/')) or (
+                   k == 'R161' and r['page'] == 'https://booth.pm/en/items/7598109'
+                   and r['source'].startswith('https://booth.pximg.net/4a10ddb2-76bc-495d-87c7-ce06f0cb7fa8/i/7598109/'))
+        require(k in live and (same or distribution or release or partner), f'{k}: art provenance')
+        date.fromisoformat(r['checked'])
+        if k not in SERIES.keys() | APPS.keys() | {'G033','G038','V016'}:
+            require(re.fullmatch('[a-f0-9]{64}',r['rawSha256']) and 70 <= r['width'] <= 540
+                    and 58 <= r['height'] <= 600, k+' image dimensions')
         image = (folder / (k + '.webp')).read_bytes()
         require(image[:4] == b'RIFF' and image[8:12] == b'WEBP' and sha256(image).hexdigest() == r['sha256'],
                 f'{k}: artwork file or SHA-256 mismatch')
@@ -225,7 +277,50 @@ def episodes(live, rows):
     for k, n, use, title, credit, version in checkpoints:
         token = (k, n, use, title)
         require(music.get(token) == (credit, version), f'{token}: missing song, wrong version or credit')
+    require(len(music) >= 438, 'music coverage')
     return len(music)
+
+
+def editorial(live, works):
+    # Warnings are for editorial review, never a reason to delete a record.
+    groups = {u['uid'] for u in data('catalog')['groups']}
+    for item in list(live.values()) + works['episodes']:
+        refs = item.get('groups', [])
+        require(len(refs) == len(set(refs)) and set(refs) <= groups, 'unit identity')
+    section = next(e for e in works['episodes'] if e['work']=='V061' and e['no']==2)
+    ending = next(s for s in section['songs'] if s['use']=='片尾')
+    require(ending['title']=='Beyond The Dream' and ending['credit']=='315 STARS'
+            and '、W、' not in ending.get('version',''), 'SideM #2 ED credit')
+    used = Counter(x.get('intro') for x in live.values())
+    warnings = {}
+    def flag(key, label):
+        warnings.setdefault(label, []).append(key)
+    names = {n for p in data('catalog')['idols'] for n in [p.get('jp'), p.get('cn')] if n and len(n)>=3}
+    for key, w in live.items():
+        lead = w.get('intro','')
+        body = lead + w.get('detail','') + w['note']
+        if len(lead)<32 or len(body)<58:
+            flag(key,'简短')
+        if re.fullmatch(r'[\d年月日 /ISBN：.。-]+',lead) or not lead:
+            flag(key,'缺内容')
+        if used[lead]>1 or lead==w['note']:
+            flag(key,'重复')
+        if re.search('待复核|需核片|未核实|本轮|入库|暂归|核查中|按资料|本条目',body):
+            flag(key,'过程语句')
+        if re.search('结局|最终话|真相|最后一集',body):
+            flag(key,'检查剧透')
+        if 'art' not in w:
+            flag(key,'缺图')
+        if not w.get('people') and any(n in lead for n in names):
+            flag(key,'检查角色上下文')
+    for e in works['episodes']:
+        key=e['work']+'/'+str(e['no'])
+        if e['summary']==e['scene'] or min(len(e['scene']),len(e['summary']))<24:
+            flag(key,'分集回顾')
+        if re.search('下一集|最终话|最后一集|真相', e['summary']):
+            flag(key,'检查跨集剧透')
+    for title, keys in warnings.items():
+        print('人工检查',title,len(keys),' '.join(keys))
 
 
 def main():
@@ -235,7 +330,14 @@ def main():
     moments = works['moments']
     shows = {s['id']:s for s in data('archive')['shows']}
     terms = {t['term'] for t in data('guide-data')['terms']}
-    require(len({m['show'] for m in moments}) == len(moments) >= 4, 'Live moments')
+    primary = [m['show'] for m in moments if 'id' not in m]
+    require(len(set(primary)) == len(primary) >= 4 and set(primary) == {m['show'] for m in moments}
+            and len({m.get('id', m['show']) for m in moments}) == len(moments)
+            and len({(m['show'], m.get('term'), m.get('work'), m.get('no'), m.get('song'))
+                     for m in moments}) == len(moments), 'Live moments')
+    for m in moments:
+        if 'id' in m:
+            require(re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)+', m['id']), 'Live moment id')
     for m in moments:
         strings(m, 'show text label source', 'Live moment')
         host(m['source'])
@@ -250,6 +352,7 @@ def main():
     history(live)
     art(live)
     songs = episodes(live, works['episodes'])
+    editorial(live, works)
     print(f'Works OK: {len(live)} published, {len(queue)} held, 65 history links, 137 episodes, {songs} music uses')
 
 

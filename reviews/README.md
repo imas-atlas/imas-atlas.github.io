@@ -1,5 +1,7 @@
 # 资料核查清单
 
+[主图](works-art.json)与[日区应用图标](store-icons.json)分开冻结。每个应用的平台身份、版本、原图、像素摘要和离线图都需复核。[停服图标](store-archive.json)只参加离线完整性检查，不进入日区周检。未确认作品继续单列。
+
 这里回答三个问题。站内哪些条目仍有缺口，已有证据能支持哪一步，还需查什么才能改动。清单只供维护使用，网站不加载这些文件。其他专题见[待核摘要](../docs/PENDING.md)，字段解释见[数据说明](../docs/DATA-SCHEMA.md)。
 
 ## 人物延伸阅读
@@ -68,4 +70,4 @@ node tools/review_queue.cjs --base "$base"
 
 ## 作品与分集
 
-[待核清单](works-hold.json)保留普查编号、现有依据及暂缓原因。[图片出处](works-art.json)记录官方页面和本地文件摘要。核对[维护规范 V1.6](../docs/releases/maintenance-v1.6.md)后按原编号移入[正式目录](../data/works.js)，再运行 `python3 tools/check_works.py`。新发现的线索和已经核实的资料分开维护。
+[待核清单](works-hold.json)保留普查编号、现有依据及暂缓原因。[图片出处](works-art.json)记录官方页面和本地文件摘要。核对[维护规范 V1.7](../docs/releases/maintenance-v1.7.md)后按原编号移入[正式目录](../data/works.js)，再运行 `python3 tools/check_works.py`。新发现的线索和已经核实的资料分开维护。

@@ -1,0 +1,13 @@
+{
+  "G030": {
+    "platform": "googlePlay",
+    "region": "KR",
+    "package": "com.bandainamcoent.imas_millionlive_theaterdays_kr",
+    "version": "2.1.000",
+    "checked": "2027-01-02",
+    "key": "G030-play",
+    "page": "https://www.appbrain.com/app/%EC%95%84%EC%9D%B4%EB%8F%8C%EB%A7%88%EC%8A%A4%ED%84%B0-%EB%B0%80%EB%A6%AC%EC%96%B8-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%8B%9C%EC%96%B4%ED%84%B0-%EB%8D%B0%EC%9D%B4%EC%A6%88/com.bandainamcoent.imas_millionlive_theaterdays_kr",
+    "source": "https://lh3.googleusercontent.com/FH0ky0Y4DPe7o5ASgNp-oAX58_Pc5tu2d52I2rzjPKf72hezc4q8m2E1LF5ZZaxEnPthpFSp-Rer0_Dq1kn_FFnwpzIk_xT_f9uM=rw",
+    "sha256": "c22f5668bc6ad2cd6af796a88e63472939214a43ddef09bb6b5ed6a8c5f52e80"
+  }
+}
